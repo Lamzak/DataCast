@@ -912,4 +912,7 @@
   <data name="Report_Baseline" xml:space="preserve">
     <value>Bazë naive</value>
   </data>
+  <data name="Error_Analysis_TrainingTimedOut" xml:space="preserve">
+    <value>Koha e trajnimit mbaroi para se të përfundonte modeli i parë. Provoni përsëri me më pak kolona.</value>
+  </data>
 </root>

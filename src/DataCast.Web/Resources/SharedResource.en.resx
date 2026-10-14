@@ -912,4 +912,7 @@
   <data name="Report_Baseline" xml:space="preserve">
     <value>Naive baseline</value>
   </data>
+  <data name="Error_Analysis_TrainingTimedOut" xml:space="preserve">
+    <value>The training time ran out before the first model finished. Try again with fewer columns.</value>
+  </data>
 </root>

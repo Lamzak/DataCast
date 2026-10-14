@@ -6,14 +6,13 @@ using DataCast.Infrastructure.Files;
 using DataCast.Infrastructure.ML.Profiling;
 using DataCast.Infrastructure.ML.Training;
 using DataCast.Infrastructure.Storage;
-using Microsoft.Extensions.FileProviders;
-using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging.Abstractions;
 using Microsoft.Extensions.Options;
 
 namespace DataCast.UnitTests.Training;
 
-// End-to-end AutoML runs on the real sample files with a short time budget (about 10 s each).
+// End-to-end AutoML runs on the real sample files with a short time budget (20 s each; 10 s is too short for the
+// first trial on a cold laptop CPU).
 // Skipped when the samples have not been downloaded.
 public class MlEngineTests
 {
@@ -21,9 +20,7 @@ public class MlEngineTests
 
     private readonly TabularFileReader _reader;
     private readonly DatasetProfiler _profiler = new();
-    private readonly MlEngine _engine = new(
-        Options.Create(new TrainingOptions { MaxTrainingSeconds = 10 }),
-        NullLogger<MlEngine>.Instance);
+    private readonly MlEngine _engine = Engine(seconds: 20);
 
     public MlEngineTests()
     {
@@ -58,9 +55,21 @@ public class MlEngineTests
     [Fact]
     public async Task Predicts_wine_quality_as_multiclass()
     {
-        var result = await TrainAsync("regression/wine-quality-red.csv", MlTaskType.MulticlassClassification, "quality");
+        // One multiclass trial takes 6-28 s on a laptop CPU, so this case gets a longer budget.
+        var result = await TrainAsync("regression/wine-quality-red.csv", MlTaskType.MulticlassClassification, "quality", Engine(seconds: 60));
 
         Assert.True(Metric(result.Metrics, "MicroAccuracy") > Metric(result.BaselineMetrics, "MicroAccuracy"));
+        Assert.NotEqual("Unknown", result.BestTrainer);
+    }
+
+    [Fact]
+    public async Task Reports_a_timeout_when_no_model_finishes_in_time()
+    {
+        var (data, format, profile, plan) = await PrepareAsync("regression/wine-quality-red.csv", MlTaskType.MulticlassClassification, "quality");
+
+        var trained = Engine(seconds: 1).Train(data, format, profile, plan, cancellationToken: TestContext.Current.CancellationToken);
+
+        Assert.Equal(AnalysisErrors.TrainingTimedOut, trained.FirstError);
     }
 
     [Fact]
@@ -76,20 +85,8 @@ public class MlEngineTests
     [Fact]
     public async Task Predicts_new_rows_with_the_saved_model()
     {
-        const string file = "classification/telco-customer-churn.csv";
-        Assert.SkipUnless(File.Exists(Path.Combine(SamplesRoot, file)), $"Sample {file} not downloaded.");
-        var ct = TestContext.Current.CancellationToken;
-
-        var format = (await _reader.InspectAsync(file, ct)).Value.Format;
-        var data = (await _reader.ReadAsync(file, format, cancellationToken: ct)).Value;
-        var profile = _profiler.Profile(data, format);
-        var plan = new AnalysisPlan
-        {
-            TaskType = MlTaskType.BinaryClassification,
-            TargetColumn = "Churn",
-            FeatureColumns = AnalysisPlanRules.SuggestFeatures(profile, "Churn")
-        };
-        var trained = _engine.Train(data, format, profile, plan, cancellationToken: ct).Value;
+        var (data, format, profile, plan) = await PrepareAsync("classification/telco-customer-churn.csv", MlTaskType.BinaryClassification, "Churn");
+        var trained = _engine.Train(data, format, profile, plan, cancellationToken: TestContext.Current.CancellationToken).Value;
 
         // New rows: the first 200 customers without the Churn column.
         var churnIndex = data.Headers.ToList().IndexOf("Churn");
@@ -109,7 +106,11 @@ public class MlEngineTests
         Assert.True(agreement > 0.7, $"Agreement with the real labels: {agreement:P0}");
     }
 
-    private async Task<TrainingResult> TrainAsync(string file, MlTaskType task, string target)
+    private static MlEngine Engine(int seconds) =>
+        new(Options.Create(new TrainingOptions { MaxTrainingSeconds = seconds }), NullLogger<MlEngine>.Instance);
+
+    private async Task<(TabularData Data, FileFormat Format, DatasetProfile Profile, AnalysisPlan Plan)> PrepareAsync(
+        string file, MlTaskType task, string target)
     {
         Assert.SkipUnless(File.Exists(Path.Combine(SamplesRoot, file)), $"Sample {file} not downloaded.");
         var ct = TestContext.Current.CancellationToken;
@@ -123,8 +124,14 @@ public class MlEngineTests
             TargetColumn = target,
             FeatureColumns = AnalysisPlanRules.SuggestFeatures(profile, target)
         };
+        return (data, format, profile, plan);
+    }
 
-        var trained = _engine.Train(data, format, profile, plan, cancellationToken: ct);
+    private async Task<TrainingResult> TrainAsync(string file, MlTaskType task, string target, MlEngine? engine = null)
+    {
+        var (data, format, profile, plan) = await PrepareAsync(file, task, target);
+
+        var trained = (engine ?? _engine).Train(data, format, profile, plan, cancellationToken: TestContext.Current.CancellationToken);
 
         Assert.True(trained.IsSuccess);
         Assert.NotEmpty(trained.Value.ModelZip);
@@ -136,12 +143,4 @@ public class MlEngineTests
     }
 
     private static double Metric(IEnumerable<MetricValue> metrics, string name) => metrics.Single(m => m.Name == name).Value;
-
-    private sealed class TestHostEnvironment : IHostEnvironment
-    {
-        public string EnvironmentName { get; set; } = "Test";
-        public string ApplicationName { get; set; } = "DataCast.UnitTests";
-        public string ContentRootPath { get; set; } = AppContext.BaseDirectory;
-        public IFileProvider ContentRootFileProvider { get; set; } = new NullFileProvider();
-    }
 }

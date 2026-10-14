@@ -53,6 +53,9 @@ public static class AnalysisErrors
     public static readonly Error NoUsableRows =
         Error.Failure("Analysis.NoUsableRows", "Too few rows have a value in the column to predict.");
 
+    public static readonly Error TrainingTimedOut =
+        Error.Failure("Analysis.TrainingTimedOut", "The training time ran out before the first model finished. Try again with fewer columns.");
+
     public static readonly Error TrainingFailed =
         Error.Unexpected("Analysis.TrainingFailed", "Training failed. Please try again or choose other columns.");
 }

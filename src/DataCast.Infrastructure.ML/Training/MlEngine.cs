@@ -42,7 +42,19 @@ internal sealed class MlEngine(IOptions<TrainingOptions> options, ILogger<MlEngi
         var testView = Load(test);
 
         var stopwatch = Stopwatch.StartNew();
-        var (model, trainer, modelsTried) = RunExperiment(ml, plan.TaskType, trainView, table.ColumnInformation(), onModelTried, cancellationToken);
+        ITransformer model;
+        string trainer;
+        int modelsTried;
+        try
+        {
+            (model, trainer, modelsTried) = RunExperiment(ml, plan.TaskType, trainView, table.ColumnInformation(), onModelTried, cancellationToken);
+        }
+        catch (Exception ex) when (ex.GetBaseException() is TimeoutException)
+        {
+            // AutoML throws when the time budget ends before the first model finishes.
+            logger.LogWarning("AutoML finished no model within {Seconds}s", _options.MaxTrainingSeconds);
+            return AnalysisErrors.TrainingTimedOut;
+        }
         stopwatch.Stop();
 
         logger.LogInformation("AutoML picked {Trainer} after {Models} models in {Seconds:0.0}s", trainer, modelsTried, stopwatch.Elapsed.TotalSeconds);
@@ -128,8 +140,9 @@ internal sealed class MlEngine(IOptions<TrainingOptions> options, ILogger<MlEngi
         var progress = new CallbackProgress<RunDetail<TMetrics>>(_ => onModelTried?.Invoke(Interlocked.Increment(ref tried)));
         var result = experiment.Execute(train, columns, preFeaturizer: null, progressHandler: progress);
 
-        // AutoML names the whole pipeline ("ReplaceMissingValues=>...=>FastTreeBinary"); keep the algorithm.
-        var trainer = result.BestRun.TrainerName.Split("=>").Last();
+        // AutoML names the whole pipeline ("ReplaceMissingValues=>...=>FastTreeBinary"); keep the algorithm. Multiclass
+        // pipelines end with a key-to-value mapping that AutoML calls "Unknown".
+        var trainer = result.BestRun.TrainerName.Split("=>").LastOrDefault(step => step != "Unknown") ?? result.BestRun.TrainerName;
         return (result.BestRun.Model, trainer, Math.Max(tried, result.RunDetails.Count()));
     }
 
