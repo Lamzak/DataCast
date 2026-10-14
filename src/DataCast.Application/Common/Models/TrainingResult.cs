@@ -12,8 +12,9 @@ public sealed record TrainingResult
     public int TrainRows { get; init; }
     public int TestRows { get; init; }
 
-    // Binary classification: the class treated as "yes" (e.g. Churn = Yes).
+    // Binary classification: the class treated as "yes" (e.g. Churn = Yes) and the other one.
     public string? PositiveClass { get; init; }
+    public string? NegativeClass { get; init; }
 
     public IReadOnlyList<MetricValue> Metrics { get; init; } = [];
 

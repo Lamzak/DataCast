@@ -26,4 +26,6 @@ public class Analysis : BaseEntity
 
     public DateTime? StartedAt { get; set; }
     public DateTime? CompletedAt { get; set; }
+
+    public List<Prediction> Predictions { get; set; } = [];
 }

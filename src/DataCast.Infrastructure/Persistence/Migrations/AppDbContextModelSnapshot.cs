@@ -243,6 +243,65 @@ namespace DataCast.Infrastructure.Persistence.Migrations
                     b.ToTable("dataset_columns", (string)null);
                 });
 
+            modelBuilder.Entity("DataCast.Domain.Entities.Prediction", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<Guid>("AnalysisId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("analysis_id");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<string>("FileName")
+                        .IsRequired()
+                        .HasMaxLength(260)
+                        .HasColumnType("character varying(260)")
+                        .HasColumnName("file_name");
+
+                    b.Property<string>("ResultPath")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)")
+                        .HasColumnName("result_path");
+
+                    b.Property<int>("RowCount")
+                        .HasColumnType("integer")
+                        .HasColumnName("row_count");
+
+                    b.Property<string>("Summary")
+                        .HasColumnType("jsonb")
+                        .HasColumnName("summary");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_at");
+
+                    b.Property<string>("UserId")
+                        .HasMaxLength(450)
+                        .HasColumnType("character varying(450)")
+                        .HasColumnName("user_id");
+
+                    b.HasKey("Id")
+                        .HasName("pk_predictions");
+
+                    b.HasIndex("AnalysisId")
+                        .HasDatabaseName("ix_predictions_analysis_id");
+
+                    b.HasIndex("CreatedAt")
+                        .HasDatabaseName("ix_predictions_created_at");
+
+                    b.HasIndex("UserId")
+                        .HasDatabaseName("ix_predictions_user_id");
+
+                    b.ToTable("predictions", (string)null);
+                });
+
             modelBuilder.Entity("DataCast.Domain.Entities.Analysis", b =>
                 {
                     b.HasOne("DataCast.Domain.Entities.Dataset", "Dataset")
@@ -265,6 +324,23 @@ namespace DataCast.Infrastructure.Persistence.Migrations
                         .HasConstraintName("fk_dataset_columns_datasets_dataset_id");
 
                     b.Navigation("Dataset");
+                });
+
+            modelBuilder.Entity("DataCast.Domain.Entities.Prediction", b =>
+                {
+                    b.HasOne("DataCast.Domain.Entities.Analysis", "Analysis")
+                        .WithMany("Predictions")
+                        .HasForeignKey("AnalysisId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_predictions_analyses_analysis_id");
+
+                    b.Navigation("Analysis");
+                });
+
+            modelBuilder.Entity("DataCast.Domain.Entities.Analysis", b =>
+                {
+                    b.Navigation("Predictions");
                 });
 
             modelBuilder.Entity("DataCast.Domain.Entities.Dataset", b =>

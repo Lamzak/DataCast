@@ -59,6 +59,7 @@ internal sealed class MlEngine(IOptions<TrainingOptions> options, ILogger<MlEngi
             TrainRows = train.Count,
             TestRows = test.Count,
             PositiveClass = table.PositiveClass,
+            NegativeClass = table.NegativeClass,
             Metrics = Evaluate(ml, plan.TaskType, model.Transform(testView)),
             BaselineMetrics = Baseline(plan.TaskType, train.Select(r => table.Label(r)!).ToList(), test.Select(r => table.Label(r)!).ToList()),
             FeatureImportance = importance

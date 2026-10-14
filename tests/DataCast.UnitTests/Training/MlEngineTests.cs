@@ -73,6 +73,42 @@ public class MlEngineTests
         Assert.Equal("PAY_0", result.FeatureImportance[0].Column);
     }
 
+    [Fact]
+    public async Task Predicts_new_rows_with_the_saved_model()
+    {
+        const string file = "classification/telco-customer-churn.csv";
+        Assert.SkipUnless(File.Exists(Path.Combine(SamplesRoot, file)), $"Sample {file} not downloaded.");
+        var ct = TestContext.Current.CancellationToken;
+
+        var format = (await _reader.InspectAsync(file, ct)).Value.Format;
+        var data = (await _reader.ReadAsync(file, format, cancellationToken: ct)).Value;
+        var profile = _profiler.Profile(data, format);
+        var plan = new AnalysisPlan
+        {
+            TaskType = MlTaskType.BinaryClassification,
+            TargetColumn = "Churn",
+            FeatureColumns = AnalysisPlanRules.SuggestFeatures(profile, "Churn")
+        };
+        var trained = _engine.Train(data, format, profile, plan, cancellationToken: ct).Value;
+
+        // New rows: the first 200 customers without the Churn column.
+        var churnIndex = data.Headers.ToList().IndexOf("Churn");
+        var newData = new TabularData(
+            data.Headers.Where(h => h != "Churn").ToList(),
+            data.Rows.Take(200).Select(r => r.Where((_, i) => i != churnIndex).ToArray()).ToList());
+
+        var predictions = new PredictionEngine(NullLogger<PredictionEngine>.Instance).Predict(
+            newData, format, _profiler.Profile(newData, format), profile, plan, trained.Result, new MemoryStream(trained.ModelZip));
+
+        Assert.True(predictions.IsSuccess);
+        Assert.Equal(200, predictions.Value.Count);
+        Assert.All(predictions.Value, p => Assert.Contains(p.Value, new[] { "Yes", "No" }));
+        Assert.All(predictions.Value, p => Assert.InRange(p.Probability ?? -1, 0, 1));
+
+        var agreement = predictions.Value.Where((p, i) => p.Value == data.Rows[i][churnIndex]).Count() / 200.0;
+        Assert.True(agreement > 0.7, $"Agreement with the real labels: {agreement:P0}");
+    }
+
     private async Task<TrainingResult> TrainAsync(string file, MlTaskType task, string target)
     {
         Assert.SkipUnless(File.Exists(Path.Combine(SamplesRoot, file)), $"Sample {file} not downloaded.");

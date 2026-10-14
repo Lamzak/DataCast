@@ -27,10 +27,11 @@ internal sealed class TrainingTable
 
     private static readonly HashSet<string> TrueValues = new(StringComparer.OrdinalIgnoreCase) { "true", "yes", "y", "t", "po", "1" };
 
+    private const int NoLabel = -1;
+
     private readonly ValueParser _parser;
     private readonly int _labelIndex;
     private readonly MlTaskType _task;
-    private readonly string? _negativeClass;
 
     private TrainingTable(ValueParser parser, MlTaskType task, int labelIndex, IReadOnlyList<FeatureSpec> features, string? positiveClass, string? negativeClass)
     {
@@ -39,22 +40,41 @@ internal sealed class TrainingTable
         _labelIndex = labelIndex;
         Features = features;
         PositiveClass = positiveClass;
-        _negativeClass = negativeClass;
+        NegativeClass = negativeClass;
     }
 
     public IReadOnlyList<FeatureSpec> Features { get; }
 
     public string? PositiveClass { get; }
+    public string? NegativeClass { get; }
 
     public static TrainingTable Create(TabularData data, FileFormat format, DatasetProfile profile, AnalysisPlan plan)
     {
-        var parser = new ValueParser(format);
-        var indexOf = data.Headers.Select((name, index) => (name, index)).ToDictionary(x => x.name, x => x.index);
-        var columns = profile.Columns.ToDictionary(c => c.Name);
+        var labelIndex = data.Headers.ToList().IndexOf(plan.TargetColumn);
+        string? positive = null, negative = null;
+        if (plan.TaskType == MlTaskType.BinaryClassification)
+            (positive, negative) = ChooseClasses(data, labelIndex);
 
-        var features = plan.FeatureColumns.Select((name, i) =>
+        return new TrainingTable(new ValueParser(format), plan.TaskType, labelIndex,
+            BuildFeatures(data, profile, profile, plan), positive, negative);
+    }
+
+    // New rows for a saved model: column types come from the training data, date formats from the new file,
+    // and the label column is left empty.
+    public static TrainingTable ForPrediction(
+        TabularData data, FileFormat format, DatasetProfile trainingProfile, DatasetProfile newProfile, AnalysisPlan plan) =>
+        new(new ValueParser(format), plan.TaskType, NoLabel, BuildFeatures(data, trainingProfile, newProfile, plan), null, null);
+
+    private static List<FeatureSpec> BuildFeatures(
+        TabularData data, DatasetProfile typesProfile, DatasetProfile formatsProfile, AnalysisPlan plan)
+    {
+        var indexOf = data.Headers.Select((name, index) => (name, index)).ToDictionary(x => x.name, x => x.index);
+        var types = typesProfile.Columns.ToDictionary(c => c.Name);
+        var formats = formatsProfile.Columns.ToDictionary(c => c.Name);
+
+        return plan.FeatureColumns.Select((name, i) =>
         {
-            var column = columns[name];
+            var column = types[name];
             var kind = column.DataType switch
             {
                 ColumnDataType.Numeric => FeatureKind.Numeric,
@@ -63,15 +83,9 @@ internal sealed class TrainingTable
                 _ => FeatureKind.Categorical
             };
             string[] names = kind == FeatureKind.Date ? [$"f{i}_year", $"f{i}_month", $"f{i}_weekday"] : [$"f{i}"];
-            return new FeatureSpec(name, indexOf[name], kind, column.Date?.Format, names);
+            var dateFormat = formats.GetValueOrDefault(name)?.Date?.Format ?? column.Date?.Format;
+            return new FeatureSpec(name, indexOf[name], kind, dateFormat, names);
         }).ToList();
-
-        var labelIndex = indexOf[plan.TargetColumn];
-        string? positive = null, negative = null;
-        if (plan.TaskType == MlTaskType.BinaryClassification)
-            (positive, negative) = ChooseClasses(data, labelIndex);
-
-        return new TrainingTable(parser, plan.TaskType, labelIndex, features, positive, negative);
     }
 
     // The "yes"-like value is positive (Churn = Yes); otherwise the rarer class, which is usually the one of interest.
@@ -129,9 +143,12 @@ internal sealed class TrainingTable
         return info;
     }
 
-    // Normalized label text, or null when the row cannot be used for training.
+    // Normalized label text, or null when the row cannot be used for training (always null for prediction tables).
     public string? Label(string?[] row)
     {
+        if (_labelIndex == NoLabel)
+            return null;
+
         var raw = row[_labelIndex];
         if (ValueParser.IsMissing(raw))
             return null;
@@ -140,7 +157,7 @@ internal sealed class TrainingTable
         return _task switch
         {
             MlTaskType.BinaryClassification when value == PositiveClass => "true",
-            MlTaskType.BinaryClassification when value == _negativeClass => "false",
+            MlTaskType.BinaryClassification when value == NegativeClass => "false",
             MlTaskType.BinaryClassification => null,
             MlTaskType.Regression => _parser.TryParseNumber(value, out var number) ? number.ToString("R", CultureInfo.InvariantCulture) : null,
             _ => value

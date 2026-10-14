@@ -14,6 +14,7 @@ public static class DependencyInjection
         services.Configure<TrainingOptions>(configuration.GetSection(TrainingOptions.SectionName));
         services.AddSingleton<IDatasetProfiler, DatasetProfiler>();
         services.AddSingleton<IMlEngine, MlEngine>();
+        services.AddSingleton<IPredictionEngine, PredictionEngine>();
         services.AddSingleton<IForecastEngine, SsaForecastEngine>();
 
         return services;
