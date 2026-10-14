@@ -8,7 +8,7 @@ Full planning context: [docs/SESSION-CONTEXT.md](docs/SESSION-CONTEXT.md). Read 
 - The LLM never computes numbers; C# / ML.NET does. The LLM only plans (JSON plan, validated) and explains.
 - Only schema and summary statistics go to the LLM, never raw rows.
 - The user confirms the AI plan before anything runs.
-- Near-zero budget: prefer MIT/free libraries; flag commercial licenses (MediatR, AutoMapper, QuestPDF, ApexCharts).
+- Near-zero budget: prefer MIT/free libraries; flag commercial licenses (MediatR, AutoMapper, QuestPDF, ApexCharts). QuestPDF runs under its Community licence (set in Web `DependencyInjection`), free below 1M USD annual revenue; a paid licence is needed before selling to larger companies.
 
 ## Language
 - Code, identifiers and comments in English.
@@ -40,7 +40,7 @@ dotnet user-secrets set "Llm:Writer:ApiKey" "<key>" --project src/DataCast.Web
 dotnet test --project tests/DataCast.UnitTests
 ```
 - `SampleDatasetTests` run the real files in `data/samples` (download with `data/samples/download.ps1`) and skip when they are missing.
-- Uploaded files and models live in `src/DataCast.Web/storage/` (git-ignored), addressed by keys through `IFileStorage`.
+- Uploaded files and models live in `src/DataCast.Web/storage/` (git-ignored), addressed by keys through `IFileStorage`. `StagingCleanupJob` (Hangfire recurring, hourly) deletes staging files older than 24 hours.
 
 ## Stack
 .NET 10, Blazor Server + MudBlazor, PostgreSQL + EF Core code-first (snake_case naming), Mediator 3 (martinothamar), FluentValidation, Hangfire + Hangfire.PostgreSql, ML.NET (+ AutoML, SSA), Microsoft.Extensions.AI (`IChatClient`, Ollama via OllamaSharp), QuestPDF, Serilog. Package versions live in `Directory.Packages.props`.
@@ -55,17 +55,19 @@ dotnet test --project tests/DataCast.UnitTests
 - Training runs as a Hangfire job; status updates go through `IAnalysisProgressNotifier` (singleton) so Blazor re-renders.
 - `UserId` column on Dataset/Analysis from the start (Identity comes later).
 - Web pages are thin: `.razor` + `.razor.cs`, send via `ISender`, pass Result to `ResultHandler`.
-- Shared UI components live in `Components/Shared` (`PageHeader`, `EmptyState`, `KpiCard`, `QualityBadge`, `FileDropZone`).
+- Shared UI components live in `Components/Shared` (`PageHeader`, `EmptyState`, `KpiCard`, `QualityBadge`, `FileDropZone`, `StatusChip`, `AiSummaryCard`). Display helpers in `Web/Common`: `Formatters` (numbers, dates, periods), `MetricFormatter` (metric display and headline metrics per task).
 - Error codes (e.g. `Dataset.FileEmpty`) map to `Error_Dataset_FileEmpty` resource keys; `ResultHandler` translates them, falling back to `Error_InvalidInput` / `Error_Unexpected`. Define errors in `*Errors` classes and use `.WithError(...)` in validators; `ResourceTests` fails if a code or UI key is missing in either language.
 - Upload flow: `StageDatasetFileCommand` (save to `staging/`, detect format, preview) -> `PreviewDatasetFileQuery` (user corrections) -> `CreateDatasetCommand` (full read, profile, move to `datasets/`).
 - Format detection: `Infrastructure/Files/TableFormatDetector` (delimiter, number format, encoding, title rows, stacked headers, footnotes, wide period tables -> `Transpose`). Profiling and value parsing: `Infrastructure.ML/Profiling` (`ValueParser` is reused for training). Profiles store only summary statistics.
 - Analysis flow: `AnalysisPlan` (task, target, features; later produced by the agent) -> `AnalysisPlanValidator` against the profile -> `CreateAnalysisCommand` saves it and enqueues `AnalysisJob` (Hangfire, 2 workers) -> `IMlEngine` (AutoML, `Training:MaxTrainingSeconds`) -> metrics, baseline and permutation importance in `Analysis.Metrics` (jsonb), model `.zip` under `storage/models/`.
-- Forecasting: `IForecastEngine` (`SsaForecastEngine`, ML.NET `ForecastBySsa`). Plan adds `DateColumn`, `Frequency`, `Aggregation` (Sum/Mean per period), `Horizon`; calendar rules in `TimeSeriesRules` (min two seasonal cycles). Last periods are held out and compared with a seasonal naive baseline (MAE, RMSE, MAPE); results live in `TrainingResult.Forecast`. The chart is a plain SVG component (`ForecastChart`), no chart library.
+- Forecasting: `IForecastEngine` (`SsaForecastEngine`, ML.NET `ForecastBySsa`). Plan adds `DateColumn`, `Frequency`, `Aggregation` (Sum/Mean per period), `Horizon`; calendar rules in `TimeSeriesRules` (min two seasonal cycles). Last periods are held out and compared with a seasonal naive baseline (MAE, RMSE, MAPE); results live in `TrainingResult.Forecast`. The chart is plain SVG built by `ForecastChartSvg` (CSS classes on the page, fixed colours in the PDF), no chart library.
 - AI agent (`IAnalysisAgent`, `Infrastructure.AI/Agent`): the writer suggests questions (JSON); the planner turns a question into a JSON plan -> `PlanNormalizer` (exact column names, profile defaults, no identifiers) -> `AnalysisPlanValidator`, one retry with the reasons -> `ConfirmPlanDialog` (user confirms, or edits in Advanced). After training the job runs `Explaining`: `ResultFacts` formats the only numbers the writer may use and `NumberGuard` flags any other number in the summary (`Analysis.Report`, jsonb). AI failures never fail an analysis. Prompts live in `AgentPrompts` (instructions in English, answers in the plan's `Language`).
 - Predictions: `PredictCommand` reads a new file with the same detection, matches the plan's feature columns by name, and `IPredictionEngine` scores it with the saved model (`TrainingTable.ForPrediction` builds rows exactly like training). The scored CSV (`;`, UTF-8 BOM) is stored under `storage/predictions/` and listed as a `Prediction`; downloads go through `FileDownloader` + `wwwroot/js/files.js`.
+- PDF report: `Web/Reports/AnalysisPdfReport` (QuestPDF) renders a completed analysis in the current UI language (summary, metrics vs baseline, chart or factors, model details); `AnalysisDetails` downloads it through `FileDownloader`.
+- Settings page (`/settings`): language choice and AI status per role from `IAiStatusChecker` (`GET {endpoint}/api/tags`: reachable, model available, key set; the key itself is never shown).
 - Live progress: `AnalysisJob` -> `IAnalysisProgressNotifier` (singleton) -> pages subscribe and call `InvokeAsync`.
-- Thesis evaluation (`tools/DataCast.Evaluation`, reports in `docs/evaluation/`): `forecasting` (SSA vs seasonal naive), `albanian-llm <model> [endpoint]` (agent output quality), `agent-plans <model> [endpoint]` (19 Albanian questions with expected plans).
-- `MlEngineTests` run real AutoML (about 10 s each); skip them for quick runs with `-- --filter-not-class "DataCast.UnitTests.Training.MlEngineTests"`.
+- Thesis evaluation (`tools/DataCast.Evaluation`, reports in `docs/evaluation/`): `forecasting` (SSA vs seasonal naive), `prediction [seconds]` (AutoML vs naive baseline on 10 cases), `albanian-llm <model> [endpoint]` (agent output quality), `agent-plans <model> [endpoint]` (19 Albanian questions with expected plans, with an error analysis of wrong or rejected plans).
+- `MlEngineTests` run real AutoML (20 s each; the multiclass case gets 60 s because one multiclass trial takes 6-28 s on a laptop CPU). When no model finishes in time the engine returns `Analysis.TrainingTimedOut`. Skip them for quick runs with `-- --filter-not-class "DataCast.UnitTests.Training.MlEngineTests"`.
 
 ## Coding preferences
 - No emojis in code, logs or UI copy.
