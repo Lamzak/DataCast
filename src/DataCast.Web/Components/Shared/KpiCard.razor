@@ -6,15 +6,23 @@
             <MudIcon Icon="@Icon" Size="Size.Small" Color="Color.Primary" />
         }
     </div>
-    <div class="d-flex align-center gap-2 mt-2">
+    <div class="d-flex align-center flex-wrap gap-2 mt-2">
         <MudText Typo="Typo.h5">@Value</MudText>
         @ChildContent
     </div>
+    @if (!string.IsNullOrEmpty(Hint))
+    {
+        <MudText Typo="Typo.caption" Class="mud-text-secondary d-block mt-2">@Hint</MudText>
+    }
 </MudPaper>
 
 @code {
     [Parameter, EditorRequired] public string Label { get; set; } = string.Empty;
     [Parameter, EditorRequired] public string Value { get; set; } = string.Empty;
     [Parameter] public string? Icon { get; set; }
+
+    // A one-line explanation in plain language.
+    [Parameter] public string? Hint { get; set; }
+
     [Parameter] public RenderFragment? ChildContent { get; set; }
 }

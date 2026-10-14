@@ -48,7 +48,8 @@ else
                 var value = Metric(result.Metrics, name);
                 var baseline = Metric(result.BaselineMetrics, name);
                 <MudItem xs="6" md="3">
-                    <KpiCard Label="@L[$"Metric_{name}"]" Value="@(value is { } v ? MetricFormatter.Format(name, v) : "-")">
+                    <KpiCard Label="@L[$"Metric_{name}"]" Value="@(value is { } v ? MetricFormatter.Format(name, v) : "-")"
+                             Hint="@L[$"Metric_{name}_Hint"]">
                         @if (value is { } model && baseline is { } naive)
                         {
                             <MudChip T="string" Size="Size.Small" Variant="Variant.Text"
@@ -57,7 +58,6 @@ else
                             </MudChip>
                         }
                     </KpiCard>
-                    <MudText Typo="Typo.caption" Class="mud-text-secondary d-block mt-1 px-1">@L[$"Metric_{name}_Hint"]</MudText>
                 </MudItem>
             }
         </MudGrid>
