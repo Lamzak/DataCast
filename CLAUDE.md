@@ -28,6 +28,12 @@ dotnet run --project src/DataCast.Web --launch-profile http
 dotnet ef migrations add <Name> --project src/DataCast.Infrastructure --startup-project src/DataCast.Web --output-dir Persistence/Migrations
 ```
 - Local LLM: `docker compose --profile ai up -d`, then pull the model set in `Llm:Model`.
+- Tests (Microsoft.Testing.Platform, opted in via `global.json`):
+```bash
+dotnet test --project tests/DataCast.UnitTests
+```
+- `SampleDatasetTests` run the real files in `data/samples` (download with `data/samples/download.ps1`) and skip when they are missing.
+- Uploaded files and models live in `src/DataCast.Web/storage/` (git-ignored), addressed by keys through `IFileStorage`.
 
 ## Stack
 .NET 10, Blazor Server + MudBlazor, PostgreSQL + EF Core code-first (snake_case naming), Mediator 3 (martinothamar), FluentValidation, Hangfire + Hangfire.PostgreSql, ML.NET (+ AutoML, SSA), Microsoft.Extensions.AI (`IChatClient`, Ollama via OllamaSharp), QuestPDF, Serilog. Package versions live in `Directory.Packages.props`.
@@ -42,7 +48,10 @@ dotnet ef migrations add <Name> --project src/DataCast.Infrastructure --startup-
 - Training runs as a Hangfire job; status updates go through `IAnalysisProgressNotifier` (singleton) so Blazor re-renders.
 - `UserId` column on Dataset/Analysis from the start (Identity comes later).
 - Web pages are thin: `.razor` + `.razor.cs`, send via `ISender`, pass Result to `ResultHandler`.
-- Shared UI components live in `Components/Shared` (`PageHeader`, `EmptyState`, ...).
+- Shared UI components live in `Components/Shared` (`PageHeader`, `EmptyState`, `KpiCard`, `QualityBadge`, `FileDropZone`).
+- Error codes (e.g. `Dataset.FileEmpty`) map to `Error_Dataset_FileEmpty` resource keys; `ResultHandler` translates them.
+- Upload flow: `StageDatasetFileCommand` (save to `staging/`, detect format, preview) -> `PreviewDatasetFileQuery` (user corrections) -> `CreateDatasetCommand` (full read, profile, move to `datasets/`).
+- Format detection: `Infrastructure/Files/CsvFormatDetector`. Profiling and value parsing: `Infrastructure.ML/Profiling` (`ValueParser` is reused for training). Profiles store only summary statistics.
 
 ## Coding preferences
 - No emojis in code, logs or UI copy.

@@ -123,4 +123,247 @@
   <data name="Common_Dismiss" xml:space="preserve">
     <value>Dismiss</value>
   </data>
+  <data name="Common_Cancel" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="Common_Delete" xml:space="preserve">
+    <value>Delete</value>
+  </data>
+  <data name="Datasets_Upload" xml:space="preserve">
+    <value>Upload data</value>
+  </data>
+  <data name="Upload_Subtitle" xml:space="preserve">
+    <value>Upload a CSV or Excel file. We check its format and build a profile of the data.</value>
+  </data>
+  <data name="Upload_StepUpload" xml:space="preserve">
+    <value>Upload</value>
+  </data>
+  <data name="Upload_StepReview" xml:space="preserve">
+    <value>Review</value>
+  </data>
+  <data name="Upload_StepProfile" xml:space="preserve">
+    <value>Profile</value>
+  </data>
+  <data name="Upload_DropTitle" xml:space="preserve">
+    <value>Drag a file here or click to choose one</value>
+  </data>
+  <data name="Upload_DropHint" xml:space="preserve">
+    <value>CSV, TXT, TSV, XLSX or XLS, up to 50 MB</value>
+  </data>
+  <data name="Upload_Uploading" xml:space="preserve">
+    <value>Uploading and checking the file...</value>
+  </data>
+  <data name="Upload_FormatTitle" xml:space="preserve">
+    <value>File format</value>
+  </data>
+  <data name="Upload_FormatHint" xml:space="preserve">
+    <value>We detected the format automatically. Change it if the preview does not look right.</value>
+  </data>
+  <data name="Upload_Name" xml:space="preserve">
+    <value>Dataset name</value>
+  </data>
+  <data name="Upload_Delimiter" xml:space="preserve">
+    <value>Column separator</value>
+  </data>
+  <data name="Upload_Decimal" xml:space="preserve">
+    <value>Decimal separator</value>
+  </data>
+  <data name="Upload_Thousands" xml:space="preserve">
+    <value>Thousands separator</value>
+  </data>
+  <data name="Upload_Header" xml:space="preserve">
+    <value>The first row contains column names</value>
+  </data>
+  <data name="Upload_Sheet" xml:space="preserve">
+    <value>Sheet</value>
+  </data>
+  <data name="Upload_Encoding" xml:space="preserve">
+    <value>Encoding</value>
+  </data>
+  <data name="Upload_Preview" xml:space="preserve">
+    <value>Preview</value>
+  </data>
+  <data name="Upload_PreviewHint" xml:space="preserve">
+    <value>First 20 rows</value>
+  </data>
+  <data name="Upload_Save" xml:space="preserve">
+    <value>Save and build profile</value>
+  </data>
+  <data name="Upload_Saving" xml:space="preserve">
+    <value>Building the profile...</value>
+  </data>
+  <data name="Sep_Comma" xml:space="preserve">
+    <value>Comma (,)</value>
+  </data>
+  <data name="Sep_Semicolon" xml:space="preserve">
+    <value>Semicolon (;)</value>
+  </data>
+  <data name="Sep_Tab" xml:space="preserve">
+    <value>Tab</value>
+  </data>
+  <data name="Sep_Pipe" xml:space="preserve">
+    <value>Vertical bar</value>
+  </data>
+  <data name="Sep_Dot" xml:space="preserve">
+    <value>Dot (.)</value>
+  </data>
+  <data name="Sep_Space" xml:space="preserve">
+    <value>Space</value>
+  </data>
+  <data name="Sep_None" xml:space="preserve">
+    <value>None</value>
+  </data>
+  <data name="Profile_Rows" xml:space="preserve">
+    <value>Rows</value>
+  </data>
+  <data name="Profile_Columns" xml:space="preserve">
+    <value>Columns</value>
+  </data>
+  <data name="Profile_Missing" xml:space="preserve">
+    <value>Missing values</value>
+  </data>
+  <data name="Profile_Quality" xml:space="preserve">
+    <value>Data quality</value>
+  </data>
+  <data name="Profile_Issues" xml:space="preserve">
+    <value>What you should know</value>
+  </data>
+  <data name="Profile_NoIssues" xml:space="preserve">
+    <value>No problems were found in the data.</value>
+  </data>
+  <data name="Profile_ColumnsTitle" xml:space="preserve">
+    <value>Columns</value>
+  </data>
+  <data name="Profile_Column" xml:space="preserve">
+    <value>Column</value>
+  </data>
+  <data name="Profile_Type" xml:space="preserve">
+    <value>Type</value>
+  </data>
+  <data name="Profile_Distinct" xml:space="preserve">
+    <value>Distinct values</value>
+  </data>
+  <data name="Profile_Summary" xml:space="preserve">
+    <value>Summary</value>
+  </data>
+  <data name="Profile_Correlations" xml:space="preserve">
+    <value>Strongest relationships</value>
+  </data>
+  <data name="Profile_CorrelationsHint" xml:space="preserve">
+    <value>Pearson correlation between numeric columns, from -1 to 1.</value>
+  </data>
+  <data name="Profile_NoCorrelations" xml:space="preserve">
+    <value>Not enough numeric columns.</value>
+  </data>
+  <data name="Profile_Mean" xml:space="preserve">
+    <value>mean</value>
+  </data>
+  <data name="Profile_Identifier" xml:space="preserve">
+    <value>Identifier</value>
+  </data>
+  <data name="Profile_Uploaded" xml:space="preserve">
+    <value>Uploaded on {0}</value>
+  </data>
+  <data name="Profile_Format" xml:space="preserve">
+    <value>Format</value>
+  </data>
+  <data name="Profile_DeleteTitle" xml:space="preserve">
+    <value>Delete this dataset?</value>
+  </data>
+  <data name="Profile_DeleteMessage" xml:space="preserve">
+    <value>The file and all of its analyses will be permanently deleted.</value>
+  </data>
+  <data name="Quality_High" xml:space="preserve">
+    <value>High</value>
+  </data>
+  <data name="Quality_Medium" xml:space="preserve">
+    <value>Medium</value>
+  </data>
+  <data name="Quality_Low" xml:space="preserve">
+    <value>Low</value>
+  </data>
+  <data name="DataType_Numeric" xml:space="preserve">
+    <value>Numeric</value>
+  </data>
+  <data name="DataType_Categorical" xml:space="preserve">
+    <value>Categorical</value>
+  </data>
+  <data name="DataType_Boolean" xml:space="preserve">
+    <value>Yes/No</value>
+  </data>
+  <data name="DataType_DateTime" xml:space="preserve">
+    <value>Date</value>
+  </data>
+  <data name="DataType_Text" xml:space="preserve">
+    <value>Text</value>
+  </data>
+  <data name="Frequency_Daily" xml:space="preserve">
+    <value>daily</value>
+  </data>
+  <data name="Frequency_Weekly" xml:space="preserve">
+    <value>weekly</value>
+  </data>
+  <data name="Frequency_Monthly" xml:space="preserve">
+    <value>monthly</value>
+  </data>
+  <data name="Frequency_Quarterly" xml:space="preserve">
+    <value>quarterly</value>
+  </data>
+  <data name="Frequency_Yearly" xml:space="preserve">
+    <value>yearly</value>
+  </data>
+  <data name="Frequency_Irregular" xml:space="preserve">
+    <value>irregular</value>
+  </data>
+  <data name="Issue_HighMissing" xml:space="preserve">
+    <value>Column &quot;{0}&quot; is missing {1:P0} of its values.</value>
+  </data>
+  <data name="Issue_ConstantColumn" xml:space="preserve">
+    <value>Column &quot;{0}&quot; has only one value and does not help predictions.</value>
+  </data>
+  <data name="Issue_IdentifierColumn" xml:space="preserve">
+    <value>Column &quot;{0}&quot; looks like an identifier (every value is unique) and will not be used for predictions.</value>
+  </data>
+  <data name="Issue_Outliers" xml:space="preserve">
+    <value>Column &quot;{0}&quot; has {1:N0} unusual values (outliers).</value>
+  </data>
+  <data name="Issue_InvalidValues" xml:space="preserve">
+    <value>Column &quot;{0}&quot; has {1:N0} values that do not match its type.</value>
+  </data>
+  <data name="Issue_DuplicateRows" xml:space="preserve">
+    <value>The file has {1:N0} duplicate rows.</value>
+  </data>
+  <data name="Error_Dataset_NotFound" xml:space="preserve">
+    <value>The dataset was not found.</value>
+  </data>
+  <data name="Error_Dataset_FileEmpty" xml:space="preserve">
+    <value>The file is empty.</value>
+  </data>
+  <data name="Error_Dataset_FileTooLarge" xml:space="preserve">
+    <value>The file is larger than 50 MB.</value>
+  </data>
+  <data name="Error_Dataset_UnsupportedFileType" xml:space="preserve">
+    <value>Only CSV and Excel files (.csv, .txt, .tsv, .xlsx, .xls) are supported.</value>
+  </data>
+  <data name="Error_Dataset_FileUnreadable" xml:space="preserve">
+    <value>The file could not be read. Check that it is a valid CSV or Excel file.</value>
+  </data>
+  <data name="Error_Dataset_NoDataRows" xml:space="preserve">
+    <value>The file has no data rows.</value>
+  </data>
+  <data name="Error_Dataset_SheetNotFound" xml:space="preserve">
+    <value>The selected sheet was not found in the file.</value>
+  </data>
+  <data name="Error_Dataset_StagedFileMissing" xml:space="preserve">
+    <value>The uploaded file is no longer available. Please upload it again.</value>
+  </data>
+  <data name="Error_Dataset_ProfileMissing" xml:space="preserve">
+    <value>This dataset has no profile.</value>
+  </data>
+  <data name="Error_Dataset_NameRequired" xml:space="preserve">
+    <value>Enter a name for the dataset.</value>
+  </data>
+  <data name="Error_Dataset_NameTooLong" xml:space="preserve">
+    <value>The name can be at most 200 characters.</value>
+  </data>
 </root>

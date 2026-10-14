@@ -1,0 +1,21 @@
+@inject IStringLocalizer<SharedResource> L
+
+<MudChip T="string" Size="Size.Small" Color="@_color" Variant="Variant.Text">@_label</MudChip>
+
+@code {
+    private Color _color;
+    private string _label = string.Empty;
+
+    // Quality score from 0 to 1.
+    [Parameter, EditorRequired] public double Score { get; set; }
+
+    protected override void OnParametersSet()
+    {
+        (_color, _label) = Score switch
+        {
+            >= 0.85 => (Color.Success, L["Quality_High"].Value),
+            >= 0.6 => (Color.Warning, L["Quality_Medium"].Value),
+            _ => (Color.Error, L["Quality_Low"].Value)
+        };
+    }
+}

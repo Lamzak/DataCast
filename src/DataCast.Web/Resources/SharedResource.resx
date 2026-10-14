@@ -123,4 +123,247 @@
   <data name="Common_Dismiss" xml:space="preserve">
     <value>Mbyll</value>
   </data>
+  <data name="Common_Cancel" xml:space="preserve">
+    <value>Anulo</value>
+  </data>
+  <data name="Common_Delete" xml:space="preserve">
+    <value>Fshi</value>
+  </data>
+  <data name="Datasets_Upload" xml:space="preserve">
+    <value>Ngarko të dhëna</value>
+  </data>
+  <data name="Upload_Subtitle" xml:space="preserve">
+    <value>Ngarkoni një skedar CSV ose Excel. Ne e kontrollojmë formatin dhe krijojmë profilin e të dhënave.</value>
+  </data>
+  <data name="Upload_StepUpload" xml:space="preserve">
+    <value>Ngarko</value>
+  </data>
+  <data name="Upload_StepReview" xml:space="preserve">
+    <value>Kontrollo</value>
+  </data>
+  <data name="Upload_StepProfile" xml:space="preserve">
+    <value>Profili</value>
+  </data>
+  <data name="Upload_DropTitle" xml:space="preserve">
+    <value>Tërhiqni skedarin këtu ose klikoni për ta zgjedhur</value>
+  </data>
+  <data name="Upload_DropHint" xml:space="preserve">
+    <value>CSV, TXT, TSV, XLSX ose XLS, deri në 50 MB</value>
+  </data>
+  <data name="Upload_Uploading" xml:space="preserve">
+    <value>Duke ngarkuar dhe kontrolluar skedarin...</value>
+  </data>
+  <data name="Upload_FormatTitle" xml:space="preserve">
+    <value>Formati i skedarit</value>
+  </data>
+  <data name="Upload_FormatHint" xml:space="preserve">
+    <value>E zbuluam formatin automatikisht. Ndryshojeni nëse pamja paraprake nuk duket si duhet.</value>
+  </data>
+  <data name="Upload_Name" xml:space="preserve">
+    <value>Emri i të dhënave</value>
+  </data>
+  <data name="Upload_Delimiter" xml:space="preserve">
+    <value>Ndarësi i kolonave</value>
+  </data>
+  <data name="Upload_Decimal" xml:space="preserve">
+    <value>Ndarësi dhjetor</value>
+  </data>
+  <data name="Upload_Thousands" xml:space="preserve">
+    <value>Ndarësi i mijësheve</value>
+  </data>
+  <data name="Upload_Header" xml:space="preserve">
+    <value>Rreshti i parë përmban emrat e kolonave</value>
+  </data>
+  <data name="Upload_Sheet" xml:space="preserve">
+    <value>Fleta</value>
+  </data>
+  <data name="Upload_Encoding" xml:space="preserve">
+    <value>Kodimi</value>
+  </data>
+  <data name="Upload_Preview" xml:space="preserve">
+    <value>Pamja paraprake</value>
+  </data>
+  <data name="Upload_PreviewHint" xml:space="preserve">
+    <value>20 rreshtat e parë</value>
+  </data>
+  <data name="Upload_Save" xml:space="preserve">
+    <value>Ruaj dhe krijo profilin</value>
+  </data>
+  <data name="Upload_Saving" xml:space="preserve">
+    <value>Duke krijuar profilin...</value>
+  </data>
+  <data name="Sep_Comma" xml:space="preserve">
+    <value>Presje (,)</value>
+  </data>
+  <data name="Sep_Semicolon" xml:space="preserve">
+    <value>Pikëpresje (;)</value>
+  </data>
+  <data name="Sep_Tab" xml:space="preserve">
+    <value>Tabulator</value>
+  </data>
+  <data name="Sep_Pipe" xml:space="preserve">
+    <value>Vijë vertikale</value>
+  </data>
+  <data name="Sep_Dot" xml:space="preserve">
+    <value>Pikë (.)</value>
+  </data>
+  <data name="Sep_Space" xml:space="preserve">
+    <value>Hapësirë</value>
+  </data>
+  <data name="Sep_None" xml:space="preserve">
+    <value>Asnjë</value>
+  </data>
+  <data name="Profile_Rows" xml:space="preserve">
+    <value>Rreshta</value>
+  </data>
+  <data name="Profile_Columns" xml:space="preserve">
+    <value>Kolona</value>
+  </data>
+  <data name="Profile_Missing" xml:space="preserve">
+    <value>Vlera që mungojnë</value>
+  </data>
+  <data name="Profile_Quality" xml:space="preserve">
+    <value>Cilësia e të dhënave</value>
+  </data>
+  <data name="Profile_Issues" xml:space="preserve">
+    <value>Çfarë duhet të dini</value>
+  </data>
+  <data name="Profile_NoIssues" xml:space="preserve">
+    <value>Nuk u gjet asnjë problem në të dhëna.</value>
+  </data>
+  <data name="Profile_ColumnsTitle" xml:space="preserve">
+    <value>Kolonat</value>
+  </data>
+  <data name="Profile_Column" xml:space="preserve">
+    <value>Kolona</value>
+  </data>
+  <data name="Profile_Type" xml:space="preserve">
+    <value>Lloji</value>
+  </data>
+  <data name="Profile_Distinct" xml:space="preserve">
+    <value>Vlera unike</value>
+  </data>
+  <data name="Profile_Summary" xml:space="preserve">
+    <value>Përmbledhje</value>
+  </data>
+  <data name="Profile_Correlations" xml:space="preserve">
+    <value>Lidhjet më të forta</value>
+  </data>
+  <data name="Profile_CorrelationsHint" xml:space="preserve">
+    <value>Korrelacioni Pearson midis kolonave numerike, nga -1 deri në 1.</value>
+  </data>
+  <data name="Profile_NoCorrelations" xml:space="preserve">
+    <value>Nuk ka mjaftueshëm kolona numerike.</value>
+  </data>
+  <data name="Profile_Mean" xml:space="preserve">
+    <value>mesatarja</value>
+  </data>
+  <data name="Profile_Identifier" xml:space="preserve">
+    <value>Identifikues</value>
+  </data>
+  <data name="Profile_Uploaded" xml:space="preserve">
+    <value>Ngarkuar më {0}</value>
+  </data>
+  <data name="Profile_Format" xml:space="preserve">
+    <value>Formati</value>
+  </data>
+  <data name="Profile_DeleteTitle" xml:space="preserve">
+    <value>Të fshihen këto të dhëna?</value>
+  </data>
+  <data name="Profile_DeleteMessage" xml:space="preserve">
+    <value>Skedari dhe të gjitha analizat e tij do të fshihen përgjithmonë.</value>
+  </data>
+  <data name="Quality_High" xml:space="preserve">
+    <value>E lartë</value>
+  </data>
+  <data name="Quality_Medium" xml:space="preserve">
+    <value>Mesatare</value>
+  </data>
+  <data name="Quality_Low" xml:space="preserve">
+    <value>E ulët</value>
+  </data>
+  <data name="DataType_Numeric" xml:space="preserve">
+    <value>Numerike</value>
+  </data>
+  <data name="DataType_Categorical" xml:space="preserve">
+    <value>Kategorike</value>
+  </data>
+  <data name="DataType_Boolean" xml:space="preserve">
+    <value>Po/Jo</value>
+  </data>
+  <data name="DataType_DateTime" xml:space="preserve">
+    <value>Datë</value>
+  </data>
+  <data name="DataType_Text" xml:space="preserve">
+    <value>Tekst</value>
+  </data>
+  <data name="Frequency_Daily" xml:space="preserve">
+    <value>ditore</value>
+  </data>
+  <data name="Frequency_Weekly" xml:space="preserve">
+    <value>javore</value>
+  </data>
+  <data name="Frequency_Monthly" xml:space="preserve">
+    <value>mujore</value>
+  </data>
+  <data name="Frequency_Quarterly" xml:space="preserve">
+    <value>tremujore</value>
+  </data>
+  <data name="Frequency_Yearly" xml:space="preserve">
+    <value>vjetore</value>
+  </data>
+  <data name="Frequency_Irregular" xml:space="preserve">
+    <value>e parregullt</value>
+  </data>
+  <data name="Issue_HighMissing" xml:space="preserve">
+    <value>Kolonës &quot;{0}&quot; i mungojnë {1:P0} e vlerave.</value>
+  </data>
+  <data name="Issue_ConstantColumn" xml:space="preserve">
+    <value>Kolona &quot;{0}&quot; ka vetëm një vlerë dhe nuk ndihmon në parashikim.</value>
+  </data>
+  <data name="Issue_IdentifierColumn" xml:space="preserve">
+    <value>Kolona &quot;{0}&quot; duket si identifikues (çdo vlerë është unike) dhe nuk do të përdoret për parashikim.</value>
+  </data>
+  <data name="Issue_Outliers" xml:space="preserve">
+    <value>Kolona &quot;{0}&quot; ka {1:N0} vlera të jashtëzakonshme.</value>
+  </data>
+  <data name="Issue_InvalidValues" xml:space="preserve">
+    <value>Kolona &quot;{0}&quot; ka {1:N0} vlera që nuk përputhen me llojin e saj.</value>
+  </data>
+  <data name="Issue_DuplicateRows" xml:space="preserve">
+    <value>Skedari ka {1:N0} rreshta të përsëritur.</value>
+  </data>
+  <data name="Error_Dataset_NotFound" xml:space="preserve">
+    <value>Të dhënat nuk u gjetën.</value>
+  </data>
+  <data name="Error_Dataset_FileEmpty" xml:space="preserve">
+    <value>Skedari është bosh.</value>
+  </data>
+  <data name="Error_Dataset_FileTooLarge" xml:space="preserve">
+    <value>Skedari është më i madh se 50 MB.</value>
+  </data>
+  <data name="Error_Dataset_UnsupportedFileType" xml:space="preserve">
+    <value>Pranohen vetëm skedarë CSV dhe Excel (.csv, .txt, .tsv, .xlsx, .xls).</value>
+  </data>
+  <data name="Error_Dataset_FileUnreadable" xml:space="preserve">
+    <value>Skedari nuk mund të lexohej. Kontrolloni që të jetë skedar i vlefshëm CSV ose Excel.</value>
+  </data>
+  <data name="Error_Dataset_NoDataRows" xml:space="preserve">
+    <value>Skedari nuk ka rreshta me të dhëna.</value>
+  </data>
+  <data name="Error_Dataset_SheetNotFound" xml:space="preserve">
+    <value>Fleta e zgjedhur nuk u gjet në skedar.</value>
+  </data>
+  <data name="Error_Dataset_StagedFileMissing" xml:space="preserve">
+    <value>Skedari i ngarkuar nuk është më i disponueshëm. Ju lutemi ngarkojeni përsëri.</value>
+  </data>
+  <data name="Error_Dataset_ProfileMissing" xml:space="preserve">
+    <value>Këto të dhëna nuk kanë profil.</value>
+  </data>
+  <data name="Error_Dataset_NameRequired" xml:space="preserve">
+    <value>Shkruani një emër për të dhënat.</value>
+  </data>
+  <data name="Error_Dataset_NameTooLong" xml:space="preserve">
+    <value>Emri mund të ketë deri në 200 karaktere.</value>
+  </data>
 </root>

@@ -234,6 +234,91 @@ h1:focus-visible {
     margin-bottom: 1.5rem;
 }
 
+/* ---------- Upload ---------- */
+.drop-zone {
+    align-items: center;
+    background: var(--mud-palette-surface);
+    border: 2px dashed var(--mud-palette-lines-inputs);
+    border-radius: 16px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 260px;
+    padding: 40px 24px;
+    position: relative;
+    text-align: center;
+    transition: border-color .15s, background .15s;
+}
+
+.drop-zone:hover,
+.drop-zone.is-dragging {
+    background: var(--mud-palette-primary-hover);
+    border-color: var(--mud-palette-primary);
+}
+
+.drop-zone.is-disabled {
+    cursor: not-allowed;
+    opacity: .6;
+}
+
+/* The native input covers the whole zone so drops land on it. */
+.drop-zone input[type=file] {
+    cursor: pointer;
+    inset: 0;
+    opacity: 0;
+    position: absolute;
+}
+
+.wizard-steps {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 28px;
+}
+
+.wizard-step {
+    align-items: center;
+    color: var(--mud-palette-text-secondary);
+    display: flex;
+    font-size: 14px;
+    font-weight: 500;
+    gap: 10px;
+}
+
+.wizard-step-index {
+    align-items: center;
+    border: 1.5px solid var(--mud-palette-lines-inputs);
+    border-radius: 50%;
+    display: inline-flex;
+    font-size: 13px;
+    height: 28px;
+    justify-content: center;
+    width: 28px;
+}
+
+.wizard-step.is-active { color: var(--mud-palette-text-primary); }
+
+.wizard-step.is-active .wizard-step-index,
+.wizard-step.is-done .wizard-step-index {
+    background: var(--mud-palette-primary);
+    border-color: var(--mud-palette-primary);
+    color: #fff;
+}
+
+.preview-table {
+    max-height: 560px;
+    overflow: auto;
+}
+
+.preview-table th,
+.preview-table td {
+    white-space: nowrap;
+}
+
+.kpi-card {
+    height: 100%;
+}
+
 @media (max-width: 900px) {
     .content { padding: 18px; }
     .topbar { padding: 0 16px; }

@@ -1,0 +1,152 @@
+@page "/datasets/upload"
+
+<PageTitle>@L["Datasets_Upload"] - @L["AppName"]</PageTitle>
+
+<PageHeader Title="@L["Datasets_Upload"]" Subtitle="@L["Upload_Subtitle"]" />
+
+<div class="wizard-steps mb-6">
+    @for (var i = 0; i < StepLabels.Length; i++)
+    {
+        var index = i;
+        <div class="wizard-step @(index == _step ? "is-active" : index < _step ? "is-done" : null)">
+            <span class="wizard-step-index">@(index + 1)</span>
+            <span>@L[StepLabels[index]]</span>
+        </div>
+    }
+</div>
+
+@if (_step == 0)
+{
+    @if (_busy)
+    {
+        <MudPaper Elevation="0" Outlined="true" Class="pa-10 d-flex flex-column align-center">
+            <MudProgressCircular Indeterminate="true" Color="Color.Primary" />
+            <MudText Class="mt-4">@L["Upload_Uploading"]</MudText>
+        </MudPaper>
+    }
+    else
+    {
+        <FileDropZone Title="@L["Upload_DropTitle"]"
+                      Hint="@L["Upload_DropHint"]"
+                      Accept="@Accept"
+                      OnFileSelected="UploadAsync" />
+    }
+}
+else
+{
+    <MudGrid Spacing="4">
+        <MudItem xs="12" md="4">
+            <MudPaper Elevation="0" Outlined="true" Class="pa-4">
+                <MudText Typo="Typo.h6">@L["Upload_FormatTitle"]</MudText>
+                <MudText Typo="Typo.body2" Class="mud-text-secondary mb-4">@L["Upload_FormatHint"]</MudText>
+
+                <MudStack Spacing="3">
+                    <MudTextField T="string" @bind-Value="_name" Label="@L["Upload_Name"]"
+                                  Variant="Variant.Outlined" MaxLength="200" Immediate="true" />
+
+                    @if (IsExcel)
+                    {
+                        <MudSelect T="string" Value="_format.SheetName" ValueChanged="SetSheetAsync"
+                                   Label="@L["Upload_Sheet"]" Variant="Variant.Outlined" Disabled="_busy">
+                            @foreach (var sheet in _sheetNames)
+                            {
+                                <MudSelectItem Value="sheet">@sheet</MudSelectItem>
+                            }
+                        </MudSelect>
+                    }
+                    else
+                    {
+                        <MudSelect T="string" Value="_format.Delimiter" ValueChanged="SetDelimiterAsync"
+                                   ToStringFunc="@(v => LabelOf(DelimiterOptions, v))"
+                                   Label="@L["Upload_Delimiter"]" Variant="Variant.Outlined" Disabled="_busy">
+                            @foreach (var option in DelimiterOptions)
+                            {
+                                <MudSelectItem Value="option.Value">@option.Label</MudSelectItem>
+                            }
+                        </MudSelect>
+
+                        <MudSelect T="string" Value="_format.DecimalSeparator" ValueChanged="SetDecimalAsync"
+                                   ToStringFunc="@(v => LabelOf(DecimalOptions, v))"
+                                   Label="@L["Upload_Decimal"]" Variant="Variant.Outlined" Disabled="_busy">
+                            @foreach (var option in DecimalOptions)
+                            {
+                                <MudSelectItem Value="option.Value">@option.Label</MudSelectItem>
+                            }
+                        </MudSelect>
+
+                        <MudSelect T="string" Value="@(_format.ThousandsSeparator ?? string.Empty)" ValueChanged="SetThousandsAsync"
+                                   ToStringFunc="@(v => LabelOf(ThousandsOptions, v))"
+                                   Label="@L["Upload_Thousands"]" Variant="Variant.Outlined" Disabled="_busy">
+                            @foreach (var option in ThousandsOptions)
+                            {
+                                <MudSelectItem Value="option.Value">@option.Label</MudSelectItem>
+                            }
+                        </MudSelect>
+                    }
+
+                    <MudSwitch T="bool" Value="_format.HasHeader" ValueChanged="SetHeaderAsync"
+                               Label="@L["Upload_Header"]" Color="Color.Primary" Disabled="_busy" />
+
+                    @if (!IsExcel)
+                    {
+                        <MudText Typo="Typo.caption" Class="mud-text-secondary">@L["Upload_Encoding"]: @_format.Encoding</MudText>
+                    }
+                </MudStack>
+
+                <div class="d-flex justify-end gap-2 mt-6">
+                    <MudButton Variant="Variant.Text" OnClick="Restart" Disabled="_busy">@L["Common_Cancel"]</MudButton>
+                    <MudButton Variant="Variant.Filled" Color="Color.Primary" OnClick="SaveAsync"
+                               Disabled="@(_busy || string.IsNullOrWhiteSpace(_name))">
+                        @if (_saving)
+                        {
+                            <MudProgressCircular Size="Size.Small" Indeterminate="true" Class="mr-2" />
+                            @L["Upload_Saving"]
+                        }
+                        else
+                        {
+                            @L["Upload_Save"]
+                        }
+                    </MudButton>
+                </div>
+            </MudPaper>
+        </MudItem>
+
+        <MudItem xs="12" md="8">
+            <MudPaper Elevation="0" Outlined="true" Class="pa-4">
+                <div class="d-flex align-baseline gap-2 mb-3">
+                    <MudText Typo="Typo.h6">@L["Upload_Preview"]</MudText>
+                    <MudText Typo="Typo.body2" Class="mud-text-secondary">@L["Upload_PreviewHint"]</MudText>
+                </div>
+
+                @if (_busy)
+                {
+                    <MudProgressLinear Indeterminate="true" Color="Color.Primary" Class="mb-2" />
+                }
+
+                <div class="preview-table">
+                    <MudSimpleTable Dense="true" Hover="true" Striped="true" Elevation="0">
+                        <thead>
+                            <tr>
+                                @foreach (var header in _table.Headers)
+                                {
+                                    <th>@header</th>
+                                }
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var row in _table.Rows)
+                            {
+                                <tr>
+                                    @foreach (var cell in row)
+                                    {
+                                        <td>@cell</td>
+                                    }
+                                </tr>
+                            }
+                        </tbody>
+                    </MudSimpleTable>
+                </div>
+            </MudPaper>
+        </MudItem>
+    </MudGrid>
+}

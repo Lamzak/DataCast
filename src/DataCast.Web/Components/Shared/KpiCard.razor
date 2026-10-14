@@ -1,0 +1,20 @@
+<MudPaper Elevation="0" Outlined="true" Class="pa-4 kpi-card">
+    <div class="d-flex align-center justify-space-between">
+        <MudText Typo="Typo.body2" Class="mud-text-secondary">@Label</MudText>
+        @if (!string.IsNullOrEmpty(Icon))
+        {
+            <MudIcon Icon="@Icon" Size="Size.Small" Color="Color.Primary" />
+        }
+    </div>
+    <div class="d-flex align-center gap-2 mt-2">
+        <MudText Typo="Typo.h5">@Value</MudText>
+        @ChildContent
+    </div>
+</MudPaper>
+
+@code {
+    [Parameter, EditorRequired] public string Label { get; set; } = string.Empty;
+    [Parameter, EditorRequired] public string Value { get; set; } = string.Empty;
+    [Parameter] public string? Icon { get; set; }
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+}

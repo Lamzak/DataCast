@@ -12,6 +12,7 @@ public partial class DatasetList
 {
     [Inject] private ISender Sender { get; set; } = null!;
     [Inject] private ResultHandler ResultHandler { get; set; } = null!;
+    [Inject] private NavigationManager Navigation { get; set; } = null!;
     [Inject] private IStringLocalizer<SharedResource> L { get; set; } = null!;
 
     private List<DatasetListItemDto>? _datasets;
@@ -20,5 +21,11 @@ public partial class DatasetList
     {
         var result = await Sender.Send(new GetDatasetsQuery());
         _datasets = ResultHandler.Handle(result) ? result.Value : [];
+    }
+
+    private void Open(DatasetListItemDto? dataset)
+    {
+        if (dataset is not null)
+            Navigation.NavigateTo($"datasets/{dataset.Id}");
     }
 }

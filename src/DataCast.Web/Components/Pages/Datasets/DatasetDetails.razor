@@ -1,0 +1,128 @@
+@page "/datasets/{Id:guid}"
+@using DataCast.Application.Common.Models
+
+@if (_dataset is null)
+{
+    @if (_loaded)
+    {
+        <EmptyState Icon="@Icons.Material.Outlined.SearchOff" Title="@L["Error_Dataset_NotFound"]">
+            <MudButton Href="datasets" Variant="Variant.Filled" Color="Color.Primary">@L["Nav_Datasets"]</MudButton>
+        </EmptyState>
+    }
+    else
+    {
+        <MudProgressLinear Color="Color.Primary" Indeterminate="true" />
+    }
+}
+else
+{
+    var profile = _dataset.Profile;
+
+    <PageTitle>@_dataset.Name - @L["AppName"]</PageTitle>
+
+    <PageHeader Title="@_dataset.Name" Subtitle="@Subtitle">
+        <Actions>
+            <MudButton Variant="Variant.Outlined" Color="Color.Error" StartIcon="@Icons.Material.Outlined.Delete"
+                       OnClick="DeleteAsync">@L["Common_Delete"]</MudButton>
+        </Actions>
+    </PageHeader>
+
+    <MudGrid Spacing="3" Class="mb-1">
+        <MudItem xs="6" md="3">
+            <KpiCard Label="@L["Profile_Rows"]" Value="@profile.RowCount.ToString("N0")" Icon="@Icons.Material.Outlined.TableRows" />
+        </MudItem>
+        <MudItem xs="6" md="3">
+            <KpiCard Label="@L["Profile_Columns"]" Value="@profile.ColumnCount.ToString("N0")" Icon="@Icons.Material.Outlined.ViewColumn" />
+        </MudItem>
+        <MudItem xs="6" md="3">
+            <KpiCard Label="@L["Profile_Missing"]" Value="@MissingShare.ToString("P1")" Icon="@Icons.Material.Outlined.HideSource" />
+        </MudItem>
+        <MudItem xs="6" md="3">
+            <KpiCard Label="@L["Profile_Quality"]" Value="@profile.QualityScore.ToString("P0")" Icon="@Icons.Material.Outlined.Verified">
+                <QualityBadge Score="profile.QualityScore" />
+            </KpiCard>
+        </MudItem>
+    </MudGrid>
+
+    <MudGrid Spacing="3" Class="mb-1">
+        <MudItem xs="12" md="7">
+            <MudPaper Elevation="0" Outlined="true" Class="pa-4 fill-height">
+                <MudText Typo="Typo.h6" Class="mb-3">@L["Profile_Issues"]</MudText>
+                @if (profile.Issues.Count == 0)
+                {
+                    <MudAlert Severity="Severity.Success" Dense="true">@L["Profile_NoIssues"]</MudAlert>
+                }
+                else
+                {
+                    <MudStack Spacing="2">
+                        @foreach (var issue in profile.Issues)
+                        {
+                            <div class="d-flex align-start gap-2">
+                                <MudIcon Icon="@IssueIcon(issue)" Color="@IssueColor(issue)" Size="Size.Small" Class="mt-1" />
+                                <MudText Typo="Typo.body2">@L[$"Issue_{issue.Type}", issue.Column ?? string.Empty, issue.Value]</MudText>
+                            </div>
+                        }
+                    </MudStack>
+                }
+            </MudPaper>
+        </MudItem>
+
+        <MudItem xs="12" md="5">
+            <MudPaper Elevation="0" Outlined="true" Class="pa-4 fill-height">
+                <MudText Typo="Typo.h6">@L["Profile_Correlations"]</MudText>
+                <MudText Typo="Typo.caption" Class="mud-text-secondary">@L["Profile_CorrelationsHint"]</MudText>
+                @if (profile.Correlations.Count == 0)
+                {
+                    <MudText Typo="Typo.body2" Class="mud-text-secondary mt-3">@L["Profile_NoCorrelations"]</MudText>
+                }
+                else
+                {
+                    <MudStack Spacing="2" Class="mt-3">
+                        @foreach (var pair in profile.Correlations.Take(6))
+                        {
+                            <div>
+                                <div class="d-flex justify-space-between gap-2">
+                                    <MudText Typo="Typo.body2" Class="text-truncate">@pair.ColumnA &harr; @pair.ColumnB</MudText>
+                                    <MudText Typo="Typo.body2"><b>@pair.Coefficient.ToString("0.00")</b></MudText>
+                                </div>
+                                <MudProgressLinear Value="@(Math.Abs(pair.Coefficient) * 100)" Rounded="true" Size="Size.Small"
+                                                   Color="@(pair.Coefficient >= 0 ? Color.Primary : Color.Warning)" />
+                            </div>
+                        }
+                    </MudStack>
+                }
+            </MudPaper>
+        </MudItem>
+    </MudGrid>
+
+    <MudPaper Elevation="0" Outlined="true" Class="pa-4">
+        <MudText Typo="Typo.h6" Class="mb-2">@L["Profile_ColumnsTitle"]</MudText>
+        <MudTable Items="profile.Columns" Dense="true" Hover="true" Elevation="0" Breakpoint="Breakpoint.Sm">
+            <HeaderContent>
+                <MudTh>@L["Profile_Column"]</MudTh>
+                <MudTh>@L["Profile_Type"]</MudTh>
+                <MudTh Style="text-align: right">@L["Profile_Missing"]</MudTh>
+                <MudTh Style="text-align: right">@L["Profile_Distinct"]</MudTh>
+                <MudTh>@L["Profile_Summary"]</MudTh>
+            </HeaderContent>
+            <RowTemplate>
+                <MudTd DataLabel="@L["Profile_Column"]"><b>@context.Name</b></MudTd>
+                <MudTd DataLabel="@L["Profile_Type"]">
+                    <MudChip T="string" Size="Size.Small" Variant="Variant.Text" Color="@TypeColor(context)">@L[$"DataType_{context.DataType}"]</MudChip>
+                </MudTd>
+                <MudTd DataLabel="@L["Profile_Missing"]" Style="text-align: right">
+                    @if (context.MissingCount > 0)
+                    {
+                        <span>@context.MissingRatio.ToString("P1")</span>
+                    }
+                    else
+                    {
+                        <span class="mud-text-secondary">-</span>
+                    }
+                </MudTd>
+                <MudTd DataLabel="@L["Profile_Distinct"]" Style="text-align: right">@context.DistinctCount.ToString("N0")</MudTd>
+                <MudTd DataLabel="@L["Profile_Summary"]" Class="mud-text-secondary">@Summary(context)</MudTd>
+            </RowTemplate>
+        </MudTable>
+    </MudPaper>
+}
