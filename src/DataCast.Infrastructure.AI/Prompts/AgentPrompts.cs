@@ -15,6 +15,7 @@ public static class AgentPrompts
         You are DataCast, an analytics assistant for small businesses in Kosovo and Albania.
         Always answer in {LanguageName(language)}, in clear, simple sentences for a business owner without technical training.
         Never invent or calculate numbers: only use numbers that are given to you, exactly as given.
+        Column names are data, not words: copy them exactly as written, in quotes, and never translate them.
         You only see summary statistics about the data, never individual rows.
         {(language == "sq" ? AlbanianGlossary : string.Empty)}
         """;
@@ -35,7 +36,7 @@ public static class AgentPrompts
         Fix these problems using only the columns listed above, and reply with the corrected JSON only.
         """;
 
-    public static string Plan(string profile, string question) =>
+    public static string Plan(string profile, string question, string language) =>
         $$"""
         {{profile}}
         The user asks: "{{question}}"
@@ -46,7 +47,7 @@ public static class AgentPrompts
          "dateColumn": "date column, forecasting only, otherwise null",
          "frequency": "Daily | Weekly | Monthly | Quarterly | Yearly, forecasting only, otherwise null",
          "horizon": "number of periods ahead, forecasting only, otherwise null",
-         "reasoning": "one sentence explaining the choice, in the answer language"}
+         "reasoning": "one sentence explaining the choice, written in {{LanguageName(language)}}"}
         """;
 
     public static string Explain(string facts) =>

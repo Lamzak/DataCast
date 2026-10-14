@@ -28,9 +28,9 @@ internal static class ResultFacts
     {
         facts.AppendLine(result.TaskType switch
         {
-            MlTaskType.BinaryClassification => $"Predicted: whether {plan.TargetColumn} is \"{result.PositiveClass}\" (yes or no).",
-            MlTaskType.MulticlassClassification => $"Predicted: the category in {plan.TargetColumn}.",
-            _ => $"Predicted: the amount in {plan.TargetColumn}."
+            MlTaskType.BinaryClassification => $"Predicted: whether \"{plan.TargetColumn}\" is \"{result.PositiveClass}\" (yes or no).",
+            MlTaskType.MulticlassClassification => $"Predicted: the category in \"{plan.TargetColumn}\".",
+            _ => $"Predicted: the amount in \"{plan.TargetColumn}\"."
         });
 
         foreach (var metric in result.Metrics)
@@ -42,14 +42,14 @@ internal static class ResultFacts
 
         if (result.FeatureImportance.Count > 0)
             facts.AppendLine("Most important factors: " + string.Join(", ",
-                result.FeatureImportance.Take(TopFactors).Select(f => $"{f.Column} {Percent(f.Importance)}")));
+                result.FeatureImportance.Take(TopFactors).Select(f => $"\"{f.Column}\" {Percent(f.Importance)}")));
 
         facts.AppendLine($"Tested on {result.TestRows} rows the model had not seen.");
     }
 
     private static void AppendForecast(StringBuilder facts, AnalysisPlan plan, TrainingResult result, ForecastOutput forecast)
     {
-        facts.AppendLine($"Forecast: {plan.TargetColumn}, {forecast.Frequency.ToString().ToLowerInvariant()} periods, " +
+        facts.AppendLine($"Forecast: \"{plan.TargetColumn}\", {forecast.Frequency.ToString().ToLowerInvariant()} periods, " +
                          $"{forecast.Forecast.Count} periods ahead, from {forecast.History.Count} periods of history.");
 
         foreach (var metric in result.Metrics)

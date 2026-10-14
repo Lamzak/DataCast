@@ -132,6 +132,8 @@ public partial class AnalysisNew
             _planning = false;
         }
 
+        // Hide the spinner before the dialog opens; the handler only re-renders when it finishes.
+        StateHasChanged();
         var parameters = new DialogParameters<ConfirmPlanDialog>
         {
             { d => d.Plan, agentPlan.Plan },

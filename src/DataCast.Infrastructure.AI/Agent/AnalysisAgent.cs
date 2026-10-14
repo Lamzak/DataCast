@@ -58,7 +58,7 @@ internal sealed class AnalysisAgent(
     public async Task<Result<AgentPlan>> PlanAsync(
         string datasetName, DatasetProfile profile, string question, string language, CancellationToken cancellationToken = default)
     {
-        var messages = Conversation(language, AgentPrompts.Plan(ProfilePromptFormatter.Format(datasetName, profile), question));
+        var messages = Conversation(language, AgentPrompts.Plan(ProfilePromptFormatter.Format(datasetName, profile), question, language));
         var parsedOnce = false;
 
         for (var attempt = 1; attempt <= MaxPlanAttempts; attempt++)

@@ -24,7 +24,7 @@ public static class ProfilePromptFormatter
 
     private static string Describe(ColumnProfile column)
     {
-        var parts = new List<string> { $"{column.Name}: {TypeName(column.DataType)}" };
+        var parts = new List<string> { $"\"{column.Name}\": {TypeName(column.DataType)}" };
 
         if (column.IsIdentifier)
             parts.Add("identifier (unique per row)");
