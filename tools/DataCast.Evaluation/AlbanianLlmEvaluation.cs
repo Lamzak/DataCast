@@ -6,9 +6,9 @@ using System.Text.RegularExpressions;
 using DataCast.Application.Common.Models;
 using DataCast.Application.Common.Serialization;
 using DataCast.Application.Features.Analyses.Validation;
+using DataCast.Infrastructure.AI;
 using DataCast.Infrastructure.AI.Prompts;
 using Microsoft.Extensions.AI;
-using OllamaSharp;
 
 namespace DataCast.Evaluation;
 
@@ -41,14 +41,19 @@ internal static partial class AlbanianLlmEvaluation
         var (_, _, profile) = await context.LoadAsync(Dataset);
         var profileText = ProfilePromptFormatter.Format("telco-customer-churn", profile);
 
-        // CPU-only machines need minutes, not the default 100 seconds.
-        using var http = new HttpClient { BaseAddress = new Uri(endpoint), Timeout = TimeSpan.FromMinutes(15) };
-        IChatClient client = new OllamaApiClient(http, model);
+        // Ollama Cloud needs a key: set OLLAMA_API_KEY and pass https://ollama.com as the endpoint.
+        var client = ChatClientFactory.Create(new LlmEndpointOptions
+        {
+            Endpoint = endpoint,
+            Model = model,
+            ApiKey = Environment.GetEnvironmentVariable("OLLAMA_API_KEY")
+        });
+        var where = endpoint.Contains("localhost") ? $"locally on {Environment.ProcessorCount} logical CPUs, no GPU" : $"on {endpoint}";
 
         var report = new StringBuilder()
             .AppendLine($"# Albanian output test: `{model}`")
             .AppendLine()
-            .AppendLine($"Run {DateTime.Now:yyyy-MM-dd HH:mm} by `tools/DataCast.Evaluation albanian-llm` on {Environment.ProcessorCount} logical CPUs, no GPU.")
+            .AppendLine($"Run {DateTime.Now:yyyy-MM-dd HH:mm} by `tools/DataCast.Evaluation albanian-llm`, {where}.")
             .AppendLine("The model only sees the dataset profile (names, types, summary statistics), never rows.")
             .AppendLine();
 

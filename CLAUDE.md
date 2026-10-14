@@ -27,7 +27,14 @@ dotnet run --project src/DataCast.Web --launch-profile http
 ```bash
 dotnet ef migrations add <Name> --project src/DataCast.Infrastructure --startup-project src/DataCast.Web --output-dir Persistence/Migrations
 ```
-- Local LLM: `docker compose --profile ai up -d`, then pull the model set in `Llm:Model`.
+- LLMs: two roles in `Llm` settings, `Planner` (JSON plans) and `Writer` (Albanian/English text), resolved as keyed `IChatClient`s (`LlmRoles`). Both default to local Ollama `gemma3:4b`: `docker compose --profile ai up -d`, then `docker exec datacast-ollama-1 ollama pull gemma3:4b`. For Ollama Cloud set the writer in user secrets (never in appsettings):
+```bash
+dotnet user-secrets set "Llm:Writer:Endpoint" "https://ollama.com" --project src/DataCast.Web
+```
+```bash
+dotnet user-secrets set "Llm:Writer:ApiKey" "<key>" --project src/DataCast.Web
+```
+- Albanian quality check per model: `dotnet run --project tools/DataCast.Evaluation -- albanian-llm <model> [endpoint]` (set `OLLAMA_API_KEY` for the cloud); reports in `docs/evaluation/albanian-llm/`.
 - Tests (Microsoft.Testing.Platform, opted in via `global.json`):
 ```bash
 dotnet test --project tests/DataCast.UnitTests

@@ -1,8 +1,9 @@
-<Project Sdk="Microsoft.NET.Sdk.Web">
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
 
   <PropertyGroup>
     <BlazorDisableThrowNavigationException>true</BlazorDisableThrowNavigationException>
     <NeutralLanguage>sq</NeutralLanguage>
+    <UserSecretsId>c7982c46-5b49-4008-a019-08bbfd1638f7</UserSecretsId>
   </PropertyGroup>
 
   <ItemGroup>
