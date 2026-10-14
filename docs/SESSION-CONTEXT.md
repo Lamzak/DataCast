@@ -22,7 +22,7 @@ A web platform where a **non-technical business user** uploads a CSV/Excel file.
 - **Privacy:** only the schema and summary statistics go to the LLM, never raw rows. This is a selling point and a thesis section.
 - **Human in the loop:** the user confirms the AI's plan before anything runs.
 
-**Working product name:** "Parashiko" (placeholder).
+**Product name:** DataCast.
 
 ## 3. Thesis scope
 
