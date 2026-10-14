@@ -10,18 +10,13 @@ public static class AppTheme
         PaletteLight = new PaletteLight
         {
             Primary = "#4F46E5",
-            AppbarBackground = "#FFFFFF",
-            AppbarText = "#374151",
-            Background = "#F8FAFC",
-            DrawerBackground = "#FFFFFF"
+            Background = "#F5F5FB"
         },
         PaletteDark = new PaletteDark
         {
             Primary = "#818CF8",
-            AppbarBackground = "#111827",
             Background = "#0B1120",
-            Surface = "#111827",
-            DrawerBackground = "#111827"
+            Surface = "#111827"
         },
         Typography = new Typography
         {

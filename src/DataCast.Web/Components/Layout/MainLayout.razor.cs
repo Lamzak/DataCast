@@ -12,7 +12,7 @@ public partial class MainLayout
 
     private MudThemeProvider _themeProvider = null!;
     private bool _isDarkMode;
-    private bool _drawerOpen = true;
+    private bool _sidebarCollapsed = true;
 
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
@@ -23,7 +23,14 @@ public partial class MainLayout
         StateHasChanged();
     }
 
-    private void ToggleDrawer() => _drawerOpen = !_drawerOpen;
+    // Clicking the empty part of the floating rail expands it; nav links stop propagation.
+    private void ExpandFromRail()
+    {
+        if (_sidebarCollapsed)
+            _sidebarCollapsed = false;
+    }
+
+    private void ToggleSidebar() => _sidebarCollapsed = !_sidebarCollapsed;
 
     private void ToggleDarkMode() => _isDarkMode = !_isDarkMode;
 

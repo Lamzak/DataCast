@@ -27,8 +27,17 @@
   <data name="Nav_Predictions" xml:space="preserve">
     <value>Predictions</value>
   </data>
-  <data name="Nav_ToggleMenu" xml:space="preserve">
-    <value>Open or close the menu</value>
+  <data name="Nav_Main" xml:space="preserve">
+    <value>Main navigation</value>
+  </data>
+  <data name="Nav_Expand" xml:space="preserve">
+    <value>Expand menu</value>
+  </data>
+  <data name="Nav_Collapse" xml:space="preserve">
+    <value>Collapse menu</value>
+  </data>
+  <data name="Nav_ClickToExpand" xml:space="preserve">
+    <value>Click to expand the menu</value>
   </data>
   <data name="Theme_SwitchToDark" xml:space="preserve">
     <value>Switch to dark theme</value>

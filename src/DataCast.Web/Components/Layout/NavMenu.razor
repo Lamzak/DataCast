@@ -1,8 +1,8 @@
 @inject IStringLocalizer<SharedResource> L
 
-<MudNavMenu Class="pt-2">
-    <MudNavLink Href="" Match="NavLinkMatch.All" Icon="@Icons.Material.Outlined.Dashboard">@L["Nav_Dashboard"]</MudNavLink>
-    <MudNavLink Href="datasets" Icon="@Icons.Material.Outlined.TableChart">@L["Nav_Datasets"]</MudNavLink>
-    <MudNavLink Href="analyses" Icon="@Icons.Material.Outlined.Insights">@L["Nav_Analyses"]</MudNavLink>
-    <MudNavLink Href="predictions" Icon="@Icons.Material.Outlined.AutoGraph">@L["Nav_Predictions"]</MudNavLink>
-</MudNavMenu>
+<nav class="nav" aria-label="@L["Nav_Main"]">
+    <NavItem Href="" Match="NavLinkMatch.All" Icon="@Icons.Material.Outlined.Dashboard" Label="@L["Nav_Dashboard"]" />
+    <NavItem Href="datasets" Icon="@Icons.Material.Outlined.TableChart" Label="@L["Nav_Datasets"]" />
+    <NavItem Href="analyses" Icon="@Icons.Material.Outlined.Insights" Label="@L["Nav_Analyses"]" />
+    <NavItem Href="predictions" Icon="@Icons.Material.Outlined.AutoGraph" Label="@L["Nav_Predictions"]" />
+</nav>

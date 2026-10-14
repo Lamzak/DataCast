@@ -1,0 +1,14 @@
+@* The wrapper stops the click from reaching the rail, so navigating does not expand it. *@
+<div class="nav-slot" @onclick:stopPropagation="true">
+    <NavLink class="nav-item" href="@Href" Match="Match" title="@Label">
+        <MudIcon Icon="@Icon" Size="Size.Small" />
+        <span>@Label</span>
+    </NavLink>
+</div>
+
+@code {
+    [Parameter, EditorRequired] public string Href { get; set; } = string.Empty;
+    [Parameter, EditorRequired] public string Icon { get; set; } = string.Empty;
+    [Parameter, EditorRequired] public string Label { get; set; } = string.Empty;
+    [Parameter] public NavLinkMatch Match { get; set; } = NavLinkMatch.Prefix;
+}

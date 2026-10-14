@@ -5,36 +5,51 @@
 <MudDialogProvider />
 <MudSnackbarProvider />
 
-<MudLayout>
-    <MudAppBar Elevation="0" Color="Color.Surface" Style="border-bottom: 1px solid var(--mud-palette-lines-default);">
-        <MudIconButton Icon="@Icons.Material.Filled.Menu"
-                       Color="Color.Inherit"
-                       Edge="Edge.Start"
-                       aria-label="@L["Nav_ToggleMenu"]"
-                       OnClick="ToggleDrawer" />
-        <MudText Typo="Typo.h6" Color="Color.Primary" Class="ml-2">@L["AppName"]</MudText>
-        <MudSpacer />
-        <MudMenu Icon="@Icons.Material.Filled.Translate" Color="Color.Inherit" AriaLabel="@L["Language"]">
-            <MudMenuItem OnClick="@(() => SetCulture("sq"))">Shqip</MudMenuItem>
-            <MudMenuItem OnClick="@(() => SetCulture("en"))">English</MudMenuItem>
-        </MudMenu>
-        <MudTooltip Text="@(_isDarkMode ? L["Theme_SwitchToLight"] : L["Theme_SwitchToDark"])">
-            <MudIconButton Icon="@(_isDarkMode ? Icons.Material.Filled.LightMode : Icons.Material.Filled.DarkMode)"
-                           Color="Color.Inherit"
-                           OnClick="ToggleDarkMode" />
-        </MudTooltip>
-    </MudAppBar>
+<div class="app @(_isDarkMode ? "theme-dark" : null)">
+    <aside class="sidebar @(_sidebarCollapsed ? "collapsed" : null)"
+           @onclick="ExpandFromRail"
+           title="@(_sidebarCollapsed ? L["Nav_ClickToExpand"].Value : null)">
+        <div class="rail">
+            <div class="brand">
+                <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                    <rect x="3" y="17" width="5" height="11" rx="1.5" fill="#4F46E5" />
+                    <rect x="11" y="12" width="5" height="16" rx="1.5" fill="#6366F1" />
+                    <rect x="19" y="8" width="5" height="20" rx="1.5" fill="#818CF8" />
+                    <path d="M5 13L13 8L21 5L29 2" stroke="#22C55E" stroke-width="2" stroke-linecap="round" stroke-dasharray="3 3" />
+                </svg>
+                <span class="brand-word">@L["AppName"]</span>
+            </div>
 
-    <MudDrawer @bind-Open="_drawerOpen" ClipMode="DrawerClipMode.Always" Elevation="0" Variant="DrawerVariant.Responsive">
-        <NavMenu />
-    </MudDrawer>
+            <NavMenu />
 
-    <MudMainContent>
-        <MudContainer MaxWidth="MaxWidth.Large" Class="py-6">
+            <div class="sidebar-foot">
+                <button type="button" class="collapse-btn" @onclick="ToggleSidebar" @onclick:stopPropagation="true"
+                        title="@(_sidebarCollapsed ? L["Nav_Expand"] : L["Nav_Collapse"])">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6" /></svg>
+                    <span>@(_sidebarCollapsed ? L["Nav_Expand"] : L["Nav_Collapse"])</span>
+                </button>
+            </div>
+        </div>
+    </aside>
+
+    <div class="main">
+        <header class="topbar">
+            <div class="topbar-spacer"></div>
+            <MudMenu Icon="@Icons.Material.Filled.Translate" AriaLabel="@L["Language"]">
+                <MudMenuItem OnClick="@(() => SetCulture("sq"))">Shqip</MudMenuItem>
+                <MudMenuItem OnClick="@(() => SetCulture("en"))">English</MudMenuItem>
+            </MudMenu>
+            <MudTooltip Text="@(_isDarkMode ? L["Theme_SwitchToLight"] : L["Theme_SwitchToDark"])">
+                <MudIconButton Icon="@(_isDarkMode ? Icons.Material.Filled.LightMode : Icons.Material.Filled.DarkMode)"
+                               OnClick="ToggleDarkMode" />
+            </MudTooltip>
+        </header>
+
+        <main class="content">
             @Body
-        </MudContainer>
-    </MudMainContent>
-</MudLayout>
+        </main>
+    </div>
+</div>
 
 <div id="blazor-error-ui" data-nosnippet>
     @L["Error_Unhandled"]

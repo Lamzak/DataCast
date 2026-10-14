@@ -27,8 +27,17 @@
   <data name="Nav_Predictions" xml:space="preserve">
     <value>Parashikimet</value>
   </data>
-  <data name="Nav_ToggleMenu" xml:space="preserve">
-    <value>Hap ose mbyll menunë</value>
+  <data name="Nav_Main" xml:space="preserve">
+    <value>Navigimi kryesor</value>
+  </data>
+  <data name="Nav_Expand" xml:space="preserve">
+    <value>Zgjero menunë</value>
+  </data>
+  <data name="Nav_Collapse" xml:space="preserve">
+    <value>Ngushto menunë</value>
+  </data>
+  <data name="Nav_ClickToExpand" xml:space="preserve">
+    <value>Kliko për të zgjeruar menunë</value>
   </data>
   <data name="Theme_SwitchToDark" xml:space="preserve">
     <value>Kalo në temën e errët</value>
