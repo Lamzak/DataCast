@@ -43,10 +43,16 @@ public static class DependencyInjection
         // Training is CPU-heavy; two parallel jobs keep the web app responsive.
         services.AddHangfireServer(options => options.WorkerCount = 2);
         services.AddTransient<AnalysisJob>();
+        services.AddTransient<StagingCleanupJob>();
+        services.AddSingleton(TimeProvider.System);
         services.AddSingleton<IBackgroundJobScheduler, HangfireJobScheduler>();
 
         return services;
     }
+
+    public static void ScheduleRecurringJobs(this IServiceProvider services) =>
+        services.GetRequiredService<IRecurringJobManager>()
+            .AddOrUpdate<StagingCleanupJob>(StagingCleanupJob.Id, job => job.RunAsync(), Cron.Hourly());
 
     public static async Task MigrateDatabaseAsync(this IServiceProvider services)
     {

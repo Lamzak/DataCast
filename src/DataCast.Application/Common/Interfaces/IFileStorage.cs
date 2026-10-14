@@ -14,4 +14,7 @@ public interface IFileStorage
     bool Exists(string key);
 
     long GetSize(string key);
+
+    // Keys in a folder whose files were last written before the cutoff.
+    IReadOnlyList<string> ListOlderThan(string folder, DateTime cutoffUtc);
 }

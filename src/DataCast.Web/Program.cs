@@ -34,6 +34,8 @@ else
     app.UseHsts();
 }
 
+app.Services.ScheduleRecurringJobs();
+
 app.UseSerilogRequestLogging();
 app.UseStatusCodePagesWithReExecute("/not-found", createScopeForStatusCodePages: true);
 app.UseHttpsRedirection();
