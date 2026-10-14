@@ -1,0 +1,70 @@
+@using DataCast.Application.Common.Models
+@using DataCast.Domain.Enums
+@inject IStringLocalizer<SharedResource> L
+
+@* Shows the agent's plan in plain language; nothing runs until the user confirms. *@
+<MudDialog>
+    <TitleContent>
+        <div class="d-flex align-center gap-2">
+            <MudIcon Icon="@Icons.Material.Outlined.AutoAwesome" Color="Color.Primary" />
+            <MudText Typo="Typo.h6">@L["Plan_Title"]</MudText>
+        </div>
+    </TitleContent>
+    <DialogContent>
+        <MudText Typo="Typo.body2" Class="mud-text-secondary mb-3">"@Question"</MudText>
+
+        <MudSimpleTable Dense="true" Elevation="0" Class="mb-3">
+            <tbody>
+                <tr><td class="mud-text-secondary">@L["Analysis_TaskType"]</td><td><b>@L[$"TaskType_{Plan.TaskType}"]</b></td></tr>
+                <tr><td class="mud-text-secondary">@L["Plan_Target"]</td><td><b>@Plan.TargetColumn</b></td></tr>
+                @if (Plan.TaskType == MlTaskType.Forecasting)
+                {
+                    <tr><td class="mud-text-secondary">@L["Analysis_DateColumn"]</td><td>@Plan.DateColumn</td></tr>
+                    <tr><td class="mud-text-secondary">@L["Analysis_Frequency"]</td><td>@L[$"Period_{Plan.Frequency}"]</td></tr>
+                    <tr><td class="mud-text-secondary">@L["Analysis_Horizon"]</td><td>@Plan.Horizon</td></tr>
+                }
+            </tbody>
+        </MudSimpleTable>
+
+        @if (Plan.TaskType != MlTaskType.Forecasting)
+        {
+            <MudText Typo="Typo.subtitle2">@L["Plan_Features", Plan.FeatureColumns.Count]</MudText>
+            <div class="d-flex flex-wrap gap-1 mt-1 mb-3">
+                @foreach (var feature in Plan.FeatureColumns)
+                {
+                    <MudChip T="string" Size="Size.Small" Variant="Variant.Outlined">@feature</MudChip>
+                }
+            </div>
+        }
+
+        @if (!string.IsNullOrWhiteSpace(Plan.Reasoning))
+        {
+            <MudAlert Severity="Severity.Info" Dense="true" Class="mb-3">@L["Plan_Reasoning"]: @Plan.Reasoning</MudAlert>
+        }
+
+        <MudText Typo="Typo.caption" Class="mud-text-secondary">@L["Plan_ConfirmNote"]</MudText>
+    </DialogContent>
+    <DialogActions>
+        <MudButton OnClick="() => MudDialog.Cancel()">@L["Common_Cancel"]</MudButton>
+        <MudButton OnClick="() => MudDialog.Close(DialogResult.Ok(PlanDecision.Edit))" StartIcon="@Icons.Material.Outlined.Edit">
+            @L["Plan_Edit"]
+        </MudButton>
+        <MudButton Variant="Variant.Filled" Color="Color.Primary" StartIcon="@Icons.Material.Outlined.PlayArrow"
+                   OnClick="() => MudDialog.Close(DialogResult.Ok(PlanDecision.Confirm))">
+            @L["Plan_Confirm"]
+        </MudButton>
+    </DialogActions>
+</MudDialog>
+
+@code {
+    [CascadingParameter] private IMudDialogInstance MudDialog { get; set; } = null!;
+
+    [Parameter, EditorRequired] public AnalysisPlan Plan { get; set; } = null!;
+    [Parameter, EditorRequired] public string Question { get; set; } = string.Empty;
+
+    public enum PlanDecision
+    {
+        Confirm,
+        Edit
+    }
+}

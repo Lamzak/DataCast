@@ -390,9 +390,6 @@
   <data name="Analysis_NewSubtitle" xml:space="preserve">
     <value>Choose what you want to predict. DataCast trains several models and picks the best one.</value>
   </data>
-  <data name="Analysis_AdvancedNotice" xml:space="preserve">
-    <value>Advanced mode: you choose the column and the type of prediction. Soon the AI assistant will do this from a business question.</value>
-  </data>
   <data name="Analysis_Dataset" xml:space="preserve">
     <value>Dataset</value>
   </data>
@@ -722,5 +719,80 @@
   </data>
   <data name="Error_Analysis_NotEnoughHistory" xml:space="preserve">
     <value>Forecasting needs at least two full seasonal cycles of history, e.g. 24 months for monthly data.</value>
+  </data>
+  <data name="Ask_Tab" xml:space="preserve">
+    <value>Ask the AI</value>
+  </data>
+  <data name="Advanced_Tab" xml:space="preserve">
+    <value>Advanced</value>
+  </data>
+  <data name="Ask_Title" xml:space="preserve">
+    <value>What do you want to know?</value>
+  </data>
+  <data name="Ask_Hint" xml:space="preserve">
+    <value>Write a business question. The AI assistant prepares the analysis plan; you see and confirm it before anything starts.</value>
+  </data>
+  <data name="Ask_Placeholder" xml:space="preserve">
+    <value>e.g. Which customers are likely to leave?</value>
+  </data>
+  <data name="Ask_MakePlan" xml:space="preserve">
+    <value>Prepare the plan</value>
+  </data>
+  <data name="Ask_Suggest" xml:space="preserve">
+    <value>Suggest questions</value>
+  </data>
+  <data name="Ask_Planning" xml:space="preserve">
+    <value>The assistant is preparing the plan. This can take up to a minute.</value>
+  </data>
+  <data name="Ask_Suggesting" xml:space="preserve">
+    <value>The assistant is reading the data profile and suggesting questions. This can take up to two minutes.</value>
+  </data>
+  <data name="Ask_Suggestions" xml:space="preserve">
+    <value>Suggested questions (click to choose one)</value>
+  </data>
+  <data name="Plan_Title" xml:space="preserve">
+    <value>Analysis plan</value>
+  </data>
+  <data name="Plan_Target" xml:space="preserve">
+    <value>What is predicted</value>
+  </data>
+  <data name="Plan_Features" xml:space="preserve">
+    <value>Learns from {0} columns</value>
+  </data>
+  <data name="Plan_Reasoning" xml:space="preserve">
+    <value>Why</value>
+  </data>
+  <data name="Plan_ConfirmNote" xml:space="preserve">
+    <value>Nothing starts without your confirmation. You can change the plan in Advanced mode.</value>
+  </data>
+  <data name="Plan_Edit" xml:space="preserve">
+    <value>Edit</value>
+  </data>
+  <data name="Plan_Confirm" xml:space="preserve">
+    <value>Confirm and start</value>
+  </data>
+  <data name="Summary_Title" xml:space="preserve">
+    <value>Summary from the AI assistant</value>
+  </data>
+  <data name="Summary_Writing" xml:space="preserve">
+    <value>The assistant is writing the summary of the results. The numbers below are ready.</value>
+  </data>
+  <data name="Summary_Unverified" xml:space="preserve">
+    <value>Check these numbers, they do not come from the results: {0}.</value>
+  </data>
+  <data name="Summary_Note" xml:space="preserve">
+    <value>Written by {0}. All numbers come from the ML model; the assistant only explains them.</value>
+  </data>
+  <data name="Error_Agent_Unavailable" xml:space="preserve">
+    <value>The AI assistant is not reachable. Check that Ollama is running, or use Advanced mode.</value>
+  </data>
+  <data name="Error_Agent_InvalidResponse" xml:space="preserve">
+    <value>The AI assistant gave an answer that could not be used. Try again or use Advanced mode.</value>
+  </data>
+  <data name="Error_Agent_PlanRejected" xml:space="preserve">
+    <value>The AI&apos;s plan did not fit this data, even after a retry. Rephrase the question or use Advanced mode.</value>
+  </data>
+  <data name="Error_Agent_QuestionRequired" xml:space="preserve">
+    <value>Write a question about your data.</value>
   </data>
 </root>

@@ -19,136 +19,184 @@ else if (_datasets.Count == 0)
 }
 else
 {
-    <MudAlert Severity="Severity.Info" Dense="true" Class="mb-4">@L["Analysis_AdvancedNotice"]</MudAlert>
+    <MudPaper Elevation="0" Outlined="true" Class="pa-4 mb-4">
+        <MudSelect T="Guid?" Value="DatasetId" ValueChanged="SelectDatasetAsync" Label="@L["Analysis_Dataset"]"
+                   Variant="Variant.Outlined" ToStringFunc="@(id => _datasets.FirstOrDefault(d => d.Id == id)?.Name ?? string.Empty)">
+            @foreach (var dataset in _datasets)
+            {
+                <MudSelectItem T="Guid?" Value="dataset.Id">@dataset.Name</MudSelectItem>
+            }
+        </MudSelect>
+    </MudPaper>
 
-    <MudGrid Spacing="4">
-        <MudItem xs="12" md="5">
-            <MudPaper Elevation="0" Outlined="true" Class="pa-4">
-                <MudStack Spacing="3">
-                    <MudSelect T="Guid?" Value="DatasetId" ValueChanged="SelectDatasetAsync" Label="@L["Analysis_Dataset"]"
-                               Variant="Variant.Outlined" ToStringFunc="@(id => _datasets.FirstOrDefault(d => d.Id == id)?.Name ?? string.Empty)">
-                        @foreach (var dataset in _datasets)
-                        {
-                            <MudSelectItem T="Guid?" Value="dataset.Id">@dataset.Name</MudSelectItem>
-                        }
-                    </MudSelect>
+    @if (_profile is not null)
+    {
+        <MudTabs @bind-ActivePanelIndex="_tab" Elevation="0" Rounded="true" TabPanelsClass="pt-4">
+            <MudTabPanel Text="@L["Ask_Tab"]" Icon="@Icons.Material.Outlined.AutoAwesome">
+                <MudPaper Elevation="0" Outlined="true" Class="pa-4">
+                    <MudText Typo="Typo.h6">@L["Ask_Title"]</MudText>
+                    <MudText Typo="Typo.body2" Class="mud-text-secondary mb-3">@L["Ask_Hint"]</MudText>
 
-                    @if (_profile is not null)
+                    <MudTextField T="string" @bind-Value="_askQuestion" Label="@L["Analysis_Question"]" Placeholder="@L["Ask_Placeholder"]"
+                                  Variant="Variant.Outlined" MaxLength="1000" Lines="2" Sizing="InputSizing.Auto"
+                                  Immediate="true" Disabled="_planning" />
+
+                    <div class="d-flex flex-wrap gap-2 mt-3">
+                        <MudButton Variant="Variant.Filled" Color="Color.Primary" StartIcon="@Icons.Material.Outlined.AutoAwesome"
+                                   OnClick="PlanAsync" Disabled="@(_planning || string.IsNullOrWhiteSpace(_askQuestion))">
+                            @L["Ask_MakePlan"]
+                        </MudButton>
+                        <MudButton Variant="Variant.Text" StartIcon="@Icons.Material.Outlined.Lightbulb"
+                                   OnClick="SuggestAsync" Disabled="@(_planning || _suggesting)">
+                            @L["Ask_Suggest"]
+                        </MudButton>
+                    </div>
+
+                    @if (_planning || _suggesting)
                     {
-                        <MudSelect T="string" Value="_target" ValueChanged="SelectTarget" Label="@L["Analysis_Target"]"
-                                   HelperText="@L["Analysis_TargetHint"]" Variant="Variant.Outlined">
-                            @foreach (var column in _profile.Profile.Columns.Where(AnalysisPlanRules.CanBeTarget))
+                        <div class="d-flex align-center gap-3 mt-4">
+                            <MudProgressCircular Size="Size.Small" Indeterminate="true" Color="Color.Primary" />
+                            <MudText Typo="Typo.body2" Class="mud-text-secondary">@L[_planning ? "Ask_Planning" : "Ask_Suggesting"]</MudText>
+                        </div>
+                    }
+
+                    @if (_suggestions.Count > 0)
+                    {
+                        <MudText Typo="Typo.subtitle2" Class="mt-5 mb-2">@L["Ask_Suggestions"]</MudText>
+                        <MudStack Spacing="2">
+                            @foreach (var suggestion in _suggestions)
                             {
-                                <MudSelectItem Value="column.Name">@column.Name</MudSelectItem>
+                                <MudPaper Elevation="0" Outlined="true" Class="pa-3 suggestion" @onclick="() => _askQuestion = suggestion.Question">
+                                    <MudText Typo="Typo.body1"><b>@suggestion.Question</b></MudText>
+                                    <MudText Typo="Typo.caption" Class="mud-text-secondary">@suggestion.Reason</MudText>
+                                </MudPaper>
                             }
-                        </MudSelect>
-
-                        @if (_target is not null)
-                        {
-                            <MudSelect T="MlTaskType" Value="_taskType" ValueChanged="SetTaskType" Label="@L["Analysis_TaskType"]"
-                                       Variant="Variant.Outlined" ToStringFunc="@(t => L[$"TaskType_{t}"])">
-                                @foreach (var task in TaskTypes)
-                                {
-                                    <MudSelectItem Value="task" Disabled="@(task == MlTaskType.Forecasting && !CanForecast)">@L[$"TaskType_{task}"]</MudSelectItem>
-                                }
-                            </MudSelect>
-
-                            <MudTextField T="string" @bind-Value="_question" Label="@L["Analysis_Question"]" Variant="Variant.Outlined"
-                                          MaxLength="1000" Lines="2" Sizing="InputSizing.Auto" />
-                        }
+                        </MudStack>
                     }
-                </MudStack>
-            </MudPaper>
-        </MudItem>
+                </MudPaper>
+            </MudTabPanel>
 
-        @if (_profile is not null && _target is not null && IsForecast)
-        {
-            <MudItem xs="12" md="7">
-                <MudPaper Elevation="0" Outlined="true" Class="pa-4">
-                    <MudText Typo="Typo.h6">@L["Analysis_ForecastSettings"]</MudText>
-                    <MudText Typo="Typo.body2" Class="mud-text-secondary mb-4">@L["Analysis_ForecastHint"]</MudText>
+            <MudTabPanel Text="@L["Advanced_Tab"]" Icon="@Icons.Material.Outlined.Tune">
+                <MudGrid Spacing="4">
+                    <MudItem xs="12" md="5">
+                        <MudPaper Elevation="0" Outlined="true" Class="pa-4">
+                            <MudStack Spacing="3">
+                                <MudSelect T="string" Value="_target" ValueChanged="SelectTarget" Label="@L["Analysis_Target"]"
+                                           HelperText="@L["Analysis_TargetHint"]" Variant="Variant.Outlined">
+                                    @foreach (var column in _profile.Profile.Columns.Where(AnalysisPlanRules.CanBeTarget))
+                                    {
+                                        <MudSelectItem Value="column.Name">@column.Name</MudSelectItem>
+                                    }
+                                </MudSelect>
 
-                    <MudGrid Spacing="3">
-                        <MudItem xs="12" sm="6">
-                            <MudSelect T="string" Value="_dateColumn" ValueChanged="SetDateColumn" Label="@L["Analysis_DateColumn"]" Variant="Variant.Outlined">
-                                @foreach (var column in AnalysisPlanRules.DateColumns(_profile.Profile))
+                                @if (_target is not null)
                                 {
-                                    <MudSelectItem Value="column.Name">@column.Name</MudSelectItem>
-                                }
-                            </MudSelect>
-                        </MudItem>
-                        <MudItem xs="12" sm="6">
-                            <MudSelect T="TimeFrequency" Value="_frequency" ValueChanged="SetFrequency" Label="@L["Analysis_Frequency"]"
-                                       Variant="Variant.Outlined" ToStringFunc="@(f => L[$"Period_{f}"])">
-                                @foreach (var frequency in TimeSeriesRules.Frequencies)
-                                {
-                                    <MudSelectItem Value="frequency">@L[$"Period_{frequency}"]</MudSelectItem>
-                                }
-                            </MudSelect>
-                        </MudItem>
-                        <MudItem xs="12" sm="6">
-                            <MudSelect T="SeriesAggregation" @bind-Value="_aggregation" Label="@L["Analysis_Aggregation"]"
-                                       HelperText="@L["Analysis_AggregationHint"]" Variant="Variant.Outlined" ToStringFunc="@(a => L[$"Aggregation_{a}"])">
-                                <MudSelectItem Value="SeriesAggregation.Sum">@L["Aggregation_Sum"]</MudSelectItem>
-                                <MudSelectItem Value="SeriesAggregation.Mean">@L["Aggregation_Mean"]</MudSelectItem>
-                            </MudSelect>
-                        </MudItem>
-                        <MudItem xs="12" sm="6">
-                            <MudNumericField T="int" @bind-Value="_horizon" Label="@L["Analysis_Horizon"]" HelperText="@L["Analysis_HorizonHint"]"
-                                             Variant="Variant.Outlined" Min="1" Max="TimeSeriesRules.MaxHorizon" />
-                        </MudItem>
-                    </MudGrid>
+                                    <MudSelect T="MlTaskType" Value="_taskType" ValueChanged="SetTaskType" Label="@L["Analysis_TaskType"]"
+                                               Variant="Variant.Outlined" ToStringFunc="@(t => L[$"TaskType_{t}"])">
+                                        @foreach (var task in TaskTypes)
+                                        {
+                                            <MudSelectItem Value="task" Disabled="@(task == MlTaskType.Forecasting && !CanForecast)">@L[$"TaskType_{task}"]</MudSelectItem>
+                                        }
+                                    </MudSelect>
 
-                    @if (HistoryPeriods is { } periods)
+                                    <MudTextField T="string" @bind-Value="_question" Label="@L["Analysis_Question"]" Variant="Variant.Outlined"
+                                                  MaxLength="1000" Lines="2" Sizing="InputSizing.Auto" />
+                                }
+                            </MudStack>
+                        </MudPaper>
+                    </MudItem>
+
+                    @if (_target is not null && IsForecast)
                     {
-                        <MudAlert Severity="@(periods >= TimeSeriesRules.MinPeriods(_frequency) ? Severity.Success : Severity.Warning)" Dense="true" Class="mt-4">
-                            @L["Analysis_HistoryPeriods", periods, TimeSeriesRules.MinPeriods(_frequency)]
-                        </MudAlert>
-                    }
+                        <MudItem xs="12" md="7">
+                            <MudPaper Elevation="0" Outlined="true" Class="pa-4">
+                                <MudText Typo="Typo.h6">@L["Analysis_ForecastSettings"]</MudText>
+                                <MudText Typo="Typo.body2" Class="mud-text-secondary mb-4">@L["Analysis_ForecastHint"]</MudText>
 
-                    <div class="d-flex justify-end mt-4">
-                        <MudButton Variant="Variant.Filled" Color="Color.Primary" StartIcon="@Icons.Material.Outlined.PlayArrow"
-                                   OnClick="StartAsync" Disabled="@(_starting || _dateColumn is null)">
-                            @L["Analysis_StartForecast"]
-                        </MudButton>
-                    </div>
-                </MudPaper>
-            </MudItem>
-        }
-        else if (_profile is not null && _target is not null)
-        {
-            <MudItem xs="12" md="7">
-                <MudPaper Elevation="0" Outlined="true" Class="pa-4">
-                    <div class="d-flex justify-space-between align-baseline mb-1">
-                        <MudText Typo="Typo.h6">@L["Analysis_Features"]</MudText>
-                        <MudText Typo="Typo.body2" Class="mud-text-secondary">@L["Analysis_FeaturesSelected", _features.Count]</MudText>
-                    </div>
-                    <MudText Typo="Typo.body2" Class="mud-text-secondary mb-3">@L["Analysis_FeaturesHint"]</MudText>
+                                <MudGrid Spacing="3">
+                                    <MudItem xs="12" sm="6">
+                                        <MudSelect T="string" Value="_dateColumn" ValueChanged="SetDateColumn" Label="@L["Analysis_DateColumn"]" Variant="Variant.Outlined">
+                                            @foreach (var column in AnalysisPlanRules.DateColumns(_profile.Profile))
+                                            {
+                                                <MudSelectItem Value="column.Name">@column.Name</MudSelectItem>
+                                            }
+                                        </MudSelect>
+                                    </MudItem>
+                                    <MudItem xs="12" sm="6">
+                                        <MudSelect T="TimeFrequency" Value="_frequency" ValueChanged="SetFrequency" Label="@L["Analysis_Frequency"]"
+                                                   Variant="Variant.Outlined" ToStringFunc="@(f => L[$"Period_{f}"])">
+                                            @foreach (var frequency in TimeSeriesRules.Frequencies)
+                                            {
+                                                <MudSelectItem Value="frequency">@L[$"Period_{frequency}"]</MudSelectItem>
+                                            }
+                                        </MudSelect>
+                                    </MudItem>
+                                    <MudItem xs="12" sm="6">
+                                        <MudSelect T="SeriesAggregation" @bind-Value="_aggregation" Label="@L["Analysis_Aggregation"]"
+                                                   HelperText="@L["Analysis_AggregationHint"]" Variant="Variant.Outlined" ToStringFunc="@(a => L[$"Aggregation_{a}"])">
+                                            <MudSelectItem Value="SeriesAggregation.Sum">@L["Aggregation_Sum"]</MudSelectItem>
+                                            <MudSelectItem Value="SeriesAggregation.Mean">@L["Aggregation_Mean"]</MudSelectItem>
+                                        </MudSelect>
+                                    </MudItem>
+                                    <MudItem xs="12" sm="6">
+                                        <MudNumericField T="int" @bind-Value="_horizon" Label="@L["Analysis_Horizon"]" HelperText="@L["Analysis_HorizonHint"]"
+                                                         Variant="Variant.Outlined" Min="1" Max="TimeSeriesRules.MaxHorizon" />
+                                    </MudItem>
+                                </MudGrid>
 
-                    <div class="feature-list">
-                        @foreach (var column in _profile.Profile.Columns.Where(c => c.Name != _target))
-                        {
-                            var usable = AnalysisPlanRules.IsUsableFeature(column);
-                            <MudCheckBox T="bool" Value="_features.Contains(column.Name)" Disabled="!usable" Dense="true"
-                                         ValueChanged="@(selected => ToggleFeature(column.Name, selected))" Color="Color.Primary">
-                                <span>@column.Name</span>
-                                <span class="mud-text-secondary ml-1">· @L[$"DataType_{column.DataType}"]</span>
-                                @if (column.IsIdentifier)
+                                @if (HistoryPeriods is { } periods)
                                 {
-                                    <span class="mud-text-secondary ml-1">· @L["Profile_Identifier"]</span>
+                                    <MudAlert Severity="@(periods >= TimeSeriesRules.MinPeriods(_frequency) ? Severity.Success : Severity.Warning)" Dense="true" Class="mt-4">
+                                        @L["Analysis_HistoryPeriods", periods, TimeSeriesRules.MinPeriods(_frequency)]
+                                    </MudAlert>
                                 }
-                            </MudCheckBox>
-                        }
-                    </div>
 
-                    <div class="d-flex justify-end mt-4">
-                        <MudButton Variant="Variant.Filled" Color="Color.Primary" StartIcon="@Icons.Material.Outlined.PlayArrow"
-                                   OnClick="StartAsync" Disabled="@(_starting || _features.Count == 0)">
-                            @L["Analysis_Start"]
-                        </MudButton>
-                    </div>
-                </MudPaper>
-            </MudItem>
-        }
-    </MudGrid>
+                                <div class="d-flex justify-end mt-4">
+                                    <MudButton Variant="Variant.Filled" Color="Color.Primary" StartIcon="@Icons.Material.Outlined.PlayArrow"
+                                               OnClick="StartAsync" Disabled="@(_starting || _dateColumn is null)">
+                                        @L["Analysis_StartForecast"]
+                                    </MudButton>
+                                </div>
+                            </MudPaper>
+                        </MudItem>
+                    }
+                    else if (_target is not null)
+                    {
+                        <MudItem xs="12" md="7">
+                            <MudPaper Elevation="0" Outlined="true" Class="pa-4">
+                                <div class="d-flex justify-space-between align-baseline mb-1">
+                                    <MudText Typo="Typo.h6">@L["Analysis_Features"]</MudText>
+                                    <MudText Typo="Typo.body2" Class="mud-text-secondary">@L["Analysis_FeaturesSelected", _features.Count]</MudText>
+                                </div>
+                                <MudText Typo="Typo.body2" Class="mud-text-secondary mb-3">@L["Analysis_FeaturesHint"]</MudText>
+
+                                <div class="feature-list">
+                                    @foreach (var column in _profile.Profile.Columns.Where(c => c.Name != _target))
+                                    {
+                                        var usable = AnalysisPlanRules.IsUsableFeature(column);
+                                        <MudCheckBox T="bool" Value="_features.Contains(column.Name)" Disabled="!usable" Dense="true"
+                                                     ValueChanged="@(selected => ToggleFeature(column.Name, selected))" Color="Color.Primary">
+                                            <span>@column.Name</span>
+                                            <span class="mud-text-secondary ml-1">· @L[$"DataType_{column.DataType}"]</span>
+                                            @if (column.IsIdentifier)
+                                            {
+                                                <span class="mud-text-secondary ml-1">· @L["Profile_Identifier"]</span>
+                                            }
+                                        </MudCheckBox>
+                                    }
+                                </div>
+
+                                <div class="d-flex justify-end mt-4">
+                                    <MudButton Variant="Variant.Filled" Color="Color.Primary" StartIcon="@Icons.Material.Outlined.PlayArrow"
+                                               OnClick="StartAsync" Disabled="@(_starting || _features.Count == 0)">
+                                        @L["Analysis_Start"]
+                                    </MudButton>
+                                </div>
+                            </MudPaper>
+                        </MudItem>
+                    }
+                </MudGrid>
+            </MudTabPanel>
+        </MudTabs>
+    }
 }

@@ -40,7 +40,12 @@ else
         <MudAlert Severity="Severity.Error">@ErrorText</MudAlert>
     }
 
-    @if (_analysis is { Status: AnalysisStatus.Completed, Result: { } result })
+    @if (_analysis.Status == AnalysisStatus.Explaining || _analysis.Report is not null)
+    {
+        <AiSummaryCard Report="_analysis.Report" />
+    }
+
+    @if (_analysis is { Status: AnalysisStatus.Completed or AnalysisStatus.Explaining, Result: { } result })
     {
         <MudGrid Spacing="3" Class="mb-1">
             @foreach (var name in HeadlineMetrics(result))

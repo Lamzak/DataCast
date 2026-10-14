@@ -1,4 +1,7 @@
+using System.Globalization;
 using DataCast.Application.Common.Models;
+using DataCast.Application.Features.Agent.Queries.PlanQuestion;
+using DataCast.Application.Features.Agent.Queries.SuggestQuestions;
 using DataCast.Application.Features.Analyses;
 using DataCast.Application.Features.Analyses.Commands.CreateAnalysis;
 using DataCast.Application.Features.Datasets.Dtos;
@@ -6,41 +9,57 @@ using DataCast.Application.Features.Datasets.Queries.GetDatasetProfile;
 using DataCast.Application.Features.Datasets.Queries.GetDatasets;
 using DataCast.Domain.Enums;
 using DataCast.Web.Common;
+using DataCast.Web.Components.Shared;
 using DataCast.Web.Resources;
 using Mediator;
 using Microsoft.AspNetCore.Components;
 using Microsoft.Extensions.Localization;
+using MudBlazor;
 
 namespace DataCast.Web.Components.Pages.Analyses;
 
-// Advanced mode: the user builds the plan. The AI agent will fill the same plan from a business question.
+// Two ways to build a plan: ask the AI (it plans, the user confirms), or Advanced (the user picks everything).
 public partial class AnalysisNew
 {
+    private const int AskTab = 0;
+    private const int AdvancedTab = 1;
+
     private static readonly MlTaskType[] TaskTypes =
     [
         MlTaskType.Forecasting, MlTaskType.BinaryClassification, MlTaskType.MulticlassClassification, MlTaskType.Regression
     ];
 
     [SupplyParameterFromQuery] public Guid? DatasetId { get; set; }
+    [SupplyParameterFromQuery] public string? Question { get; set; }
 
     [Inject] private ISender Sender { get; set; } = null!;
     [Inject] private ResultHandler ResultHandler { get; set; } = null!;
+    [Inject] private IDialogService DialogService { get; set; } = null!;
     [Inject] private NavigationManager Navigation { get; set; } = null!;
     [Inject] private IStringLocalizer<SharedResource> L { get; set; } = null!;
 
     private List<DatasetListItemDto>? _datasets;
     private DatasetProfileDto? _profile;
+    private int _tab = AskTab;
+
+    // Ask the AI.
+    private string _askQuestion = string.Empty;
+    private bool _planning;
+    private bool _suggesting;
+    private IReadOnlyList<SuggestedQuestion> _suggestions = [];
+
+    // Advanced.
     private string? _target;
     private MlTaskType _taskType;
     private string _question = string.Empty;
     private HashSet<string> _features = [];
     private bool _starting;
-
-    // Forecasting settings.
     private string? _dateColumn;
     private TimeFrequency _frequency = TimeFrequency.Monthly;
     private SeriesAggregation _aggregation = SeriesAggregation.Sum;
     private int _horizon = 12;
+
+    private static string Language => CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "en" ? "en" : "sq";
 
     private bool IsForecast => _taskType == MlTaskType.Forecasting;
 
@@ -57,6 +76,8 @@ public partial class AnalysisNew
 
     protected override async Task OnInitializedAsync()
     {
+        _askQuestion = Question ?? string.Empty;
+
         var datasets = await Sender.Send(new GetDatasetsQuery());
         _datasets = ResultHandler.Handle(datasets) ? datasets.Value : [];
 
@@ -69,6 +90,7 @@ public partial class AnalysisNew
         DatasetId = id;
         _target = null;
         _profile = null;
+        _suggestions = [];
         if (id is { } datasetId)
             await LoadProfileAsync(datasetId);
     }
@@ -77,6 +99,70 @@ public partial class AnalysisNew
     {
         var result = await Sender.Send(new GetDatasetProfileQuery(id));
         _profile = ResultHandler.Handle(result) ? result.Value : null;
+    }
+
+    private async Task SuggestAsync()
+    {
+        _suggesting = true;
+        try
+        {
+            var result = await Sender.Send(new SuggestQuestionsQuery(_profile!.Id, Language));
+            if (ResultHandler.Handle(result))
+                _suggestions = result.Value;
+        }
+        finally
+        {
+            _suggesting = false;
+        }
+    }
+
+    private async Task PlanAsync()
+    {
+        AgentPlan agentPlan;
+        _planning = true;
+        try
+        {
+            var result = await Sender.Send(new PlanQuestionQuery(_profile!.Id, _askQuestion, Language));
+            if (!ResultHandler.Handle(result))
+                return;
+            agentPlan = result.Value;
+        }
+        finally
+        {
+            _planning = false;
+        }
+
+        var parameters = new DialogParameters<ConfirmPlanDialog>
+        {
+            { d => d.Plan, agentPlan.Plan },
+            { d => d.Question, _askQuestion }
+        };
+        var dialog = await DialogService.ShowAsync<ConfirmPlanDialog>(null, parameters, new DialogOptions { MaxWidth = MaxWidth.Small, FullWidth = true });
+        var outcome = await dialog.Result;
+        if (outcome is null || outcome.Canceled)
+            return;
+
+        if (outcome.Data is ConfirmPlanDialog.PlanDecision.Edit)
+        {
+            ApplyPlan(agentPlan.Plan, _askQuestion);
+            _tab = AdvancedTab;
+            return;
+        }
+
+        await CreateAsync(_askQuestion, agentPlan.Plan);
+    }
+
+    // Opens the agent's plan in the Advanced form for changes.
+    private void ApplyPlan(AnalysisPlan plan, string question)
+    {
+        _target = plan.TargetColumn;
+        _taskType = plan.TaskType;
+        _question = question;
+        _features = plan.FeatureColumns.ToHashSet();
+        _dateColumn = plan.DateColumn;
+        _frequency = plan.Frequency ?? _frequency;
+        _aggregation = plan.Aggregation;
+        _horizon = plan.Horizon ?? _horizon;
     }
 
     private void SelectTarget(string target)
@@ -116,30 +202,35 @@ public partial class AnalysisNew
             _features.Remove(column);
     }
 
-    private async Task StartAsync()
+    private Task StartAsync()
+    {
+        var plan = IsForecast
+            ? new AnalysisPlan
+            {
+                TaskType = MlTaskType.Forecasting,
+                TargetColumn = _target!,
+                DateColumn = _dateColumn,
+                Frequency = _frequency,
+                Aggregation = _aggregation,
+                Horizon = _horizon
+            }
+            : new AnalysisPlan
+            {
+                TaskType = _taskType,
+                TargetColumn = _target!,
+                // Keep the dataset's column order so plans are stable.
+                FeatureColumns = _profile!.Profile.Columns.Select(c => c.Name).Where(_features.Contains).ToList()
+            };
+
+        return CreateAsync(_question, plan);
+    }
+
+    private async Task CreateAsync(string question, AnalysisPlan plan)
     {
         _starting = true;
         try
         {
-            var plan = IsForecast
-                ? new AnalysisPlan
-                {
-                    TaskType = MlTaskType.Forecasting,
-                    TargetColumn = _target!,
-                    DateColumn = _dateColumn,
-                    Frequency = _frequency,
-                    Aggregation = _aggregation,
-                    Horizon = _horizon
-                }
-                : new AnalysisPlan
-                {
-                    TaskType = _taskType,
-                    TargetColumn = _target!,
-                    // Keep the dataset's column order so plans are stable.
-                    FeatureColumns = _profile!.Profile.Columns.Select(c => c.Name).Where(_features.Contains).ToList()
-                };
-
-            var result = await Sender.Send(new CreateAnalysisCommand(_profile!.Id, _question, plan));
+            var result = await Sender.Send(new CreateAnalysisCommand(_profile!.Id, question, plan with { Language = Language }));
             if (ResultHandler.Handle(result))
                 Navigation.NavigateTo($"analyses/{result.Value}");
         }

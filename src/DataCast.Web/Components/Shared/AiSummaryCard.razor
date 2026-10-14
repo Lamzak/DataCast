@@ -1,0 +1,35 @@
+@using DataCast.Application.Common.Models
+@inject IStringLocalizer<SharedResource> L
+
+<MudPaper Elevation="0" Outlined="true" Class="pa-4 mb-4 ai-summary">
+    <div class="d-flex align-center gap-2 mb-2">
+        <MudIcon Icon="@Icons.Material.Outlined.AutoAwesome" Color="Color.Primary" />
+        <MudText Typo="Typo.h6">@L["Summary_Title"]</MudText>
+    </div>
+
+    @if (Report is null)
+    {
+        <div class="d-flex align-center gap-3">
+            <MudProgressCircular Size="Size.Small" Indeterminate="true" Color="Color.Primary" />
+            <MudText Typo="Typo.body2" Class="mud-text-secondary">@L["Summary_Writing"]</MudText>
+        </div>
+    }
+    else
+    {
+        <MudText Typo="Typo.body1" Class="ai-summary-text">@Report.Text</MudText>
+
+        @if (Report.UnverifiedNumbers.Count > 0)
+        {
+            <MudAlert Severity="Severity.Warning" Dense="true" Class="mt-3">
+                @L["Summary_Unverified", string.Join(", ", Report.UnverifiedNumbers)]
+            </MudAlert>
+        }
+
+        <MudText Typo="Typo.caption" Class="mud-text-secondary d-block mt-3">@L["Summary_Note", Report.Model]</MudText>
+    }
+</MudPaper>
+
+@code {
+    // Null while the writer is still working.
+    [Parameter] public AnalysisReport? Report { get; set; }
+}

@@ -23,7 +23,7 @@ public partial class AnalysisDetails : IDisposable
     private bool _loaded;
     private int _modelsTried;
 
-    private bool IsRunning => _analysis?.Status is AnalysisStatus.Queued or AnalysisStatus.Profiling or AnalysisStatus.Training;
+    private bool IsRunning => _analysis?.Status is AnalysisStatus.Queued or AnalysisStatus.Profiling or AnalysisStatus.Training or AnalysisStatus.Explaining;
 
     private string Subtitle => _analysis is null
         ? string.Empty

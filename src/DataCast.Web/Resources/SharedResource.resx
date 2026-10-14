@@ -390,9 +390,6 @@
   <data name="Analysis_NewSubtitle" xml:space="preserve">
     <value>Zgjidhni çfarë doni të parashikoni. DataCast trajnon disa modele dhe zgjedh më të mirin.</value>
   </data>
-  <data name="Analysis_AdvancedNotice" xml:space="preserve">
-    <value>Mënyra e avancuar: ju zgjidhni kolonën dhe llojin e parashikimit. Së shpejti asistenti AI do ta bëjë këtë nga një pyetje biznesi.</value>
-  </data>
   <data name="Analysis_Dataset" xml:space="preserve">
     <value>Të dhënat</value>
   </data>
@@ -722,5 +719,80 @@
   </data>
   <data name="Error_Analysis_NotEnoughHistory" xml:space="preserve">
     <value>Parashikimi kërkon të paktën dy cikle të plota sezonale, p.sh. 24 muaj për të dhëna mujore.</value>
+  </data>
+  <data name="Ask_Tab" xml:space="preserve">
+    <value>Pyet AI-në</value>
+  </data>
+  <data name="Advanced_Tab" xml:space="preserve">
+    <value>E avancuar</value>
+  </data>
+  <data name="Ask_Title" xml:space="preserve">
+    <value>Çfarë doni të dini?</value>
+  </data>
+  <data name="Ask_Hint" xml:space="preserve">
+    <value>Shkruani një pyetje biznesi. Asistenti AI përgatit planin e analizës; ju e shihni dhe e konfirmoni para se të fillojë.</value>
+  </data>
+  <data name="Ask_Placeholder" xml:space="preserve">
+    <value>p.sh. Cilët klientë ka gjasa të largohen?</value>
+  </data>
+  <data name="Ask_MakePlan" xml:space="preserve">
+    <value>Përgatit planin</value>
+  </data>
+  <data name="Ask_Suggest" xml:space="preserve">
+    <value>Sugjero pyetje</value>
+  </data>
+  <data name="Ask_Planning" xml:space="preserve">
+    <value>Asistenti po përgatit planin. Mund të zgjasë deri në një minutë.</value>
+  </data>
+  <data name="Ask_Suggesting" xml:space="preserve">
+    <value>Asistenti po lexon profilin e të dhënave dhe po sugjeron pyetje. Mund të zgjasë deri në dy minuta.</value>
+  </data>
+  <data name="Ask_Suggestions" xml:space="preserve">
+    <value>Pyetje të sugjeruara (klikoni për ta zgjedhur)</value>
+  </data>
+  <data name="Plan_Title" xml:space="preserve">
+    <value>Plani i analizës</value>
+  </data>
+  <data name="Plan_Target" xml:space="preserve">
+    <value>Çfarë parashikohet</value>
+  </data>
+  <data name="Plan_Features" xml:space="preserve">
+    <value>Mëson nga {0} kolona</value>
+  </data>
+  <data name="Plan_Reasoning" xml:space="preserve">
+    <value>Pse</value>
+  </data>
+  <data name="Plan_ConfirmNote" xml:space="preserve">
+    <value>Asgjë nuk fillon pa konfirmimin tuaj. Mund ta ndryshoni planin në mënyrën e avancuar.</value>
+  </data>
+  <data name="Plan_Edit" xml:space="preserve">
+    <value>Ndrysho</value>
+  </data>
+  <data name="Plan_Confirm" xml:space="preserve">
+    <value>Konfirmo dhe fillo</value>
+  </data>
+  <data name="Summary_Title" xml:space="preserve">
+    <value>Përmbledhja nga asistenti AI</value>
+  </data>
+  <data name="Summary_Writing" xml:space="preserve">
+    <value>Asistenti po shkruan përmbledhjen e rezultateve. Numrat më poshtë janë gati.</value>
+  </data>
+  <data name="Summary_Unverified" xml:space="preserve">
+    <value>Kontrolloni këta numra, sepse nuk vijnë nga rezultatet: {0}.</value>
+  </data>
+  <data name="Summary_Note" xml:space="preserve">
+    <value>Shkruar nga {0}. Të gjithë numrat vijnë nga modeli ML; asistenti vetëm i shpjegon.</value>
+  </data>
+  <data name="Error_Agent_Unavailable" xml:space="preserve">
+    <value>Asistenti AI nuk është i arritshëm. Kontrolloni që Ollama të jetë ndezur, ose përdorni mënyrën e avancuar.</value>
+  </data>
+  <data name="Error_Agent_InvalidResponse" xml:space="preserve">
+    <value>Asistenti AI dha një përgjigje që nuk mund të përdoret. Provoni përsëri ose përdorni mënyrën e avancuar.</value>
+  </data>
+  <data name="Error_Agent_PlanRejected" xml:space="preserve">
+    <value>Plani i asistentit nuk përputhet me këto të dhëna, edhe pas një përpjekjeje të dytë. Riformuloni pyetjen ose përdorni mënyrën e avancuar.</value>
+  </data>
+  <data name="Error_Agent_QuestionRequired" xml:space="preserve">
+    <value>Shkruani një pyetje për të dhënat tuaja.</value>
   </data>
 </root>
