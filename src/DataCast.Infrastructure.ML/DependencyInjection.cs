@@ -1,15 +1,19 @@
 using DataCast.Application.Common.Interfaces;
 using DataCast.Infrastructure.ML.Profiling;
+using DataCast.Infrastructure.ML.Training;
+using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace DataCast.Infrastructure.ML;
 
 public static class DependencyInjection
 {
-    // AutoML training and SSA forecasting engines are added here next.
-    public static IServiceCollection AddInfrastructureMl(this IServiceCollection services)
+    // The SSA forecasting engine is added here next.
+    public static IServiceCollection AddInfrastructureMl(this IServiceCollection services, IConfiguration configuration)
     {
+        services.Configure<TrainingOptions>(configuration.GetSection(TrainingOptions.SectionName));
         services.AddSingleton<IDatasetProfiler, DatasetProfiler>();
+        services.AddSingleton<IMlEngine, MlEngine>();
 
         return services;
     }

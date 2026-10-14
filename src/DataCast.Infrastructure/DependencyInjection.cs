@@ -39,7 +39,11 @@ public static class DependencyInjection
             .UseSimpleAssemblyNameTypeSerializer()
             .UseRecommendedSerializerSettings()
             .UsePostgreSqlStorage(options => options.UseNpgsqlConnection(connectionString)));
-        services.AddHangfireServer();
+
+        // Training is CPU-heavy; two parallel jobs keep the web app responsive.
+        services.AddHangfireServer(options => options.WorkerCount = 2);
+        services.AddTransient<AnalysisJob>();
+        services.AddSingleton<IBackgroundJobScheduler, HangfireJobScheduler>();
 
         return services;
     }
