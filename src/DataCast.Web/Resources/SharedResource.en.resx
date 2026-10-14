@@ -795,4 +795,64 @@
   <data name="Error_Agent_QuestionRequired" xml:space="preserve">
     <value>Write a question about your data.</value>
   </data>
+  <data name="Predict_Title" xml:space="preserve">
+    <value>Predict on new data</value>
+  </data>
+  <data name="Predict_BackToAnalysis" xml:space="preserve">
+    <value>Back to the analysis</value>
+  </data>
+  <data name="Predict_NeedsColumns" xml:space="preserve">
+    <value>The file needs these {0} columns, with the same names as in the training data:</value>
+  </data>
+  <data name="Predict_DropHint" xml:space="preserve">
+    <value>CSV or Excel, up to 50 MB. Other columns are kept in the result file.</value>
+  </data>
+  <data name="Predict_Running" xml:space="preserve">
+    <value>The model is predicting every row...</value>
+  </data>
+  <data name="Predict_Rows" xml:space="preserve">
+    <value>Rows predicted</value>
+  </data>
+  <data name="Predict_Average" xml:space="preserve">
+    <value>Average prediction</value>
+  </data>
+  <data name="Predict_Range" xml:space="preserve">
+    <value>From {0} to {1}</value>
+  </data>
+  <data name="Predict_ClassesTitle" xml:space="preserve">
+    <value>Predictions by value</value>
+  </data>
+  <data name="Predict_Download" xml:space="preserve">
+    <value>Download the result (CSV)</value>
+  </data>
+  <data name="Predict_Another" xml:space="preserve">
+    <value>Predict another file</value>
+  </data>
+  <data name="Predict_ColumnPrediction" xml:space="preserve">
+    <value>Prediction</value>
+  </data>
+  <data name="Predict_ColumnProbability" xml:space="preserve">
+    <value>Probability</value>
+  </data>
+  <data name="Predictions_File" xml:space="preserve">
+    <value>File</value>
+  </data>
+  <data name="Predictions_Analysis" xml:space="preserve">
+    <value>Analysis</value>
+  </data>
+  <data name="Predictions_Download" xml:space="preserve">
+    <value>Download</value>
+  </data>
+  <data name="Error_Prediction_NotFound" xml:space="preserve">
+    <value>The prediction was not found.</value>
+  </data>
+  <data name="Error_Prediction_ModelNotReady" xml:space="preserve">
+    <value>This analysis has no finished model yet.</value>
+  </data>
+  <data name="Error_Prediction_ForecastNotSupported" xml:space="preserve">
+    <value>Forecasts already show the future; new files are only scored by classification and regression models.</value>
+  </data>
+  <data name="Error_Prediction_MissingColumns" xml:space="preserve">
+    <value>The file is missing columns the model needs: {0}.</value>
+  </data>
 </root>

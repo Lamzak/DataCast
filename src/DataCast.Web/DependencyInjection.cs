@@ -25,6 +25,7 @@ public static class DependencyInjection
         });
 
         services.AddScoped<ResultHandler>();
+        services.AddScoped<FileDownloader>();
 
         return services;
     }

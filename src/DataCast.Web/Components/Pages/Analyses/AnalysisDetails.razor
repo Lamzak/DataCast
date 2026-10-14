@@ -23,6 +23,11 @@ else
             <MudButton Href="@($"datasets/{_analysis.DatasetId}")" Variant="Variant.Outlined" StartIcon="@Icons.Material.Outlined.TableChart">
                 @_analysis.DatasetName
             </MudButton>
+            @if (_analysis is { Status: AnalysisStatus.Completed } && _analysis.TaskType != MlTaskType.Forecasting)
+            {
+                <MudButton Href="@($"analyses/{Id}/predict")" Variant="Variant.Filled" Color="Color.Primary"
+                           StartIcon="@Icons.Material.Outlined.AutoGraph">@L["Predict_Title"]</MudButton>
+            }
         </Actions>
     </PageHeader>
 

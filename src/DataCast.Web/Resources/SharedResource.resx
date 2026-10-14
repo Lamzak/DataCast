@@ -795,4 +795,64 @@
   <data name="Error_Agent_QuestionRequired" xml:space="preserve">
     <value>Shkruani një pyetje për të dhënat tuaja.</value>
   </data>
+  <data name="Predict_Title" xml:space="preserve">
+    <value>Parashiko për të dhëna të reja</value>
+  </data>
+  <data name="Predict_BackToAnalysis" xml:space="preserve">
+    <value>Kthehu te analiza</value>
+  </data>
+  <data name="Predict_NeedsColumns" xml:space="preserve">
+    <value>Skedari duhet të ketë këto {0} kolona, me të njëjtat emra si në të dhënat e trajnimit:</value>
+  </data>
+  <data name="Predict_DropHint" xml:space="preserve">
+    <value>CSV ose Excel, deri në 50 MB. Kolonat e tjera ruhen në skedarin e rezultatit.</value>
+  </data>
+  <data name="Predict_Running" xml:space="preserve">
+    <value>Modeli po parashikon çdo rresht...</value>
+  </data>
+  <data name="Predict_Rows" xml:space="preserve">
+    <value>Rreshta të parashikuar</value>
+  </data>
+  <data name="Predict_Average" xml:space="preserve">
+    <value>Mesatarja e parashikuar</value>
+  </data>
+  <data name="Predict_Range" xml:space="preserve">
+    <value>Nga {0} deri në {1}</value>
+  </data>
+  <data name="Predict_ClassesTitle" xml:space="preserve">
+    <value>Parashikimet sipas vlerës</value>
+  </data>
+  <data name="Predict_Download" xml:space="preserve">
+    <value>Shkarko rezultatin (CSV)</value>
+  </data>
+  <data name="Predict_Another" xml:space="preserve">
+    <value>Parashiko një skedar tjetër</value>
+  </data>
+  <data name="Predict_ColumnPrediction" xml:space="preserve">
+    <value>Parashikimi</value>
+  </data>
+  <data name="Predict_ColumnProbability" xml:space="preserve">
+    <value>Probabiliteti</value>
+  </data>
+  <data name="Predictions_File" xml:space="preserve">
+    <value>Skedari</value>
+  </data>
+  <data name="Predictions_Analysis" xml:space="preserve">
+    <value>Analiza</value>
+  </data>
+  <data name="Predictions_Download" xml:space="preserve">
+    <value>Shkarko</value>
+  </data>
+  <data name="Error_Prediction_NotFound" xml:space="preserve">
+    <value>Parashikimi nuk u gjet.</value>
+  </data>
+  <data name="Error_Prediction_ModelNotReady" xml:space="preserve">
+    <value>Kjo analizë nuk ka ende një model të përfunduar.</value>
+  </data>
+  <data name="Error_Prediction_ForecastNotSupported" xml:space="preserve">
+    <value>Parashikimet në kohë e tregojnë vetë të ardhmen; skedarët e rinj vlerësohen vetëm nga modelet e klasifikimit dhe regresionit.</value>
+  </data>
+  <data name="Error_Prediction_MissingColumns" xml:space="preserve">
+    <value>Skedarit i mungojnë kolonat që i duhen modelit: {0}.</value>
+  </data>
 </root>

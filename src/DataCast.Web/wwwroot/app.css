@@ -331,6 +331,11 @@ h1:focus-visible {
     white-space: nowrap;
 }
 
+.preview-table .predicted {
+    background: var(--mud-palette-primary-hover);
+    font-weight: 600;
+}
+
 .kpi-card {
     height: 100%;
 }

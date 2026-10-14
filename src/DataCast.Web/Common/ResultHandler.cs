@@ -19,11 +19,11 @@ public sealed class ResultHandler(ISnackbar snackbar, IStringLocalizer<SharedRes
         return false;
     }
 
-    // Error codes map to "Error_" resource keys, e.g. Dataset.FileEmpty -> Error_Dataset_FileEmpty.
-    // Unmapped codes get a generic translated message instead of leaking English text.
+    // Error codes map to "Error_" resource keys, e.g. Dataset.FileEmpty -> Error_Dataset_FileEmpty. A "{0}" in the
+    // translation receives the error's message (e.g. missing column names). Unmapped codes get a generic message.
     private string Translate(Error error)
     {
-        var localized = localizer["Error_" + error.Code.Replace('.', '_')];
+        var localized = localizer["Error_" + error.Code.Replace('.', '_'), error.Message];
         if (!localized.ResourceNotFound)
             return localized.Value;
 
