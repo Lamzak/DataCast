@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/DataCast.Application/DataCast.Application.csproj" />
+    <Project Path="src/DataCast.Domain/DataCast.Domain.csproj" />
+    <Project Path="src/DataCast.Infrastructure.AI/DataCast.Infrastructure.AI.csproj" />
+    <Project Path="src/DataCast.Infrastructure.ML/DataCast.Infrastructure.ML.csproj" />
+    <Project Path="src/DataCast.Infrastructure/DataCast.Infrastructure.csproj" />
+    <Project Path="src/DataCast.Web/DataCast.Web.csproj" />
+  </Folder>
+</Solution>
