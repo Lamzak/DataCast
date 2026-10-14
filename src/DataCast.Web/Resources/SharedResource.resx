@@ -381,4 +381,235 @@
   <data name="Error_Unexpected" xml:space="preserve">
     <value>Diçka shkoi keq. Ju lutemi provoni përsëri.</value>
   </data>
+  <data name="Common_ComingSoon" xml:space="preserve">
+    <value>së shpejti</value>
+  </data>
+  <data name="Analysis_Analyze" xml:space="preserve">
+    <value>Bëj një analizë</value>
+  </data>
+  <data name="Analysis_NewTitle" xml:space="preserve">
+    <value>Analizë e re</value>
+  </data>
+  <data name="Analysis_NewSubtitle" xml:space="preserve">
+    <value>Zgjidhni çfarë doni të parashikoni. DataCast trajnon disa modele dhe zgjedh më të mirin.</value>
+  </data>
+  <data name="Analysis_AdvancedNotice" xml:space="preserve">
+    <value>Mënyra e avancuar: ju zgjidhni kolonën dhe llojin e parashikimit. Së shpejti asistenti AI do ta bëjë këtë nga një pyetje biznesi.</value>
+  </data>
+  <data name="Analysis_Dataset" xml:space="preserve">
+    <value>Të dhënat</value>
+  </data>
+  <data name="Analysis_Target" xml:space="preserve">
+    <value>Çfarë doni të parashikoni?</value>
+  </data>
+  <data name="Analysis_TargetHint" xml:space="preserve">
+    <value>Kolona që modeli do të mësojë ta parashikojë.</value>
+  </data>
+  <data name="Analysis_TaskType" xml:space="preserve">
+    <value>Lloji i parashikimit</value>
+  </data>
+  <data name="Analysis_Question" xml:space="preserve">
+    <value>Pyetja</value>
+  </data>
+  <data name="Analysis_DefaultQuestion" xml:space="preserve">
+    <value>Parashikimi i &quot;{0}&quot;</value>
+  </data>
+  <data name="Analysis_Features" xml:space="preserve">
+    <value>Kolonat nga të cilat mëson modeli</value>
+  </data>
+  <data name="Analysis_FeaturesHint" xml:space="preserve">
+    <value>I zgjodhëm automatikisht. Identifikuesit dhe kolonat me shumë vlera që mungojnë nuk përdoren.</value>
+  </data>
+  <data name="Analysis_FeaturesSelected" xml:space="preserve">
+    <value>{0} të zgjedhura</value>
+  </data>
+  <data name="Analysis_Start" xml:space="preserve">
+    <value>Fillo trajnimin</value>
+  </data>
+  <data name="Analysis_Status" xml:space="preserve">
+    <value>Statusi</value>
+  </data>
+  <data name="Analysis_Created" xml:space="preserve">
+    <value>Krijuar më</value>
+  </data>
+  <data name="Analysis_RunningHint" xml:space="preserve">
+    <value>Modelet po trajnohen në sfond. Mund ta lini këtë faqe; rezultati ruhet.</value>
+  </data>
+  <data name="Analysis_ModelsTried" xml:space="preserve">
+    <value>{0} modele të provuara</value>
+  </data>
+  <data name="Analysis_Baseline" xml:space="preserve">
+    <value>Bazë: {0}</value>
+  </data>
+  <data name="Analysis_Importance" xml:space="preserve">
+    <value>Çfarë ndikon më shumë</value>
+  </data>
+  <data name="Analysis_ImportanceHint" xml:space="preserve">
+    <value>Sa bie saktësia e modelit kur vlerat e një kolone përzihen rastësisht.</value>
+  </data>
+  <data name="Analysis_ModelDetails" xml:space="preserve">
+    <value>Detajet e modelit</value>
+  </data>
+  <data name="Analysis_BestModel" xml:space="preserve">
+    <value>Modeli më i mirë</value>
+  </data>
+  <data name="Analysis_ModelsTriedLabel" xml:space="preserve">
+    <value>Modele të provuara</value>
+  </data>
+  <data name="Analysis_TrainingTime" xml:space="preserve">
+    <value>Koha e trajnimit</value>
+  </data>
+  <data name="Analysis_Seconds" xml:space="preserve">
+    <value>{0} sekonda</value>
+  </data>
+  <data name="Analysis_TrainRows" xml:space="preserve">
+    <value>Rreshta për trajnim</value>
+  </data>
+  <data name="Analysis_TestRows" xml:space="preserve">
+    <value>Rreshta për testim</value>
+  </data>
+  <data name="Analysis_PositiveClass" xml:space="preserve">
+    <value>Rasti &quot;po&quot;</value>
+  </data>
+  <data name="Analysis_EvaluationNote" xml:space="preserve">
+    <value>Të gjitha rezultatet maten në rreshta që modeli nuk i ka parë gjatë trajnimit. &quot;Bazë&quot; është një model i thjeshtë pa ML (klasa më e shpeshtë ose mesatarja).</value>
+  </data>
+  <data name="TaskType_BinaryClassification" xml:space="preserve">
+    <value>Po/Jo (klasifikim)</value>
+  </data>
+  <data name="TaskType_MulticlassClassification" xml:space="preserve">
+    <value>Kategori (klasifikim)</value>
+  </data>
+  <data name="TaskType_Regression" xml:space="preserve">
+    <value>Vlerë numerike (regresion)</value>
+  </data>
+  <data name="TaskType_Forecasting" xml:space="preserve">
+    <value>Parashikim në kohë</value>
+  </data>
+  <data name="Status_Queued" xml:space="preserve">
+    <value>Në pritje</value>
+  </data>
+  <data name="Status_Profiling" xml:space="preserve">
+    <value>Përgatitja e të dhënave</value>
+  </data>
+  <data name="Status_Training" xml:space="preserve">
+    <value>Trajnimi i modeleve</value>
+  </data>
+  <data name="Status_Explaining" xml:space="preserve">
+    <value>Shpjegimi</value>
+  </data>
+  <data name="Status_Completed" xml:space="preserve">
+    <value>Përfunduar</value>
+  </data>
+  <data name="Status_Failed" xml:space="preserve">
+    <value>Dështoi</value>
+  </data>
+  <data name="Metric_Accuracy" xml:space="preserve">
+    <value>Saktësia</value>
+  </data>
+  <data name="Metric_Accuracy_Hint" xml:space="preserve">
+    <value>Sa shpesh parashikimi është i saktë.</value>
+  </data>
+  <data name="Metric_AreaUnderRocCurve" xml:space="preserve">
+    <value>Aftësia dalluese (AUC)</value>
+  </data>
+  <data name="Metric_AreaUnderRocCurve_Hint" xml:space="preserve">
+    <value>Sa mirë i dallon modeli rastet &quot;po&quot; nga &quot;jo&quot;: 0,5 = rastësi, 1 = perfekt.</value>
+  </data>
+  <data name="Metric_F1Score" xml:space="preserve">
+    <value>F1</value>
+  </data>
+  <data name="Metric_F1Score_Hint" xml:space="preserve">
+    <value>Balanca mes precizionit dhe ndjeshmërisë.</value>
+  </data>
+  <data name="Metric_PositivePrecision" xml:space="preserve">
+    <value>Precizioni</value>
+  </data>
+  <data name="Metric_PositivePrecision_Hint" xml:space="preserve">
+    <value>Nga rastet e parashikuara &quot;po&quot;, sa janë vërtet &quot;po&quot;.</value>
+  </data>
+  <data name="Metric_PositiveRecall" xml:space="preserve">
+    <value>Ndjeshmëria</value>
+  </data>
+  <data name="Metric_PositiveRecall_Hint" xml:space="preserve">
+    <value>Sa nga rastet e vërteta &quot;po&quot; i gjen modeli.</value>
+  </data>
+  <data name="Metric_MicroAccuracy" xml:space="preserve">
+    <value>Saktësia</value>
+  </data>
+  <data name="Metric_MicroAccuracy_Hint" xml:space="preserve">
+    <value>Sa shpesh kategoria e parashikuar është e saktë.</value>
+  </data>
+  <data name="Metric_MacroAccuracy" xml:space="preserve">
+    <value>Saktësia për kategori</value>
+  </data>
+  <data name="Metric_MacroAccuracy_Hint" xml:space="preserve">
+    <value>Saktësia mesatare e çdo kategorie, edhe e atyre të rralla.</value>
+  </data>
+  <data name="Metric_LogLoss" xml:space="preserve">
+    <value>Humbja logaritmike</value>
+  </data>
+  <data name="Metric_LogLoss_Hint" xml:space="preserve">
+    <value>Sa të sigurta dhe të sakta janë parashikimet; më e ulët është më mirë.</value>
+  </data>
+  <data name="Metric_RSquared" xml:space="preserve">
+    <value>R²</value>
+  </data>
+  <data name="Metric_RSquared_Hint" xml:space="preserve">
+    <value>Sa nga ndryshimet e vlerës i shpjegon modeli: 1 = plotësisht, 0 = aspak.</value>
+  </data>
+  <data name="Metric_MeanAbsoluteError" xml:space="preserve">
+    <value>Gabimi mesatar</value>
+  </data>
+  <data name="Metric_MeanAbsoluteError_Hint" xml:space="preserve">
+    <value>Mesatarisht sa larg vlerës reale është parashikimi.</value>
+  </data>
+  <data name="Metric_RootMeanSquaredError" xml:space="preserve">
+    <value>Gabimi tipik (RMSE)</value>
+  </data>
+  <data name="Metric_RootMeanSquaredError_Hint" xml:space="preserve">
+    <value>Si gabimi mesatar, por i ndëshkon më shumë gabimet e mëdha.</value>
+  </data>
+  <data name="Error_Analysis_NotFound" xml:space="preserve">
+    <value>Analiza nuk u gjet.</value>
+  </data>
+  <data name="Error_Analysis_QuestionTooLong" xml:space="preserve">
+    <value>Pyetja mund të ketë deri në 1000 karaktere.</value>
+  </data>
+  <data name="Error_Analysis_ForecastingNotSupported" xml:space="preserve">
+    <value>Parashikimi në kohë nuk është ende i disponueshëm.</value>
+  </data>
+  <data name="Error_Analysis_TargetNotFound" xml:space="preserve">
+    <value>Kolona që doni të parashikoni nuk ekziston në të dhëna.</value>
+  </data>
+  <data name="Error_Analysis_TargetUnusable" xml:space="preserve">
+    <value>Kolona që doni të parashikoni është identifikues ose ka vetëm një vlerë.</value>
+  </data>
+  <data name="Error_Analysis_TargetNotNumeric" xml:space="preserve">
+    <value>Për të parashikuar një vlerë duhet një kolonë numerike.</value>
+  </data>
+  <data name="Error_Analysis_TargetNotBinary" xml:space="preserve">
+    <value>Për një parashikim po/jo duhet një kolonë me saktësisht dy vlera.</value>
+  </data>
+  <data name="Error_Analysis_TargetNotMulticlass" xml:space="preserve">
+    <value>Për të parashikuar një kategori duhet një kolonë me 3 deri në 100 vlera.</value>
+  </data>
+  <data name="Error_Analysis_NoFeatures" xml:space="preserve">
+    <value>Zgjidhni të paktën një kolonë nga e cila të mësojë modeli.</value>
+  </data>
+  <data name="Error_Analysis_FeatureNotFound" xml:space="preserve">
+    <value>Një nga kolonat e zgjedhura nuk ekziston në të dhëna.</value>
+  </data>
+  <data name="Error_Analysis_TargetInFeatures" xml:space="preserve">
+    <value>Kolona që parashikohet nuk mund të përdoret edhe si hyrje.</value>
+  </data>
+  <data name="Error_Analysis_TooFewRows" xml:space="preserve">
+    <value>Duhen të paktën 30 rreshta për të trajnuar një model.</value>
+  </data>
+  <data name="Error_Analysis_NoUsableRows" xml:space="preserve">
+    <value>Shumë pak rreshta kanë vlerë në kolonën që parashikohet.</value>
+  </data>
+  <data name="Error_Analysis_TrainingFailed" xml:space="preserve">
+    <value>Trajnimi dështoi. Provoni përsëri ose zgjidhni kolona të tjera.</value>
+  </data>
 </root>

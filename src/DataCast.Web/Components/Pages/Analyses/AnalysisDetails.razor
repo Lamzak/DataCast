@@ -1,0 +1,106 @@
+@page "/analyses/{Id:guid}"
+@using DataCast.Domain.Enums
+
+@if (_analysis is null)
+{
+    @if (_loaded)
+    {
+        <EmptyState Icon="@Icons.Material.Outlined.SearchOff" Title="@L["Error_Analysis_NotFound"]">
+            <MudButton Href="analyses" Variant="Variant.Filled" Color="Color.Primary">@L["Nav_Analyses"]</MudButton>
+        </EmptyState>
+    }
+    else
+    {
+        <MudProgressLinear Color="Color.Primary" Indeterminate="true" />
+    }
+}
+else
+{
+    <PageTitle>@_analysis.Question - @L["AppName"]</PageTitle>
+
+    <PageHeader Title="@_analysis.Question" Subtitle="@Subtitle">
+        <Actions>
+            <MudButton Href="@($"datasets/{_analysis.DatasetId}")" Variant="Variant.Outlined" StartIcon="@Icons.Material.Outlined.TableChart">
+                @_analysis.DatasetName
+            </MudButton>
+        </Actions>
+    </PageHeader>
+
+    <MudPaper Elevation="0" Outlined="true" Class="pa-4 mb-4">
+        <StatusStepper Status="_analysis.Status" ModelsTried="_modelsTried" />
+        @if (IsRunning)
+        {
+            <MudProgressLinear Color="Color.Primary" Indeterminate="true" Class="mt-4" />
+            <MudText Typo="Typo.body2" Class="mud-text-secondary mt-2">@L["Analysis_RunningHint"]</MudText>
+        }
+    </MudPaper>
+
+    @if (_analysis.Status == AnalysisStatus.Failed)
+    {
+        <MudAlert Severity="Severity.Error">@ErrorText</MudAlert>
+    }
+
+    @if (_analysis is { Status: AnalysisStatus.Completed, Result: { } result })
+    {
+        <MudGrid Spacing="3" Class="mb-1">
+            @foreach (var name in HeadlineMetrics(result))
+            {
+                var value = Metric(result.Metrics, name);
+                var baseline = Metric(result.BaselineMetrics, name);
+                <MudItem xs="6" md="3">
+                    <KpiCard Label="@L[$"Metric_{name}"]" Value="@(value is { } v ? MetricFormatter.Format(name, v) : "-")">
+                        @if (value is { } model && baseline is { } naive)
+                        {
+                            <MudChip T="string" Size="Size.Small" Variant="Variant.Text"
+                                     Color="@(MetricFormatter.IsBetter(name, model, naive) ? Color.Success : Color.Warning)">
+                                @L["Analysis_Baseline", MetricFormatter.Format(name, naive)]
+                            </MudChip>
+                        }
+                    </KpiCard>
+                    <MudText Typo="Typo.caption" Class="mud-text-secondary d-block mt-1 px-1">@L[$"Metric_{name}_Hint"]</MudText>
+                </MudItem>
+            }
+        </MudGrid>
+
+        <MudGrid Spacing="3">
+            <MudItem xs="12" md="7">
+                <MudPaper Elevation="0" Outlined="true" Class="pa-4 fill-height">
+                    <MudText Typo="Typo.h6">@L["Analysis_Importance"]</MudText>
+                    <MudText Typo="Typo.caption" Class="mud-text-secondary">@L["Analysis_ImportanceHint"]</MudText>
+                    <MudStack Spacing="2" Class="mt-3">
+                        @foreach (var feature in result.FeatureImportance.Take(10))
+                        {
+                            <div>
+                                <div class="d-flex justify-space-between gap-2">
+                                    <MudText Typo="Typo.body2" Class="text-truncate">@feature.Column</MudText>
+                                    <MudText Typo="Typo.body2"><b>@feature.Importance.ToString("P0")</b></MudText>
+                                </div>
+                                <MudProgressLinear Value="@(feature.Importance * 100)" Rounded="true" Size="Size.Medium" Color="Color.Primary" />
+                            </div>
+                        }
+                    </MudStack>
+                </MudPaper>
+            </MudItem>
+
+            <MudItem xs="12" md="5">
+                <MudPaper Elevation="0" Outlined="true" Class="pa-4 fill-height">
+                    <MudText Typo="Typo.h6" Class="mb-3">@L["Analysis_ModelDetails"]</MudText>
+                    <MudSimpleTable Dense="true" Elevation="0">
+                        <tbody>
+                            <tr><td class="mud-text-secondary">@L["Analysis_BestModel"]</td><td>@result.BestTrainer</td></tr>
+                            <tr><td class="mud-text-secondary">@L["Analysis_ModelsTriedLabel"]</td><td>@result.ModelsTried</td></tr>
+                            <tr><td class="mud-text-secondary">@L["Analysis_TrainingTime"]</td><td>@L["Analysis_Seconds", result.TrainingSeconds]</td></tr>
+                            <tr><td class="mud-text-secondary">@L["Analysis_TrainRows"]</td><td>@result.TrainRows.ToString("N0")</td></tr>
+                            <tr><td class="mud-text-secondary">@L["Analysis_TestRows"]</td><td>@result.TestRows.ToString("N0")</td></tr>
+                            @if (result.PositiveClass is not null)
+                            {
+                                <tr><td class="mud-text-secondary">@L["Analysis_PositiveClass"]</td><td>@_analysis.TargetColumn = @result.PositiveClass</td></tr>
+                            }
+                        </tbody>
+                    </MudSimpleTable>
+                    <MudText Typo="Typo.caption" Class="mud-text-secondary d-block mt-3">@L["Analysis_EvaluationNote"]</MudText>
+                </MudPaper>
+            </MudItem>
+        </MudGrid>
+    }
+}

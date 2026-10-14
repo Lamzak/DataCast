@@ -298,6 +298,22 @@ h1:focus-visible {
 
 .wizard-step.is-active { color: var(--mud-palette-text-primary); }
 
+.wizard-step.is-failed { color: var(--mud-palette-error); }
+
+.wizard-step.is-failed .wizard-step-index {
+    background: var(--mud-palette-error);
+    border-color: var(--mud-palette-error);
+    color: #fff;
+}
+
+.feature-list {
+    display: grid;
+    gap: 0 16px;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    max-height: 420px;
+    overflow: auto;
+}
+
 .wizard-step.is-active .wizard-step-index,
 .wizard-step.is-done .wizard-step-index {
     background: var(--mud-palette-primary);

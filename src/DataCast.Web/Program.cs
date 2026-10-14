@@ -18,7 +18,7 @@ builder.Host.UseSerilog((context, services, configuration) => configuration
 builder.Services
     .AddApplication()
     .AddInfrastructure(builder.Configuration)
-    .AddInfrastructureMl()
+    .AddInfrastructureMl(builder.Configuration)
     .AddInfrastructureAi(builder.Configuration)
     .AddWeb();
 

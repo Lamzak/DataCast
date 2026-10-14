@@ -1,0 +1,55 @@
+@using DataCast.Domain.Enums
+@inject IStringLocalizer<SharedResource> L
+
+<div class="wizard-steps">
+    @foreach (var (step, index) in Steps.Select((s, i) => (s, i)))
+    {
+        <div class="wizard-step @StepClass(index)">
+            <span class="wizard-step-index">
+                @if (Status == AnalysisStatus.Failed && index == _currentIndex)
+                {
+                    <MudIcon Icon="@Icons.Material.Filled.Close" Size="Size.Small" />
+                }
+                else if (index < _currentIndex || Status == AnalysisStatus.Completed)
+                {
+                    <MudIcon Icon="@Icons.Material.Filled.Check" Size="Size.Small" />
+                }
+                else
+                {
+                    @(index + 1)
+                }
+            </span>
+            <span>@L[$"Status_{step}"]</span>
+            @if (step == AnalysisStatus.Training && Status == AnalysisStatus.Training && ModelsTried > 0)
+            {
+                <span class="mud-text-secondary">(@L["Analysis_ModelsTried", ModelsTried])</span>
+            }
+        </div>
+    }
+</div>
+
+@code {
+    private static readonly AnalysisStatus[] Steps =
+        [AnalysisStatus.Queued, AnalysisStatus.Profiling, AnalysisStatus.Training, AnalysisStatus.Completed];
+
+    private int _currentIndex;
+
+    [Parameter, EditorRequired] public AnalysisStatus Status { get; set; }
+
+    // Where a failed run stopped, so the failure shows on the right step.
+    [Parameter] public AnalysisStatus? FailedAt { get; set; }
+
+    [Parameter] public int ModelsTried { get; set; }
+
+    protected override void OnParametersSet()
+    {
+        var current = Status == AnalysisStatus.Failed ? FailedAt ?? AnalysisStatus.Training : Status;
+        _currentIndex = Math.Max(0, Array.IndexOf(Steps, current));
+    }
+
+    private string? StepClass(int index) =>
+        Status == AnalysisStatus.Failed && index == _currentIndex ? "is-failed"
+        : index < _currentIndex || Status == AnalysisStatus.Completed ? "is-done"
+        : index == _currentIndex ? "is-active"
+        : null;
+}

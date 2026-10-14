@@ -381,4 +381,235 @@
   <data name="Error_Unexpected" xml:space="preserve">
     <value>Something went wrong. Please try again.</value>
   </data>
+  <data name="Common_ComingSoon" xml:space="preserve">
+    <value>coming soon</value>
+  </data>
+  <data name="Analysis_Analyze" xml:space="preserve">
+    <value>Analyze</value>
+  </data>
+  <data name="Analysis_NewTitle" xml:space="preserve">
+    <value>New analysis</value>
+  </data>
+  <data name="Analysis_NewSubtitle" xml:space="preserve">
+    <value>Choose what you want to predict. DataCast trains several models and picks the best one.</value>
+  </data>
+  <data name="Analysis_AdvancedNotice" xml:space="preserve">
+    <value>Advanced mode: you choose the column and the type of prediction. Soon the AI assistant will do this from a business question.</value>
+  </data>
+  <data name="Analysis_Dataset" xml:space="preserve">
+    <value>Dataset</value>
+  </data>
+  <data name="Analysis_Target" xml:space="preserve">
+    <value>What do you want to predict?</value>
+  </data>
+  <data name="Analysis_TargetHint" xml:space="preserve">
+    <value>The column the model will learn to predict.</value>
+  </data>
+  <data name="Analysis_TaskType" xml:space="preserve">
+    <value>Type of prediction</value>
+  </data>
+  <data name="Analysis_Question" xml:space="preserve">
+    <value>Question</value>
+  </data>
+  <data name="Analysis_DefaultQuestion" xml:space="preserve">
+    <value>Predict &quot;{0}&quot;</value>
+  </data>
+  <data name="Analysis_Features" xml:space="preserve">
+    <value>Columns the model learns from</value>
+  </data>
+  <data name="Analysis_FeaturesHint" xml:space="preserve">
+    <value>We chose these automatically. Identifiers and mostly empty columns are not used.</value>
+  </data>
+  <data name="Analysis_FeaturesSelected" xml:space="preserve">
+    <value>{0} selected</value>
+  </data>
+  <data name="Analysis_Start" xml:space="preserve">
+    <value>Start training</value>
+  </data>
+  <data name="Analysis_Status" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="Analysis_Created" xml:space="preserve">
+    <value>Created</value>
+  </data>
+  <data name="Analysis_RunningHint" xml:space="preserve">
+    <value>Models are training in the background. You can leave this page; the result is saved.</value>
+  </data>
+  <data name="Analysis_ModelsTried" xml:space="preserve">
+    <value>{0} models tried</value>
+  </data>
+  <data name="Analysis_Baseline" xml:space="preserve">
+    <value>Baseline: {0}</value>
+  </data>
+  <data name="Analysis_Importance" xml:space="preserve">
+    <value>What matters most</value>
+  </data>
+  <data name="Analysis_ImportanceHint" xml:space="preserve">
+    <value>How much the model&apos;s accuracy drops when a column&apos;s values are shuffled.</value>
+  </data>
+  <data name="Analysis_ModelDetails" xml:space="preserve">
+    <value>Model details</value>
+  </data>
+  <data name="Analysis_BestModel" xml:space="preserve">
+    <value>Best model</value>
+  </data>
+  <data name="Analysis_ModelsTriedLabel" xml:space="preserve">
+    <value>Models tried</value>
+  </data>
+  <data name="Analysis_TrainingTime" xml:space="preserve">
+    <value>Training time</value>
+  </data>
+  <data name="Analysis_Seconds" xml:space="preserve">
+    <value>{0} seconds</value>
+  </data>
+  <data name="Analysis_TrainRows" xml:space="preserve">
+    <value>Training rows</value>
+  </data>
+  <data name="Analysis_TestRows" xml:space="preserve">
+    <value>Test rows</value>
+  </data>
+  <data name="Analysis_PositiveClass" xml:space="preserve">
+    <value>The &quot;yes&quot; case</value>
+  </data>
+  <data name="Analysis_EvaluationNote" xml:space="preserve">
+    <value>All results are measured on rows the model did not see during training. &quot;Baseline&quot; is a simple model without ML (the most common class or the average).</value>
+  </data>
+  <data name="TaskType_BinaryClassification" xml:space="preserve">
+    <value>Yes/No (classification)</value>
+  </data>
+  <data name="TaskType_MulticlassClassification" xml:space="preserve">
+    <value>Category (classification)</value>
+  </data>
+  <data name="TaskType_Regression" xml:space="preserve">
+    <value>Amount (regression)</value>
+  </data>
+  <data name="TaskType_Forecasting" xml:space="preserve">
+    <value>Forecast over time</value>
+  </data>
+  <data name="Status_Queued" xml:space="preserve">
+    <value>Queued</value>
+  </data>
+  <data name="Status_Profiling" xml:space="preserve">
+    <value>Preparing data</value>
+  </data>
+  <data name="Status_Training" xml:space="preserve">
+    <value>Training models</value>
+  </data>
+  <data name="Status_Explaining" xml:space="preserve">
+    <value>Explaining</value>
+  </data>
+  <data name="Status_Completed" xml:space="preserve">
+    <value>Completed</value>
+  </data>
+  <data name="Status_Failed" xml:space="preserve">
+    <value>Failed</value>
+  </data>
+  <data name="Metric_Accuracy" xml:space="preserve">
+    <value>Accuracy</value>
+  </data>
+  <data name="Metric_Accuracy_Hint" xml:space="preserve">
+    <value>How often the prediction is right.</value>
+  </data>
+  <data name="Metric_AreaUnderRocCurve" xml:space="preserve">
+    <value>Separation power (AUC)</value>
+  </data>
+  <data name="Metric_AreaUnderRocCurve_Hint" xml:space="preserve">
+    <value>How well the model tells &quot;yes&quot; from &quot;no&quot;: 0.5 = chance, 1 = perfect.</value>
+  </data>
+  <data name="Metric_F1Score" xml:space="preserve">
+    <value>F1</value>
+  </data>
+  <data name="Metric_F1Score_Hint" xml:space="preserve">
+    <value>The balance between precision and recall.</value>
+  </data>
+  <data name="Metric_PositivePrecision" xml:space="preserve">
+    <value>Precision</value>
+  </data>
+  <data name="Metric_PositivePrecision_Hint" xml:space="preserve">
+    <value>Of the cases predicted &quot;yes&quot;, how many really are.</value>
+  </data>
+  <data name="Metric_PositiveRecall" xml:space="preserve">
+    <value>Recall</value>
+  </data>
+  <data name="Metric_PositiveRecall_Hint" xml:space="preserve">
+    <value>How many of the real &quot;yes&quot; cases the model finds.</value>
+  </data>
+  <data name="Metric_MicroAccuracy" xml:space="preserve">
+    <value>Accuracy</value>
+  </data>
+  <data name="Metric_MicroAccuracy_Hint" xml:space="preserve">
+    <value>How often the predicted category is right.</value>
+  </data>
+  <data name="Metric_MacroAccuracy" xml:space="preserve">
+    <value>Accuracy per category</value>
+  </data>
+  <data name="Metric_MacroAccuracy_Hint" xml:space="preserve">
+    <value>The average accuracy of each category, including rare ones.</value>
+  </data>
+  <data name="Metric_LogLoss" xml:space="preserve">
+    <value>Log loss</value>
+  </data>
+  <data name="Metric_LogLoss_Hint" xml:space="preserve">
+    <value>How confident and correct the predictions are; lower is better.</value>
+  </data>
+  <data name="Metric_RSquared" xml:space="preserve">
+    <value>R²</value>
+  </data>
+  <data name="Metric_RSquared_Hint" xml:space="preserve">
+    <value>How much of the variation the model explains: 1 = all of it, 0 = none.</value>
+  </data>
+  <data name="Metric_MeanAbsoluteError" xml:space="preserve">
+    <value>Average error</value>
+  </data>
+  <data name="Metric_MeanAbsoluteError_Hint" xml:space="preserve">
+    <value>On average, how far the prediction is from the real value.</value>
+  </data>
+  <data name="Metric_RootMeanSquaredError" xml:space="preserve">
+    <value>Typical error (RMSE)</value>
+  </data>
+  <data name="Metric_RootMeanSquaredError_Hint" xml:space="preserve">
+    <value>Like the average error, but it weighs large mistakes more.</value>
+  </data>
+  <data name="Error_Analysis_NotFound" xml:space="preserve">
+    <value>The analysis was not found.</value>
+  </data>
+  <data name="Error_Analysis_QuestionTooLong" xml:space="preserve">
+    <value>The question can be at most 1000 characters.</value>
+  </data>
+  <data name="Error_Analysis_ForecastingNotSupported" xml:space="preserve">
+    <value>Forecasting is not available yet.</value>
+  </data>
+  <data name="Error_Analysis_TargetNotFound" xml:space="preserve">
+    <value>The column to predict does not exist in the dataset.</value>
+  </data>
+  <data name="Error_Analysis_TargetUnusable" xml:space="preserve">
+    <value>The column to predict is an identifier or has only one value.</value>
+  </data>
+  <data name="Error_Analysis_TargetNotNumeric" xml:space="preserve">
+    <value>Predicting an amount needs a numeric column.</value>
+  </data>
+  <data name="Error_Analysis_TargetNotBinary" xml:space="preserve">
+    <value>A yes/no prediction needs a column with exactly two values.</value>
+  </data>
+  <data name="Error_Analysis_TargetNotMulticlass" xml:space="preserve">
+    <value>A category prediction needs a column with 3 to 100 values.</value>
+  </data>
+  <data name="Error_Analysis_NoFeatures" xml:space="preserve">
+    <value>Choose at least one column to learn from.</value>
+  </data>
+  <data name="Error_Analysis_FeatureNotFound" xml:space="preserve">
+    <value>A selected column does not exist in the dataset.</value>
+  </data>
+  <data name="Error_Analysis_TargetInFeatures" xml:space="preserve">
+    <value>The column to predict cannot also be used to learn from.</value>
+  </data>
+  <data name="Error_Analysis_TooFewRows" xml:space="preserve">
+    <value>At least 30 rows are needed to train a model.</value>
+  </data>
+  <data name="Error_Analysis_NoUsableRows" xml:space="preserve">
+    <value>Too few rows have a value in the column to predict.</value>
+  </data>
+  <data name="Error_Analysis_TrainingFailed" xml:space="preserve">
+    <value>Training failed. Please try again or choose other columns.</value>
+  </data>
 </root>
