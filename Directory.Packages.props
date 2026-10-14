@@ -25,6 +25,7 @@
     <PackageVersion Include="MudBlazor" Version="9.11.0" />
     <PackageVersion Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="10.0.3" />
     <PackageVersion Include="OllamaSharp" Version="5.5.0" />
+    <PackageVersion Include="QuestPDF" Version="2026.8.0" />
     <PackageVersion Include="Serilog.AspNetCore" Version="10.0.0" />
   </ItemGroup>
   <!-- Test packages. -->

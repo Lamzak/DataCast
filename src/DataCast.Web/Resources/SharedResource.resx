@@ -891,4 +891,25 @@
   <data name="Dashboard_RowsColumns" xml:space="preserve">
     <value>{0} rreshta · {1} kolona</value>
   </data>
+  <data name="Report_Download" xml:space="preserve">
+    <value>Shkarko PDF</value>
+  </data>
+  <data name="Report_Generated" xml:space="preserve">
+    <value>Krijuar më {0}</value>
+  </data>
+  <data name="Report_Page" xml:space="preserve">
+    <value>Faqja</value>
+  </data>
+  <data name="Report_Metrics" xml:space="preserve">
+    <value>Rezultatet në të dhënat e testit</value>
+  </data>
+  <data name="Report_Metric" xml:space="preserve">
+    <value>Metrika</value>
+  </data>
+  <data name="Report_Model" xml:space="preserve">
+    <value>Modeli</value>
+  </data>
+  <data name="Report_Baseline" xml:space="preserve">
+    <value>Bazë naive</value>
+  </data>
 </root>

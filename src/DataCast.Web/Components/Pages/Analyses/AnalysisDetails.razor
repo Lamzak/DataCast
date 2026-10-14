@@ -23,6 +23,11 @@ else
             <MudButton Href="@($"datasets/{_analysis.DatasetId}")" Variant="Variant.Outlined" StartIcon="@Icons.Material.Outlined.TableChart">
                 @_analysis.DatasetName
             </MudButton>
+            @if (_analysis.Status == AnalysisStatus.Completed)
+            {
+                <MudButton OnClick="DownloadPdfAsync" Disabled="_exporting" Variant="Variant.Outlined"
+                           StartIcon="@Icons.Material.Outlined.PictureAsPdf">@L["Report_Download"]</MudButton>
+            }
             @if (_analysis is { Status: AnalysisStatus.Completed } && _analysis.TaskType != MlTaskType.Forecasting)
             {
                 <MudButton Href="@($"analyses/{Id}/predict")" Variant="Variant.Filled" Color="Color.Primary"
@@ -53,10 +58,10 @@ else
     @if (_analysis is { Status: AnalysisStatus.Completed or AnalysisStatus.Explaining, Result: { } result })
     {
         <MudGrid Spacing="3" Class="mb-1">
-            @foreach (var name in HeadlineMetrics(result))
+            @foreach (var name in MetricFormatter.HeadlineFor(result))
             {
-                var value = Metric(result.Metrics, name);
-                var baseline = Metric(result.BaselineMetrics, name);
+                var value = MetricFormatter.Find(result.Metrics, name);
+                var baseline = MetricFormatter.Find(result.BaselineMetrics, name);
                 <MudItem xs="6" md="3">
                     <KpiCard Label="@L[$"Metric_{name}"]" Value="@(value is { } v ? MetricFormatter.Format(name, v) : "-")"
                              Hint="@L[$"Metric_{name}_Hint"]">
@@ -98,7 +103,7 @@ else
                                     @foreach (var point in forecast.Forecast)
                                     {
                                         <tr>
-                                            <td>@PeriodLabel(point.Period, forecast.Frequency)</td>
+                                            <td>@Formatters.Period(point.Period, forecast.Frequency)</td>
                                             <td style="text-align: right"><b>@Formatters.Number(point.Value)</b></td>
                                             <td style="text-align: right" class="mud-text-secondary">@Formatters.Number(point.Lower)</td>
                                             <td style="text-align: right" class="mud-text-secondary">@Formatters.Number(point.Upper)</td>

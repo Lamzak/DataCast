@@ -1,3 +1,5 @@
+using DataCast.Application.Common.Models;
+
 namespace DataCast.Web.Common;
 
 // How each metric key from TrainingResult is shown.
@@ -28,4 +30,10 @@ public static class MetricFormatter
 
     public static bool IsBetter(string name, double model, double baseline) =>
         LowerIsBetter.Contains(name) ? model < baseline : model > baseline;
+
+    public static IEnumerable<string> HeadlineFor(TrainingResult result) =>
+        Headline.TryGetValue(result.TaskType.ToString(), out var names) ? names : result.Metrics.Select(m => m.Name);
+
+    public static double? Find(IEnumerable<MetricValue> metrics, string name) =>
+        metrics.FirstOrDefault(m => m.Name == name)?.Value;
 }

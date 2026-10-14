@@ -1,6 +1,8 @@
 using DataCast.Web.Common;
+using DataCast.Web.Reports;
 using Microsoft.AspNetCore.Localization;
 using MudBlazor.Services;
+using QuestPDF.Infrastructure;
 
 namespace DataCast.Web;
 
@@ -26,6 +28,10 @@ public static class DependencyInjection
 
         services.AddScoped<ResultHandler>();
         services.AddScoped<FileDownloader>();
+
+        // Free for individuals and companies under 1M USD revenue; see CLAUDE.md before going commercial.
+        QuestPDF.Settings.License = LicenseType.Community;
+        services.AddScoped<AnalysisPdfReport>();
 
         return services;
     }

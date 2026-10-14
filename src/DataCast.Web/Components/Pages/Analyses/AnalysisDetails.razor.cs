@@ -4,6 +4,7 @@ using DataCast.Application.Features.Analyses.Dtos;
 using DataCast.Application.Features.Analyses.Queries.GetAnalysis;
 using DataCast.Domain.Enums;
 using DataCast.Web.Common;
+using DataCast.Web.Reports;
 using DataCast.Web.Resources;
 using Mediator;
 using Microsoft.AspNetCore.Components;
@@ -18,10 +19,13 @@ public partial class AnalysisDetails : IDisposable
     [Inject] private ISender Sender { get; set; } = null!;
     [Inject] private IAnalysisProgressNotifier Notifier { get; set; } = null!;
     [Inject] private IStringLocalizer<SharedResource> L { get; set; } = null!;
+    [Inject] private AnalysisPdfReport PdfReport { get; set; } = null!;
+    [Inject] private FileDownloader Downloader { get; set; } = null!;
 
     private AnalysisDto? _analysis;
     private bool _loaded;
     private int _modelsTried;
+    private bool _exporting;
 
     private bool IsRunning => _analysis?.Status is AnalysisStatus.Queued or AnalysisStatus.Profiling or AnalysisStatus.Training or AnalysisStatus.Explaining;
 
@@ -68,19 +72,19 @@ public partial class AnalysisDetails : IDisposable
         });
     }
 
-    private static IEnumerable<string> HeadlineMetrics(TrainingResult result) =>
-        MetricFormatter.Headline.TryGetValue(result.TaskType.ToString(), out var names) ? names : result.Metrics.Select(m => m.Name);
-
-    private static double? Metric(IEnumerable<MetricValue> metrics, string name) =>
-        metrics.FirstOrDefault(m => m.Name == name)?.Value;
-
-    private static string PeriodLabel(DateTime period, TimeFrequency frequency) => frequency switch
+    private async Task DownloadPdfAsync()
     {
-        TimeFrequency.Yearly => period.ToString("yyyy"),
-        TimeFrequency.Quarterly => $"Q{(period.Month - 1) / 3 + 1} {period:yyyy}",
-        TimeFrequency.Monthly => period.ToString("MMMM yyyy"),
-        _ => period.ToString("d")
-    };
+        _exporting = true;
+        try
+        {
+            var pdf = await Task.Run(() => PdfReport.Generate(_analysis!));
+            await Downloader.DownloadAsync(AnalysisPdfReport.FileName(_analysis!), pdf);
+        }
+        finally
+        {
+            _exporting = false;
+        }
+    }
 
     public void Dispose() => Notifier.ProgressChanged -= OnProgressAsync;
 }

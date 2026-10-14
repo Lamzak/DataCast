@@ -1,0 +1,238 @@
+using DataCast.Application.Common.Models;
+using DataCast.Application.Features.Analyses.Dtos;
+using DataCast.Web.Common;
+using DataCast.Web.Resources;
+using Microsoft.Extensions.Localization;
+using QuestPDF.Fluent;
+using QuestPDF.Helpers;
+using QuestPDF.Infrastructure;
+
+namespace DataCast.Web.Reports;
+
+// A finished analysis as a printable report in the current UI language: summary, metrics against the baseline,
+// then the forecast or the factors, and the model details. Uses QuestPDF under its Community licence.
+public sealed class AnalysisPdfReport(IStringLocalizer<SharedResource> l)
+{
+    private const string Primary = "#4F46E5";
+    private const string Muted = "#6B7280";
+    private const string Border = "#E5E7EB";
+
+    private static readonly ChartColors PrintColors = new(
+        Grid: "#E5E7EB", Axis: Muted, Divider: "#9CA3AF", History: Primary, Backtest: "#F59E0B", Forecast: "#10B981");
+
+    public static string FileName(AnalysisDto analysis)
+    {
+        var name = string.Concat(analysis.DatasetName.Select(c => char.IsLetterOrDigit(c) || c is '-' or '_' ? c : '-'));
+        return $"DataCast-{name}-{analysis.CreatedAt:yyyy-MM-dd}.pdf";
+    }
+
+    public byte[] Generate(AnalysisDto analysis) =>
+        Document.Create(document => document.Page(page =>
+        {
+            page.Size(PageSizes.A4);
+            page.Margin(40);
+            page.DefaultTextStyle(text => text.FontSize(10).FontColor("#111827"));
+
+            page.Header().Element(header => Header(header, analysis));
+            page.Content().PaddingVertical(16).Column(column =>
+            {
+                column.Spacing(18);
+                if (analysis.Report is { } report)
+                    column.Item().Element(c => Summary(c, report));
+                if (analysis.Result is { } result)
+                {
+                    column.Item().Element(c => Metrics(c, result));
+                    if (result.Forecast is { } forecast)
+                    {
+                        column.Item().Element(c => Forecast(c, result, forecast));
+                        column.Item().Element(c => Details(c, ForecastDetails(result, forecast), l["Forecast_EvaluationNote"]));
+                    }
+                    else
+                    {
+                        column.Item().Element(c => Importance(c, result));
+                        column.Item().Element(c => Details(c, ModelDetails(analysis, result), l["Analysis_EvaluationNote"]));
+                    }
+                }
+            });
+            page.Footer().AlignCenter().Text(text =>
+            {
+                text.DefaultTextStyle(s => s.FontSize(8).FontColor(Muted));
+                text.Span($"{l["AppName"]} · {l["Report_Page"]} ");
+                text.CurrentPageNumber();
+                text.Span(" / ");
+                text.TotalPages();
+            });
+        })).GeneratePdf();
+
+    private void Header(IContainer container, AnalysisDto analysis) =>
+        container.BorderBottom(1).BorderColor(Border).PaddingBottom(10).Column(column =>
+        {
+            column.Item().Row(row =>
+            {
+                row.RelativeItem().Text(l["AppName"].Value).FontSize(12).Bold().FontColor(Primary);
+                row.AutoItem().Text(l["Report_Generated", Formatters.DateTime(DateTime.UtcNow)].Value).FontSize(8).FontColor(Muted);
+            });
+            column.Item().PaddingTop(6).Text(analysis.Question).FontSize(17).Bold();
+            column.Item().Text($"{l[$"TaskType_{analysis.TaskType}"]} · {analysis.TargetColumn} · {analysis.DatasetName}")
+                .FontColor(Muted);
+        });
+
+    private void Summary(IContainer container, AnalysisReport report) =>
+        container.BorderLeft(3).BorderColor(Primary).PaddingLeft(12).Column(column =>
+        {
+            column.Spacing(6);
+            column.Item().Element(Heading).Text(l["Summary_Title"].Value);
+            column.Item().Text(report.Text).LineHeight(1.4f);
+            if (report.UnverifiedNumbers.Count > 0)
+                column.Item().Text(l["Summary_Unverified", string.Join(", ", report.UnverifiedNumbers)].Value).FontColor("#B45309");
+            column.Item().Text(l["Summary_Note", report.Model].Value).FontSize(8).FontColor(Muted);
+        });
+
+    private void Metrics(IContainer container, TrainingResult result) =>
+        container.Column(column =>
+        {
+            column.Item().Element(Heading).Text(l["Report_Metrics"].Value);
+            column.Item().Table(table =>
+            {
+                table.ColumnsDefinition(columns =>
+                {
+                    columns.RelativeColumn(3);
+                    columns.RelativeColumn(2);
+                    columns.RelativeColumn(2);
+                });
+                table.Header(header =>
+                {
+                    header.Cell().Element(HeaderCell).Text(l["Report_Metric"].Value);
+                    header.Cell().Element(HeaderCell).AlignRight().Text(l["Report_Model"].Value);
+                    header.Cell().Element(HeaderCell).AlignRight().Text(l["Report_Baseline"].Value);
+                });
+
+                foreach (var name in MetricFormatter.HeadlineFor(result))
+                {
+                    var value = MetricFormatter.Find(result.Metrics, name);
+                    var baseline = MetricFormatter.Find(result.BaselineMetrics, name);
+                    var better = value is { } v && baseline is { } b && MetricFormatter.IsBetter(name, v, b);
+
+                    table.Cell().Element(Cell).Text(l[$"Metric_{name}"].Value);
+                    table.Cell().Element(Cell).AlignRight().Text(value is { } m ? MetricFormatter.Format(name, m) : "-")
+                        .Bold().FontColor(better ? "#047857" : "#111827");
+                    table.Cell().Element(Cell).AlignRight().Text(baseline is { } n ? MetricFormatter.Format(name, n) : "-").FontColor(Muted);
+                }
+            });
+        });
+
+    private void Forecast(IContainer container, TrainingResult result, ForecastOutput forecast) =>
+        container.Column(column =>
+        {
+            column.Spacing(6);
+            column.Item().Element(Heading).Text(l["Forecast_Title"].Value);
+            column.Item().Text(l["Forecast_ChartHint", result.TestRows].Value).FontSize(8).FontColor(Muted);
+            column.Item().Svg(SvgImage.FromText(ForecastChartSvg.Build(forecast, PrintColors)));
+            column.Item().Text(text =>
+            {
+                text.DefaultTextStyle(s => s.FontSize(8).FontColor(Muted));
+                text.Span("— ").FontColor(PrintColors.History).Bold();
+                text.Span($"{l["Forecast_History"]}    ");
+                text.Span("- - ").FontColor(PrintColors.Backtest).Bold();
+                text.Span($"{l["Forecast_Backtest"]}    ");
+                text.Span("— ").FontColor(PrintColors.Forecast).Bold();
+                text.Span($"{l["Forecast_Forecast"]} ({l["Forecast_Range", forecast.ConfidenceLevel.ToString("P0")]})");
+            });
+
+            column.Item().PaddingTop(8).Table(table =>
+            {
+                table.ColumnsDefinition(columns =>
+                {
+                    columns.RelativeColumn(3);
+                    columns.RelativeColumn(2);
+                    columns.RelativeColumn(2);
+                    columns.RelativeColumn(2);
+                });
+                table.Header(header =>
+                {
+                    header.Cell().Element(HeaderCell).Text(l["Forecast_Period"].Value);
+                    header.Cell().Element(HeaderCell).AlignRight().Text(l["Forecast_Value"].Value);
+                    header.Cell().Element(HeaderCell).AlignRight().Text(l["Forecast_Lower"].Value);
+                    header.Cell().Element(HeaderCell).AlignRight().Text(l["Forecast_Upper"].Value);
+                });
+
+                foreach (var point in forecast.Forecast)
+                {
+                    table.Cell().Element(Cell).Text(Formatters.Period(point.Period, forecast.Frequency));
+                    table.Cell().Element(Cell).AlignRight().Text(Formatters.Number(point.Value)).Bold();
+                    table.Cell().Element(Cell).AlignRight().Text(Formatters.Number(point.Lower)).FontColor(Muted);
+                    table.Cell().Element(Cell).AlignRight().Text(Formatters.Number(point.Upper)).FontColor(Muted);
+                }
+            });
+        });
+
+    private void Importance(IContainer container, TrainingResult result) =>
+        container.Column(column =>
+        {
+            column.Spacing(6);
+            column.Item().Element(Heading).Text(l["Analysis_Importance"].Value);
+            column.Item().Text(l["Analysis_ImportanceHint"].Value).FontSize(8).FontColor(Muted);
+
+            foreach (var feature in result.FeatureImportance.Take(10))
+            {
+                // RelativeItem needs a positive size, so a zero share keeps a sliver of width.
+                var share = (float)Math.Clamp(feature.Importance, 0.001, 0.999);
+                column.Item().Row(row =>
+                {
+                    row.ConstantItem(170).Text(feature.Column).ClampLines(1);
+                    row.RelativeItem().PaddingTop(3).PaddingHorizontal(8).Height(7).Row(bar =>
+                    {
+                        bar.RelativeItem(share).Background(Primary);
+                        bar.RelativeItem(1 - share).Background("#EEF2FF");
+                    });
+                    row.ConstantItem(40).AlignRight().Text(feature.Importance.ToString("P0")).Bold();
+                });
+            }
+        });
+
+    private void Details(IContainer container, IEnumerable<(string Label, string Value)> rows, string note) =>
+        container.Column(column =>
+        {
+            column.Spacing(4);
+            column.Item().Element(Heading).Text(l["Analysis_ModelDetails"].Value);
+            foreach (var (label, value) in rows)
+            {
+                column.Item().BorderBottom(1).BorderColor(Border).PaddingVertical(3).Row(row =>
+                {
+                    row.RelativeItem().Text(label).FontColor(Muted);
+                    row.RelativeItem().Text(value);
+                });
+            }
+            column.Item().PaddingTop(4).Text(note).FontSize(8).FontColor(Muted);
+        });
+
+    private IEnumerable<(string, string)> ModelDetails(AnalysisDto analysis, TrainingResult result)
+    {
+        yield return (l["Analysis_BestModel"], result.BestTrainer);
+        yield return (l["Analysis_ModelsTriedLabel"], result.ModelsTried.ToString());
+        yield return (l["Analysis_TrainingTime"], l["Analysis_Seconds", result.TrainingSeconds]);
+        yield return (l["Analysis_TrainRows"], result.TrainRows.ToString("N0"));
+        yield return (l["Analysis_TestRows"], result.TestRows.ToString("N0"));
+        if (result.PositiveClass is not null)
+            yield return (l["Analysis_PositiveClass"], $"{analysis.TargetColumn} = {result.PositiveClass}");
+    }
+
+    private IEnumerable<(string, string)> ForecastDetails(TrainingResult result, ForecastOutput forecast)
+    {
+        yield return (l["Analysis_BestModel"], l["Forecast_Model", forecast.WindowSize]);
+        yield return (l["Analysis_Frequency"], l[$"Period_{forecast.Frequency}"]);
+        yield return (l["Forecast_HistoryPeriods"], forecast.History.Count.ToString("N0"));
+        yield return (l["Forecast_TestPeriods"], result.TestRows.ToString());
+        yield return (l["Forecast_FilledGaps"], forecast.FilledGaps.ToString());
+        yield return (l["Analysis_TrainingTime"], l["Analysis_Seconds", result.TrainingSeconds]);
+    }
+
+    private static IContainer Heading(IContainer container) =>
+        container.PaddingBottom(2).DefaultTextStyle(s => s.FontSize(12).SemiBold());
+
+    private static IContainer HeaderCell(IContainer container) =>
+        container.BorderBottom(1).BorderColor("#9CA3AF").PaddingVertical(4).DefaultTextStyle(s => s.FontColor(Muted).SemiBold());
+
+    private static IContainer Cell(IContainer container) =>
+        container.BorderBottom(1).BorderColor(Border).PaddingVertical(4);
+}

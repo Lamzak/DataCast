@@ -1,0 +1,116 @@
+using System.Globalization;
+using System.Net;
+using System.Text;
+using DataCast.Application.Common.Models;
+
+namespace DataCast.Web.Common;
+
+// Fixed colours for places without the app's CSS, such as the PDF report.
+public sealed record ChartColors(string Grid, string Axis, string Divider, string History, string Backtest, string Forecast);
+
+// The forecast chart as plain SVG, so there is no chart library licence. Elements carry CSS classes for the page
+// (see app.css) and, when colours are given, presentation attributes as well.
+public static class ForecastChartSvg
+{
+    private const double Width = 800, Height = 300, Left = 64, Right = 16, Top = 12, Bottom = 32;
+
+    public static string Build(ForecastOutput output, ChartColors? colors = null)
+    {
+        var history = output.History;
+        var forecast = output.Forecast;
+        var periods = history.Select(p => p.Period).Concat(forecast.Select(p => p.Period)).ToList();
+        var indexOf = periods.Select((p, i) => (p, i)).ToDictionary(x => x.p, x => x.i);
+        var lastHistory = history.Count - 1;
+
+        var values = history.Select(p => p.Value)
+            .Concat(forecast.SelectMany(p => new[] { p.Lower, p.Upper }))
+            .Concat(output.Backtest.Select(p => p.Value))
+            .ToList();
+        var (min, max, yTicks) = NiceScale(values.Min(), values.Max());
+
+        double X(int index) => Left + index * (Width - Left - Right) / Math.Max(1, periods.Count - 1);
+        double Y(double value) => Top + (max - value) / (max - min) * (Height - Top - Bottom);
+        string Point(DateTime period, double value) => $"{F(X(indexOf[period]))},{F(Y(value))}";
+
+        var start = $"{F(X(lastHistory))},{F(Y(history[^1].Value))}";
+        var historyPoints = string.Join(" ", history.Select(p => Point(p.Period, p.Value)));
+        var backtestPoints = string.Join(" ", output.Backtest.Select(p => Point(p.Period, p.Value)));
+        var forecastPoints = start + " " + string.Join(" ", forecast.Select(p => Point(p.Period, p.Value)));
+        var bandPoints = start + " "
+                         + string.Join(" ", forecast.Select(p => Point(p.Period, p.Upper))) + " "
+                         + string.Join(" ", forecast.AsEnumerable().Reverse().Select(p => Point(p.Period, p.Lower)));
+
+        var svg = new StringBuilder($"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 {F(Width)} {F(Height)}\">");
+
+        foreach (var tick in yTicks)
+        {
+            svg.Append($"<line x1=\"{F(Left)}\" x2=\"{F(Width - Right)}\" y1=\"{F(Y(tick))}\" y2=\"{F(Y(tick))}\" class=\"grid\"")
+               .Append(colors is null ? "" : $" stroke=\"{colors.Grid}\" stroke-width=\"1\"").Append(" />");
+            Label(svg, Left - 8, Y(tick) + 4, "end", Compact(tick), colors);
+        }
+
+        var step = Math.Max(1, (int)Math.Ceiling(periods.Count / 7.0));
+        for (var i = 0; i < periods.Count; i += step)
+            Label(svg, X(i), Height - 8, "middle", Formatters.Period(periods[i], output.Frequency, shortMonth: true), colors);
+
+        svg.Append($"<polygon points=\"{bandPoints}\" class=\"band\"")
+           .Append(colors is null ? "" : $" fill=\"{colors.Forecast}\" fill-opacity=\".15\"").Append(" />");
+        Line(svg, historyPoints, "history", colors?.History, null, 2);
+        Line(svg, backtestPoints, "backtest", colors?.Backtest, "2 3", 2);
+        Line(svg, forecastPoints, "forecast", colors?.Forecast, "6 4", 2.5);
+
+        svg.Append($"<line x1=\"{F(X(lastHistory))}\" x2=\"{F(X(lastHistory))}\" y1=\"{F(Top)}\" y2=\"{F(Height - Bottom)}\" class=\"divider\"")
+           .Append(colors is null ? "" : $" stroke=\"{colors.Divider}\" stroke-dasharray=\"2 4\"").Append(" />");
+
+        return svg.Append("</svg>").ToString();
+    }
+
+    private static void Line(StringBuilder svg, string points, string css, string? color, string? dash, double width)
+    {
+        svg.Append($"<polyline points=\"{points}\" class=\"{css}\"");
+        if (color is not null)
+        {
+            svg.Append($" fill=\"none\" stroke=\"{color}\" stroke-width=\"{F(width)}\" stroke-linejoin=\"round\"");
+            if (dash is not null)
+                svg.Append($" stroke-dasharray=\"{dash}\"");
+        }
+        svg.Append(" />");
+    }
+
+    private static void Label(StringBuilder svg, double x, double y, string anchor, string content, ChartColors? colors)
+    {
+        svg.Append($"<text x=\"{F(x)}\" y=\"{F(y)}\" text-anchor=\"{anchor}\" class=\"axis\"")
+           .Append(colors is null ? "" : $" fill=\"{colors.Axis}\" font-size=\"11\" font-family=\"Arial\"")
+           .Append($">{WebUtility.HtmlEncode(content)}</text>");
+    }
+
+    // About five round-numbered gridlines covering the data.
+    private static (double Min, double Max, List<double> Ticks) NiceScale(double min, double max)
+    {
+        if (max - min < 1e-9)
+        {
+            min -= 1;
+            max += 1;
+        }
+
+        var rough = (max - min) / 4;
+        var magnitude = Math.Pow(10, Math.Floor(Math.Log10(rough)));
+        var step = new[] { 1, 2, 2.5, 5, 10 }.Select(m => m * magnitude).First(s => s >= rough);
+        var niceMin = Math.Floor(min / step) * step;
+        var niceMax = Math.Ceiling(max / step) * step;
+
+        var ticks = new List<double>();
+        for (var tick = niceMin; tick <= niceMax + step / 2; tick += step)
+            ticks.Add(tick);
+        return (niceMin, niceMax, ticks);
+    }
+
+    private static string Compact(double value) => Math.Abs(value) switch
+    {
+        >= 1_000_000 => $"{value / 1_000_000:0.#} M",
+        >= 10_000 => $"{value / 1_000:0.#} K",
+        _ => Formatters.Number(value)
+    };
+
+    private static string F(double value) => value.ToString("0.#", CultureInfo.InvariantCulture);
+}
