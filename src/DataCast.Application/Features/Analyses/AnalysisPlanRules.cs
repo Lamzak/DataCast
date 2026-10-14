@@ -19,7 +19,19 @@ public static class AnalysisPlanRules
         _ => null
     };
 
+    // With a date column, an amount is usually a question about the future: forecast it over time.
+    public static MlTaskType? SuggestTaskType(ColumnProfile target, DatasetProfile profile)
+    {
+        var task = SuggestTaskType(target);
+        return task == MlTaskType.Regression && SuggestDateColumn(profile) is not null ? MlTaskType.Forecasting : task;
+    }
+
     public static bool CanBeTarget(ColumnProfile column) => SuggestTaskType(column) is not null;
+
+    public static IEnumerable<ColumnProfile> DateColumns(DatasetProfile profile) =>
+        profile.Columns.Where(c => c is { DataType: ColumnDataType.DateTime, Date: not null });
+
+    public static ColumnProfile? SuggestDateColumn(DatasetProfile profile) => DateColumns(profile).FirstOrDefault();
 
     // Every usable column except the target: no identifiers, constant or mostly empty columns.
     public static List<string> SuggestFeatures(DatasetProfile profile, string target) =>

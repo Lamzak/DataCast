@@ -20,6 +20,21 @@ public class AnalysisPlanValidatorTests
         ]
     };
 
+    private static readonly DatasetProfile SalesProfile = new()
+    {
+        RowCount = 60,
+        Columns =
+        [
+            new ColumnProfile
+            {
+                Name = "month", DataType = ColumnDataType.DateTime, DistinctCount = 60,
+                Date = new DateSummary(new DateTime(2020, 1, 1), new DateTime(2024, 12, 1), "yyyy-MM", TimeFrequency.Monthly, 60, 0)
+            },
+            new ColumnProfile { Name = "sales", DataType = ColumnDataType.Numeric, DistinctCount = 60 },
+            new ColumnProfile { Name = "region", DataType = ColumnDataType.Categorical, DistinctCount = 3 }
+        ]
+    };
+
     private readonly AnalysisPlanValidator _validator = new();
 
     [Theory]
@@ -40,7 +55,6 @@ public class AnalysisPlanValidatorTests
     [InlineData(MlTaskType.BinaryClassification, "missing", "Analysis.TargetNotFound")]
     [InlineData(MlTaskType.BinaryClassification, "id", "Analysis.TargetUnusable")]
     [InlineData(MlTaskType.MulticlassClassification, "country", "Analysis.TargetUnusable")]
-    [InlineData(MlTaskType.Forecasting, "spend", "Analysis.ForecastingNotSupported")]
     public void Rejects_mismatched_plans_with_one_clear_error(MlTaskType task, string target, string code)
     {
         var result = Validate(task, target, ["spend"]);
@@ -72,6 +86,43 @@ public class AnalysisPlanValidatorTests
         Assert.Null(AnalysisPlanRules.SuggestTaskType(Profile.Columns[0]));
         Assert.Equal(["spend", "plan"], AnalysisPlanRules.SuggestFeatures(Profile, "churn"));
     }
+
+    [Fact]
+    public void Accepts_a_monthly_forecast_without_features()
+    {
+        var result = _validator.Validate(new PlanValidationInput(Forecast("sales", "month", TimeFrequency.Monthly, 12), SalesProfile));
+
+        Assert.True(result.IsValid, string.Join(", ", result.Errors.Select(e => e.ErrorCode)));
+    }
+
+    [Theory]
+    [InlineData("region", "month", TimeFrequency.Monthly, 12, "Analysis.TargetNotNumeric")]
+    [InlineData("sales", "region", TimeFrequency.Monthly, 12, "Analysis.DateColumnInvalid")]
+    [InlineData("sales", "month", TimeFrequency.Irregular, 12, "Analysis.FrequencyInvalid")]
+    [InlineData("sales", "month", TimeFrequency.Monthly, 0, "Analysis.HorizonInvalid")]
+    [InlineData("sales", "month", TimeFrequency.Yearly, 3, "Analysis.NotEnoughHistory")]
+    public void Rejects_invalid_forecasts(string target, string date, TimeFrequency frequency, int horizon, string code)
+    {
+        var result = _validator.Validate(new PlanValidationInput(Forecast(target, date, frequency, horizon), SalesProfile));
+
+        Assert.Equal(code, Assert.Single(result.Errors).ErrorCode);
+    }
+
+    [Fact]
+    public void Suggests_forecasting_for_amounts_with_a_date_column()
+    {
+        Assert.Equal(MlTaskType.Forecasting, AnalysisPlanRules.SuggestTaskType(SalesProfile.Columns[1], SalesProfile));
+        Assert.Equal(MlTaskType.Regression, AnalysisPlanRules.SuggestTaskType(Profile.Columns[2], Profile));
+    }
+
+    private static AnalysisPlan Forecast(string target, string date, TimeFrequency frequency, int horizon) => new()
+    {
+        TaskType = MlTaskType.Forecasting,
+        TargetColumn = target,
+        DateColumn = date,
+        Frequency = frequency,
+        Horizon = horizon
+    };
 
     private FluentValidation.Results.ValidationResult Validate(MlTaskType task, string target, string[] features) =>
         _validator.Validate(new PlanValidationInput(

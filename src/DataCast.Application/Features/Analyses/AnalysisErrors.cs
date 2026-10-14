@@ -11,8 +11,17 @@ public static class AnalysisErrors
     public static readonly Error QuestionTooLong =
         Error.Validation("Analysis.QuestionTooLong", "The question can be at most 1000 characters.");
 
-    public static readonly Error ForecastingNotSupported =
-        Error.Validation("Analysis.ForecastingNotSupported", "Forecasting is not available yet.");
+    public static readonly Error DateColumnInvalid =
+        Error.Validation("Analysis.DateColumnInvalid", "Choose a date column for the forecast.");
+
+    public static readonly Error FrequencyInvalid =
+        Error.Validation("Analysis.FrequencyInvalid", "Choose daily, weekly, monthly, quarterly or yearly periods.");
+
+    public static readonly Error HorizonInvalid =
+        Error.Validation("Analysis.HorizonInvalid", "Forecast between 1 and 60 periods ahead.");
+
+    public static readonly Error NotEnoughHistory =
+        Error.Validation("Analysis.NotEnoughHistory", "Forecasting needs at least two full seasonal cycles of history, e.g. 24 months for monthly data.");
 
     public static readonly Error TargetNotFound =
         Error.Validation("Analysis.TargetNotFound", "The column to predict does not exist in the dataset.");

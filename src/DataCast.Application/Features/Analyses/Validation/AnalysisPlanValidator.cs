@@ -15,10 +15,6 @@ public sealed class AnalysisPlanValidator : AbstractValidator<PlanValidationInpu
     {
         ClassLevelCascadeMode = CascadeMode.Stop;
 
-        RuleFor(x => x.Plan.TaskType)
-            .NotEqual(MlTaskType.Forecasting)
-            .WithError(AnalysisErrors.ForecastingNotSupported);
-
         RuleFor(x => x.Profile.RowCount)
             .GreaterThanOrEqualTo(AnalysisPlanRules.MinRows)
             .WithError(AnalysisErrors.TooFewRows);
@@ -33,7 +29,7 @@ public sealed class AnalysisPlanValidator : AbstractValidator<PlanValidationInpu
 
         RuleFor(x => x)
             .Must(x => Target(x)!.DataType == ColumnDataType.Numeric)
-            .When(x => x.Plan.TaskType == MlTaskType.Regression)
+            .When(x => x.Plan.TaskType is MlTaskType.Regression or MlTaskType.Forecasting)
             .WithError(AnalysisErrors.TargetNotNumeric);
 
         RuleFor(x => x)
@@ -46,6 +42,35 @@ public sealed class AnalysisPlanValidator : AbstractValidator<PlanValidationInpu
             .When(x => x.Plan.TaskType == MlTaskType.MulticlassClassification)
             .WithError(AnalysisErrors.TargetNotMulticlass);
 
+        When(x => x.Plan.TaskType == MlTaskType.Forecasting, ForecastRules).Otherwise(FeatureRules);
+    }
+
+    private void ForecastRules()
+    {
+        RuleFor(x => x)
+            .Must(x => DateColumn(x) is { DataType: ColumnDataType.DateTime, Date: not null })
+            .WithError(AnalysisErrors.DateColumnInvalid);
+
+        RuleFor(x => x.Plan.Frequency)
+            .Must(f => f is { } frequency && TimeSeriesRules.Frequencies.Contains(frequency))
+            .WithError(AnalysisErrors.FrequencyInvalid);
+
+        RuleFor(x => x.Plan.Horizon)
+            .Must(h => h is >= 1 and <= TimeSeriesRules.MaxHorizon)
+            .WithError(AnalysisErrors.HorizonInvalid);
+
+        RuleFor(x => x)
+            .Must(x =>
+            {
+                var date = DateColumn(x)!.Date!;
+                var frequency = x.Plan.Frequency!.Value;
+                return TimeSeriesRules.PeriodCount(date.Min, date.Max, frequency) >= TimeSeriesRules.MinPeriods(frequency);
+            })
+            .WithError(AnalysisErrors.NotEnoughHistory);
+    }
+
+    private void FeatureRules()
+    {
         RuleFor(x => x.Plan.FeatureColumns)
             .NotEmpty()
             .WithError(AnalysisErrors.NoFeatures);
@@ -61,4 +86,7 @@ public sealed class AnalysisPlanValidator : AbstractValidator<PlanValidationInpu
 
     private static ColumnProfile? Target(PlanValidationInput input) =>
         input.Profile.Columns.FirstOrDefault(c => c.Name == input.Plan.TargetColumn);
+
+    private static ColumnProfile? DateColumn(PlanValidationInput input) =>
+        input.Profile.Columns.FirstOrDefault(c => c.Name == input.Plan.DateColumn);
 }

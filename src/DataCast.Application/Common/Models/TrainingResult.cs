@@ -22,7 +22,28 @@ public sealed record TrainingResult
 
     // Permutation importance per original column, as shares that sum to 1.
     public IReadOnlyList<FeatureImportance> FeatureImportance { get; init; } = [];
+
+    // Forecasting only.
+    public ForecastOutput? Forecast { get; init; }
 }
+
+public sealed record ForecastOutput
+{
+    public TimeFrequency Frequency { get; init; }
+    public int WindowSize { get; init; }
+    public int FilledGaps { get; init; }
+    public double ConfidenceLevel { get; init; }
+    public IReadOnlyList<SeriesPoint> History { get; init; } = [];
+
+    // The model's predictions for the held-out last periods, next to the actual values.
+    public IReadOnlyList<ForecastPoint> Backtest { get; init; } = [];
+
+    public IReadOnlyList<ForecastPoint> Forecast { get; init; } = [];
+}
+
+public sealed record SeriesPoint(DateTime Period, double Value);
+
+public sealed record ForecastPoint(DateTime Period, double Value, double Lower, double Upper, double? Actual = null);
 
 // Name is a stable key (Accuracy, F1Score, AreaUnderRocCurve, RSquared, ...) that the UI translates.
 public sealed record MetricValue(string Name, double Value);

@@ -9,13 +9,14 @@ using Microsoft.Extensions.Logging;
 
 namespace DataCast.Infrastructure.BackgroundJobs;
 
-// Runs one analysis: Queued -> Profiling (prepare data) -> Training -> Completed / Failed.
+// Runs one analysis: Queued -> Profiling (prepare data) -> Training (AutoML or SSA) -> Completed / Failed.
 // Every status change is saved and pushed to open pages through the notifier.
 public sealed class AnalysisJob(
     IBaseRepository<Analysis> analyses,
     IBaseRepository<Dataset> datasets,
     ITabularFileReader reader,
     IMlEngine engine,
+    IForecastEngine forecastEngine,
     IFileStorage storage,
     IAnalysisProgressNotifier notifier,
     ILogger<AnalysisJob> logger)
@@ -58,11 +59,13 @@ public sealed class AnalysisJob(
 
             await SetStatusAsync(analysis, AnalysisStatus.Training, cancellationToken);
 
-            // AutoML is synchronous and CPU-bound; progress goes straight to the notifier.
-            var trained = await Task.Run(() => engine.Train(
-                data.Value, format, profile, plan,
-                modelsTried => _ = notifier.NotifyAsync(new AnalysisProgress(analysisId, AnalysisStatus.Training, modelsTried)),
-                cancellationToken), cancellationToken);
+            // Both engines are synchronous and CPU-bound; AutoML progress goes straight to the notifier.
+            var trained = await Task.Run(() => plan.TaskType == MlTaskType.Forecasting
+                ? forecastEngine.Forecast(data.Value, format, profile, plan, cancellationToken)
+                : engine.Train(
+                    data.Value, format, profile, plan,
+                    modelsTried => _ = notifier.NotifyAsync(new AnalysisProgress(analysisId, AnalysisStatus.Training, modelsTried)),
+                    cancellationToken), cancellationToken);
 
             if (trained.IsFailure)
             {
