@@ -49,9 +49,12 @@ dotnet test --project tests/DataCast.UnitTests
 - `UserId` column on Dataset/Analysis from the start (Identity comes later).
 - Web pages are thin: `.razor` + `.razor.cs`, send via `ISender`, pass Result to `ResultHandler`.
 - Shared UI components live in `Components/Shared` (`PageHeader`, `EmptyState`, `KpiCard`, `QualityBadge`, `FileDropZone`).
-- Error codes (e.g. `Dataset.FileEmpty`) map to `Error_Dataset_FileEmpty` resource keys; `ResultHandler` translates them.
+- Error codes (e.g. `Dataset.FileEmpty`) map to `Error_Dataset_FileEmpty` resource keys; `ResultHandler` translates them, falling back to `Error_InvalidInput` / `Error_Unexpected`. Define errors in `*Errors` classes and use `.WithError(...)` in validators; `ResourceTests` fails if a code or UI key is missing in either language.
 - Upload flow: `StageDatasetFileCommand` (save to `staging/`, detect format, preview) -> `PreviewDatasetFileQuery` (user corrections) -> `CreateDatasetCommand` (full read, profile, move to `datasets/`).
-- Format detection: `Infrastructure/Files/CsvFormatDetector`. Profiling and value parsing: `Infrastructure.ML/Profiling` (`ValueParser` is reused for training). Profiles store only summary statistics.
+- Format detection: `Infrastructure/Files/TableFormatDetector` (delimiter, number format, encoding, title rows, stacked headers, footnotes, wide period tables -> `Transpose`). Profiling and value parsing: `Infrastructure.ML/Profiling` (`ValueParser` is reused for training). Profiles store only summary statistics.
+- Analysis flow: `AnalysisPlan` (task, target, features; later produced by the agent) -> `AnalysisPlanValidator` against the profile -> `CreateAnalysisCommand` saves it and enqueues `AnalysisJob` (Hangfire, 2 workers) -> `IMlEngine` (AutoML, `Training:MaxTrainingSeconds`) -> metrics, baseline and permutation importance in `Analysis.Metrics` (jsonb), model `.zip` under `storage/models/`.
+- Live progress: `AnalysisJob` -> `IAnalysisProgressNotifier` (singleton) -> pages subscribe and call `InvokeAsync`.
+- `MlEngineTests` run real AutoML (about 10 s each); skip them for quick runs with `-- --filter-not-class "DataCast.UnitTests.Training.MlEngineTests"`.
 
 ## Coding preferences
 - No emojis in code, logs or UI copy.
