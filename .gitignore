@@ -10,3 +10,4 @@ appsettings.Development.local.json
 storage/
 logs/
 .claude/
+data/samples/**/*.csv
