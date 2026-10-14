@@ -1,6 +1,6 @@
-# Parashiko (thesis project)
+# DataCast (thesis project)
 
-Master's thesis (Advanced Data Science), written in Albanian: an intelligent platform for data analysis and prediction using Machine Learning and .NET. A non-technical user uploads CSV/Excel, an AI agent proposes business questions, ML.NET trains models (classification, regression, SSA forecasting) and the LLM explains results. Later to become a sellable product.
+Master's thesis (Advanced Data Science), written in Albanian: an intelligent platform for data analysis and prediction using Machine Learning and .NET. A non-technical user uploads CSV/Excel, an AI agent proposes business questions, ML.NET trains models (classification, regression, SSA forecasting) and the LLM explains results. Later to become a sellable product. "Parashiko" in the planning docs was the placeholder name; the repo folder still uses it.
 
 Full planning context: [docs/SESSION-CONTEXT.md](docs/SESSION-CONTEXT.md). Read it before making architectural decisions.
 
@@ -10,20 +10,39 @@ Full planning context: [docs/SESSION-CONTEXT.md](docs/SESSION-CONTEXT.md). Read 
 - The user confirms the AI plan before anything runs.
 - Near-zero budget: prefer MIT/free libraries; flag commercial licenses (MediatR, AutoMapper, QuestPDF, ApexCharts).
 
+## Language
+- Code, identifiers and comments in English.
+- UI is bilingual through `IStringLocalizer<SharedResource>`: `Resources/SharedResource.resx` is Albanian (default), `SharedResource.en.resx` is English. Every UI string goes in both files.
+
+## Running locally
+```bash
+docker compose up -d
+```
+```bash
+dotnet run --project src/DataCast.Web --launch-profile http
+```
+- App: http://localhost:5185, Hangfire dashboard: /hangfire (local requests only).
+- Postgres runs on port 5433 (5432 is taken by a local install). Dev connection string is in `appsettings.Development.json`.
+- Migrations apply automatically on startup in Development. Add one with:
+```bash
+dotnet ef migrations add <Name> --project src/DataCast.Infrastructure --startup-project src/DataCast.Web --output-dir Persistence/Migrations
+```
+- Local LLM: `docker compose --profile ai up -d`, then pull the model set in `Llm:Model`.
+
 ## Stack
-.NET 10, Blazor Server + MudBlazor, PostgreSQL + EF Core code-first, Mediator (martinothamar), FluentValidation, Hangfire + Hangfire.PostgreSql, ML.NET (+ AutoML, SSA), Microsoft.Extensions.AI (`IChatClient`), QuestPDF, Serilog, Docker Compose (Postgres + Ollama).
+.NET 10, Blazor Server + MudBlazor, PostgreSQL + EF Core code-first (snake_case naming), Mediator 3 (martinothamar), FluentValidation, Hangfire + Hangfire.PostgreSql, ML.NET (+ AutoML, SSA), Microsoft.Extensions.AI (`IChatClient`, Ollama via OllamaSharp), QuestPDF, Serilog. Package versions live in `Directory.Packages.props`.
 
 ## Architecture conventions
-- Clean Architecture + CQRS. Layers: Domain, Application, Infrastructure, Infrastructure.ML, Infrastructure.AI, Web.
+- Clean Architecture + CQRS. Projects: DataCast.Domain, .Application, .Infrastructure, .Infrastructure.ML, .Infrastructure.AI, .Web.
 - Command/Query and its Handler in one file; FluentValidation validator in a separate file.
-- `IBaseRepository<T>` with AsNoTracking on reads; repositories use `IDbContextFactory<AppDbContext>` (Blazor Server circuits).
-- Queries project straight to DTOs.
-- Result pattern for all responses; `ValidationBehavior` returns a Result failure, no exceptions.
-- One `DependencyInjection.cs` per layer.
-- Training runs as a Hangfire job; status updates go through a singleton notifier so Blazor re-renders.
+- `IBaseRepository<T>` with AsNoTracking on reads; repositories use `IDbContextFactory<AppDbContext>` (Blazor Server circuits). Each repository call is its own short-lived context.
+- Queries project straight to DTOs (`ListAsync`/`FirstOrDefaultAsync` with a selector).
+- Result pattern for all responses; `ValidationBehavior` returns a Result failure, no exceptions. Pipeline: Logging -> Validation, registered in `AddMediator` options.
+- One `DependencyInjection.cs` per layer (Web included).
+- Training runs as a Hangfire job; status updates go through `IAnalysisProgressNotifier` (singleton) so Blazor re-renders.
 - `UserId` column on Dataset/Analysis from the start (Identity comes later).
 - Web pages are thin: `.razor` + `.razor.cs`, send via `ISender`, pass Result to `ResultHandler`.
-- Localization via `IStringLocalizer` + `.resx` (sq default, en later).
+- Shared UI components live in `Components/Shared` (`PageHeader`, `EmptyState`, ...).
 
 ## Coding preferences
 - No emojis in code, logs or UI copy.
