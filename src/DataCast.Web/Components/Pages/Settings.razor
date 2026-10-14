@@ -1,0 +1,68 @@
+@page "/settings"
+@using DataCast.Application.Common.Interfaces
+
+<PageTitle>@L["Settings_Title"] - @L["AppName"]</PageTitle>
+
+<PageHeader Title="@L["Settings_Title"]" Subtitle="@L["Settings_Subtitle"]" />
+
+<MudPaper Elevation="0" Outlined="true" Class="pa-4 mb-4">
+    <MudText Typo="Typo.h6">@L["Settings_Language"]</MudText>
+    <MudText Typo="Typo.body2" Class="mud-text-secondary mb-3">@L["Settings_LanguageHint"]</MudText>
+    <MudRadioGroup T="string" Value="_culture" ValueChanged="SetCulture">
+        <MudRadio Value="@("sq")" Color="Color.Primary">Shqip</MudRadio>
+        <MudRadio Value="@("en")" Color="Color.Primary">English</MudRadio>
+    </MudRadioGroup>
+</MudPaper>
+
+<MudPaper Elevation="0" Outlined="true" Class="pa-4">
+    <div class="d-flex align-start justify-space-between flex-wrap gap-2">
+        <div>
+            <MudText Typo="Typo.h6">@L["Settings_Ai"]</MudText>
+            <MudText Typo="Typo.body2" Class="mud-text-secondary">@L["Settings_AiHint"]</MudText>
+        </div>
+        <MudButton OnClick="CheckAsync" Disabled="_checking" Variant="Variant.Outlined" StartIcon="@Icons.Material.Outlined.Refresh">
+            @L["Settings_Check"]
+        </MudButton>
+    </div>
+
+    @if (_statuses is null)
+    {
+        <MudProgressLinear Color="Color.Primary" Indeterminate="true" Class="mt-4" />
+    }
+    else
+    {
+        <MudGrid Spacing="3" Class="mt-1">
+            @foreach (var status in _statuses)
+            {
+                var isLocal = IsLocal(status.Endpoint);
+                <MudItem xs="12" md="6">
+                    <MudPaper Elevation="0" Outlined="true" Class="pa-4 fill-height">
+                        <div class="d-flex align-center justify-space-between mb-2">
+                            <MudText Typo="Typo.subtitle1"><b>@L[$"Settings_Role_{status.Role}"]</b></MudText>
+                            <MudChip T="string" Size="Size.Small" Variant="Variant.Text"
+                                     Color="@(status.Problem is null ? Color.Success : Color.Error)">
+                                @(status.Problem is null ? L["AiStatus_Ready"] : L["AiStatus_" + status.Problem, status.Model])
+                            </MudChip>
+                        </div>
+                        <MudSimpleTable Dense="true" Elevation="0">
+                            <tbody>
+                                <tr>
+                                    <td class="mud-text-secondary">@L["Settings_Endpoint"]</td>
+                                    <td>@status.Endpoint <MudChip T="string" Size="Size.Small">@L[isLocal ? "Settings_Local" : "Settings_Cloud"]</MudChip></td>
+                                </tr>
+                                <tr><td class="mud-text-secondary">@L["Settings_Model"]</td><td>@status.Model</td></tr>
+                                @if (!isLocal)
+                                {
+                                    <tr>
+                                        <td class="mud-text-secondary">@L["Settings_ApiKey"]</td>
+                                        <td>@L[status.HasApiKey ? "Settings_ApiKeySet" : "Settings_ApiKeyMissing"]</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </MudSimpleTable>
+                    </MudPaper>
+                </MudItem>
+            }
+        </MudGrid>
+    }
+</MudPaper>

@@ -18,6 +18,7 @@ public static class DependencyInjection
         services.AddKeyedChatClient(LlmRoles.Planner, ChatClientFactory.Create(options.Planner)).UseLogging();
         services.AddKeyedChatClient(LlmRoles.Writer, ChatClientFactory.Create(options.Writer)).UseLogging();
         services.AddScoped<IAnalysisAgent, AnalysisAgent>();
+        services.AddSingleton<IAiStatusChecker, AiStatusChecker>();
 
         return services;
     }

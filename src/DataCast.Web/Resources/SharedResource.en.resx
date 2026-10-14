@@ -915,4 +915,67 @@
   <data name="Error_Analysis_TrainingTimedOut" xml:space="preserve">
     <value>The training time ran out before the first model finished. Try again with fewer columns.</value>
   </data>
+  <data name="Nav_Settings" xml:space="preserve">
+    <value>Settings</value>
+  </data>
+  <data name="Settings_Title" xml:space="preserve">
+    <value>Settings</value>
+  </data>
+  <data name="Settings_Subtitle" xml:space="preserve">
+    <value>The app language and the connection to the AI assistant.</value>
+  </data>
+  <data name="Settings_Language" xml:space="preserve">
+    <value>Language</value>
+  </data>
+  <data name="Settings_LanguageHint" xml:space="preserve">
+    <value>The language of the interface, messages and PDF reports. The AI assistant writes in the language selected when the analysis starts.</value>
+  </data>
+  <data name="Settings_Ai" xml:space="preserve">
+    <value>AI assistant</value>
+  </data>
+  <data name="Settings_AiHint" xml:space="preserve">
+    <value>The planner turns a question into an analysis plan; the writer writes the suggested questions and the summaries. They are set in the Llm section of appsettings.json, while the API key is kept only in user secrets.</value>
+  </data>
+  <data name="Settings_Role_planner" xml:space="preserve">
+    <value>Planner</value>
+  </data>
+  <data name="Settings_Role_writer" xml:space="preserve">
+    <value>Writer</value>
+  </data>
+  <data name="Settings_Endpoint" xml:space="preserve">
+    <value>Endpoint</value>
+  </data>
+  <data name="Settings_Model" xml:space="preserve">
+    <value>Model</value>
+  </data>
+  <data name="Settings_ApiKey" xml:space="preserve">
+    <value>API key</value>
+  </data>
+  <data name="Settings_ApiKeySet" xml:space="preserve">
+    <value>Set</value>
+  </data>
+  <data name="Settings_ApiKeyMissing" xml:space="preserve">
+    <value>Not set</value>
+  </data>
+  <data name="Settings_Local" xml:space="preserve">
+    <value>Local</value>
+  </data>
+  <data name="Settings_Cloud" xml:space="preserve">
+    <value>Cloud</value>
+  </data>
+  <data name="Settings_Check" xml:space="preserve">
+    <value>Check again</value>
+  </data>
+  <data name="AiStatus_Ready" xml:space="preserve">
+    <value>Ready</value>
+  </data>
+  <data name="AiStatus_Unreachable" xml:space="preserve">
+    <value>Cannot connect. Check that Ollama is running (docker compose --profile ai up -d) or the endpoint.</value>
+  </data>
+  <data name="AiStatus_Unauthorized" xml:space="preserve">
+    <value>The API key is missing or was rejected.</value>
+  </data>
+  <data name="AiStatus_ModelMissing" xml:space="preserve">
+    <value>Model &quot;{0}&quot; was not found at this endpoint. For local Ollama: ollama pull {0}</value>
+  </data>
 </root>

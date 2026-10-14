@@ -915,4 +915,67 @@
   <data name="Error_Analysis_TrainingTimedOut" xml:space="preserve">
     <value>Koha e trajnimit mbaroi para se të përfundonte modeli i parë. Provoni përsëri me më pak kolona.</value>
   </data>
+  <data name="Nav_Settings" xml:space="preserve">
+    <value>Cilësimet</value>
+  </data>
+  <data name="Settings_Title" xml:space="preserve">
+    <value>Cilësimet</value>
+  </data>
+  <data name="Settings_Subtitle" xml:space="preserve">
+    <value>Gjuha e aplikacionit dhe lidhja me asistentin AI.</value>
+  </data>
+  <data name="Settings_Language" xml:space="preserve">
+    <value>Gjuha</value>
+  </data>
+  <data name="Settings_LanguageHint" xml:space="preserve">
+    <value>Gjuha e ndërfaqes, e mesazheve dhe e raporteve PDF. Asistenti AI shkruan në gjuhën që është zgjedhur kur fillon analiza.</value>
+  </data>
+  <data name="Settings_Ai" xml:space="preserve">
+    <value>Asistenti AI</value>
+  </data>
+  <data name="Settings_AiHint" xml:space="preserve">
+    <value>Planifikuesi e kthen pyetjen në plan analize; shkruesi shkruan pyetjet e sugjeruara dhe përmbledhjet. Ndryshohen te seksioni Llm në appsettings.json, ndërsa çelësi API ruhet vetëm në user secrets.</value>
+  </data>
+  <data name="Settings_Role_planner" xml:space="preserve">
+    <value>Planifikuesi</value>
+  </data>
+  <data name="Settings_Role_writer" xml:space="preserve">
+    <value>Shkruesi</value>
+  </data>
+  <data name="Settings_Endpoint" xml:space="preserve">
+    <value>Adresa</value>
+  </data>
+  <data name="Settings_Model" xml:space="preserve">
+    <value>Modeli</value>
+  </data>
+  <data name="Settings_ApiKey" xml:space="preserve">
+    <value>Çelësi API</value>
+  </data>
+  <data name="Settings_ApiKeySet" xml:space="preserve">
+    <value>I vendosur</value>
+  </data>
+  <data name="Settings_ApiKeyMissing" xml:space="preserve">
+    <value>Nuk është vendosur</value>
+  </data>
+  <data name="Settings_Local" xml:space="preserve">
+    <value>Lokal</value>
+  </data>
+  <data name="Settings_Cloud" xml:space="preserve">
+    <value>Cloud</value>
+  </data>
+  <data name="Settings_Check" xml:space="preserve">
+    <value>Kontrollo përsëri</value>
+  </data>
+  <data name="AiStatus_Ready" xml:space="preserve">
+    <value>Gati</value>
+  </data>
+  <data name="AiStatus_Unreachable" xml:space="preserve">
+    <value>Nuk lidhet. Kontrolloni nëse Ollama po punon (docker compose --profile ai up -d) ose adresën.</value>
+  </data>
+  <data name="AiStatus_Unauthorized" xml:space="preserve">
+    <value>Çelësi API mungon ose nuk pranohet.</value>
+  </data>
+  <data name="AiStatus_ModelMissing" xml:space="preserve">
+    <value>Modeli &quot;{0}&quot; nuk gjendet në këtë adresë. Për Ollama lokal: ollama pull {0}</value>
+  </data>
 </root>
