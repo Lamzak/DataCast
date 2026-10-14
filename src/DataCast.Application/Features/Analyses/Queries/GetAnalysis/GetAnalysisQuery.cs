@@ -20,7 +20,7 @@ public sealed class GetAnalysisQueryHandler(IBaseRepository<Analysis> repository
             a => new
             {
                 a.Id, a.DatasetId, DatasetName = a.Dataset.Name, a.Question, a.TaskType, a.TargetColumn, a.Status,
-                a.Plan, a.Metrics, a.ErrorMessage, a.CreatedAt, a.StartedAt, a.CompletedAt
+                a.Plan, a.Metrics, a.Report, a.ErrorMessage, a.CreatedAt, a.StartedAt, a.CompletedAt
             },
             cancellationToken);
 
@@ -31,6 +31,7 @@ public sealed class GetAnalysisQueryHandler(IBaseRepository<Analysis> repository
             row.Id, row.DatasetId, row.DatasetName, row.Question, row.TaskType, row.TargetColumn, row.Status,
             JsonDefaults.Deserialize<AnalysisPlan>(row.Plan),
             JsonDefaults.Deserialize<TrainingResult>(row.Metrics),
+            JsonDefaults.Deserialize<AnalysisReport>(row.Report),
             row.ErrorMessage, row.CreatedAt, row.StartedAt, row.CompletedAt);
     }
 }

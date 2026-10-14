@@ -20,10 +20,19 @@ public static class AgentPrompts
         """;
 
     public static string SuggestQuestions(string profile) =>
-        $"""
-        {profile}
+        $$"""
+        {{profile}}
         Suggest 4 business questions this data can answer with prediction or forecasting.
-        For each, write the question and one sentence on why it helps the business. Use a numbered list.
+        Ask about columns that exist above; never about identifier columns.
+        Reply with JSON only, in exactly this shape, with question and reason in the answer language:
+        {"questions": [{"question": "the business question", "reason": "one sentence on why it helps the business"}]}
+        """;
+
+    public static string RetryPlan(IEnumerable<string> problems) =>
+        $"""
+        The plan cannot be used:
+        {string.Join(Environment.NewLine, problems.Select(p => "- " + p))}
+        Fix these problems using only the columns listed above, and reply with the corrected JSON only.
         """;
 
     public static string Plan(string profile, string question) =>

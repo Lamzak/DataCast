@@ -15,7 +15,7 @@ namespace DataCast.Application.Features.Analyses.Commands.CreateAnalysis;
 public sealed record CreateAnalysisCommand(Guid DatasetId, string Question, AnalysisPlan Plan) : ICommand<Result<Guid>>;
 
 public sealed class CreateAnalysisCommandHandler(
-    IBaseRepository<Dataset> datasets,
+    DatasetProfileReader profiles,
     IBaseRepository<Analysis> analyses,
     IValidator<PlanValidationInput> planValidator,
     IBackgroundJobScheduler scheduler)
@@ -23,16 +23,13 @@ public sealed class CreateAnalysisCommandHandler(
 {
     public async ValueTask<Result<Guid>> Handle(CreateAnalysisCommand command, CancellationToken cancellationToken)
     {
-        var dataset = await datasets.FirstOrDefaultAsync(
-            d => d.Id == command.DatasetId, d => new { d.UserId, d.Profile }, cancellationToken);
-        if (dataset is null)
-            return DatasetErrors.NotFound;
+        var stored = await profiles.GetAsync(command.DatasetId, cancellationToken);
+        if (stored.IsFailure)
+            return Result<Guid>.Failure(stored.Errors);
+        var dataset = stored.Value;
 
-        var profile = JsonDefaults.Deserialize<DatasetProfile>(dataset.Profile);
-        if (profile is null)
-            return DatasetErrors.ProfileMissing;
-
-        var validation = await planValidator.ValidateAsync(new PlanValidationInput(command.Plan, profile), cancellationToken);
+        // Re-checked here as well, since an agent plan may have been edited before confirming.
+        var validation = await planValidator.ValidateAsync(new PlanValidationInput(command.Plan, dataset.Profile), cancellationToken);
         if (!validation.IsValid)
             return Result<Guid>.Failure(validation.Errors.Select(e => Error.Validation(e.ErrorCode, e.ErrorMessage)).ToList());
 

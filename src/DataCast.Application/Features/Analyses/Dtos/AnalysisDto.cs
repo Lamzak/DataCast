@@ -13,6 +13,7 @@ public sealed record AnalysisDto(
     AnalysisStatus Status,
     AnalysisPlan? Plan,
     TrainingResult? Result,
+    AnalysisReport? Report,
     string? ErrorCode,
     DateTime CreatedAt,
     DateTime? StartedAt,

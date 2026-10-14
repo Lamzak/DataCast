@@ -1,0 +1,148 @@
+using DataCast.Application.Common.Models;
+using DataCast.Application.Features.Agent;
+using DataCast.Application.Features.Analyses.Validation;
+using DataCast.Domain.Enums;
+using DataCast.Infrastructure.AI;
+using DataCast.Infrastructure.AI.Agent;
+using Microsoft.Extensions.AI;
+using Microsoft.Extensions.Logging.Abstractions;
+using Microsoft.Extensions.Options;
+
+namespace DataCast.UnitTests.Agent;
+
+public class AnalysisAgentTests
+{
+    private static readonly DatasetProfile ChurnProfile = new()
+    {
+        RowCount = 100,
+        Columns =
+        [
+            new ColumnProfile { Name = "customerID", DataType = ColumnDataType.Text, DistinctCount = 100, IsIdentifier = true },
+            new ColumnProfile { Name = "tenure", DataType = ColumnDataType.Numeric, DistinctCount = 60 },
+            new ColumnProfile { Name = "Contract", DataType = ColumnDataType.Categorical, DistinctCount = 3 },
+            new ColumnProfile { Name = "Churn", DataType = ColumnDataType.Boolean, DistinctCount = 2 }
+        ]
+    };
+
+    private static readonly DatasetProfile SalesProfile = new()
+    {
+        RowCount = 60,
+        Columns =
+        [
+            new ColumnProfile
+            {
+                Name = "Month", DataType = ColumnDataType.DateTime, DistinctCount = 60,
+                Date = new DateSummary(new DateTime(2020, 1, 1), new DateTime(2024, 12, 1), "yyyy-MM", TimeFrequency.Monthly, 60, 0)
+            },
+            new ColumnProfile { Name = "Sales", DataType = ColumnDataType.Numeric, DistinctCount = 60 }
+        ]
+    };
+
+    [Fact]
+    public async Task Plans_on_the_first_try_and_cleans_up_the_answer()
+    {
+        var planner = new FakeChatClient(
+            """{"taskType": "binaryclassification", "targetColumn": "churn", "featureColumns": ["customerID", "tenure", "Contract"], "reasoning": "Arsye."}""");
+
+        var result = await Agent(planner).PlanAsync("telco", ChurnProfile, "Kush largohet?", "sq", Ct);
+
+        var plan = result.Value.Plan;
+        Assert.Equal(1, result.Value.Attempts);
+        Assert.Equal((MlTaskType.BinaryClassification, "Churn"), (plan.TaskType, plan.TargetColumn));
+        Assert.Equal(["tenure", "Contract"], plan.FeatureColumns);
+        Assert.Equal(("sq", 1), (plan.Language, plan.AgentAttempts));
+    }
+
+    [Fact]
+    public async Task Retries_once_with_the_validation_problems()
+    {
+        var planner = new FakeChatClient(
+            """{"taskType": "Regression", "targetColumn": "Contract", "featureColumns": ["tenure"]}""",
+            """{"taskType": "BinaryClassification", "targetColumn": "Churn", "featureColumns": ["tenure"]}""");
+
+        var result = await Agent(planner).PlanAsync("telco", ChurnProfile, "Kush largohet?", "sq", Ct);
+
+        Assert.Equal(2, result.Value.Attempts);
+        var retry = planner.Calls[1];
+        Assert.Equal(4, retry.Count);
+        Assert.Contains("numeric column", retry[^1].Text);
+    }
+
+    [Fact]
+    public async Task Gives_up_after_two_rejected_plans()
+    {
+        const string wrong = """{"taskType": "Regression", "targetColumn": "Contract", "featureColumns": ["tenure"]}""";
+
+        var result = await Agent(new FakeChatClient(wrong, wrong)).PlanAsync("telco", ChurnProfile, "?", "en", Ct);
+
+        Assert.Equal(AgentErrors.PlanRejected.Code, result.FirstError!.Code);
+    }
+
+    [Fact]
+    public async Task Reports_unreadable_answers()
+    {
+        var result = await Agent(new FakeChatClient("not json", "still not json")).PlanAsync("telco", ChurnProfile, "?", "en", Ct);
+
+        Assert.Equal(AgentErrors.InvalidResponse.Code, result.FirstError!.Code);
+    }
+
+    [Fact]
+    public async Task Fills_forecast_defaults_from_the_profile()
+    {
+        var planner = new FakeChatClient(
+            """{"taskType": "Forecasting", "targetColumn": "Sales", "featureColumns": [], "dateColumn": null, "frequency": null, "horizon": "6 months"}""");
+
+        var plan = (await Agent(planner).PlanAsync("sales", SalesProfile, "Sa do shesim?", "sq", Ct)).Value.Plan;
+
+        Assert.Equal(("Month", TimeFrequency.Monthly, 6, SeriesAggregation.Sum), (plan.DateColumn, plan.Frequency, plan.Horizon, plan.Aggregation));
+    }
+
+    [Fact]
+    public async Task Turns_an_unreachable_model_into_a_clear_error()
+    {
+        var planner = new FakeChatClient { Throw = new HttpRequestException("Connection refused") };
+
+        var result = await Agent(planner).PlanAsync("telco", ChurnProfile, "?", "en", Ct);
+
+        Assert.Equal(AgentErrors.Unavailable.Code, result.FirstError!.Code);
+    }
+
+    [Fact]
+    public async Task Suggests_questions_with_the_writer()
+    {
+        var writer = new FakeChatClient(
+            """{"questions": [{"question": "Cilët klientë largohen?", "reason": "Për t'i mbajtur."}, {"question": " ", "reason": ""}]}""");
+
+        var result = await Agent(new FakeChatClient(), writer).SuggestQuestionsAsync("telco", ChurnProfile, "sq", Ct);
+
+        Assert.Equal("Cilët klientë largohen?", Assert.Single(result.Value).Question);
+    }
+
+    [Fact]
+    public async Task Flags_numbers_the_writer_invented()
+    {
+        var writer = new FakeChatClient("Modeli ka saktësi 81,3%, krahasuar me 74,2%. Rreth 77% e klientëve qëndrojnë. 3 faktorë kryesorë.");
+        var result = new TrainingResult
+        {
+            TaskType = MlTaskType.BinaryClassification,
+            PositiveClass = "Yes",
+            TestRows = 1409,
+            Metrics = [new MetricValue("Accuracy", 0.813)],
+            BaselineMetrics = [new MetricValue("Accuracy", 0.742)],
+            FeatureImportance = [new FeatureImportance("Contract", 0.4)]
+        };
+        var plan = new AnalysisPlan { TaskType = MlTaskType.BinaryClassification, TargetColumn = "Churn", Language = "sq" };
+
+        var report = await Agent(new FakeChatClient(), writer).ExplainAsync("Kush largohet?", plan, result, Ct);
+
+        Assert.Equal(["77"], report.Value.UnverifiedNumbers);
+        Assert.Equal(("sq", "writer-model"), (report.Value.Language, report.Value.Model));
+    }
+
+    private static CancellationToken Ct => TestContext.Current.CancellationToken;
+
+    private static AnalysisAgent Agent(IChatClient planner, IChatClient? writer = null) =>
+        new(planner, writer ?? new FakeChatClient(), new AnalysisPlanValidator(),
+            Options.Create(new LlmOptions { Writer = new LlmEndpointOptions { Model = "writer-model" } }),
+            NullLogger<AnalysisAgent>.Instance);
+}

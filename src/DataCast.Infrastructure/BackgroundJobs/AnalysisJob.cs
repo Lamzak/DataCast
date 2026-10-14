@@ -9,7 +9,8 @@ using Microsoft.Extensions.Logging;
 
 namespace DataCast.Infrastructure.BackgroundJobs;
 
-// Runs one analysis: Queued -> Profiling (prepare data) -> Training (AutoML or SSA) -> Completed / Failed.
+// Runs one analysis: Queued -> Profiling (prepare data) -> Training (AutoML or SSA) -> Explaining (LLM summary)
+// -> Completed / Failed.
 // Every status change is saved and pushed to open pages through the notifier.
 public sealed class AnalysisJob(
     IBaseRepository<Analysis> analyses,
@@ -17,6 +18,7 @@ public sealed class AnalysisJob(
     ITabularFileReader reader,
     IMlEngine engine,
     IForecastEngine forecastEngine,
+    IAnalysisAgent agent,
     IFileStorage storage,
     IAnalysisProgressNotifier notifier,
     ILogger<AnalysisJob> logger)
@@ -76,6 +78,15 @@ public sealed class AnalysisJob(
             using var model = new MemoryStream(trained.Value.ModelZip);
             analysis.ModelPath = await storage.SaveAsync(model, ModelsFolder, ".zip", cancellationToken);
             analysis.Metrics = JsonDefaults.Serialize(trained.Value.Result);
+            await SetStatusAsync(analysis, AnalysisStatus.Explaining, cancellationToken);
+
+            // The summary is optional: without it the analysis still completes with all its numbers.
+            var report = await agent.ExplainAsync(analysis.Question, plan, trained.Value.Result, cancellationToken);
+            if (report.IsSuccess)
+                analysis.Report = JsonDefaults.Serialize(report.Value);
+            else
+                logger.LogWarning("No AI summary for analysis {AnalysisId}: {Code}", analysisId, report.FirstError!.Code);
+
             analysis.CompletedAt = DateTime.UtcNow;
             await SetStatusAsync(analysis, AnalysisStatus.Completed, cancellationToken);
         }

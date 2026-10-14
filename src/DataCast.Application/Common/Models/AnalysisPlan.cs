@@ -18,6 +18,12 @@ public sealed record AnalysisPlan
 
     // The agent's explanation of why it chose this plan.
     public string? Reasoning { get; init; }
+
+    // How many LLM calls the agent needed (2 = one retry after validation); null for plans made by hand.
+    public int? AgentAttempts { get; init; }
+
+    // UI language when the plan was confirmed ("sq" or "en"); the report is written in it.
+    public string Language { get; init; } = "sq";
 }
 
 // How rows in the same period become one value: totals for transactions, averages for prices or rates.

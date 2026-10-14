@@ -1,4 +1,5 @@
 using DataCast.Application.Common.Behaviors;
+using DataCast.Application.Features.Datasets;
 using FluentValidation;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -17,6 +18,7 @@ public static class DependencyInjection
         });
 
         services.AddValidatorsFromAssembly(typeof(DependencyInjection).Assembly, includeInternalTypes: true);
+        services.AddScoped<DatasetProfileReader>();
 
         return services;
     }
