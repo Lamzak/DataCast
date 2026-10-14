@@ -366,4 +366,19 @@
   <data name="Error_Dataset_NameTooLong" xml:space="preserve">
     <value>Emri mund të ketë deri në 200 karaktere.</value>
   </data>
+  <data name="Upload_SkipRows" xml:space="preserve">
+    <value>Rreshta për t&apos;u anashkaluar në fillim</value>
+  </data>
+  <data name="Upload_Transpose" xml:space="preserve">
+    <value>Ktheje tabelën (periudhat janë në kolona)</value>
+  </data>
+  <data name="Error_Dataset_InvalidFormat" xml:space="preserve">
+    <value>Cilësimet e formatit të skedarit nuk janë të vlefshme.</value>
+  </data>
+  <data name="Error_InvalidInput" xml:space="preserve">
+    <value>Disa fusha nuk janë plotësuar saktë.</value>
+  </data>
+  <data name="Error_Unexpected" xml:space="preserve">
+    <value>Diçka shkoi keq. Ju lutemi provoni përsëri.</value>
+  </data>
 </root>

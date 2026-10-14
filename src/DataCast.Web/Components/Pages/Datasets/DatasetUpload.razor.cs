@@ -85,6 +85,10 @@ public partial class DatasetUpload
 
     private Task SetHeaderAsync(bool value) => RefreshPreviewAsync(_format with { HasHeader = value });
 
+    private Task SetSkipRowsAsync(int value) => RefreshPreviewAsync(_format with { SkipRows = Math.Clamp(value, 0, 50) });
+
+    private Task SetTransposeAsync(bool value) => RefreshPreviewAsync(_format with { Transpose = value });
+
     private Task SetSheetAsync(string value) => RefreshPreviewAsync(_format with { SheetName = value });
 
     private async Task RefreshPreviewAsync(FileFormat format)

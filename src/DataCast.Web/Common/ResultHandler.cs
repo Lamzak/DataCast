@@ -5,8 +5,8 @@ using MudBlazor;
 
 namespace DataCast.Web.Common;
 
-// Shows failed results as a snackbar so pages only deal with the success path.
-public sealed class ResultHandler(ISnackbar snackbar, IStringLocalizer<SharedResource> localizer)
+// Shows failed results as a snackbar in the selected UI language, so pages only deal with the success path.
+public sealed class ResultHandler(ISnackbar snackbar, IStringLocalizer<SharedResource> localizer, ILogger<ResultHandler> logger)
 {
     public bool Handle(Result result)
     {
@@ -20,9 +20,14 @@ public sealed class ResultHandler(ISnackbar snackbar, IStringLocalizer<SharedRes
     }
 
     // Error codes map to "Error_" resource keys, e.g. Dataset.FileEmpty -> Error_Dataset_FileEmpty.
+    // Unmapped codes get a generic translated message instead of leaking English text.
     private string Translate(Error error)
     {
         var localized = localizer["Error_" + error.Code.Replace('.', '_')];
-        return localized.ResourceNotFound ? error.Message : localized.Value;
+        if (!localized.ResourceNotFound)
+            return localized.Value;
+
+        logger.LogWarning("No translation for error {Code}: {Message}", error.Code, error.Message);
+        return localizer[error.Type == ErrorType.Validation ? "Error_InvalidInput" : "Error_Unexpected"].Value;
     }
 }

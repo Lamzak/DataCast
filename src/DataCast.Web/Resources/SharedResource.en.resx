@@ -366,4 +366,19 @@
   <data name="Error_Dataset_NameTooLong" xml:space="preserve">
     <value>The name can be at most 200 characters.</value>
   </data>
+  <data name="Upload_SkipRows" xml:space="preserve">
+    <value>Rows to skip at the top</value>
+  </data>
+  <data name="Upload_Transpose" xml:space="preserve">
+    <value>Rotate the table (periods are in columns)</value>
+  </data>
+  <data name="Error_Dataset_InvalidFormat" xml:space="preserve">
+    <value>The file format settings are not valid.</value>
+  </data>
+  <data name="Error_InvalidInput" xml:space="preserve">
+    <value>Some fields are not filled in correctly.</value>
+  </data>
+  <data name="Error_Unexpected" xml:space="preserve">
+    <value>Something went wrong. Please try again.</value>
+  </data>
 </root>

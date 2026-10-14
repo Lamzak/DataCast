@@ -15,6 +15,7 @@ internal sealed class TabularFileReader(IFileStorage storage, ILogger<TabularFil
 {
     private const int SampleBytes = 64 * 1024;
     private const int SampleLines = 100;
+    private const string TransposedFirstHeader = "Period";
 
     public async Task<Result<FileInspection>> InspectAsync(string fileKey, CancellationToken cancellationToken = default)
     {
@@ -39,17 +40,17 @@ internal sealed class TabularFileReader(IFileStorage storage, ILogger<TabularFil
     {
         try
         {
-            // One extra row when the header is part of the raw rows.
-            var rowLimit = maxRows + (format.HasHeader ? 1 : 0);
+            // Rotated tables need every row, since each row becomes a column.
+            var rowLimit = format.Transpose ? null : maxRows + format.SkipRows + (format.HasHeader ? 1 : 0);
 
             if (format.FileType == SourceFileType.Excel)
             {
                 var sheet = ReadExcelSheet(fileKey, format.SheetName, rowLimit);
-                return sheet is null ? DatasetErrors.SheetNotFound : BuildTable(sheet, format.HasHeader);
+                return sheet is null ? DatasetErrors.SheetNotFound : BuildTable(sheet, format, maxRows);
             }
 
             var rows = await ReadCsvRowsAsync(fileKey, format, rowLimit, cancellationToken);
-            return BuildTable(rows, format.HasHeader);
+            return BuildTable(rows, format, maxRows);
         }
         catch (Exception ex) when (ex is not OperationCanceledException)
         {
@@ -71,7 +72,7 @@ internal sealed class TabularFileReader(IFileStorage storage, ILogger<TabularFil
             return DatasetErrors.FileEmpty;
 
         var isTruncated = read == SampleBytes;
-        var (encoding, encodingName) = CsvFormatDetector.DetectEncoding(buffer.AsSpan(0, read), isTruncated);
+        var (encoding, encodingName) = TableFormatDetector.DetectEncoding(buffer.AsSpan(0, read), isTruncated);
 
         var lines = encoding.GetString(buffer, 0, read).TrimStart('﻿').Split('\n');
         var sampleLines = (isTruncated ? lines[..^1] : lines)
@@ -80,14 +81,18 @@ internal sealed class TabularFileReader(IFileStorage storage, ILogger<TabularFil
             .Take(SampleLines)
             .ToList();
 
-        if (sampleLines.Count == 0)
+        var delimiter = TableFormatDetector.DetectDelimiter(sampleLines);
+        var rows = sampleLines
+            .Select(l => (string?[])TableFormatDetector.SplitLine(l, delimiter))
+            .Where(r => !TableFormatDetector.IsEmptyRow(r))
+            .ToList();
+
+        if (rows.Count == 0)
             return DatasetErrors.FileEmpty;
 
-        var delimiter = CsvFormatDetector.DetectDelimiter(sampleLines);
-        var rows = sampleLines.Select(l => (string?[])CsvFormatDetector.SplitLine(l, delimiter)).ToList();
-        var hasHeader = CsvFormatDetector.DetectHeader(rows);
-        var (decimalSeparator, thousandsSeparator) = CsvFormatDetector.DetectNumberFormat(
-            rows.Skip(hasHeader ? 1 : 0).SelectMany(r => r).OfType<string>());
+        var layout = TableFormatDetector.DetectLayout(rows);
+        var (decimalSeparator, thousandsSeparator) = TableFormatDetector.DetectNumberFormat(
+            rows.Skip(layout.SkipRows + (layout.HasHeader ? 1 : 0)).SelectMany(r => r).OfType<string>());
 
         var format = new FileFormat
         {
@@ -95,7 +100,9 @@ internal sealed class TabularFileReader(IFileStorage storage, ILogger<TabularFil
             Delimiter = delimiter.ToString(),
             DecimalSeparator = decimalSeparator,
             ThousandsSeparator = thousandsSeparator,
-            HasHeader = hasHeader,
+            HasHeader = layout.HasHeader,
+            SkipRows = layout.SkipRows,
+            Transpose = layout.Transpose,
             Encoding = encodingName
         };
 
@@ -104,32 +111,43 @@ internal sealed class TabularFileReader(IFileStorage storage, ILogger<TabularFil
 
     private Result<FileInspection> InspectExcel(string fileKey)
     {
-        using var stream = storage.OpenRead(fileKey);
-        using var reader = ExcelReaderFactory.CreateReader(stream);
-
         var sheetNames = new List<string>();
-        do
+        using (var stream = storage.OpenRead(fileKey))
+        using (var reader = ExcelReaderFactory.CreateReader(stream))
         {
-            sheetNames.Add(reader.Name);
-        } while (reader.NextResult());
+            do
+            {
+                sheetNames.Add(reader.Name);
+            } while (reader.NextResult());
+        }
 
-        var firstRows = ReadExcelSheet(fileKey, sheetNames[0], SampleLines);
-        if (firstRows is null || firstRows.Count == 0)
-            return DatasetErrors.FileEmpty;
-
-        var format = new FileFormat
+        // Workbooks often carry empty "Sheet2", "Sheet3"; start with the first one that has data.
+        foreach (var sheetName in sheetNames)
         {
-            FileType = SourceFileType.Excel,
-            Delimiter = string.Empty,
-            DecimalSeparator = ".",
-            HasHeader = CsvFormatDetector.DetectHeader(firstRows),
-            Encoding = string.Empty,
-            SheetName = sheetNames[0]
-        };
+            var rows = ReadExcelSheet(fileKey, sheetName, SampleLines);
+            if (rows is not { Count: > 0 })
+                continue;
 
-        return new FileInspection(format, sheetNames);
+            var layout = TableFormatDetector.DetectLayout(rows);
+            var format = new FileFormat
+            {
+                FileType = SourceFileType.Excel,
+                Delimiter = string.Empty,
+                DecimalSeparator = ".",
+                HasHeader = layout.HasHeader,
+                SkipRows = layout.SkipRows,
+                Transpose = layout.Transpose,
+                Encoding = string.Empty,
+                SheetName = sheetName
+            };
+
+            return new FileInspection(format, sheetNames);
+        }
+
+        return DatasetErrors.FileEmpty;
     }
 
+    // Completely empty rows are dropped here, so SkipRows counts only rows with content.
     private async Task<List<string?[]>> ReadCsvRowsAsync(
         string fileKey,
         FileFormat format,
@@ -155,7 +173,7 @@ internal sealed class TabularFileReader(IFileStorage storage, ILogger<TabularFil
         while ((rowLimit is null || rows.Count < rowLimit) && await parser.ReadAsync())
         {
             cancellationToken.ThrowIfCancellationRequested();
-            if (parser.Record is { } record)
+            if (parser.Record is { } record && !TableFormatDetector.IsEmptyRow(record))
                 rows.Add(record);
         }
 
@@ -184,7 +202,7 @@ internal sealed class TabularFileReader(IFileStorage storage, ILogger<TabularFil
             for (var i = 0; i < cells.Length; i++)
                 cells[i] = FormatExcelCell(reader.GetValue(i));
 
-            if (cells.Any(c => !string.IsNullOrWhiteSpace(c)))
+            if (!TableFormatDetector.IsEmptyRow(cells))
                 rows.Add(cells);
         }
 
@@ -193,20 +211,40 @@ internal sealed class TabularFileReader(IFileStorage storage, ILogger<TabularFil
         return rows.Select(r => r.Take(width).ToArray()).ToList();
     }
 
-    private static Result<TabularData> BuildTable(List<string?[]> rows, bool hasHeader)
+    private static Result<TabularData> BuildTable(List<string?[]> rawRows, FileFormat format, int? maxRows)
     {
+        var rows = TableFormatDetector.TrimFooter(rawRows.Skip(format.SkipRows).ToList());
+        if (format.Transpose)
+            rows = Transpose(rows);
+
         if (rows.Count == 0)
             return DatasetErrors.FileEmpty;
 
-        var columnCount = hasHeader ? rows[0].Length : rows.Max(r => r.Length);
-        var headers = BuildHeaders(hasHeader ? rows[0] : [], columnCount);
+        var columnCount = format.HasHeader ? rows[0].Length : rows.Max(r => r.Length);
+        var headerRow = format.HasHeader ? rows[0] : [];
+        if (format.Transpose && headerRow.Length > 0 && string.IsNullOrWhiteSpace(headerRow[0]))
+            headerRow[0] = TransposedFirstHeader;
 
         var dataRows = rows
-            .Skip(hasHeader ? 1 : 0)
+            .Skip(format.HasHeader ? 1 : 0)
+            .Take(maxRows ?? int.MaxValue)
             .Select(r => r.Length == columnCount ? r : Resize(r, columnCount))
             .ToList();
 
-        return new TabularData(headers, dataRows);
+        return new TabularData(BuildHeaders(headerRow, columnCount), dataRows);
+    }
+
+    private static List<string?[]> Transpose(List<string?[]> rows)
+    {
+        if (rows.Count == 0)
+            return rows;
+
+        var width = rows.Max(r => r.Length);
+        var result = new List<string?[]>(width);
+        for (var column = 0; column < width; column++)
+            result.Add(rows.Select(r => column < r.Length ? r[column] : null).ToArray());
+
+        return result;
     }
 
     // Fills blank names and makes duplicates unique: "Column3", "Sales_2".

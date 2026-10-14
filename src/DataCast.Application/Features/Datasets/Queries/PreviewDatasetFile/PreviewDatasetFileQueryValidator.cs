@@ -11,6 +11,9 @@ public sealed class PreviewDatasetFileQueryValidator : AbstractValidator<Preview
             .WithErrorCode(DatasetErrors.StagedFileMissing.Code)
             .WithMessage(DatasetErrors.StagedFileMissing.Message);
 
-        RuleFor(q => q.Format).NotNull();
+        RuleFor(q => q.Format)
+            .Must(f => f is not null && f.SkipRows is >= 0 and <= 50)
+            .WithErrorCode(DatasetErrors.InvalidFormat.Code)
+            .WithMessage(DatasetErrors.InvalidFormat.Message);
     }
 }

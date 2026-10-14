@@ -3,9 +3,14 @@ using System.Text.RegularExpressions;
 
 namespace DataCast.Infrastructure.Files;
 
-// Heuristics for CSV exports, including Kosovo/Albania style files (';' separator, '1.234,56' numbers).
-internal static partial class CsvFormatDetector
+internal sealed record TableLayout(int SkipRows, bool HasHeader, bool Transpose);
+
+// Heuristics for CSV and Excel exports, including Kosovo/Albania style files (';' separator,
+// '1.234,56' numbers) and statistical office tables (title rows, periods across the columns).
+internal static partial class TableFormatDetector
 {
+    private const int MaxStackedHeaderRows = 5;
+
     // Order matters: on equal consistency the earlier delimiter wins, so ';' beats ',' in files
     // where ',' only appears as a decimal separator.
     private static readonly char[] DelimiterCandidates = ['\t', ';', '|', ','];
@@ -101,6 +106,35 @@ internal static partial class CsvFormatDetector
             : (".", commaGrouping ? "," : null);
     }
 
+    // Finds where the table starts: skips title rows (much narrower than the table) and stacked
+    // header rows (keeps the last), and spots wide tables whose header row is a list of periods.
+    // Rows must already exclude completely empty ones.
+    public static TableLayout DetectLayout(IReadOnlyList<string?[]> rows)
+    {
+        if (rows.Count == 0)
+            return new TableLayout(0, true, false);
+
+        rows = TrimFooter(rows);
+        var minWidth = MinTableWidth(rows);
+        var start = minWidth is null ? 0 : Math.Max(0, rows.ToList().FindIndex(r => NonEmptyCount(r) >= minWidth));
+
+        var numericColumns = NumericColumns(rows, start);
+        if (numericColumns.Count == 0)
+            return new TableLayout(start, DetectHeader(rows.Skip(start).ToList()), false);
+
+        var header = start;
+        while (header + 1 < rows.Count
+               && header - start < MaxStackedHeaderRows
+               && IsHeaderLike(rows[header], numericColumns)
+               && IsHeaderLike(rows[header + 1], numericColumns))
+        {
+            header++;
+        }
+
+        var hasHeader = IsHeaderLike(rows[header], numericColumns);
+        return new TableLayout(header, hasHeader, hasHeader && LooksLikePeriods(rows[header]));
+    }
+
     // The first row is a header unless it looks like data: numbers where the rest of the column has numbers.
     public static bool DetectHeader(IReadOnlyList<string?[]> rows)
     {
@@ -171,6 +205,89 @@ internal static partial class CsvFormatDetector
         return fields.ToArray();
     }
 
+    public static bool IsEmptyRow(string?[] row) => row.All(string.IsNullOrWhiteSpace);
+
+    // Drops notes under the table (source, units, contact), which fill only one or two cells.
+    public static List<string?[]> TrimFooter(IReadOnlyList<string?[]> rows)
+    {
+        var minWidth = MinTableWidth(rows);
+        var end = rows.Count;
+        if (minWidth is not null)
+        {
+            while (end > 0 && NonEmptyCount(rows[end - 1]) < minWidth)
+                end--;
+        }
+
+        return rows.Take(end).ToList();
+    }
+
+    // Half the most common width among rows with at least two values; null for single-column data.
+    private static int? MinTableWidth(IReadOnlyList<string?[]> rows)
+    {
+        var widths = rows.Select(NonEmptyCount).Where(w => w >= 2).ToList();
+        if (widths.Count == 0)
+            return null;
+
+        var typical = widths.GroupBy(w => w).OrderByDescending(g => g.Count()).ThenByDescending(g => g.Key).First().Key;
+        return Math.Max(2, (int)Math.Ceiling(typical * 0.5));
+    }
+
+    private static int NonEmptyCount(string?[] row) => row.Count(c => !string.IsNullOrWhiteSpace(c));
+
+    // Columns where at least 80% of the values below the candidate header are numbers.
+    // A few rows under the start are left out (keeping at least three) so stacked header rows do not dilute the share.
+    private static List<int> NumericColumns(IReadOnlyList<string?[]> rows, int start)
+    {
+        var below = rows.Skip(start + 1).ToList();
+        var body = below.Skip(Math.Min(MaxStackedHeaderRows, Math.Max(0, below.Count - 3))).ToList();
+        var width = rows.Max(r => r.Length);
+        var columns = new List<int>();
+
+        for (var column = 0; column < width; column++)
+        {
+            var values = body
+                .Select(r => column < r.Length ? r[column]?.Trim() : null)
+                .Where(v => !string.IsNullOrEmpty(v))
+                .ToList();
+
+            if (values.Count > 0 && values.Count(v => NumberLikeRegex().IsMatch(v!)) >= 0.8 * values.Count)
+                columns.Add(column);
+        }
+
+        return columns;
+    }
+
+    // Text where the data has numbers, or a run of years such as 2015, 2016, 2017.
+    private static bool IsHeaderLike(string?[] row, List<int> numericColumns)
+    {
+        var cells = numericColumns
+            .Select(c => c < row.Length ? row[c]?.Trim() : null)
+            .Where(v => !string.IsNullOrEmpty(v))
+            .ToList();
+
+        // Header rows often leave the corner cell above the labels empty.
+        if (cells.Count < 0.6 * numericColumns.Count)
+            return false;
+
+        var textCells = cells.Count(v => !NumberLikeRegex().IsMatch(v!));
+        return textCells >= 0.8 * cells.Count || IsYearSequence(cells!);
+    }
+
+    private static bool IsYearSequence(List<string> cells)
+    {
+        if (cells.Count < 3 || !cells.All(c => YearRegex().IsMatch(c)))
+            return false;
+
+        var years = cells.Select(int.Parse).ToList();
+        return years.Zip(years.Skip(1)).All(p => Math.Abs(p.Second - p.First) == 1);
+    }
+
+    private static bool LooksLikePeriods(string?[] headerRow)
+    {
+        var cells = headerRow.Skip(1).Where(c => !string.IsNullOrWhiteSpace(c)).Select(c => c!.Trim()).ToList();
+        return cells.Count >= 3 && cells.Count(c => PeriodRegex().IsMatch(c)) >= 0.8 * cells.Count;
+    }
+
     // "1.234" could be 1234 or 1.234; a leading zero ("0.234") is never a thousands group.
     private static bool IsAmbiguousGrouping(string value, char separator)
     {
@@ -187,4 +304,11 @@ internal static partial class CsvFormatDetector
 
     [GeneratedRegex(@"^[+-]?\d{1,3}(,\d{3})+$")]
     private static partial Regex CommaGroupingRegex();
+
+    [GeneratedRegex(@"^(19|20)\d{2}$")]
+    private static partial Regex YearRegex();
+
+    // 2026M07, 2026Q1, 2024-01, 2024-01-31, 2024, 01.02.2024.
+    [GeneratedRegex(@"^(\d{4}(M\d{1,2}|Q[1-4]|[-/.]\d{1,2}([-/.]\d{1,2})?)?|\d{1,2}[./-]\d{1,2}[./-]\d{4})$")]
+    private static partial Regex PeriodRegex();
 }

@@ -23,7 +23,9 @@ public sealed class ValueParser
         "yyyy-MM-dd", "yyyy-MM-dd HH:mm:ss", "yyyy-MM-ddTHH:mm:ss", "yyyy-MM-dd HH:mm", "yyyy-MM", "yyyy/MM/dd",
         "dd.MM.yyyy", "d.M.yyyy", "dd.MM.yyyy HH:mm", "dd.MM.yyyy HH:mm:ss",
         "dd/MM/yyyy", "d/M/yyyy", "dd/MM/yyyy HH:mm", "dd-MM-yyyy",
-        "MM/dd/yyyy", "M/d/yyyy", "MM/dd/yyyy HH:mm"
+        "MM/dd/yyyy", "M/d/yyyy", "MM/dd/yyyy HH:mm",
+        // Statistical office periods (PxWeb/ASKdata): 2026M08, 2010M1.
+        "yyyy'M'M"
     ];
 
     private readonly NumberFormatInfo _numberFormat;

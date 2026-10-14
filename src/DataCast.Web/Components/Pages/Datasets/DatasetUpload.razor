@@ -84,8 +84,14 @@ else
                         </MudSelect>
                     }
 
+                    <MudNumericField T="int" Value="_format.SkipRows" ValueChanged="SetSkipRowsAsync"
+                                     Label="@L["Upload_SkipRows"]" Variant="Variant.Outlined" Min="0" Max="50" Disabled="_busy" />
+
                     <MudSwitch T="bool" Value="_format.HasHeader" ValueChanged="SetHeaderAsync"
                                Label="@L["Upload_Header"]" Color="Color.Primary" Disabled="_busy" />
+
+                    <MudSwitch T="bool" Value="_format.Transpose" ValueChanged="SetTransposeAsync"
+                               Label="@L["Upload_Transpose"]" Color="Color.Primary" Disabled="_busy" />
 
                     @if (!IsExcel)
                     {

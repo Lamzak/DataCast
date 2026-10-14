@@ -14,18 +14,22 @@ public sealed class CreateDatasetCommandValidator : AbstractValidator<CreateData
 
         RuleFor(c => c.Name)
             .NotEmpty()
-            .WithErrorCode("Dataset.NameRequired")
-            .WithMessage("Enter a name for the dataset.")
+            .WithErrorCode(DatasetErrors.NameRequired.Code)
+            .WithMessage(DatasetErrors.NameRequired.Message)
             .MaximumLength(200)
-            .WithErrorCode("Dataset.NameTooLong")
-            .WithMessage("The name can be at most 200 characters.");
+            .WithErrorCode(DatasetErrors.NameTooLong.Code)
+            .WithMessage(DatasetErrors.NameTooLong.Message);
 
-        RuleFor(c => c.OriginalFileName).NotEmpty().MaximumLength(260);
+        RuleFor(c => c.OriginalFileName)
+            .Must(name => DatasetFileRules.IsAllowedFileName(name) && name.Length <= 260)
+            .WithErrorCode(DatasetErrors.UnsupportedFileType.Code)
+            .WithMessage(DatasetErrors.UnsupportedFileType.Message);
 
-        RuleFor(c => c.Format).NotNull();
-
-        RuleFor(c => c.Format.Delimiter)
-            .NotEmpty()
-            .When(c => c.Format is { FileType: SourceFileType.Csv });
+        RuleFor(c => c.Format)
+            .Must(f => f is not null
+                       && f.SkipRows is >= 0 and <= 50
+                       && (f.FileType != SourceFileType.Csv || !string.IsNullOrEmpty(f.Delimiter)))
+            .WithErrorCode(DatasetErrors.InvalidFormat.Code)
+            .WithMessage(DatasetErrors.InvalidFormat.Message);
     }
 }

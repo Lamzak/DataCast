@@ -31,4 +31,13 @@ public static class DatasetErrors
 
     public static readonly Error ProfileMissing =
         Error.Failure("Dataset.ProfileMissing", "This dataset has no profile.");
+
+    public static readonly Error NameRequired =
+        Error.Validation("Dataset.NameRequired", "Enter a name for the dataset.");
+
+    public static readonly Error NameTooLong =
+        Error.Validation("Dataset.NameTooLong", "The name can be at most 200 characters.");
+
+    public static readonly Error InvalidFormat =
+        Error.Validation("Dataset.InvalidFormat", "The file format settings are not valid.");
 }

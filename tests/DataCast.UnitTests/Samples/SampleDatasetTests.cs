@@ -15,7 +15,7 @@ namespace DataCast.UnitTests.Samples;
 // Skipped when the files have not been downloaded (data/samples/download.ps1).
 public class SampleDatasetTests
 {
-    private static readonly string SamplesRoot = Path.Combine(FindRepositoryRoot(), "data", "samples");
+    private static readonly string SamplesRoot = Path.Combine(TestPaths.RepositoryRoot, "data", "samples");
 
     private readonly TabularFileReader _reader;
     private readonly DatasetProfiler _profiler = new();
@@ -118,6 +118,64 @@ public class SampleDatasetTests
         Assert.Equal(1413 * 12.37, sales.Numeric!.Min, 2);
     }
 
+    [Fact]
+    public async Task Kosovo_trade_excel_with_title_row()
+    {
+        var (format, profile) = await LoadAsync("forecasting/kosovo-trade-monthly.xlsx");
+
+        Assert.Equal((SourceFileType.Excel, 1, true, false), (format.FileType, format.SkipRows, format.HasHeader, format.Transpose));
+        Assert.Equal(104, profile.RowCount);
+
+        var month = profile.Columns[0].Date!;
+        Assert.Equal(TimeFrequency.Monthly, month.Frequency);
+        Assert.Equal(0, month.GapCount);
+        Assert.Equal(ColumnDataType.Numeric, Column(profile, "2 Eksportet (FOB)").DataType);
+    }
+
+    [Fact]
+    public async Task Kosovo_electricity_excel_is_rotated()
+    {
+        var (format, profile) = await LoadAsync("forecasting/kosovo-electricity-monthly.xlsx");
+
+        Assert.True(format.Transpose);
+        var period = Column(profile, "Period");
+        Assert.Equal(ColumnDataType.DateTime, period.DataType);
+        Assert.Equal(TimeFrequency.Monthly, period.Date!.Frequency);
+        Assert.Equal(profile.RowCount, period.Date.PeriodCount);
+        Assert.Contains(profile.Columns, c => c.Name.StartsWith("Prodhimi Bruto nga Termocentralet") && c.DataType == ColumnDataType.Numeric);
+    }
+
+    [Fact]
+    public async Task Credit_card_default_xls_with_two_header_rows()
+    {
+        var (format, profile) = await LoadAsync("classification/credit-card-default.xls");
+
+        Assert.Equal((1, true), (format.SkipRows, format.HasHeader));
+        Assert.Equal(30000, profile.RowCount);
+        Assert.True(Column(profile, "ID").IsIdentifier);
+        Assert.Equal(ColumnDataType.Numeric, Column(profile, "LIMIT_BAL").DataType);
+        Assert.Contains(profile.Columns, c => c.Name == "default payment next month");
+    }
+
+    [Fact]
+    public async Task Energy_efficiency_xlsx()
+    {
+        var (format, profile) = await LoadAsync("regression/energy-efficiency.xlsx");
+
+        Assert.Equal((0, true), (format.SkipRows, format.HasHeader));
+        Assert.Equal((768, 10), (profile.RowCount, profile.ColumnCount));
+        Assert.All(profile.Columns, c => Assert.Equal(ColumnDataType.Numeric, c.DataType));
+    }
+
+    [Fact]
+    public async Task Concrete_strength_xls()
+    {
+        var (_, profile) = await LoadAsync("regression/concrete-strength.xls");
+
+        Assert.Equal((1030, 9), (profile.RowCount, profile.ColumnCount));
+        Assert.All(profile.Columns, c => Assert.Equal(ColumnDataType.Numeric, c.DataType));
+    }
+
     private async Task<(FileFormat Format, DatasetProfile Profile)> LoadAsync(string relativePath)
     {
         Assert.SkipUnless(File.Exists(Path.Combine(SamplesRoot, relativePath)), $"Sample {relativePath} not downloaded.");
@@ -134,13 +192,6 @@ public class SampleDatasetTests
     private static ColumnProfile Column(DatasetProfile profile, string name) =>
         profile.Columns.Single(c => c.Name == name);
 
-    private static string FindRepositoryRoot()
-    {
-        var directory = new DirectoryInfo(AppContext.BaseDirectory);
-        while (directory is not null && !File.Exists(Path.Combine(directory.FullName, "DataCast.slnx")))
-            directory = directory.Parent;
-        return directory?.FullName ?? throw new InvalidOperationException("Repository root not found.");
-    }
 
     private sealed class TestHostEnvironment : IHostEnvironment
     {
