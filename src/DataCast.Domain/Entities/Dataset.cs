@@ -14,10 +14,9 @@ public class Dataset : BaseEntity
 
     public int RowCount { get; set; }
     public int ColumnCount { get; set; }
-    public string? Delimiter { get; set; }
-    public string? DecimalSeparator { get; set; }
 
-    // Profiling result, stored as jsonb.
+    // File format and profiling result, stored as jsonb.
+    public string? Format { get; set; }
     public string? Profile { get; set; }
     public double? QualityScore { get; set; }
 

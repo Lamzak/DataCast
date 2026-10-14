@@ -1,4 +1,4 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
   <ItemGroup>
     <ProjectReference Include="..\DataCast.Application\DataCast.Application.csproj" />
   </ItemGroup>
@@ -6,5 +6,8 @@
     <PackageReference Include="Microsoft.ML" />
     <PackageReference Include="Microsoft.ML.AutoML" />
     <PackageReference Include="Microsoft.ML.TimeSeries" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="DataCast.UnitTests" />
   </ItemGroup>
 </Project>

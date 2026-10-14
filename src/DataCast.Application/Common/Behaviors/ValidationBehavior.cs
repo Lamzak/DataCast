@@ -25,7 +25,7 @@ public sealed class ValidationBehavior<TMessage, TResponse>(IEnumerable<IValidat
 
         var errors = results
             .SelectMany(r => r.Errors)
-            .Select(f => Error.Validation(f.PropertyName, f.ErrorMessage))
+            .Select(f => Error.Validation(f.ErrorCode, f.ErrorMessage))
             .ToList();
 
         return errors.Count > 0

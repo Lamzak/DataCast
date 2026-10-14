@@ -131,19 +131,13 @@ namespace DataCast.Infrastructure.Persistence.Migrations
                         .HasColumnType("timestamp with time zone")
                         .HasColumnName("created_at");
 
-                    b.Property<string>("DecimalSeparator")
-                        .HasMaxLength(1)
-                        .HasColumnType("character varying(1)")
-                        .HasColumnName("decimal_separator");
-
-                    b.Property<string>("Delimiter")
-                        .HasMaxLength(5)
-                        .HasColumnType("character varying(5)")
-                        .HasColumnName("delimiter");
-
                     b.Property<long>("FileSizeBytes")
                         .HasColumnType("bigint")
                         .HasColumnName("file_size_bytes");
+
+                    b.Property<string>("Format")
+                        .HasColumnType("jsonb")
+                        .HasColumnName("format");
 
                     b.Property<string>("Name")
                         .IsRequired()

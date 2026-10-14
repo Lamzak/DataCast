@@ -1,7 +1,10 @@
+using System.Text;
 using DataCast.Application.Common.Interfaces;
 using DataCast.Infrastructure.BackgroundJobs;
+using DataCast.Infrastructure.Files;
 using DataCast.Infrastructure.Persistence;
 using DataCast.Infrastructure.Persistence.Repositories;
+using DataCast.Infrastructure.Storage;
 using Hangfire;
 using Hangfire.PostgreSql;
 using Microsoft.EntityFrameworkCore;
@@ -23,6 +26,13 @@ public static class DependencyInjection
 
         services.AddSingleton(typeof(IBaseRepository<>), typeof(BaseRepository<>));
         services.AddSingleton<IAnalysisProgressNotifier, AnalysisProgressNotifier>();
+
+        // Windows-1252 and other legacy code pages used by older Excel/CSV exports.
+        Encoding.RegisterProvider(CodePagesEncodingProvider.Instance);
+
+        services.Configure<StorageOptions>(configuration.GetSection(StorageOptions.SectionName));
+        services.AddSingleton<IFileStorage, LocalFileStorage>();
+        services.AddSingleton<ITabularFileReader, TabularFileReader>();
 
         services.AddHangfire(config => config
             .SetDataCompatibilityLevel(CompatibilityLevel.Version_180)

@@ -14,8 +14,7 @@ internal sealed class DatasetConfiguration : IEntityTypeConfiguration<Dataset>
         builder.Property(d => d.Name).HasMaxLength(200).IsRequired();
         builder.Property(d => d.OriginalFileName).HasMaxLength(260).IsRequired();
         builder.Property(d => d.StoragePath).HasMaxLength(500).IsRequired();
-        builder.Property(d => d.Delimiter).HasMaxLength(5);
-        builder.Property(d => d.DecimalSeparator).HasMaxLength(1);
+        builder.Property(d => d.Format).HasColumnType("jsonb");
         builder.Property(d => d.Profile).HasColumnType("jsonb");
 
         builder.HasMany(d => d.Columns)

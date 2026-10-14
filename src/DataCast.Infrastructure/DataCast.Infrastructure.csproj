@@ -3,9 +3,14 @@
     <ProjectReference Include="..\DataCast.Application\DataCast.Application.csproj" />
   </ItemGroup>
   <ItemGroup>
+    <PackageReference Include="CsvHelper" />
     <PackageReference Include="EFCore.NamingConventions" />
+    <PackageReference Include="ExcelDataReader" />
     <PackageReference Include="Hangfire.AspNetCore" />
     <PackageReference Include="Hangfire.PostgreSql" />
     <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="DataCast.UnitTests" />
   </ItemGroup>
 </Project>

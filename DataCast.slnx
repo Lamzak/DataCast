@@ -7,4 +7,7 @@
     <Project Path="src/DataCast.Infrastructure/DataCast.Infrastructure.csproj" />
     <Project Path="src/DataCast.Web/DataCast.Web.csproj" />
   </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/DataCast.UnitTests/DataCast.UnitTests.csproj" />
+  </Folder>
 </Solution>
