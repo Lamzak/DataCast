@@ -43,18 +43,10 @@ else
             <MudTd DataLabel="@L["Analysis_Dataset"]">@context.DatasetName</MudTd>
             <MudTd DataLabel="@L["Analysis_TaskType"]">@L[$"TaskType_{context.TaskType}"]</MudTd>
             <MudTd DataLabel="@L["Analysis_Status"]">
-                <MudChip T="string" Size="Size.Small" Variant="Variant.Text" Color="@StatusColor(context.Status)">@L[$"Status_{context.Status}"]</MudChip>
+                <StatusChip Status="context.Status" />
             </MudTd>
             <MudTd DataLabel="@L["Analysis_Created"]">@Formatters.DateTime(context.CreatedAt)</MudTd>
         </RowTemplate>
     </MudTable>
 }
 
-@code {
-    private static Color StatusColor(AnalysisStatus status) => status switch
-    {
-        AnalysisStatus.Completed => Color.Success,
-        AnalysisStatus.Failed => Color.Error,
-        _ => Color.Info
-    };
-}

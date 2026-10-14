@@ -855,4 +855,40 @@
   <data name="Error_Prediction_MissingColumns" xml:space="preserve">
     <value>The file is missing columns the model needs: {0}.</value>
   </data>
+  <data name="Dashboard_StartTitle" xml:space="preserve">
+    <value>How DataCast works</value>
+  </data>
+  <data name="Dashboard_Step1" xml:space="preserve">
+    <value>Upload your data</value>
+  </data>
+  <data name="Dashboard_Step1Hint" xml:space="preserve">
+    <value>A CSV or Excel file. DataCast checks the format and builds a profile of the data.</value>
+  </data>
+  <data name="Dashboard_Step2" xml:space="preserve">
+    <value>Ask a question</value>
+  </data>
+  <data name="Dashboard_Step2Hint" xml:space="preserve">
+    <value>The AI assistant turns your question into an analysis plan; you confirm it and the models are trained.</value>
+  </data>
+  <data name="Dashboard_Step3" xml:space="preserve">
+    <value>Predict</value>
+  </data>
+  <data name="Dashboard_Step3Hint" xml:space="preserve">
+    <value>Read the results in plain language and use the model on new data.</value>
+  </data>
+  <data name="Dashboard_Completed" xml:space="preserve">
+    <value>{0} completed</value>
+  </data>
+  <data name="Dashboard_RecentAnalyses" xml:space="preserve">
+    <value>Recent analyses</value>
+  </data>
+  <data name="Dashboard_RecentDatasets" xml:space="preserve">
+    <value>Recent datasets</value>
+  </data>
+  <data name="Dashboard_SeeAll" xml:space="preserve">
+    <value>See all</value>
+  </data>
+  <data name="Dashboard_RowsColumns" xml:space="preserve">
+    <value>{0} rows · {1} columns</value>
+  </data>
 </root>

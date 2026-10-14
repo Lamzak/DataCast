@@ -1,0 +1,15 @@
+@using DataCast.Domain.Enums
+@inject IStringLocalizer<SharedResource> L
+
+<MudChip T="string" Size="Size.Small" Variant="Variant.Text" Color="@Color">@L[$"Status_{Status}"]</MudChip>
+
+@code {
+    [Parameter, EditorRequired] public AnalysisStatus Status { get; set; }
+
+    private Color Color => Status switch
+    {
+        AnalysisStatus.Completed => Color.Success,
+        AnalysisStatus.Failed => Color.Error,
+        _ => Color.Info
+    };
+}

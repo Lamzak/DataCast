@@ -349,6 +349,34 @@ h1:focus-visible {
     white-space: pre-line;
 }
 
+/* ---------- Dashboard ---------- */
+.recent-row {
+    align-items: center;
+    border-bottom: 1px solid var(--mud-palette-lines-default);
+    color: inherit;
+    display: flex;
+    gap: 12px;
+    justify-content: space-between;
+    padding: 10px 4px;
+    text-decoration: none;
+}
+
+.recent-row:last-child { border-bottom: none; }
+.recent-row:hover { background: var(--mud-palette-action-default-hover); }
+
+.start-step {
+    align-items: center;
+    background: var(--mud-palette-primary);
+    border-radius: 50%;
+    color: #fff;
+    display: inline-flex;
+    flex-shrink: 0;
+    font-weight: 600;
+    height: 32px;
+    justify-content: center;
+    width: 32px;
+}
+
 .suggestion {
     cursor: pointer;
     transition: border-color .15s;

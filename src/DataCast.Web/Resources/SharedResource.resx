@@ -855,4 +855,40 @@
   <data name="Error_Prediction_MissingColumns" xml:space="preserve">
     <value>Skedarit i mungojnë kolonat që i duhen modelit: {0}.</value>
   </data>
+  <data name="Dashboard_StartTitle" xml:space="preserve">
+    <value>Si funksionon DataCast</value>
+  </data>
+  <data name="Dashboard_Step1" xml:space="preserve">
+    <value>Ngarkoni të dhënat</value>
+  </data>
+  <data name="Dashboard_Step1Hint" xml:space="preserve">
+    <value>Një skedar CSV ose Excel. DataCast e kontrollon formatin dhe krijon profilin e të dhënave.</value>
+  </data>
+  <data name="Dashboard_Step2" xml:space="preserve">
+    <value>Bëni një pyetje</value>
+  </data>
+  <data name="Dashboard_Step2Hint" xml:space="preserve">
+    <value>Asistenti AI e kthen pyetjen në plan analize; ju e konfirmoni dhe modelet trajnohen.</value>
+  </data>
+  <data name="Dashboard_Step3" xml:space="preserve">
+    <value>Parashikoni</value>
+  </data>
+  <data name="Dashboard_Step3Hint" xml:space="preserve">
+    <value>Lexoni rezultatet në gjuhë të thjeshtë dhe përdorni modelin për të dhëna të reja.</value>
+  </data>
+  <data name="Dashboard_Completed" xml:space="preserve">
+    <value>{0} të përfunduara</value>
+  </data>
+  <data name="Dashboard_RecentAnalyses" xml:space="preserve">
+    <value>Analizat e fundit</value>
+  </data>
+  <data name="Dashboard_RecentDatasets" xml:space="preserve">
+    <value>Të dhënat e fundit</value>
+  </data>
+  <data name="Dashboard_SeeAll" xml:space="preserve">
+    <value>Shiko të gjitha</value>
+  </data>
+  <data name="Dashboard_RowsColumns" xml:space="preserve">
+    <value>{0} rreshta · {1} kolona</value>
+  </data>
 </root>

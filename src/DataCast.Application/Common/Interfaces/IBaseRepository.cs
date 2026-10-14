@@ -17,7 +17,8 @@ public interface IBaseRepository<T> where T : BaseEntity
         Expression<Func<T, TResult>> selector,
         Expression<Func<T, bool>>? predicate = null,
         Func<IQueryable<T>, IOrderedQueryable<T>>? orderBy = null,
-        CancellationToken cancellationToken = default);
+        CancellationToken cancellationToken = default,
+        int? take = null);
 
     Task<bool> AnyAsync(Expression<Func<T, bool>> predicate, CancellationToken cancellationToken = default);
 

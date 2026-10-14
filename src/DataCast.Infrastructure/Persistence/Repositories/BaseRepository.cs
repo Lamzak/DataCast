@@ -30,7 +30,8 @@ internal class BaseRepository<T>(IDbContextFactory<AppDbContext> contextFactory)
         Expression<Func<T, TResult>> selector,
         Expression<Func<T, bool>>? predicate = null,
         Func<IQueryable<T>, IOrderedQueryable<T>>? orderBy = null,
-        CancellationToken cancellationToken = default)
+        CancellationToken cancellationToken = default,
+        int? take = null)
     {
         await using var context = await ContextFactory.CreateDbContextAsync(cancellationToken);
 
@@ -39,6 +40,8 @@ internal class BaseRepository<T>(IDbContextFactory<AppDbContext> contextFactory)
             query = query.Where(predicate);
         if (orderBy is not null)
             query = orderBy(query);
+        if (take is not null)
+            query = query.Take(take.Value);
 
         return await query.Select(selector).ToListAsync(cancellationToken);
     }

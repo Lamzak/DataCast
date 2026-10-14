@@ -1,6 +1,103 @@
 @page "/"
-@inject IStringLocalizer<SharedResource> L
 
 <PageTitle>@L["Nav_Dashboard"] - @L["AppName"]</PageTitle>
 
-<PageHeader Title="@L["Dashboard_Title"]" Subtitle="@L["Dashboard_Subtitle"]" />
+<PageHeader Title="@L["Dashboard_Title"]" Subtitle="@L["Dashboard_Subtitle"]">
+    <Actions>
+        <MudButton Href="datasets/upload" Variant="Variant.Outlined" StartIcon="@Icons.Material.Outlined.UploadFile">@L["Datasets_Upload"]</MudButton>
+        <MudButton Href="analyses/new" Variant="Variant.Filled" Color="Color.Primary" StartIcon="@Icons.Material.Outlined.AutoAwesome">@L["Ask_Tab"]</MudButton>
+    </Actions>
+</PageHeader>
+
+@if (_dashboard is null)
+{
+    <MudProgressLinear Color="Color.Primary" Indeterminate="true" />
+}
+else if (_dashboard.DatasetCount == 0)
+{
+    <MudPaper Elevation="0" Outlined="true" Class="pa-6">
+        <MudText Typo="Typo.h6" Class="mb-4">@L["Dashboard_StartTitle"]</MudText>
+        <MudGrid Spacing="4">
+            @foreach (var step in StartSteps)
+            {
+                <MudItem xs="12" md="4">
+                    <div class="d-flex gap-3">
+                        <span class="start-step">@step</span>
+                        <div>
+                            <MudText Typo="Typo.subtitle1"><b>@L[$"Dashboard_Step{step}"]</b></MudText>
+                            <MudText Typo="Typo.body2" Class="mud-text-secondary">@L[$"Dashboard_Step{step}Hint"]</MudText>
+                        </div>
+                    </div>
+                </MudItem>
+            }
+        </MudGrid>
+        <MudButton Href="datasets/upload" Variant="Variant.Filled" Color="Color.Primary" Class="mt-6"
+                   StartIcon="@Icons.Material.Outlined.UploadFile">@L["Datasets_Upload"]</MudButton>
+    </MudPaper>
+}
+else
+{
+    <MudGrid Spacing="3" Class="mb-1">
+        <MudItem xs="12" sm="4">
+            <KpiCard Label="@L["Nav_Datasets"]" Value="@_dashboard.DatasetCount.ToString("N0")" Icon="@Icons.Material.Outlined.TableChart" />
+        </MudItem>
+        <MudItem xs="12" sm="4">
+            <KpiCard Label="@L["Nav_Analyses"]" Value="@_dashboard.AnalysisCount.ToString("N0")" Icon="@Icons.Material.Outlined.Insights"
+                     Hint="@L["Dashboard_Completed", _dashboard.CompletedAnalysisCount]" />
+        </MudItem>
+        <MudItem xs="12" sm="4">
+            <KpiCard Label="@L["Nav_Predictions"]" Value="@_dashboard.PredictionCount.ToString("N0")" Icon="@Icons.Material.Outlined.AutoGraph" />
+        </MudItem>
+    </MudGrid>
+
+    <MudGrid Spacing="3">
+        <MudItem xs="12" md="7">
+            <MudPaper Elevation="0" Outlined="true" Class="pa-4 fill-height">
+                <div class="d-flex justify-space-between align-center mb-2">
+                    <MudText Typo="Typo.h6">@L["Dashboard_RecentAnalyses"]</MudText>
+                    <MudButton Href="analyses" Size="Size.Small" Variant="Variant.Text">@L["Dashboard_SeeAll"]</MudButton>
+                </div>
+                @if (_dashboard.RecentAnalyses.Count == 0)
+                {
+                    <MudText Typo="Typo.body2" Class="mud-text-secondary">@L["Analyses_EmptyDescription"]</MudText>
+                }
+                @foreach (var analysis in _dashboard.RecentAnalyses)
+                {
+                    <a href="@($"analyses/{analysis.Id}")" class="recent-row">
+                        <div class="text-truncate">
+                            <MudText Typo="Typo.body1" Class="text-truncate"><b>@analysis.Question</b></MudText>
+                            <MudText Typo="Typo.caption" Class="mud-text-secondary">
+                                @analysis.DatasetName · @L[$"TaskType_{analysis.TaskType}"] · @Formatters.DateTime(analysis.CreatedAt)
+                            </MudText>
+                        </div>
+                        <StatusChip Status="analysis.Status" />
+                    </a>
+                }
+            </MudPaper>
+        </MudItem>
+
+        <MudItem xs="12" md="5">
+            <MudPaper Elevation="0" Outlined="true" Class="pa-4 fill-height">
+                <div class="d-flex justify-space-between align-center mb-2">
+                    <MudText Typo="Typo.h6">@L["Dashboard_RecentDatasets"]</MudText>
+                    <MudButton Href="datasets" Size="Size.Small" Variant="Variant.Text">@L["Dashboard_SeeAll"]</MudButton>
+                </div>
+                @foreach (var dataset in _dashboard.RecentDatasets)
+                {
+                    <a href="@($"datasets/{dataset.Id}")" class="recent-row">
+                        <div class="text-truncate">
+                            <MudText Typo="Typo.body1" Class="text-truncate"><b>@dataset.Name</b></MudText>
+                            <MudText Typo="Typo.caption" Class="mud-text-secondary">
+                                @L["Dashboard_RowsColumns", dataset.RowCount.ToString("N0"), dataset.ColumnCount]
+                            </MudText>
+                        </div>
+                        @if (dataset.QualityScore is { } score)
+                        {
+                            <QualityBadge Score="score" />
+                        }
+                    </a>
+                }
+            </MudPaper>
+        </MudItem>
+    </MudGrid>
+}
