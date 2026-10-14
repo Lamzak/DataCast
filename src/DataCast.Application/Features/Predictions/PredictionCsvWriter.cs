@@ -17,7 +17,7 @@ public static class PredictionCsvWriter
     }
 
     private static string Quote(string value, string delimiter) =>
-        value.Contains(delimiter) || value.Contains('"') || value.Contains('\n')
+        value.Contains(delimiter) || value.Contains('"') || value.Contains('\n') || value.Contains('\r')
             ? $"\"{value.Replace("\"", "\"\"")}\""
             : value;
 }
