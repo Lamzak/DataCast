@@ -41,12 +41,12 @@ internal static partial class AlbanianLlmEvaluation
         var (_, _, profile) = await context.LoadAsync(Dataset);
         var profileText = ProfilePromptFormatter.Format("telco-customer-churn", profile);
 
-        // Ollama Cloud needs a key: set OLLAMA_API_KEY and pass https://ollama.com as the endpoint.
+        // Ollama Cloud needs a key: OLLAMA_API_KEY, or the web app's user secret Llm:Writer:ApiKey.
         var client = ChatClientFactory.Create(new LlmEndpointOptions
         {
             Endpoint = endpoint,
             Model = model,
-            ApiKey = Environment.GetEnvironmentVariable("OLLAMA_API_KEY")
+            ApiKey = endpoint.Contains("localhost") ? null : Environment.GetEnvironmentVariable("OLLAMA_API_KEY") ?? context.WriterApiKey
         });
         var where = endpoint.Contains("localhost") ? $"locally on {Environment.ProcessorCount} logical CPUs, no GPU" : $"on {endpoint}";
 
