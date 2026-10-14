@@ -4,6 +4,7 @@
     <ProjectReference Include="..\..\src\DataCast.Application\DataCast.Application.csproj" />
     <ProjectReference Include="..\..\src\DataCast.Infrastructure\DataCast.Infrastructure.csproj" />
     <ProjectReference Include="..\..\src\DataCast.Infrastructure.ML\DataCast.Infrastructure.ML.csproj" />
+    <ProjectReference Include="..\..\src\DataCast.Infrastructure.AI\DataCast.Infrastructure.AI.csproj" />
   </ItemGroup>
 
   <PropertyGroup>
