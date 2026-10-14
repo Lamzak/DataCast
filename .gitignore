@@ -9,3 +9,4 @@ appsettings.Development.local.json
 .env
 storage/
 logs/
+.claude/
