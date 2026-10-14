@@ -7,7 +7,8 @@ obj/
 TestResults/
 appsettings.Development.local.json
 .env
-storage/
+# Uploaded files and models (Web content root); a bare storage/ would also match the Storage source folders on Windows.
+/src/DataCast.Web/storage/
 logs/
 .claude/
 data/samples/**/*.csv
