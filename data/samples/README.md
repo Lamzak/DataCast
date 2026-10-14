@@ -48,6 +48,18 @@ Example questions:
 
 Notes: all monthly series have at least 2 yearly cycles, as SSA needs. The Kosovo-format file uses `;`, `dd.MM.yyyy` dates, `1.234,56` numbers and Albanian headers; its values are synthetic (units x 12.37) and exist only to test format detection.
 
+## Excel files
+
+| File | Rows | Case | Source | Layout notes |
+|---|---|---|---|---|
+| `forecasting/kosovo-trade-monthly.xlsx` | 104 months | Forecasting (exports, imports, trade balance) | [ASKdata](https://askdata.rks-gov.net), table `08_qarkullimi` | Title row, empty corner cell, `2026M08` periods, footnotes |
+| `forecasting/kosovo-electricity-monthly.xlsx` | 55 months | Forecasting (production, imports, consumption) | ASKdata, table `Energy/tab01` | Wide: periods across the columns, rotated on upload |
+| `classification/credit-card-default.xls` | 30,000 | Classification (`default payment next month`) | [UCI](https://archive.ics.uci.edu/dataset/350), Yeh and Lien (2009), CC BY 4.0 | Old `.xls`, two header rows (`X1..X23` above names) |
+| `regression/energy-efficiency.xlsx` | 768 | Regression (`Y1` heating load, `Y2` cooling load) | [UCI](https://archive.ics.uci.edu/dataset/242), Tsanas and Xifara (2012), CC BY 4.0 | Two extra empty sheets |
+| `regression/concrete-strength.xls` | 1,030 | Regression (compressive strength) | [UCI](https://archive.ics.uci.edu/dataset/165), Yeh (1998), CC BY 4.0 | Long header names |
+
+The ASKdata files come straight from the PxWeb API as `.xlsx`, the same layout a user gets from the ASK website, so they test real Kosovo exports.
+
 Example questions:
 - Forecast passengers for the next 12 months.
 - How many cars will we sell next quarter?
