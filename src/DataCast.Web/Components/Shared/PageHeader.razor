@@ -1,0 +1,12 @@
+<div class="page-header">
+    <MudText Typo="Typo.h4">@Title</MudText>
+    @if (!string.IsNullOrEmpty(Subtitle))
+    {
+        <MudText Typo="Typo.body1" Class="mud-text-secondary mt-1">@Subtitle</MudText>
+    }
+</div>
+
+@code {
+    [Parameter, EditorRequired] public string Title { get; set; } = string.Empty;
+    [Parameter] public string? Subtitle { get; set; }
+}

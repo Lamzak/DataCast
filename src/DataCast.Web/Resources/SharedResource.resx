@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AppName" xml:space="preserve">
+    <value>DataCast</value>
+  </data>
+  <data name="Nav_Dashboard" xml:space="preserve">
+    <value>Paneli</value>
+  </data>
+  <data name="Nav_Datasets" xml:space="preserve">
+    <value>Të dhënat</value>
+  </data>
+  <data name="Nav_Analyses" xml:space="preserve">
+    <value>Analizat</value>
+  </data>
+  <data name="Nav_Predictions" xml:space="preserve">
+    <value>Parashikimet</value>
+  </data>
+  <data name="Nav_ToggleMenu" xml:space="preserve">
+    <value>Hap ose mbyll menunë</value>
+  </data>
+  <data name="Theme_SwitchToDark" xml:space="preserve">
+    <value>Kalo në temën e errët</value>
+  </data>
+  <data name="Theme_SwitchToLight" xml:space="preserve">
+    <value>Kalo në temën e çelët</value>
+  </data>
+  <data name="Language" xml:space="preserve">
+    <value>Gjuha</value>
+  </data>
+  <data name="Dashboard_Title" xml:space="preserve">
+    <value>Mirë se vini në DataCast</value>
+  </data>
+  <data name="Dashboard_Subtitle" xml:space="preserve">
+    <value>Ngarkoni një skedar CSV ose Excel dhe merrni analiza dhe parashikime të qarta për biznesin tuaj.</value>
+  </data>
+  <data name="Datasets_Title" xml:space="preserve">
+    <value>Të dhënat</value>
+  </data>
+  <data name="Datasets_EmptyTitle" xml:space="preserve">
+    <value>Ende nuk keni ngarkuar të dhëna</value>
+  </data>
+  <data name="Datasets_EmptyDescription" xml:space="preserve">
+    <value>Ngarkoni një skedar CSV ose Excel për të filluar.</value>
+  </data>
+  <data name="Datasets_Name" xml:space="preserve">
+    <value>Emri</value>
+  </data>
+  <data name="Datasets_File" xml:space="preserve">
+    <value>Skedari</value>
+  </data>
+  <data name="Datasets_Rows" xml:space="preserve">
+    <value>Rreshta</value>
+  </data>
+  <data name="Datasets_Columns" xml:space="preserve">
+    <value>Kolona</value>
+  </data>
+  <data name="Datasets_Quality" xml:space="preserve">
+    <value>Cilësia</value>
+  </data>
+  <data name="Datasets_Uploaded" xml:space="preserve">
+    <value>Ngarkuar më</value>
+  </data>
+  <data name="Analyses_Title" xml:space="preserve">
+    <value>Analizat</value>
+  </data>
+  <data name="Analyses_EmptyTitle" xml:space="preserve">
+    <value>Ende nuk ka analiza</value>
+  </data>
+  <data name="Analyses_EmptyDescription" xml:space="preserve">
+    <value>Zgjidhni të dhënat tuaja dhe bëni një pyetje biznesi.</value>
+  </data>
+  <data name="Predictions_Title" xml:space="preserve">
+    <value>Parashikimet</value>
+  </data>
+  <data name="Predictions_EmptyTitle" xml:space="preserve">
+    <value>Ende nuk ka parashikime</value>
+  </data>
+  <data name="Predictions_EmptyDescription" xml:space="preserve">
+    <value>Përdorni një model të trajnuar për të parashikuar mbi të dhëna të reja.</value>
+  </data>
+  <data name="NotFound_Title" xml:space="preserve">
+    <value>Faqja nuk u gjet</value>
+  </data>
+  <data name="NotFound_Description" xml:space="preserve">
+    <value>Faqja që kërkoni nuk ekziston.</value>
+  </data>
+  <data name="NotFound_BackHome" xml:space="preserve">
+    <value>Kthehu te paneli</value>
+  </data>
+  <data name="Error_Title" xml:space="preserve">
+    <value>Ndodhi një gabim</value>
+  </data>
+  <data name="Error_Description" xml:space="preserve">
+    <value>Ndodhi një gabim gjatë përpunimit të kërkesës suaj.</value>
+  </data>
+  <data name="Error_Unhandled" xml:space="preserve">
+    <value>Ndodhi një gabim i papritur.</value>
+  </data>
+  <data name="Common_Reload" xml:space="preserve">
+    <value>Ringarko</value>
+  </data>
+  <data name="Common_Dismiss" xml:space="preserve">
+    <value>Mbyll</value>
+  </data>
+</root>

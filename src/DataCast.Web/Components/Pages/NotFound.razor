@@ -1,0 +1,11 @@
+@page "/not-found"
+@layout MainLayout
+@inject IStringLocalizer<SharedResource> L
+
+<PageTitle>@L["NotFound_Title"] - @L["AppName"]</PageTitle>
+
+<EmptyState Icon="@Icons.Material.Outlined.SearchOff"
+            Title="@L["NotFound_Title"]"
+            Description="@L["NotFound_Description"]">
+    <MudButton Href="" Variant="Variant.Filled" Color="Color.Primary">@L["NotFound_BackHome"]</MudButton>
+</EmptyState>

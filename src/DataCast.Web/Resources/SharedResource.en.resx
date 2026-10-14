@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AppName" xml:space="preserve">
+    <value>DataCast</value>
+  </data>
+  <data name="Nav_Dashboard" xml:space="preserve">
+    <value>Dashboard</value>
+  </data>
+  <data name="Nav_Datasets" xml:space="preserve">
+    <value>Datasets</value>
+  </data>
+  <data name="Nav_Analyses" xml:space="preserve">
+    <value>Analyses</value>
+  </data>
+  <data name="Nav_Predictions" xml:space="preserve">
+    <value>Predictions</value>
+  </data>
+  <data name="Nav_ToggleMenu" xml:space="preserve">
+    <value>Open or close the menu</value>
+  </data>
+  <data name="Theme_SwitchToDark" xml:space="preserve">
+    <value>Switch to dark theme</value>
+  </data>
+  <data name="Theme_SwitchToLight" xml:space="preserve">
+    <value>Switch to light theme</value>
+  </data>
+  <data name="Language" xml:space="preserve">
+    <value>Language</value>
+  </data>
+  <data name="Dashboard_Title" xml:space="preserve">
+    <value>Welcome to DataCast</value>
+  </data>
+  <data name="Dashboard_Subtitle" xml:space="preserve">
+    <value>Upload a CSV or Excel file and get clear analyses and predictions for your business.</value>
+  </data>
+  <data name="Datasets_Title" xml:space="preserve">
+    <value>Datasets</value>
+  </data>
+  <data name="Datasets_EmptyTitle" xml:space="preserve">
+    <value>You have not uploaded any data yet</value>
+  </data>
+  <data name="Datasets_EmptyDescription" xml:space="preserve">
+    <value>Upload a CSV or Excel file to get started.</value>
+  </data>
+  <data name="Datasets_Name" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="Datasets_File" xml:space="preserve">
+    <value>File</value>
+  </data>
+  <data name="Datasets_Rows" xml:space="preserve">
+    <value>Rows</value>
+  </data>
+  <data name="Datasets_Columns" xml:space="preserve">
+    <value>Columns</value>
+  </data>
+  <data name="Datasets_Quality" xml:space="preserve">
+    <value>Quality</value>
+  </data>
+  <data name="Datasets_Uploaded" xml:space="preserve">
+    <value>Uploaded</value>
+  </data>
+  <data name="Analyses_Title" xml:space="preserve">
+    <value>Analyses</value>
+  </data>
+  <data name="Analyses_EmptyTitle" xml:space="preserve">
+    <value>No analyses yet</value>
+  </data>
+  <data name="Analyses_EmptyDescription" xml:space="preserve">
+    <value>Choose your data and ask a business question.</value>
+  </data>
+  <data name="Predictions_Title" xml:space="preserve">
+    <value>Predictions</value>
+  </data>
+  <data name="Predictions_EmptyTitle" xml:space="preserve">
+    <value>No predictions yet</value>
+  </data>
+  <data name="Predictions_EmptyDescription" xml:space="preserve">
+    <value>Use a trained model to predict on new data.</value>
+  </data>
+  <data name="NotFound_Title" xml:space="preserve">
+    <value>Page not found</value>
+  </data>
+  <data name="NotFound_Description" xml:space="preserve">
+    <value>The page you are looking for does not exist.</value>
+  </data>
+  <data name="NotFound_BackHome" xml:space="preserve">
+    <value>Back to the dashboard</value>
+  </data>
+  <data name="Error_Title" xml:space="preserve">
+    <value>Something went wrong</value>
+  </data>
+  <data name="Error_Description" xml:space="preserve">
+    <value>An error occurred while processing your request.</value>
+  </data>
+  <data name="Error_Unhandled" xml:space="preserve">
+    <value>An unexpected error has occurred.</value>
+  </data>
+  <data name="Common_Reload" xml:space="preserve">
+    <value>Reload</value>
+  </data>
+  <data name="Common_Dismiss" xml:space="preserve">
+    <value>Dismiss</value>
+  </data>
+</root>

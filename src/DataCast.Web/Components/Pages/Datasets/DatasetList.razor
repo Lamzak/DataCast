@@ -1,0 +1,37 @@
+@page "/datasets"
+
+<PageTitle>@L["Datasets_Title"] - @L["AppName"]</PageTitle>
+
+<PageHeader Title="@L["Datasets_Title"]" />
+
+@if (_datasets is null)
+{
+    <MudProgressLinear Color="Color.Primary" Indeterminate="true" />
+}
+else if (_datasets.Count == 0)
+{
+    <EmptyState Icon="@Icons.Material.Outlined.UploadFile"
+                Title="@L["Datasets_EmptyTitle"]"
+                Description="@L["Datasets_EmptyDescription"]" />
+}
+else
+{
+    <MudTable Items="_datasets" Hover="true" Elevation="0" Outlined="true">
+        <HeaderContent>
+            <MudTh>@L["Datasets_Name"]</MudTh>
+            <MudTh>@L["Datasets_File"]</MudTh>
+            <MudTh Style="text-align: right">@L["Datasets_Rows"]</MudTh>
+            <MudTh Style="text-align: right">@L["Datasets_Columns"]</MudTh>
+            <MudTh Style="text-align: right">@L["Datasets_Quality"]</MudTh>
+            <MudTh>@L["Datasets_Uploaded"]</MudTh>
+        </HeaderContent>
+        <RowTemplate>
+            <MudTd>@context.Name</MudTd>
+            <MudTd>@context.OriginalFileName</MudTd>
+            <MudTd Style="text-align: right">@context.RowCount.ToString("N0")</MudTd>
+            <MudTd Style="text-align: right">@context.ColumnCount</MudTd>
+            <MudTd Style="text-align: right">@(context.QualityScore?.ToString("P0") ?? "-")</MudTd>
+            <MudTd>@context.CreatedAt.ToLocalTime().ToString("g")</MudTd>
+        </RowTemplate>
+    </MudTable>
+}

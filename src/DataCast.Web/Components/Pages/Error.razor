@@ -1,0 +1,24 @@
+@page "/Error"
+@using System.Diagnostics
+@inject IStringLocalizer<SharedResource> L
+
+<PageTitle>@L["Error_Title"] - @L["AppName"]</PageTitle>
+
+<EmptyState Icon="@Icons.Material.Outlined.ErrorOutline"
+            Title="@L["Error_Title"]"
+            Description="@L["Error_Description"]">
+    @if (!string.IsNullOrEmpty(RequestId))
+    {
+        <MudText Typo="Typo.caption">Request ID: <code>@RequestId</code></MudText>
+    }
+</EmptyState>
+
+@code {
+    [CascadingParameter]
+    private HttpContext? HttpContext { get; set; }
+
+    private string? RequestId { get; set; }
+
+    protected override void OnInitialized() =>
+        RequestId = Activity.Current?.Id ?? HttpContext?.TraceIdentifier;
+}

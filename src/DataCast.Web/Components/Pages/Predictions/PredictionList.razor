@@ -1,0 +1,10 @@
+@page "/predictions"
+@inject IStringLocalizer<SharedResource> L
+
+<PageTitle>@L["Predictions_Title"] - @L["AppName"]</PageTitle>
+
+<PageHeader Title="@L["Predictions_Title"]" />
+
+<EmptyState Icon="@Icons.Material.Outlined.AutoGraph"
+            Title="@L["Predictions_EmptyTitle"]"
+            Description="@L["Predictions_EmptyDescription"]" />
