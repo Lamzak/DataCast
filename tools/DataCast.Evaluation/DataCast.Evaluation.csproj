@@ -1,0 +1,14 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\DataCast.Application\DataCast.Application.csproj" />
+    <ProjectReference Include="..\..\src\DataCast.Infrastructure\DataCast.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\src\DataCast.Infrastructure.ML\DataCast.Infrastructure.ML.csproj" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+</Project>

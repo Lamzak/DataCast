@@ -10,5 +10,6 @@
   </ItemGroup>
   <ItemGroup>
     <InternalsVisibleTo Include="DataCast.UnitTests" />
+    <InternalsVisibleTo Include="DataCast.Evaluation" />
   </ItemGroup>
 </Project>

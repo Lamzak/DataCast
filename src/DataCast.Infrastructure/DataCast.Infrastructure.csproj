@@ -1,4 +1,4 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
   <ItemGroup>
     <ProjectReference Include="..\DataCast.Application\DataCast.Application.csproj" />
   </ItemGroup>
@@ -12,5 +12,6 @@
   </ItemGroup>
   <ItemGroup>
     <InternalsVisibleTo Include="DataCast.UnitTests" />
+    <InternalsVisibleTo Include="DataCast.Evaluation" />
   </ItemGroup>
 </Project>
