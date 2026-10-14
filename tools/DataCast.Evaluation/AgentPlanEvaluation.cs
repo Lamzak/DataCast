@@ -6,7 +6,6 @@ using DataCast.Application.Features.Analyses.Validation;
 using DataCast.Domain.Enums;
 using DataCast.Infrastructure.AI;
 using DataCast.Infrastructure.AI.Agent;
-using Microsoft.Extensions.Logging.Abstractions;
 using Microsoft.Extensions.Options;
 
 namespace DataCast.Evaluation;
@@ -55,10 +54,12 @@ internal static partial class AgentPlanEvaluation
             ApiKey = endpoint.Contains("localhost") ? null : Environment.GetEnvironmentVariable("OLLAMA_API_KEY") ?? context.WriterApiKey
         };
         var client = ChatClientFactory.Create(settings);
+        var log = new CapturingLogger<AnalysisAgent>();
         var agent = new AnalysisAgent(client, client, new AnalysisPlanValidator(),
-            Options.Create(new LlmOptions { Planner = settings, Writer = settings }), NullLogger<AnalysisAgent>.Instance);
+            Options.Create(new LlmOptions { Planner = settings, Writer = settings }), log);
 
         var rows = new List<string>();
+        var notes = new List<string>();
         int run = 0, valid = 0, firstTry = 0, taskRight = 0, targetRight = 0, fullyRight = 0;
         var seconds = new List<double>();
 
@@ -71,6 +72,7 @@ internal static partial class AgentPlanEvaluation
             }
 
             var (_, _, profile) = await context.LoadAsync(testCase.File);
+            log.Messages.Clear();
             var stopwatch = Stopwatch.StartNew();
             var result = await agent.PlanAsync(Path.GetFileNameWithoutExtension(testCase.File), profile, testCase.Question, "sq");
             stopwatch.Stop();
@@ -94,11 +96,17 @@ internal static partial class AgentPlanEvaluation
                 task = $"{plan.TaskType}{Mark(isTask)}";
                 target = $"{plan.TargetColumn}{Mark(isTarget)}";
                 outcome = isTask && isTarget && isDate ? $"correct ({result.Value.Attempts} attempt(s))" : $"wrong ({result.Value.Attempts} attempt(s))";
+                if (!(isTask && isTarget && isDate))
+                    notes.Add($"- **{testCase.Question}**: chose `{plan.TargetColumn}` ({plan.TaskType}). Model's reasoning: \"{plan.Reasoning}\"");
             }
             else
             {
                 outcome = $"no plan: {result.FirstError!.Code}";
             }
+
+            // Why the validator rejected attempts, from the agent's own log.
+            foreach (var rejection in log.Messages.Where(m => m.StartsWith("Plan attempt")))
+                notes.Add($"- **{testCase.Question}**: {rejection}");
 
             rows.Add($"| {Path.GetFileNameWithoutExtension(testCase.File)} | {testCase.Question} | {string.Join(" / ", testCase.Tasks)}: {testCase.Target} " +
                      $"| {task} | {target} | {outcome} | {stopwatch.Elapsed.TotalSeconds:0} |");
@@ -127,6 +135,12 @@ internal static partial class AgentPlanEvaluation
             .AppendLine("| Dataset | Question | Expected | Task | Target | Outcome | Seconds |")
             .AppendLine("|---|---|---|---|---|---|---|");
         rows.ForEach(r => report.AppendLine(r));
+
+        if (notes.Count > 0)
+        {
+            report.AppendLine().AppendLine("## Error analysis").AppendLine();
+            notes.ForEach(n => report.AppendLine(n));
+        }
 
         var file = FileNameRegex().Replace(model, "-") + ".md";
         Console.WriteLine($"Wrote {context.WriteReport(Path.Combine("agent-plans", file), report.ToString())}");
