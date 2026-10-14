@@ -74,5 +74,13 @@ public partial class AnalysisDetails : IDisposable
     private static double? Metric(IEnumerable<MetricValue> metrics, string name) =>
         metrics.FirstOrDefault(m => m.Name == name)?.Value;
 
+    private static string PeriodLabel(DateTime period, TimeFrequency frequency) => frequency switch
+    {
+        TimeFrequency.Yearly => period.ToString("yyyy"),
+        TimeFrequency.Quarterly => $"Q{(period.Month - 1) / 3 + 1} {period:yyyy}",
+        TimeFrequency.Monthly => period.ToString("MMMM yyyy"),
+        _ => period.ToString("d")
+    };
+
     public void Dispose() => Notifier.ProgressChanged -= OnProgressAsync;
 }

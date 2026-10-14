@@ -4,16 +4,21 @@ namespace DataCast.Web.Common;
 public static class MetricFormatter
 {
     private static readonly HashSet<string> Ratios =
-        ["Accuracy", "F1Score", "PositivePrecision", "PositiveRecall", "MicroAccuracy", "MacroAccuracy"];
+    [
+        "Accuracy", "F1Score", "PositivePrecision", "PositiveRecall", "MicroAccuracy", "MacroAccuracy",
+        "MeanAbsolutePercentageError"
+    ];
 
-    private static readonly HashSet<string> LowerIsBetter = ["LogLoss", "RootMeanSquaredError", "MeanAbsoluteError"];
+    private static readonly HashSet<string> LowerIsBetter =
+        ["LogLoss", "RootMeanSquaredError", "MeanAbsoluteError", "MeanAbsolutePercentageError"];
 
     // The metrics shown as headline cards, in order.
     public static readonly Dictionary<string, string[]> Headline = new()
     {
         ["BinaryClassification"] = ["Accuracy", "AreaUnderRocCurve", "F1Score", "PositiveRecall"],
         ["MulticlassClassification"] = ["MicroAccuracy", "MacroAccuracy", "LogLoss"],
-        ["Regression"] = ["RSquared", "MeanAbsoluteError", "RootMeanSquaredError"]
+        ["Regression"] = ["RSquared", "MeanAbsoluteError", "RootMeanSquaredError"],
+        ["Forecasting"] = ["MeanAbsolutePercentageError", "MeanAbsoluteError", "RootMeanSquaredError"]
     };
 
     public static string Format(string name, double value) =>

@@ -335,6 +335,38 @@ h1:focus-visible {
     height: 100%;
 }
 
+/* ---------- Forecast chart ---------- */
+.forecast-chart svg {
+    display: block;
+    height: auto;
+    width: 100%;
+}
+
+.forecast-chart .grid { stroke: var(--mud-palette-lines-default); stroke-width: 1; }
+.forecast-chart .axis { fill: var(--mud-palette-text-secondary); font-size: 11px; }
+.forecast-chart .divider { stroke: var(--mud-palette-lines-inputs); stroke-dasharray: 2 4; }
+.forecast-chart polyline { fill: none; stroke-linejoin: round; stroke-width: 2; }
+.forecast-chart polyline.history { stroke: var(--mud-palette-primary); }
+.forecast-chart polyline.backtest { stroke: var(--mud-palette-warning); stroke-dasharray: 2 3; }
+.forecast-chart polyline.forecast { stroke: var(--mud-palette-success); stroke-dasharray: 6 4; stroke-width: 2.5; }
+.forecast-chart polygon.band { fill: var(--mud-palette-success); opacity: .15; }
+
+.forecast-legend {
+    color: var(--mud-palette-text-secondary);
+    display: flex;
+    flex-wrap: wrap;
+    font-size: 13px;
+    gap: 6px 20px;
+    margin-top: 8px;
+}
+
+.forecast-legend span { align-items: center; display: inline-flex; gap: 6px; }
+.forecast-legend i { border-radius: 2px; display: inline-block; height: 4px; width: 18px; }
+.forecast-legend i.history { background: var(--mud-palette-primary); }
+.forecast-legend i.backtest { background: var(--mud-palette-warning); }
+.forecast-legend i.forecast { background: var(--mud-palette-success); }
+.forecast-legend i.band { background: var(--mud-palette-success); height: 10px; opacity: .25; }
+
 @media (max-width: 900px) {
     .content { padding: 18px; }
     .topbar { padding: 0 16px; }

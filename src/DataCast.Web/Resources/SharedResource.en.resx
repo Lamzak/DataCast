@@ -381,9 +381,6 @@
   <data name="Error_Unexpected" xml:space="preserve">
     <value>Something went wrong. Please try again.</value>
   </data>
-  <data name="Common_ComingSoon" xml:space="preserve">
-    <value>coming soon</value>
-  </data>
   <data name="Analysis_Analyze" xml:space="preserve">
     <value>Analyze</value>
   </data>
@@ -576,9 +573,6 @@
   <data name="Error_Analysis_QuestionTooLong" xml:space="preserve">
     <value>The question can be at most 1000 characters.</value>
   </data>
-  <data name="Error_Analysis_ForecastingNotSupported" xml:space="preserve">
-    <value>Forecasting is not available yet.</value>
-  </data>
   <data name="Error_Analysis_TargetNotFound" xml:space="preserve">
     <value>The column to predict does not exist in the dataset.</value>
   </data>
@@ -611,5 +605,122 @@
   </data>
   <data name="Error_Analysis_TrainingFailed" xml:space="preserve">
     <value>Training failed. Please try again or choose other columns.</value>
+  </data>
+  <data name="Analysis_ForecastSettings" xml:space="preserve">
+    <value>Forecast settings</value>
+  </data>
+  <data name="Analysis_ForecastHint" xml:space="preserve">
+    <value>SSA learns from this column&apos;s history: its trend and seasonal cycles. It does not use other columns.</value>
+  </data>
+  <data name="Analysis_DateColumn" xml:space="preserve">
+    <value>Date column</value>
+  </data>
+  <data name="Analysis_Frequency" xml:space="preserve">
+    <value>Period</value>
+  </data>
+  <data name="Analysis_Aggregation" xml:space="preserve">
+    <value>Rows in the same period</value>
+  </data>
+  <data name="Analysis_AggregationHint" xml:space="preserve">
+    <value>Total for sales or quantities, average for prices or rates.</value>
+  </data>
+  <data name="Analysis_Horizon" xml:space="preserve">
+    <value>How many periods ahead?</value>
+  </data>
+  <data name="Analysis_HorizonHint" xml:space="preserve">
+    <value>For monthly data, 12 = one year.</value>
+  </data>
+  <data name="Analysis_HistoryPeriods" xml:space="preserve">
+    <value>The history has {0} periods; at least {1} are needed (two seasonal cycles).</value>
+  </data>
+  <data name="Analysis_StartForecast" xml:space="preserve">
+    <value>Start forecast</value>
+  </data>
+  <data name="Period_Daily" xml:space="preserve">
+    <value>Daily</value>
+  </data>
+  <data name="Period_Weekly" xml:space="preserve">
+    <value>Weekly</value>
+  </data>
+  <data name="Period_Monthly" xml:space="preserve">
+    <value>Monthly</value>
+  </data>
+  <data name="Period_Quarterly" xml:space="preserve">
+    <value>Quarterly</value>
+  </data>
+  <data name="Period_Yearly" xml:space="preserve">
+    <value>Yearly</value>
+  </data>
+  <data name="Aggregation_Sum" xml:space="preserve">
+    <value>Total</value>
+  </data>
+  <data name="Aggregation_Mean" xml:space="preserve">
+    <value>Average</value>
+  </data>
+  <data name="Forecast_Title" xml:space="preserve">
+    <value>Forecast</value>
+  </data>
+  <data name="Forecast_ChartHint" xml:space="preserve">
+    <value>The dotted line shows how the model would have predicted the last {0} periods, which it did not see during training.</value>
+  </data>
+  <data name="Forecast_History" xml:space="preserve">
+    <value>History</value>
+  </data>
+  <data name="Forecast_Backtest" xml:space="preserve">
+    <value>Test on the last periods</value>
+  </data>
+  <data name="Forecast_Forecast" xml:space="preserve">
+    <value>Forecast</value>
+  </data>
+  <data name="Forecast_Range" xml:space="preserve">
+    <value>{0} range</value>
+  </data>
+  <data name="Forecast_Table" xml:space="preserve">
+    <value>Forecast values</value>
+  </data>
+  <data name="Forecast_Period" xml:space="preserve">
+    <value>Period</value>
+  </data>
+  <data name="Forecast_Value" xml:space="preserve">
+    <value>Forecast</value>
+  </data>
+  <data name="Forecast_Lower" xml:space="preserve">
+    <value>Low</value>
+  </data>
+  <data name="Forecast_Upper" xml:space="preserve">
+    <value>High</value>
+  </data>
+  <data name="Forecast_Model" xml:space="preserve">
+    <value>SSA (window {0})</value>
+  </data>
+  <data name="Forecast_HistoryPeriods" xml:space="preserve">
+    <value>History periods</value>
+  </data>
+  <data name="Forecast_TestPeriods" xml:space="preserve">
+    <value>Test periods</value>
+  </data>
+  <data name="Forecast_FilledGaps" xml:space="preserve">
+    <value>Filled-in periods</value>
+  </data>
+  <data name="Forecast_EvaluationNote" xml:space="preserve">
+    <value>Errors are measured on the last periods, hidden during training. &quot;Baseline&quot; repeats the value from the same period one season earlier (seasonal naive).</value>
+  </data>
+  <data name="Metric_MeanAbsolutePercentageError" xml:space="preserve">
+    <value>Percentage error (MAPE)</value>
+  </data>
+  <data name="Metric_MeanAbsolutePercentageError_Hint" xml:space="preserve">
+    <value>On average, how far the forecast is from the real value, in percent.</value>
+  </data>
+  <data name="Error_Analysis_DateColumnInvalid" xml:space="preserve">
+    <value>Choose a date column for the forecast.</value>
+  </data>
+  <data name="Error_Analysis_FrequencyInvalid" xml:space="preserve">
+    <value>Choose daily, weekly, monthly, quarterly or yearly periods.</value>
+  </data>
+  <data name="Error_Analysis_HorizonInvalid" xml:space="preserve">
+    <value>Forecast between 1 and 60 periods ahead.</value>
+  </data>
+  <data name="Error_Analysis_NotEnoughHistory" xml:space="preserve">
+    <value>Forecasting needs at least two full seasonal cycles of history, e.g. 24 months for monthly data.</value>
   </data>
 </root>

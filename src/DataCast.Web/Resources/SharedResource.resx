@@ -381,9 +381,6 @@
   <data name="Error_Unexpected" xml:space="preserve">
     <value>Diçka shkoi keq. Ju lutemi provoni përsëri.</value>
   </data>
-  <data name="Common_ComingSoon" xml:space="preserve">
-    <value>së shpejti</value>
-  </data>
   <data name="Analysis_Analyze" xml:space="preserve">
     <value>Bëj një analizë</value>
   </data>
@@ -576,9 +573,6 @@
   <data name="Error_Analysis_QuestionTooLong" xml:space="preserve">
     <value>Pyetja mund të ketë deri në 1000 karaktere.</value>
   </data>
-  <data name="Error_Analysis_ForecastingNotSupported" xml:space="preserve">
-    <value>Parashikimi në kohë nuk është ende i disponueshëm.</value>
-  </data>
   <data name="Error_Analysis_TargetNotFound" xml:space="preserve">
     <value>Kolona që doni të parashikoni nuk ekziston në të dhëna.</value>
   </data>
@@ -611,5 +605,122 @@
   </data>
   <data name="Error_Analysis_TrainingFailed" xml:space="preserve">
     <value>Trajnimi dështoi. Provoni përsëri ose zgjidhni kolona të tjera.</value>
+  </data>
+  <data name="Analysis_ForecastSettings" xml:space="preserve">
+    <value>Cilësimet e parashikimit</value>
+  </data>
+  <data name="Analysis_ForecastHint" xml:space="preserve">
+    <value>SSA mëson nga historia e kësaj kolone: prirjen dhe ciklet sezonale. Nuk përdor kolona të tjera.</value>
+  </data>
+  <data name="Analysis_DateColumn" xml:space="preserve">
+    <value>Kolona e datës</value>
+  </data>
+  <data name="Analysis_Frequency" xml:space="preserve">
+    <value>Periudha</value>
+  </data>
+  <data name="Analysis_Aggregation" xml:space="preserve">
+    <value>Rreshtat në të njëjtën periudhë</value>
+  </data>
+  <data name="Analysis_AggregationHint" xml:space="preserve">
+    <value>Totali për shitje ose sasi, mesatarja për çmime ose norma.</value>
+  </data>
+  <data name="Analysis_Horizon" xml:space="preserve">
+    <value>Sa periudha përpara?</value>
+  </data>
+  <data name="Analysis_HorizonHint" xml:space="preserve">
+    <value>Për të dhëna mujore, 12 = një vit.</value>
+  </data>
+  <data name="Analysis_HistoryPeriods" xml:space="preserve">
+    <value>Historia ka {0} periudha; duhen të paktën {1} (dy cikle sezonale).</value>
+  </data>
+  <data name="Analysis_StartForecast" xml:space="preserve">
+    <value>Fillo parashikimin</value>
+  </data>
+  <data name="Period_Daily" xml:space="preserve">
+    <value>Ditore</value>
+  </data>
+  <data name="Period_Weekly" xml:space="preserve">
+    <value>Javore</value>
+  </data>
+  <data name="Period_Monthly" xml:space="preserve">
+    <value>Mujore</value>
+  </data>
+  <data name="Period_Quarterly" xml:space="preserve">
+    <value>Tremujore</value>
+  </data>
+  <data name="Period_Yearly" xml:space="preserve">
+    <value>Vjetore</value>
+  </data>
+  <data name="Aggregation_Sum" xml:space="preserve">
+    <value>Totali</value>
+  </data>
+  <data name="Aggregation_Mean" xml:space="preserve">
+    <value>Mesatarja</value>
+  </data>
+  <data name="Forecast_Title" xml:space="preserve">
+    <value>Parashikimi</value>
+  </data>
+  <data name="Forecast_ChartHint" xml:space="preserve">
+    <value>Vija me pika tregon si do të kishte parashikuar modeli {0} periudhat e fundit, të cilat nuk i pa gjatë trajnimit.</value>
+  </data>
+  <data name="Forecast_History" xml:space="preserve">
+    <value>Të dhënat historike</value>
+  </data>
+  <data name="Forecast_Backtest" xml:space="preserve">
+    <value>Testimi në periudhat e fundit</value>
+  </data>
+  <data name="Forecast_Forecast" xml:space="preserve">
+    <value>Parashikimi</value>
+  </data>
+  <data name="Forecast_Range" xml:space="preserve">
+    <value>Intervali {0}</value>
+  </data>
+  <data name="Forecast_Table" xml:space="preserve">
+    <value>Vlerat e parashikuara</value>
+  </data>
+  <data name="Forecast_Period" xml:space="preserve">
+    <value>Periudha</value>
+  </data>
+  <data name="Forecast_Value" xml:space="preserve">
+    <value>Parashikimi</value>
+  </data>
+  <data name="Forecast_Lower" xml:space="preserve">
+    <value>Kufiri i poshtëm</value>
+  </data>
+  <data name="Forecast_Upper" xml:space="preserve">
+    <value>Kufiri i sipërm</value>
+  </data>
+  <data name="Forecast_Model" xml:space="preserve">
+    <value>SSA (dritarja {0})</value>
+  </data>
+  <data name="Forecast_HistoryPeriods" xml:space="preserve">
+    <value>Periudha historike</value>
+  </data>
+  <data name="Forecast_TestPeriods" xml:space="preserve">
+    <value>Periudha për testim</value>
+  </data>
+  <data name="Forecast_FilledGaps" xml:space="preserve">
+    <value>Periudha të plotësuara</value>
+  </data>
+  <data name="Forecast_EvaluationNote" xml:space="preserve">
+    <value>Gabimet maten në periudhat e fundit, të fshehura gjatë trajnimit. &quot;Bazë&quot; përsërit vlerën e së njëjtës periudhë një sezon më parë (seasonal naive).</value>
+  </data>
+  <data name="Metric_MeanAbsolutePercentageError" xml:space="preserve">
+    <value>Gabimi në përqindje (MAPE)</value>
+  </data>
+  <data name="Metric_MeanAbsolutePercentageError_Hint" xml:space="preserve">
+    <value>Mesatarisht sa larg është parashikimi nga vlera reale, në përqindje.</value>
+  </data>
+  <data name="Error_Analysis_DateColumnInvalid" xml:space="preserve">
+    <value>Zgjidhni një kolonë date për parashikimin.</value>
+  </data>
+  <data name="Error_Analysis_FrequencyInvalid" xml:space="preserve">
+    <value>Zgjidhni periudha ditore, javore, mujore, tremujore ose vjetore.</value>
+  </data>
+  <data name="Error_Analysis_HorizonInvalid" xml:space="preserve">
+    <value>Parashikoni nga 1 deri në 60 periudha përpara.</value>
+  </data>
+  <data name="Error_Analysis_NotEnoughHistory" xml:space="preserve">
+    <value>Parashikimi kërkon të paktën dy cikle të plota sezonale, p.sh. 24 muaj për të dhëna mujore.</value>
   </data>
 </root>

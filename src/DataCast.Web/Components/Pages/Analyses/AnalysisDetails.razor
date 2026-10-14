@@ -62,45 +62,104 @@ else
             }
         </MudGrid>
 
-        <MudGrid Spacing="3">
-            <MudItem xs="12" md="7">
-                <MudPaper Elevation="0" Outlined="true" Class="pa-4 fill-height">
-                    <MudText Typo="Typo.h6">@L["Analysis_Importance"]</MudText>
-                    <MudText Typo="Typo.caption" Class="mud-text-secondary">@L["Analysis_ImportanceHint"]</MudText>
-                    <MudStack Spacing="2" Class="mt-3">
-                        @foreach (var feature in result.FeatureImportance.Take(10))
-                        {
-                            <div>
-                                <div class="d-flex justify-space-between gap-2">
-                                    <MudText Typo="Typo.body2" Class="text-truncate">@feature.Column</MudText>
-                                    <MudText Typo="Typo.body2"><b>@feature.Importance.ToString("P0")</b></MudText>
-                                </div>
-                                <MudProgressLinear Value="@(feature.Importance * 100)" Rounded="true" Size="Size.Medium" Color="Color.Primary" />
-                            </div>
-                        }
-                    </MudStack>
-                </MudPaper>
-            </MudItem>
+        @if (result.Forecast is { } forecast)
+        {
+            <MudPaper Elevation="0" Outlined="true" Class="pa-4 mb-4">
+                <MudText Typo="Typo.h6">@L["Forecast_Title"]</MudText>
+                <MudText Typo="Typo.caption" Class="mud-text-secondary d-block mb-3">@L["Forecast_ChartHint", result.TestRows]</MudText>
+                <ForecastChart Output="forecast" />
+            </MudPaper>
 
-            <MudItem xs="12" md="5">
-                <MudPaper Elevation="0" Outlined="true" Class="pa-4 fill-height">
-                    <MudText Typo="Typo.h6" Class="mb-3">@L["Analysis_ModelDetails"]</MudText>
-                    <MudSimpleTable Dense="true" Elevation="0">
-                        <tbody>
-                            <tr><td class="mud-text-secondary">@L["Analysis_BestModel"]</td><td>@result.BestTrainer</td></tr>
-                            <tr><td class="mud-text-secondary">@L["Analysis_ModelsTriedLabel"]</td><td>@result.ModelsTried</td></tr>
-                            <tr><td class="mud-text-secondary">@L["Analysis_TrainingTime"]</td><td>@L["Analysis_Seconds", result.TrainingSeconds]</td></tr>
-                            <tr><td class="mud-text-secondary">@L["Analysis_TrainRows"]</td><td>@result.TrainRows.ToString("N0")</td></tr>
-                            <tr><td class="mud-text-secondary">@L["Analysis_TestRows"]</td><td>@result.TestRows.ToString("N0")</td></tr>
-                            @if (result.PositiveClass is not null)
+            <MudGrid Spacing="3">
+                <MudItem xs="12" md="7">
+                    <MudPaper Elevation="0" Outlined="true" Class="pa-4 fill-height">
+                        <MudText Typo="Typo.h6" Class="mb-2">@L["Forecast_Table"]</MudText>
+                        <div class="preview-table">
+                            <MudSimpleTable Dense="true" Hover="true" Elevation="0">
+                                <thead>
+                                    <tr>
+                                        <th>@L["Forecast_Period"]</th>
+                                        <th style="text-align: right">@L["Forecast_Value"]</th>
+                                        <th style="text-align: right">@L["Forecast_Lower"]</th>
+                                        <th style="text-align: right">@L["Forecast_Upper"]</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var point in forecast.Forecast)
+                                    {
+                                        <tr>
+                                            <td>@PeriodLabel(point.Period, forecast.Frequency)</td>
+                                            <td style="text-align: right"><b>@Formatters.Number(point.Value)</b></td>
+                                            <td style="text-align: right" class="mud-text-secondary">@Formatters.Number(point.Lower)</td>
+                                            <td style="text-align: right" class="mud-text-secondary">@Formatters.Number(point.Upper)</td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </MudSimpleTable>
+                        </div>
+                    </MudPaper>
+                </MudItem>
+
+                <MudItem xs="12" md="5">
+                    <MudPaper Elevation="0" Outlined="true" Class="pa-4 fill-height">
+                        <MudText Typo="Typo.h6" Class="mb-3">@L["Analysis_ModelDetails"]</MudText>
+                        <MudSimpleTable Dense="true" Elevation="0">
+                            <tbody>
+                                <tr><td class="mud-text-secondary">@L["Analysis_BestModel"]</td><td>@L["Forecast_Model", forecast.WindowSize]</td></tr>
+                                <tr><td class="mud-text-secondary">@L["Analysis_Frequency"]</td><td>@L[$"Period_{forecast.Frequency}"]</td></tr>
+                                <tr><td class="mud-text-secondary">@L["Forecast_HistoryPeriods"]</td><td>@forecast.History.Count.ToString("N0")</td></tr>
+                                <tr><td class="mud-text-secondary">@L["Forecast_TestPeriods"]</td><td>@result.TestRows</td></tr>
+                                <tr><td class="mud-text-secondary">@L["Forecast_FilledGaps"]</td><td>@forecast.FilledGaps</td></tr>
+                                <tr><td class="mud-text-secondary">@L["Analysis_TrainingTime"]</td><td>@L["Analysis_Seconds", result.TrainingSeconds]</td></tr>
+                            </tbody>
+                        </MudSimpleTable>
+                        <MudText Typo="Typo.caption" Class="mud-text-secondary d-block mt-3">@L["Forecast_EvaluationNote"]</MudText>
+                    </MudPaper>
+                </MudItem>
+            </MudGrid>
+        }
+        else
+        {
+            <MudGrid Spacing="3">
+                <MudItem xs="12" md="7">
+                    <MudPaper Elevation="0" Outlined="true" Class="pa-4 fill-height">
+                        <MudText Typo="Typo.h6">@L["Analysis_Importance"]</MudText>
+                        <MudText Typo="Typo.caption" Class="mud-text-secondary">@L["Analysis_ImportanceHint"]</MudText>
+                        <MudStack Spacing="2" Class="mt-3">
+                            @foreach (var feature in result.FeatureImportance.Take(10))
                             {
-                                <tr><td class="mud-text-secondary">@L["Analysis_PositiveClass"]</td><td>@_analysis.TargetColumn = @result.PositiveClass</td></tr>
+                                <div>
+                                    <div class="d-flex justify-space-between gap-2">
+                                        <MudText Typo="Typo.body2" Class="text-truncate">@feature.Column</MudText>
+                                        <MudText Typo="Typo.body2"><b>@feature.Importance.ToString("P0")</b></MudText>
+                                    </div>
+                                    <MudProgressLinear Value="@(feature.Importance * 100)" Rounded="true" Size="Size.Medium" Color="Color.Primary" />
+                                </div>
                             }
-                        </tbody>
-                    </MudSimpleTable>
-                    <MudText Typo="Typo.caption" Class="mud-text-secondary d-block mt-3">@L["Analysis_EvaluationNote"]</MudText>
-                </MudPaper>
-            </MudItem>
-        </MudGrid>
+                        </MudStack>
+                    </MudPaper>
+                </MudItem>
+
+                <MudItem xs="12" md="5">
+                    <MudPaper Elevation="0" Outlined="true" Class="pa-4 fill-height">
+                        <MudText Typo="Typo.h6" Class="mb-3">@L["Analysis_ModelDetails"]</MudText>
+                        <MudSimpleTable Dense="true" Elevation="0">
+                            <tbody>
+                                <tr><td class="mud-text-secondary">@L["Analysis_BestModel"]</td><td>@result.BestTrainer</td></tr>
+                                <tr><td class="mud-text-secondary">@L["Analysis_ModelsTriedLabel"]</td><td>@result.ModelsTried</td></tr>
+                                <tr><td class="mud-text-secondary">@L["Analysis_TrainingTime"]</td><td>@L["Analysis_Seconds", result.TrainingSeconds]</td></tr>
+                                <tr><td class="mud-text-secondary">@L["Analysis_TrainRows"]</td><td>@result.TrainRows.ToString("N0")</td></tr>
+                                <tr><td class="mud-text-secondary">@L["Analysis_TestRows"]</td><td>@result.TestRows.ToString("N0")</td></tr>
+                                @if (result.PositiveClass is not null)
+                                {
+                                    <tr><td class="mud-text-secondary">@L["Analysis_PositiveClass"]</td><td>@_analysis.TargetColumn = @result.PositiveClass</td></tr>
+                                }
+                            </tbody>
+                        </MudSimpleTable>
+                        <MudText Typo="Typo.caption" Class="mud-text-secondary d-block mt-3">@L["Analysis_EvaluationNote"]</MudText>
+                    </MudPaper>
+                </MudItem>
+            </MudGrid>
+        }
     }
 }

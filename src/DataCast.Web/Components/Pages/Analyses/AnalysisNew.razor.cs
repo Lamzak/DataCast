@@ -17,7 +17,9 @@ namespace DataCast.Web.Components.Pages.Analyses;
 public partial class AnalysisNew
 {
     private static readonly MlTaskType[] TaskTypes =
-        [MlTaskType.BinaryClassification, MlTaskType.MulticlassClassification, MlTaskType.Regression];
+    [
+        MlTaskType.Forecasting, MlTaskType.BinaryClassification, MlTaskType.MulticlassClassification, MlTaskType.Regression
+    ];
 
     [SupplyParameterFromQuery] public Guid? DatasetId { get; set; }
 
@@ -33,6 +35,25 @@ public partial class AnalysisNew
     private string _question = string.Empty;
     private HashSet<string> _features = [];
     private bool _starting;
+
+    // Forecasting settings.
+    private string? _dateColumn;
+    private TimeFrequency _frequency = TimeFrequency.Monthly;
+    private SeriesAggregation _aggregation = SeriesAggregation.Sum;
+    private int _horizon = 12;
+
+    private bool IsForecast => _taskType == MlTaskType.Forecasting;
+
+    // Forecasting needs a numeric target and a date column.
+    private bool CanForecast =>
+        _profile is not null
+        && AnalysisPlanRules.SuggestDateColumn(_profile.Profile) is not null
+        && _profile.Profile.Columns.Any(c => c.Name == _target && c.DataType == ColumnDataType.Numeric);
+
+    private int? HistoryPeriods =>
+        _profile?.Profile.Columns.FirstOrDefault(c => c.Name == _dateColumn)?.Date is { } date
+            ? TimeSeriesRules.PeriodCount(date.Min, date.Max, _frequency)
+            : null;
 
     protected override async Task OnInitializedAsync()
     {
@@ -62,9 +83,29 @@ public partial class AnalysisNew
     {
         _target = target;
         var column = _profile!.Profile.Columns.Single(c => c.Name == target);
-        _taskType = AnalysisPlanRules.SuggestTaskType(column) ?? MlTaskType.BinaryClassification;
         _features = AnalysisPlanRules.SuggestFeatures(_profile.Profile, target).ToHashSet();
         _question = L["Analysis_DefaultQuestion", target];
+        SetTaskType(AnalysisPlanRules.SuggestTaskType(column, _profile.Profile) ?? MlTaskType.BinaryClassification);
+    }
+
+    private void SetTaskType(MlTaskType taskType)
+    {
+        _taskType = taskType;
+        if (taskType == MlTaskType.Forecasting && _dateColumn is null && AnalysisPlanRules.SuggestDateColumn(_profile!.Profile) is { } date)
+            SetDateColumn(date.Name);
+    }
+
+    private void SetDateColumn(string column)
+    {
+        _dateColumn = column;
+        if (_profile!.Profile.Columns.Single(c => c.Name == column).Date is { } date)
+            SetFrequency(TimeSeriesRules.SuggestFrequency(date));
+    }
+
+    private void SetFrequency(TimeFrequency frequency)
+    {
+        _frequency = frequency;
+        _horizon = TimeSeriesRules.SuggestHorizon(frequency);
     }
 
     private void ToggleFeature(string column, bool selected)
@@ -80,15 +121,25 @@ public partial class AnalysisNew
         _starting = true;
         try
         {
-            // Keep the dataset's column order so plans are stable.
-            var plan = new AnalysisPlan
-            {
-                TaskType = _taskType,
-                TargetColumn = _target!,
-                FeatureColumns = _profile!.Profile.Columns.Select(c => c.Name).Where(_features.Contains).ToList()
-            };
+            var plan = IsForecast
+                ? new AnalysisPlan
+                {
+                    TaskType = MlTaskType.Forecasting,
+                    TargetColumn = _target!,
+                    DateColumn = _dateColumn,
+                    Frequency = _frequency,
+                    Aggregation = _aggregation,
+                    Horizon = _horizon
+                }
+                : new AnalysisPlan
+                {
+                    TaskType = _taskType,
+                    TargetColumn = _target!,
+                    // Keep the dataset's column order so plans are stable.
+                    FeatureColumns = _profile!.Profile.Columns.Select(c => c.Name).Where(_features.Contains).ToList()
+                };
 
-            var result = await Sender.Send(new CreateAnalysisCommand(_profile.Id, _question, plan));
+            var result = await Sender.Send(new CreateAnalysisCommand(_profile!.Id, _question, plan));
             if (ResultHandler.Handle(result))
                 Navigation.NavigateTo($"analyses/{result.Value}");
         }
