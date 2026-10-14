@@ -9,8 +9,9 @@ services:
       POSTGRES_DB: datacast
       POSTGRES_USER: datacast
       POSTGRES_PASSWORD: datacast
+    # Bound to this machine only; the dev password must never be reachable from the network.
     ports:
-      - "5433:5432"
+      - "127.0.0.1:5433:5432"
     volumes:
       - postgres-data:/var/lib/postgresql/data
     healthcheck:
@@ -24,7 +25,7 @@ services:
     image: ollama/ollama:latest
     profiles: ["ai"]
     ports:
-      - "11434:11434"
+      - "127.0.0.1:11434:11434"
     volumes:
       - ollama-data:/root/.ollama
     restart: unless-stopped
