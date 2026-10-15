@@ -1,0 +1,22 @@
+@typeparam TItem
+
+@* A column header for ServerGrid: the arrows are always shown (both when unsorted), and clicks cycle
+   ascending, descending, unsorted. *@
+<MudTableSortLabel T="TItem" SortLabel="@SortLabel" InitialDirection="InitialDirection"
+                   @bind-SortDirection="_direction" SortIcon="@Icon" Class="grid-sort">
+    @ChildContent
+</MudTableSortLabel>
+
+@code {
+    private SortDirection _direction;
+
+    // A key from the query's column definitions, e.g. AnalysisColumns.Question.
+    [Parameter, EditorRequired] public string SortLabel { get; set; } = string.Empty;
+    [Parameter] public SortDirection InitialDirection { get; set; } = SortDirection.None;
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+
+    // MudBlazor turns the icon upside down for descending.
+    private string Icon => _direction == SortDirection.None ? Icons.Material.Filled.UnfoldMore : Icons.Material.Filled.ArrowUpward;
+
+    protected override void OnInitialized() => _direction = InitialDirection;
+}

@@ -1,43 +1,36 @@
 @page "/predictions"
 @using DataCast.Application.Features.Predictions.Dtos
+@using DataCast.Application.Features.Predictions.Queries.GetPredictions
 
 <PageTitle>@L["Predictions_Title"] - @L["AppName"]</PageTitle>
 
-<PageHeader Title="@L["Predictions_Title"]" />
+<PageHeader Title="@L["Predictions_Title"]" Subtitle="@L["Predictions_Subtitle"]" />
 
-@if (_predictions is null)
-{
-    <MudProgressLinear Color="Color.Primary" Indeterminate="true" />
-}
-else if (_predictions.Count == 0)
-{
-    <EmptyState Icon="@Icons.Material.Outlined.AutoGraph"
-                Title="@L["Predictions_EmptyTitle"]"
-                Description="@L["Predictions_EmptyDescription"]">
-        <MudButton Href="analyses" Variant="Variant.Filled" Color="Color.Primary">@L["Nav_Analyses"]</MudButton>
-    </EmptyState>
-}
-else
-{
-    <MudTable Items="_predictions" Hover="true" Elevation="0" Outlined="true" Breakpoint="Breakpoint.Sm">
-        <HeaderContent>
-            <MudTh>@L["Predictions_File"]</MudTh>
-            <MudTh>@L["Predictions_Analysis"]</MudTh>
-            <MudTh Style="text-align: right">@L["Datasets_Rows"]</MudTh>
-            <MudTh>@L["Analysis_Created"]</MudTh>
-            <MudTh></MudTh>
-        </HeaderContent>
-        <RowTemplate>
-            <MudTd DataLabel="@L["Predictions_File"]"><b>@context.FileName</b></MudTd>
-            <MudTd DataLabel="@L["Predictions_Analysis"]">
-                <MudLink Href="@($"analyses/{context.AnalysisId}")">@context.Question</MudLink>
-            </MudTd>
-            <MudTd DataLabel="@L["Datasets_Rows"]" Style="text-align: right">@context.RowCount.ToString("N0")</MudTd>
-            <MudTd DataLabel="@L["Analysis_Created"]">@Formatters.DateTime(context.CreatedAt)</MudTd>
-            <MudTd Style="text-align: right">
-                <MudButton Size="Size.Small" Variant="Variant.Text" StartIcon="@Icons.Material.Outlined.Download"
-                           OnClick="@(() => DownloadAsync(context))">@L["Predictions_Download"]</MudButton>
-            </MudTd>
-        </RowTemplate>
-    </MudTable>
-}
+<ServerGrid TItem="PredictionListItemDto" Load="LoadAsync" Filters="_filters">
+    <HeaderContent>
+        <MudTh><GridSortLabel TItem="PredictionListItemDto" SortLabel="@PredictionColumns.File">@L["Predictions_File"]</GridSortLabel></MudTh>
+        <MudTh><GridSortLabel TItem="PredictionListItemDto" SortLabel="@PredictionColumns.Analysis">@L["Predictions_Analysis"]</GridSortLabel></MudTh>
+        <MudTh Style="text-align: right"><GridSortLabel TItem="PredictionListItemDto" SortLabel="@PredictionColumns.Rows">@L["Datasets_Rows"]</GridSortLabel></MudTh>
+        <MudTh><GridSortLabel TItem="PredictionListItemDto" SortLabel="@PredictionColumns.Created" InitialDirection="SortDirection.Descending">@L["Analysis_Created"]</GridSortLabel></MudTh>
+        <MudTh></MudTh>
+    </HeaderContent>
+    <RowTemplate>
+        <MudTd DataLabel="@L["Predictions_File"]"><b>@context.FileName</b></MudTd>
+        <MudTd DataLabel="@L["Predictions_Analysis"]">
+            <MudLink Href="@($"analyses/{context.AnalysisId}")">@context.Question</MudLink>
+        </MudTd>
+        <MudTd DataLabel="@L["Datasets_Rows"]" Style="text-align: right">@context.RowCount.ToString("N0")</MudTd>
+        <MudTd DataLabel="@L["Analysis_Created"]">@Formatters.DateTime(context.CreatedAt)</MudTd>
+        <MudTd Style="text-align: right">
+            <MudButton Size="Size.Small" Variant="Variant.Text" StartIcon="@Icons.Material.Outlined.Download"
+                       OnClick="@(() => DownloadAsync(context))">@L["Predictions_Download"]</MudButton>
+        </MudTd>
+    </RowTemplate>
+    <EmptyContent>
+        <EmptyState Icon="@Icons.Material.Outlined.AutoGraph"
+                    Title="@L["Predictions_EmptyTitle"]"
+                    Description="@L["Predictions_EmptyDescription"]">
+            <MudButton Href="analyses" Variant="Variant.Filled" Color="Color.Primary">@L["Nav_Analyses"]</MudButton>
+        </EmptyState>
+    </EmptyContent>
+</ServerGrid>

@@ -1,3 +1,4 @@
+using DataCast.Application.Common.Models;
 using Microsoft.JSInterop;
 
 namespace DataCast.Web.Common;
@@ -5,6 +6,8 @@ namespace DataCast.Web.Common;
 // Sends a file from the server to the browser's downloads (see wwwroot/js/files.js).
 public sealed class FileDownloader(IJSRuntime js)
 {
+    public Task DownloadAsync(FileDto file) => DownloadAsync(file.FileName, file.Content);
+
     public async Task DownloadAsync(string fileName, byte[] content)
     {
         using var stream = new MemoryStream(content);

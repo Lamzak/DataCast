@@ -386,6 +386,24 @@ h1:focus-visible {
     border-color: var(--mud-palette-primary) !important;
 }
 
+/* ---------- Server grid ---------- */
+.grid-toolbar {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 8px 0;
+    width: 100%;
+}
+
+.grid-search { flex: 1 1 260px; max-width: 420px; }
+.grid-filter { flex: 0 1 200px; min-width: 160px; }
+
+/* Sort arrows always visible: faint when unsorted, full when the column is sorted. */
+.grid-sort .mud-table-sort-label-icon { opacity: .45 !important; }
+.grid-sort .mud-table-sort-label-icon.mud-direction-asc,
+.grid-sort .mud-table-sort-label-icon.mud-direction-desc { opacity: 1 !important; }
+
 /* ---------- Forecast chart ---------- */
 .forecast-chart svg {
     display: block;

@@ -1,5 +1,6 @@
 using System.Linq.Expressions;
 using DataCast.Application.Common.Interfaces;
+using DataCast.Application.Common.Paging;
 using DataCast.Domain.Common;
 using Microsoft.EntityFrameworkCore;
 
@@ -44,6 +45,39 @@ internal class BaseRepository<T>(IDbContextFactory<AppDbContext> contextFactory)
             query = query.Take(take.Value);
 
         return await query.Select(selector).ToListAsync(cancellationToken);
+    }
+
+    public async Task<PagedResult<TResult>> PageAsync<TResult>(
+        PageRequest request,
+        ListDefinition<T> definition,
+        Expression<Func<T, TResult>> selector,
+        Expression<Func<T, bool>>? predicate = null,
+        CancellationToken cancellationToken = default)
+    {
+        await using var context = await ContextFactory.CreateDbContextAsync(cancellationToken);
+
+        IQueryable<T> query = context.Set<T>().AsNoTracking();
+        if (predicate is not null)
+            query = query.Where(predicate);
+        query = query.Search(definition, request.Search);
+
+        // Options before the filters, so choosing one status still lists the others.
+        var options = await query.FilterOptionsAsync(definition, cancellationToken);
+        query = query.Filter(definition, request.Filters);
+
+        var total = await query.CountAsync(cancellationToken);
+        var pageSize = Math.Clamp(request.PageSize, 1, PageRequest.MaxPageSize);
+        var lastPage = Math.Max(1, (int)Math.Ceiling(total / (double)pageSize));
+        var page = Math.Clamp(request.Page, 1, lastPage);
+
+        var items = await query
+            .Sort(definition, request.SortBy, request.Descending)
+            .Skip((page - 1) * pageSize)
+            .Take(pageSize)
+            .Select(selector)
+            .ToListAsync(cancellationToken);
+
+        return new PagedResult<TResult>(items, total, page, pageSize, options);
     }
 
     public async Task<bool> AnyAsync(Expression<Func<T, bool>> predicate, CancellationToken cancellationToken = default)

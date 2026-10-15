@@ -1,3 +1,4 @@
+using DataCast.Application.Common.Paging;
 using DataCast.Application.Features.Analyses.Dtos;
 using DataCast.Application.Features.Analyses.Queries.GetAnalyses;
 using DataCast.Web.Common;
@@ -15,17 +16,21 @@ public partial class AnalysisList
     [Inject] private NavigationManager Navigation { get; set; } = null!;
     [Inject] private IStringLocalizer<SharedResource> L { get; set; } = null!;
 
-    private List<AnalysisListItemDto>? _analyses;
+    private IReadOnlyList<GridFilter> _filters = [];
 
-    protected override async Task OnInitializedAsync()
+    protected override void OnInitialized() =>
+        _filters =
+        [
+            new(AnalysisColumns.Status, L["Analysis_Status"], value => L[$"Status_{value}"]),
+            new(AnalysisColumns.TaskType, L["Analysis_TaskType"], value => L[$"TaskType_{value}"]),
+            new(AnalysisColumns.Dataset, L["Analysis_Dataset"])
+        ];
+
+    private async Task<PagedResult<AnalysisListItemDto>?> LoadAsync(PageRequest request, CancellationToken cancellationToken)
     {
-        var result = await Sender.Send(new GetAnalysesQuery());
-        _analyses = ResultHandler.Handle(result) ? result.Value : [];
+        var result = await Sender.Send(new GetAnalysesQuery(request), cancellationToken);
+        return ResultHandler.Handle(result) ? result.Value : null;
     }
 
-    private void Open(AnalysisListItemDto? analysis)
-    {
-        if (analysis is not null)
-            Navigation.NavigateTo($"analyses/{analysis.Id}");
-    }
+    private void Open(AnalysisListItemDto analysis) => Navigation.NavigateTo($"analyses/{analysis.Id}");
 }

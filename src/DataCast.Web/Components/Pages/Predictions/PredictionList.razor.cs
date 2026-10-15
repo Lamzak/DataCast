@@ -1,3 +1,4 @@
+using DataCast.Application.Common.Paging;
 using DataCast.Application.Features.Predictions.Dtos;
 using DataCast.Application.Features.Predictions.Queries.GetPredictionFile;
 using DataCast.Application.Features.Predictions.Queries.GetPredictions;
@@ -16,18 +17,21 @@ public partial class PredictionList
     [Inject] private FileDownloader Downloader { get; set; } = null!;
     [Inject] private IStringLocalizer<SharedResource> L { get; set; } = null!;
 
-    private List<PredictionListItemDto>? _predictions;
+    private IReadOnlyList<GridFilter> _filters = [];
 
-    protected override async Task OnInitializedAsync()
+    protected override void OnInitialized() =>
+        _filters = [new(PredictionColumns.Analysis, L["Predictions_Analysis"])];
+
+    private async Task<PagedResult<PredictionListItemDto>?> LoadAsync(PageRequest request, CancellationToken cancellationToken)
     {
-        var result = await Sender.Send(new GetPredictionsQuery());
-        _predictions = ResultHandler.Handle(result) ? result.Value : [];
+        var result = await Sender.Send(new GetPredictionsQuery(request), cancellationToken);
+        return ResultHandler.Handle(result) ? result.Value : null;
     }
 
     private async Task DownloadAsync(PredictionListItemDto prediction)
     {
         var file = await Sender.Send(new GetPredictionFileQuery(prediction.Id));
         if (ResultHandler.Handle(file))
-            await Downloader.DownloadAsync(file.Value.FileName, file.Value.Content);
+            await Downloader.DownloadAsync(file.Value);
     }
 }

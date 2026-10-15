@@ -25,5 +25,3 @@ public sealed record PredictionListItemDto(
     string FileName,
     int RowCount,
     DateTime CreatedAt);
-
-public sealed record PredictionFileDto(string FileName, byte[] Content);

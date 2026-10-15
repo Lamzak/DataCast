@@ -1,3 +1,4 @@
+using DataCast.Application.Features.Datasets.Queries.GetDatasetFile;
 using DataCast.Application.Common.Models;
 using DataCast.Application.Features.Datasets.Commands.DeleteDataset;
 using DataCast.Application.Features.Datasets.Dtos;
@@ -19,6 +20,7 @@ public partial class DatasetDetails
     [Inject] private ISender Sender { get; set; } = null!;
     [Inject] private ResultHandler ResultHandler { get; set; } = null!;
     [Inject] private IDialogService DialogService { get; set; } = null!;
+    [Inject] private FileDownloader Downloader { get; set; } = null!;
     [Inject] private NavigationManager Navigation { get; set; } = null!;
     [Inject] private IStringLocalizer<SharedResource> L { get; set; } = null!;
 
@@ -46,6 +48,13 @@ public partial class DatasetDetails
         var result = await Sender.Send(new GetDatasetProfileQuery(Id));
         _dataset = result.IsSuccess ? result.Value : null;
         _loaded = true;
+    }
+
+    private async Task DownloadAsync()
+    {
+        var file = await Sender.Send(new GetDatasetFileQuery(_dataset!.Id));
+        if (ResultHandler.Handle(file))
+            await Downloader.DownloadAsync(file.Value);
     }
 
     private async Task DeleteAsync()

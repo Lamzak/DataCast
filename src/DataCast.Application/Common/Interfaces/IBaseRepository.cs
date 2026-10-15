@@ -1,4 +1,5 @@
 using System.Linq.Expressions;
+using DataCast.Application.Common.Paging;
 using DataCast.Domain.Common;
 
 namespace DataCast.Application.Common.Interfaces;
@@ -19,6 +20,14 @@ public interface IBaseRepository<T> where T : BaseEntity
         Func<IQueryable<T>, IOrderedQueryable<T>>? orderBy = null,
         CancellationToken cancellationToken = default,
         int? take = null);
+
+    // Search, filters, sorting and paging all run in the database. Predicate narrows the set first (e.g. one dataset).
+    Task<PagedResult<TResult>> PageAsync<TResult>(
+        PageRequest request,
+        ListDefinition<T> definition,
+        Expression<Func<T, TResult>> selector,
+        Expression<Func<T, bool>>? predicate = null,
+        CancellationToken cancellationToken = default);
 
     Task<bool> AnyAsync(Expression<Func<T, bool>> predicate, CancellationToken cancellationToken = default);
 

@@ -22,6 +22,8 @@ else
 
     <PageHeader Title="@_dataset.Name" Subtitle="@Subtitle">
         <Actions>
+            <MudButton Variant="Variant.Outlined" StartIcon="@Icons.Material.Outlined.Download"
+                       OnClick="DownloadAsync">@L["Datasets_Download"]</MudButton>
             <MudButton Variant="Variant.Outlined" Color="Color.Error" StartIcon="@Icons.Material.Outlined.Delete"
                        OnClick="DeleteAsync">@L["Common_Delete"]</MudButton>
             <MudButton Href="@($"analyses/new?datasetId={_dataset.Id}")" Variant="Variant.Filled" Color="Color.Primary"

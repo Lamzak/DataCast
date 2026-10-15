@@ -1,56 +1,54 @@
 @page "/datasets"
 @using DataCast.Application.Features.Datasets.Dtos
+@using DataCast.Application.Features.Datasets.Queries.GetDatasetsPage
 
 <PageTitle>@L["Datasets_Title"] - @L["AppName"]</PageTitle>
 
 <PageHeader Title="@L["Datasets_Title"]">
     <Actions>
-        @if (_datasets is { Count: > 0 })
-        {
-            <MudButton Href="datasets/upload" Variant="Variant.Filled" Color="Color.Primary"
-                       StartIcon="@Icons.Material.Outlined.UploadFile">@L["Datasets_Upload"]</MudButton>
-        }
+        <MudButton Href="datasets/upload" Variant="Variant.Filled" Color="Color.Primary"
+                   StartIcon="@Icons.Material.Outlined.UploadFile">@L["Datasets_Upload"]</MudButton>
     </Actions>
 </PageHeader>
 
-@if (_datasets is null)
-{
-    <MudProgressLinear Color="Color.Primary" Indeterminate="true" />
-}
-else if (_datasets.Count == 0)
-{
-    <EmptyState Icon="@Icons.Material.Outlined.UploadFile"
-                Title="@L["Datasets_EmptyTitle"]"
-                Description="@L["Datasets_EmptyDescription"]">
-        <MudButton Href="datasets/upload" Variant="Variant.Filled" Color="Color.Primary">@L["Datasets_Upload"]</MudButton>
-    </EmptyState>
-}
-else
-{
-    <MudTable Items="_datasets" Hover="true" Elevation="0" Outlined="true" Breakpoint="Breakpoint.Sm"
-              OnRowClick="@((TableRowClickEventArgs<DatasetListItemDto> args) => Open(args.Item))"
-              RowStyle="cursor: pointer">
-        <HeaderContent>
-            <MudTh>@L["Datasets_Name"]</MudTh>
-            <MudTh>@L["Datasets_File"]</MudTh>
-            <MudTh Style="text-align: right">@L["Datasets_Rows"]</MudTh>
-            <MudTh Style="text-align: right">@L["Datasets_Columns"]</MudTh>
-            <MudTh>@L["Datasets_Quality"]</MudTh>
-            <MudTh>@L["Datasets_Uploaded"]</MudTh>
-        </HeaderContent>
-        <RowTemplate>
-            <MudTd DataLabel="@L["Datasets_Name"]"><b>@context.Name</b></MudTd>
-            <MudTd DataLabel="@L["Datasets_File"]">@context.OriginalFileName</MudTd>
-            <MudTd DataLabel="@L["Datasets_Rows"]" Style="text-align: right">@context.RowCount.ToString("N0")</MudTd>
-            <MudTd DataLabel="@L["Datasets_Columns"]" Style="text-align: right">@context.ColumnCount</MudTd>
-            <MudTd DataLabel="@L["Datasets_Quality"]">
-                @if (context.QualityScore is { } score)
-                {
-                    <span class="mr-1">@score.ToString("P0")</span>
-                    <QualityBadge Score="score" />
-                }
-            </MudTd>
-            <MudTd DataLabel="@L["Datasets_Uploaded"]">@Formatters.DateTime(context.CreatedAt)</MudTd>
-        </RowTemplate>
-    </MudTable>
-}
+<ServerGrid TItem="DatasetListItemDto" Load="LoadAsync" OnRowClick="Open">
+    <HeaderContent>
+        <MudTh><GridSortLabel TItem="DatasetListItemDto" SortLabel="@DatasetColumns.Name">@L["Datasets_Name"]</GridSortLabel></MudTh>
+        <MudTh><GridSortLabel TItem="DatasetListItemDto" SortLabel="@DatasetColumns.File">@L["Datasets_File"]</GridSortLabel></MudTh>
+        <MudTh Style="text-align: right"><GridSortLabel TItem="DatasetListItemDto" SortLabel="@DatasetColumns.Rows">@L["Datasets_Rows"]</GridSortLabel></MudTh>
+        <MudTh Style="text-align: right"><GridSortLabel TItem="DatasetListItemDto" SortLabel="@DatasetColumns.Columns">@L["Datasets_Columns"]</GridSortLabel></MudTh>
+        <MudTh><GridSortLabel TItem="DatasetListItemDto" SortLabel="@DatasetColumns.Quality">@L["Datasets_Quality"]</GridSortLabel></MudTh>
+        <MudTh><GridSortLabel TItem="DatasetListItemDto" SortLabel="@DatasetColumns.Created" InitialDirection="SortDirection.Descending">@L["Datasets_Uploaded"]</GridSortLabel></MudTh>
+        <MudTh></MudTh>
+    </HeaderContent>
+    <RowTemplate>
+        <MudTd DataLabel="@L["Datasets_Name"]"><b>@context.Name</b></MudTd>
+        <MudTd DataLabel="@L["Datasets_File"]">@context.OriginalFileName</MudTd>
+        <MudTd DataLabel="@L["Datasets_Rows"]" Style="text-align: right">@context.RowCount.ToString("N0")</MudTd>
+        <MudTd DataLabel="@L["Datasets_Columns"]" Style="text-align: right">@context.ColumnCount</MudTd>
+        <MudTd DataLabel="@L["Datasets_Quality"]">
+            @if (context.QualityScore is { } score)
+            {
+                <span class="mr-1">@score.ToString("P0")</span>
+                <QualityBadge Score="score" />
+            }
+        </MudTd>
+        <MudTd DataLabel="@L["Datasets_Uploaded"]">@Formatters.DateTime(context.CreatedAt)</MudTd>
+        <MudTd Style="text-align: right">
+            @* Stops the click from also opening the dataset. *@
+            <span @onclick:stopPropagation="true">
+                <MudTooltip Text="@L["Datasets_Download"]">
+                    <MudIconButton Icon="@Icons.Material.Outlined.Download" Size="Size.Small" OnClick="@(() => DownloadAsync(context))"
+                                   aria-label="@L["Datasets_Download"]" />
+                </MudTooltip>
+            </span>
+        </MudTd>
+    </RowTemplate>
+    <EmptyContent>
+        <EmptyState Icon="@Icons.Material.Outlined.UploadFile"
+                    Title="@L["Datasets_EmptyTitle"]"
+                    Description="@L["Datasets_EmptyDescription"]">
+            <MudButton Href="datasets/upload" Variant="Variant.Filled" Color="Color.Primary">@L["Datasets_Upload"]</MudButton>
+        </EmptyState>
+    </EmptyContent>
+</ServerGrid>

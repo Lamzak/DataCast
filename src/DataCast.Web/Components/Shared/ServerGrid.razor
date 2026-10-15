@@ -1,0 +1,119 @@
+@typeparam TItem
+@using DataCast.Application.Common.Paging
+@inject IStringLocalizer<SharedResource> L
+
+@* A grid whose search, filters, sorting and paging all run on the server. Pages give the columns (MudTableSortLabel
+   with the query's column keys in HeaderContent), a loader, and optionally filters and an empty state. *@
+@if (_empty && EmptyContent is not null)
+{
+    @EmptyContent
+}
+else
+{
+    <MudTable @ref="_table" T="TItem" ServerData="LoadAsync" AllowUnsorted="true" Hover="true" Elevation="0" Outlined="true"
+              Breakpoint="Breakpoint.Sm" OnRowClick="RowClickedAsync" RowStyle="@(OnRowClick.HasDelegate ? "cursor: pointer" : null)">
+        <ToolBarContent>
+            <div class="grid-toolbar">
+                <MudTextField T="string" @bind-Value="_search" Placeholder="@L["Grid_Search"]" Adornment="Adornment.Start"
+                              AdornmentIcon="@Icons.Material.Outlined.Search" Clearable="true" Immediate="true"
+                              DebounceInterval="400" OnDebounceIntervalElapsed="ReloadAsync" OnClearButtonClick="ReloadAsync"
+                              Variant="Variant.Outlined" Margin="Margin.Dense" Class="grid-search" />
+                @foreach (var filter in Filters)
+                {
+                    var options = _options.GetValueOrDefault(filter.Key) ?? [];
+                    <MudSelect T="string" Value="@_filters.GetValueOrDefault(filter.Key)" ValueChanged="@(value => FilterChangedAsync(filter.Key, value))"
+                               Label="@filter.Label" Clearable="true" Dense="true" Variant="Variant.Outlined" Margin="Margin.Dense"
+                               Class="grid-filter" Disabled="@(options.Count == 0)">
+                        @foreach (var option in options)
+                        {
+                            <MudSelectItem T="string" Value="@option">@(filter.OptionLabel?.Invoke(option) ?? option)</MudSelectItem>
+                        }
+                    </MudSelect>
+                }
+            </div>
+        </ToolBarContent>
+        <HeaderContent>@HeaderContent</HeaderContent>
+        <RowTemplate>@RowTemplate(context)</RowTemplate>
+        <NoRecordsContent>
+            <MudText Typo="Typo.body2" Class="mud-text-secondary pa-4">@L["Grid_NoResults"]</MudText>
+        </NoRecordsContent>
+        <LoadingContent>
+            <MudText Typo="Typo.body2" Class="mud-text-secondary pa-4">@L["Grid_Loading"]</MudText>
+        </LoadingContent>
+        <PagerContent>
+            <MudTablePager PageSizeOptions="PageSizes" RowsPerPageString="@L["Grid_RowsPerPage"]" InfoFormat="@L["Grid_PagerInfo"]" />
+        </PagerContent>
+    </MudTable>
+}
+
+@code {
+    private static readonly int[] PageSizes = [10, 25, 50];
+
+    private MudTable<TItem>? _table;
+    private string? _search;
+    private readonly Dictionary<string, string> _filters = [];
+    private IReadOnlyDictionary<string, IReadOnlyList<string>> _options = new Dictionary<string, IReadOnlyList<string>>();
+    private bool _loadedOnce;
+    private bool _empty;
+
+    // Returns null on failure (the page reports it), which shows an empty page.
+    [Parameter, EditorRequired] public Func<PageRequest, CancellationToken, Task<PagedResult<TItem>?>> Load { get; set; } = null!;
+    [Parameter, EditorRequired] public RenderFragment HeaderContent { get; set; } = null!;
+    [Parameter, EditorRequired] public RenderFragment<TItem> RowTemplate { get; set; } = null!;
+    [Parameter] public IReadOnlyList<GridFilter> Filters { get; set; } = [];
+    [Parameter] public EventCallback<TItem> OnRowClick { get; set; }
+
+    // Shown instead of the grid when there is no data at all (not when a search finds nothing).
+    [Parameter] public RenderFragment? EmptyContent { get; set; }
+
+    private async Task<TableData<TItem>> LoadAsync(TableState state, CancellationToken cancellationToken)
+    {
+        var request = new PageRequest
+        {
+            Page = state.Page + 1,
+            PageSize = state.PageSize,
+            Search = _search,
+            SortBy = state.SortDirection == SortDirection.None ? null : state.SortLabel,
+            Descending = state.SortDirection == SortDirection.Descending,
+            Filters = new Dictionary<string, string>(_filters)
+        };
+
+        var page = await Load(request, cancellationToken);
+        _options = page?.FilterOptions ?? _options;
+
+        // The first unfiltered load decides whether there is any data at all.
+        if (!_loadedOnce)
+        {
+            _loadedOnce = true;
+            _empty = page is { TotalCount: 0 };
+            if (_empty)
+                StateHasChanged();
+        }
+
+        return new TableData<TItem> { Items = page?.Items ?? [], TotalItems = page?.TotalCount ?? 0 };
+    }
+
+    // A new search or filter starts again from the first page.
+    private async Task ReloadAsync()
+    {
+        if (_table is null)
+            return;
+        // NavigateTo reloads by itself; on the first page only a reload is needed.
+        if (_table.CurrentPage > 0)
+            _table.NavigateTo(Page.First);
+        else
+            await _table.ReloadServerData();
+    }
+
+    private async Task FilterChangedAsync(string key, string? value)
+    {
+        if (string.IsNullOrEmpty(value))
+            _filters.Remove(key);
+        else
+            _filters[key] = value;
+        await ReloadAsync();
+    }
+
+    private Task RowClickedAsync(TableRowClickEventArgs<TItem> args) =>
+        args.Item is { } item ? OnRowClick.InvokeAsync(item) : Task.CompletedTask;
+}

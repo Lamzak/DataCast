@@ -36,6 +36,7 @@ else
     else if (_result is null)
     {
         <MudPaper Elevation="0" Outlined="true" Class="pa-4 mb-4">
+            <MudAlert Severity="Severity.Info" Dense="true" Class="mb-3">@L["Predict_Intro", _analysis.TargetColumn ?? string.Empty]</MudAlert>
             <MudText Typo="Typo.body2" Class="mb-2">@L["Predict_NeedsColumns", _analysis.Plan.FeatureColumns.Count]</MudText>
             <div class="d-flex flex-wrap gap-1">
                 @foreach (var column in _analysis.Plan.FeatureColumns)
