@@ -89,10 +89,17 @@ to 2-4 pages and two models.
    localhost-only `GET /api/analyses/{id}/forecast`, about half a day of work.
 4. **Data connectors instead of CSV upload:** scheduled pulls from databases, accounting software or Google Sheets,
    so forecasts refresh automatically.
-5. Also: billing and usage limits, audit logs, multivariate forecasting (SSA forecasts one variable), and the cuts
+5. **Scheduled refresh and alerts:** retrain and re-forecast when new data arrives (e.g. monthly), and alert when a
+   forecast drops sharply.
+6. **What-if scenarios:** change one input (e.g. contract type) and see how the prediction moves.
+7. **Explaining single predictions:** why this particular customer is likely to leave, not only which factors matter
+   overall.
+8. **Shareable read-only report links** for an accountant or manager without an account.
+9. **Model monitoring:** detect when new data no longer looks like the training data and suggest retraining.
+10. Also: billing and usage limits, audit logs, multivariate forecasting (SSA forecasts one variable), and the cuts
    from SESSION-CONTEXT section 3: clustering, anomaly detection, "chat with your data", deep learning, very large
    files.
-6. QuestPDF's Community licence is free below 1M USD annual revenue; a paid licence is needed before selling to
+11. QuestPDF's Community licence is free below 1M USD annual revenue; a paid licence is needed before selling to
    larger companies.
 
 Draft paragraph for the tenancy item, to edit:
@@ -106,6 +113,30 @@ Draft paragraph for the tenancy item, to edit:
 > institucionet shëndetësore, platforma mund të ofrojë një bazë të dhënash të izoluar dhe një model gjuhësor lokal,
 > si shërbim me pagesë shtesë. Kjo është e mundur pa ndryshime të mëdha në arkitekturë, sepse qasja në të dhëna
 > kalon gjithmonë përmes `IDbContextFactory`.
+
+## Planned before the defense
+
+- **Kosovo case study** (Chapter 5 subsection, not UI): how DataCast handles real ASK statistics files (title rows,
+  wide period tables, footnotes) and the Kosovo trade and electricity forecasts, in `evaluation/kosovo-case-study.md`.
+- **Forecast model selection:** the seasonal naive baseline is already computed on the held-out periods for every
+  forecast; use whichever of SSA and seasonal naive wins there. Almost no extra time (SSA trains in about 0.5 s per
+  series, seasonal naive is instant). Thesis angle: the evaluation found SSA wins only 4/9 series, and the platform
+  responds to that finding, the same principle as AutoML keeping its best model.
+- **Alpha testing / usability study** (real users, Chapter 5): 5-8 non-technical participants, three tasks (upload a
+  file, ask a question, explain the result in their own words), then the SUS questionnaire (System Usability Scale,
+  score out of 100; Albanian versions exist). Needs public hosting:
+  - Not Vercel (serverless, no persistent connections). A small virtual server with the same Docker Compose setup,
+    e.g. Hetzner at about 4-8 EUR a month, or free student credits (GitHub Student Developer Pack, Azure for
+    Students). Avoid free ARM servers: some ML.NET trainers do not support ARM.
+  - Both LLM roles on Ollama Cloud there; a small server is too slow for local models.
+  - Separate testers by an anonymous per-browser id in a cookie, written into the existing `UserId` columns and
+    filtered automatically. This is tenancy step 1 with a cookie instead of a login; login later only changes where
+    the id comes from.
+  - Protect with a shared access code sent with the link, upload size limits, automatic deletion of test data after
+    a few weeks, and a note not to upload personal data.
+- **Figures and diagrams** for Chapter 4 (architecture, agent flow, UI screenshots in Albanian), made while writing.
+- **User manual** as an appendix (*Shtojca: Udhëzuesi i përdorimit*), a few pages of annotated screenshots; check the
+  faculty's guidelines. Doubles as the onboarding guide for alpha testers.
 
 ## Writing the document
 
