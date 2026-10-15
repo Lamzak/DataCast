@@ -60,7 +60,7 @@ internal static partial class AgentPlanEvaluation
 
         var rows = new List<string>();
         var notes = new List<string>();
-        int run = 0, valid = 0, firstTry = 0, taskRight = 0, targetRight = 0, fullyRight = 0;
+        int run = 0, valid = 0, firstTry = 0, taskRight = 0, targetRight = 0, fullyRight = 0, corrected = 0;
         var seconds = new List<double>();
 
         foreach (var testCase in Cases)
@@ -104,7 +104,10 @@ internal static partial class AgentPlanEvaluation
                 outcome = $"no plan: {result.FirstError!.Code}";
             }
 
-            // Why the validator rejected attempts, from the agent's own log.
+            if (log.Messages.Any(m => m.Contains(" corrected: ")))
+                corrected++;
+
+            // Rejected or corrected attempts, from the agent's own log.
             foreach (var rejection in log.Messages.Where(m => m.StartsWith("Plan attempt")))
                 notes.Add($"- **{testCase.Question}**: {rejection}");
 
@@ -120,7 +123,8 @@ internal static partial class AgentPlanEvaluation
             .AppendLine()
             .AppendLine($"Generated {DateTime.Now:yyyy-MM-dd} by `tools/DataCast.Evaluation agent-plans`, {(endpoint.Contains("localhost") ? "local model on CPU" : endpoint)}.")
             .AppendLine("Each business question (in Albanian) goes through the real agent: the model sees only the dataset profile, its JSON plan is")
-            .AppendLine("normalized and validated against the profile, with one retry on rejection. A plan is correct when the task type, the target")
+            .AppendLine("normalized and validated against the profile, with one retry on rejection. When the target column allows only one task type")
+            .AppendLine("(e.g. two values means yes/no), the normalizer replaces a mislabelled one. A plan is correct when the task type, the target")
             .AppendLine("column and, for forecasts, the date column match the expected answer.")
             .AppendLine()
             .AppendLine("| Measure | Result |")
@@ -130,6 +134,7 @@ internal static partial class AgentPlanEvaluation
             .AppendLine($"| Correct task type | {Rate(taskRight)} |")
             .AppendLine($"| Correct target column | {Rate(targetRight)} |")
             .AppendLine($"| Fully correct plan | {Rate(fullyRight)} |")
+            .AppendLine($"| Task type corrected from the target column | {Rate(corrected)} |")
             .AppendLine($"| Average time per question | {(seconds.Count == 0 ? 0 : seconds.Average()):0} s |")
             .AppendLine()
             .AppendLine("| Dataset | Question | Expected | Task | Target | Outcome | Seconds |")
