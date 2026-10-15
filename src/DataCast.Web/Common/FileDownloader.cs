@@ -12,6 +12,13 @@ public sealed class FileDownloader(IJSRuntime js)
     {
         using var stream = new MemoryStream(content);
         using var reference = new DotNetStreamReference(stream);
-        await js.InvokeVoidAsync("dataCast.downloadFile", fileName, reference);
+        try
+        {
+            await js.InvokeVoidAsync("dataCast.downloadFile", fileName, reference);
+        }
+        catch (JSDisconnectedException)
+        {
+            // The tab was closed or reloaded while the file was on its way; there is no one to give it to.
+        }
     }
 }

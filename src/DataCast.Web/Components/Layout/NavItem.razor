@@ -1,5 +1,5 @@
-@* The wrapper stops the click from reaching the rail, so navigating does not expand it. *@
-<div class="nav-slot" @onclick:stopPropagation="true">
+@* Clicks also reach the rail, so a collapsed rail opens fully wherever it is clicked, items included. *@
+<div class="nav-slot">
     <NavLink class="nav-item" href="@Href" Match="Match" title="@Label">
         <MudIcon Icon="@Icon" Size="Size.Small" />
         <span>@Label</span>
