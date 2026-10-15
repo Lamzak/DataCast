@@ -19,13 +19,22 @@ to present them.
   rows. This is what makes a cloud model acceptable at all.
 - **Hybrid LLM architecture:** the planner and the writer are separate roles, each configurable as local Ollama or
   Ollama Cloud. Same code path for both; the cloud only adds an API key.
+- **Algorithm comparison is shown, not chosen by the user:** every analysis lists all algorithms AutoML tried (best
+  validation score, runs, time; forecasts: SSA against seasonal naive), best first, the chosen one marked. Target users
+  are non-technical, so measured automatic selection stays; the table gives transparency and per-dataset evidence for
+  the research question. Methodological point: these are validation scores within the training rows; only the chosen
+  algorithm is scored on the test rows, and the page says so.
 - **Evaluation protocol for the agent:** 19 Albanian business questions on 9 public datasets with expected task,
   target and date column; same tool and prompts for every model; 3 runs per model because LLM output varies;
   blind native-speaker review (models shown as A/B in random order, key kept separately).
 
 ## Chapter 5: evaluation (main results)
 
-- Prediction: AutoML beats the naive baseline in 10/10 cases (`evaluation/prediction.md`).
+- Prediction: AutoML beats the naive baseline in 10/10 cases (`evaluation/prediction.md`). Algorithm comparison in
+  the same report: the winning family per case is LightGbm 5, FastTree 4, FastForest 1, and the gap between the best
+  and worst algorithm is large (e.g. R² 0.94 vs 0.53 on concrete strength). No algorithm wins everywhere, which
+  justifies AutoML choosing per dataset rather than fixing one. Results vary somewhat between runs with the same
+  60 s budget on a CPU (concrete strength R² 0.71 in one run, 0.92 in another).
 - Forecasting (`evaluation/forecasting.md`): SSA alone beats seasonal naive on only 4/9 series. DataCast now
   chooses between them on a validation split: at least as accurate as seasonal naive on 8/9, average MAPE 10.6%
   vs 13.0% for SSA alone and 11.1% for seasonal naive. State the SSA limits from SESSION-CONTEXT section 3.
@@ -101,11 +110,15 @@ to 2-4 pages and two models.
 7. **Explaining single predictions:** why this particular customer is likely to leave, not only which factors matter
    overall.
 8. **Shareable read-only report links** for an accountant or manager without an account.
-9. **Model monitoring:** detect when new data no longer looks like the training data and suggest retraining.
-10. Also: billing and usage limits, audit logs, multivariate forecasting (SSA forecasts one variable), and the cuts
+9. **Expert mode:** rerun an analysis with a chosen algorithm to compare outputs side by side (the leaderboard
+   already shows the validation scores of all algorithms tried).
+10. **AI model switch per organization:** local AI (private, offline, slower) or cloud AI (faster, better Albanian),
+   the local vs cloud trade-off as a setting; local only on capable hardware or in the isolated paid tier.
+11. **Model monitoring:** detect when new data no longer looks like the training data and suggest retraining.
+12. Also: billing and usage limits, audit logs, multivariate forecasting (SSA forecasts one variable), and the cuts
    from SESSION-CONTEXT section 3: clustering, anomaly detection, "chat with your data", deep learning, very large
    files.
-11. QuestPDF's Community licence is free below 1M USD annual revenue; a paid licence is needed before selling to
+13. QuestPDF's Community licence is free below 1M USD annual revenue; a paid licence is needed before selling to
    larger companies.
 
 Draft paragraph for the tenancy item, to edit:

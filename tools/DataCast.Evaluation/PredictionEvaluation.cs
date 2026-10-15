@@ -39,6 +39,7 @@ internal static class PredictionEvaluation
         var engine = new MlEngine(Options.Create(new TrainingOptions { MaxTrainingSeconds = seconds }), NullLogger<MlEngine>.Instance);
         var classification = new List<string>();
         var regression = new List<string>();
+        var leaderboards = new List<(string Case, IReadOnlyList<AlgorithmTrial> Algorithms)>();
         int run = 0, beatBaseline = 0;
 
         foreach (var testCase in Cases)
@@ -67,6 +68,7 @@ internal static class PredictionEvaluation
 
             var result = trained.Value.Result;
             var factors = string.Join(", ", result.FeatureImportance.Take(3).Select(f => $"{f.Column} {Percent(f.Importance)}"));
+            leaderboards.Add((testCase.Name, result.Algorithms));
             run++;
 
             if (testCase.Task == Regression)
@@ -122,8 +124,47 @@ internal static class PredictionEvaluation
             .AppendLine("Bank marketing leaves out `duration` (known only after the call); energy efficiency leaves out `Y2` (the cooling")
             .AppendLine("load, a second target).");
 
+        AppendAlgorithms(report, leaderboards);
+
         Console.WriteLine($"Wrote {context.WriteReport("prediction.md", report.ToString())}");
     }
+
+    // Every algorithm AutoML tried per case, and how often each one won: evidence for letting AutoML choose.
+    private static void AppendAlgorithms(StringBuilder report, List<(string Case, IReadOnlyList<AlgorithmTrial> Algorithms)> leaderboards)
+    {
+        report.AppendLine()
+            .AppendLine("## Algorithms compared")
+            .AppendLine()
+            .AppendLine("AutoML's validation score per algorithm, best first, with the number of runs (different settings) in brackets.")
+            .AppendLine("Validation data is part of the training rows, so these scores are not the test results above. AUC for yes/no,")
+            .AppendLine("micro accuracy for categories, R² for amounts. A negative R² means worse than always predicting the average,")
+            .AppendLine("which happens when an algorithm only got one or two early settings before the time budget ran out.")
+            .AppendLine()
+            .AppendLine("| Case | Algorithms tried | Best - worst |")
+            .AppendLine("|---|---|---|");
+        foreach (var (name, algorithms) in leaderboards.Where(l => l.Algorithms.Count > 0))
+        {
+            var tried = string.Join(", ", algorithms.Select(a => $"{a.Algorithm} {Score(a)} ({a.Runs})"));
+            var spread = algorithms.Count > 1 ? Fixed(algorithms[0].Score - algorithms[^1].Score) : "-";
+            report.AppendLine($"| {name} | {tried} | {spread} |");
+        }
+
+        var wins = leaderboards.Where(l => l.Algorithms.Count > 0)
+            .GroupBy(l => Family(l.Algorithms[0].Algorithm))
+            .OrderByDescending(g => g.Count())
+            .Select(g => $"{g.Key} {g.Count()}");
+        report.AppendLine()
+            .AppendLine($"Winning algorithm family per case: {string.Join(", ", wins)}. No single algorithm wins every case, which is")
+            .AppendLine("why DataCast lets AutoML compare them on each dataset instead of fixing one.");
+    }
+
+    // "FastTreeBinary", "FastTreeOva", "FastTreeRegression" are one family: FastTree.
+    private static string Family(string algorithm) =>
+        new[] { "Binary", "Ova", "Regression", "Multi", "MaximumEntropy", "Tweedie" }
+            .Aggregate(algorithm, (name, suffix) => name.EndsWith(suffix) && name.Length > suffix.Length ? name[..^suffix.Length] : name);
+
+    private static string Score(AlgorithmTrial algorithm) =>
+        algorithm.Metric == "MicroAccuracy" ? Percent(algorithm.Score) : Fixed(algorithm.Score);
 
     private static double Metric(IEnumerable<MetricValue> metrics, string name) => metrics.Single(m => m.Name == name).Value;
 
