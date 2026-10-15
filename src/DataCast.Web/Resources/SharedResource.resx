@@ -994,7 +994,7 @@
     <value>Algoritmi</value>
   </data>
   <data name="Algorithms_Score" xml:space="preserve">
-    <value>Rezultati ({0})</value>
+    <value>{0}</value>
   </data>
   <data name="Algorithms_Runs" xml:space="preserve">
     <value>Provime</value>
