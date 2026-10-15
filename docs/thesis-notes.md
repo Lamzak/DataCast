@@ -1,0 +1,115 @@
+# Thesis notes
+
+Decisions, findings and agreed framing gathered while building DataCast, for writing the thesis document. The
+planning context (scope, research question, chapter list) is in [SESSION-CONTEXT.md](SESSION-CONTEXT.md); measured
+results are in [evaluation/](evaluation/). This file records what those do not: why things were decided and how
+to present them.
+
+## Chapter 3: methodology and architecture
+
+- **Core design claim:** the LLM only plans and explains; C# and ML.NET compute every number. The deterministic
+  layer around the LLM is part of the method, not an implementation detail:
+  - `PlanNormalizer`: exact column names (case, and quotes the model copies from the profile), the task type the
+    target column allows, profile defaults, identifiers removed.
+  - `AnalysisPlanValidator`: checks the plan against the profile; one retry with the reasons.
+  - Confirmation dialog: nothing runs without the user's approval, which also catches valid-but-wrong plans.
+  - `NumberGuard`: flags any number in a summary that is not in the results given to the model (compared by value,
+    so "81,3" matches 81.3 but "81.8" does not match 8.18).
+- **Privacy by design:** only the dataset profile (column names, types, summary statistics) reaches the LLM, never
+  rows. This is what makes a cloud model acceptable at all.
+- **Hybrid LLM architecture:** the planner and the writer are separate roles, each configurable as local Ollama or
+  Ollama Cloud. Same code path for both; the cloud only adds an API key.
+- **Evaluation protocol for the agent:** 19 Albanian business questions on 9 public datasets with expected task,
+  target and date column; same tool and prompts for every model; 3 runs per model because LLM output varies;
+  blind native-speaker review (models shown as A/B in random order, key kept separately).
+
+## Chapter 5: evaluation (main results)
+
+- Prediction: AutoML beats the naive baseline in 10/10 cases (`evaluation/prediction.md`).
+- Forecasting: SSA vs seasonal naive, SSA wins 4/9 (`evaluation/forecasting.md`); state the SSA limits from
+  SESSION-CONTEXT section 3.
+- Agent: plan accuracy per model (`evaluation/agent-plans/`, `evaluation/llm-comparison.md`).
+
+## Side finding: local vs cloud LLM (a subsection of Chapter 5, not the main topic)
+
+Agreed framing: a design decision taken during development and backed by measurement, not an LLM benchmark. Keep it
+to 2-4 pages and two models.
+
+- Models: `gemma3:4b` locally (Ollama in Docker, CPU only, 12 logical CPUs) vs `gemma4:31b` on Ollama Cloud. Same
+  family, so the comparison isolates size and hosting rather than vendor.
+- Results (3 runs each, `evaluation/llm-comparison.md`): planning 18/19 vs 19/19 fully correct, both stable across
+  runs; about 28 s vs 1 s per question; no invented numbers in either model's summaries in those runs.
+- Main finding: with the safeguards, the small local model plans almost as well as the large cloud model (the task
+  correction recovers the bank question in every run). What no rule can fix is meaning: the local model picks
+  "available" instead of "consumption" for electricity in every run. The cloud model's clear wins are speed and,
+  pending the blind review, Albanian quality.
+- Before the safeguards were extended, single local runs scored 16-17/19; kept as
+  `agent-plans/gemma3-4b-without-task-correction.md` to show the rules' effect.
+- Honest caveat on the task correction: it once turned a rejected plan into a valid but wrong one (Churn instead
+  of PaymentMethod); the confirmation dialog is the remaining safety net.
+- Real example for the number guard: gemma3:4b wrote "81.8% of predictions are correct" when the mean error was
+  8.18; the original digit-only comparison missed it, which led to comparing by value.
+- Why choose local anyway (trade-offs section):
+  - data never leaves the machine (banks, healthcare, public sector; Kosovo's data protection law follows GDPR and
+    restricts transfers abroad; even column names can be sensitive);
+  - works offline;
+  - reproducibility: fixed weights, while cloud models get updated or retired;
+  - predictable cost, no rate or usage limits;
+  - no account barriers: Ollama's sign-up rejected a Kosovo +383 phone number (a real regional access issue);
+  - no vendor lock-in;
+  - with a high-end GPU workstation, open-weight models like gemma4:31b can run locally too, removing most of the
+    quality and speed gap at an upfront hardware cost.
+- Limitations to state: the comparison mixes model size (4B vs 31B) and hardware (CPU laptop vs cloud servers);
+  quality differences come mainly from size and speed differences mainly from hardware. 19 questions, 3 runs and one
+  reviewer support claims about this platform, not about LLMs in general. Cloud timings depend on network and load.
+
+## Chapter 6: discussion and limitations
+
+- AutoML on a CPU laptop: one multiclass trial took 6-28 s, so short time budgets can end before any model
+  finishes; the app reports this as a clear "training time ran out" error.
+- LLM output varies between runs; single-run results are not reliable (16 vs 17/19 on identical questions).
+- Small models need defensive parsing: code fences around JSON, quotes around column names.
+
+## Chapter 7: future work (Puna në të ardhmen)
+
+1. **Login and per-organization data (tenancy).** Hybrid model:
+   - Default: one shared database, every row tagged with a `TenantId`. The tenant is an organization, not a single
+     user, so employees share datasets; users belong to an organization with roles. Filtering through EF Core
+     global query filters (not by hand), PostgreSQL row-level security as a second layer, storage keys prefixed per
+     tenant, and the tenant id carried into background jobs. The `UserId` columns already exist.
+   - Paid option: a dedicated database per customer, chosen through a tenant catalog (tenant to connection string).
+     Feasible without a rewrite because all data access goes through `IDbContextFactory`. Can be paired with a
+     local or dedicated LLM so nothing leaves the customer's environment, which turns the local vs cloud finding
+     into a product feature.
+2. **API keys per organization** (needs step 1 first; an API without login would expose every dataset).
+3. **Read-only results API for BI tools:** forecasts, metrics, factors and predictions as JSON or CSV, readable by
+   the Power BI "Web" connector with an API key header (also Excel, Tableau, Looker Studio). Makes DataCast a
+   forecasting engine behind the dashboards a company already uses. Do not connect BI tools straight to the
+   database: it ties reports to internal tables and bypasses tenant separation. Optional defense demo: a
+   localhost-only `GET /api/analyses/{id}/forecast`, about half a day of work.
+4. **Data connectors instead of CSV upload:** scheduled pulls from databases, accounting software or Google Sheets,
+   so forecasts refresh automatically.
+5. Also: billing and usage limits, audit logs, multivariate forecasting (SSA forecasts one variable), and the cuts
+   from SESSION-CONTEXT section 3: clustering, anomaly detection, "chat with your data", deep learning, very large
+   files.
+6. QuestPDF's Community licence is free below 1M USD annual revenue; a paid licence is needed before selling to
+   larger companies.
+
+Draft paragraph for the tenancy item, to edit:
+
+> **Ndarja e të dhënave sipas klientëve (multi-tenancy).** Versioni aktual i platformës është menduar për një
+> përdorues. Për përdorim në prodhim, hapi i parë është shtimi i autentikimit (ASP.NET Core Identity) dhe ndarja e
+> të dhënave sipas organizatës, në të njëjtën bazë të dhënash. Themeli për këtë ekziston tashmë, sepse tabelat
+> kryesore ruajnë identifikuesin e pronarit. Filtrimi do të zbatohet automatikisht përmes filtrave globalë të EF
+> Core dhe do të përforcohet me *Row-Level Security* në PostgreSQL, ndërsa skedarët dhe modelet e trajnuara do të
+> ruhen në dosje të veçanta për çdo organizatë. Për klientët me kërkesa më të larta për privatësi, si bankat apo
+> institucionet shëndetësore, platforma mund të ofrojë një bazë të dhënash të izoluar dhe një model gjuhësor lokal,
+> si shërbim me pagesë shtesë. Kjo është e mundur pa ndryshime të mëdha në arkitekturë, sepse qasja në të dhëna
+> kalon gjithmonë përmes `IDbContextFactory`.
+
+## Writing the document
+
+- Agreed approach (SESSION-CONTEXT section 12): Claude drafts from real results and notes; the user reviews, edits
+  and learns it for the defense. Disclose AI use in the methodology or preface; no detector-evasion.
+- Pending from the user: blind review scores in `evaluation/llm-review/review-sheet.md`, then
+  `dotnet run --project tools/DataCast.Evaluation -- llm-comparison report`.
