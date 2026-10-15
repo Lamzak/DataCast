@@ -13,8 +13,9 @@ namespace DataCast.Infrastructure.ML.Forecasting;
 
 // Singular Spectrum Analysis (ML.NET ForecastBySsa). Rows are combined per period into a regular series,
 // the window size is chosen on an inner validation split, the last periods are held out for the reported
-// metrics (against a seasonal naive baseline), and the final model is refit on the whole series.
-internal sealed class SsaForecastEngine(ILogger<SsaForecastEngine> logger) : IForecastEngine
+// metrics (against a seasonal naive baseline), and the final model is refit on the whole series. When seasonal
+// naive beats SSA on the validation split, the forecast uses seasonal naive instead.
+internal sealed class SsaForecastEngine(ILogger<SsaForecastEngine> logger, bool allowSeasonalNaive = true) : IForecastEngine
 {
     private const float ConfidenceLevel = 0.95f;
     private const int Seed = 42;
@@ -41,16 +42,23 @@ internal sealed class SsaForecastEngine(ILogger<SsaForecastEngine> logger) : IFo
         var actual = values[^testSize..];
 
         var candidates = WindowCandidates(train.Count - Math.Clamp(testSize, 1, train.Count / 4), season);
-        var window = ChooseWindow(train, testSize, candidates, season);
+        var (window, ssaError, naiveError) = Validate(train, testSize, candidates, season);
         var nonNegative = values.All(v => v >= 0);
 
+        // Seasonal naive is used when it beat SSA on the validation periods; the test periods stay unseen by the choice.
+        var useNaive = allowSeasonalNaive && naiveError < ssaError;
         var ml = new MLContext(Seed);
-        var backtest = Fit(ml, train, window, testSize, nonNegative, save: false).Prediction;
         var seasonalNaive = Enumerable.Range(0, testSize).Select(j => SeasonalNaive(train, season, j)).ToList();
-        var (forecast, modelZip) = Fit(ml, values, window, horizon, nonNegative, save: true);
+        var backtest = useNaive
+            ? NaiveForecast(train, season, testSize, nonNegative)
+            : Fit(ml, train, window, testSize, nonNegative, save: false).Prediction;
+        var (forecast, modelZip) = useNaive
+            ? (NaiveForecast(values, season, horizon, nonNegative), (byte[]?)null)
+            : Fit(ml, values, window, horizon, nonNegative, save: true);
         stopwatch.Stop();
 
-        logger.LogInformation("SSA window {Window} on {Periods} periods, {Gaps} gaps filled", window, values.Count, filledGaps);
+        logger.LogInformation("Forecast with {Method} (validation MAE SSA {Ssa:0.##}, seasonal naive {Naive:0.##}), window {Window}, {Periods} periods, {Gaps} gaps filled",
+            useNaive ? TimeSeriesRules.SeasonalNaiveMethod : TimeSeriesRules.SsaMethod, ssaError, naiveError, window, values.Count, filledGaps);
 
         var testPeriods = series[^testSize..].Select(p => p.Period).ToList();
         var futurePeriods = FuturePeriods(series[^1].Period, frequency, horizon);
@@ -58,8 +66,8 @@ internal sealed class SsaForecastEngine(ILogger<SsaForecastEngine> logger) : IFo
         var result = new TrainingResult
         {
             TaskType = MlTaskType.Forecasting,
-            BestTrainer = "SSA",
-            ModelsTried = Math.Max(1, candidates.Count),
+            BestTrainer = useNaive ? TimeSeriesRules.SeasonalNaiveMethod : TimeSeriesRules.SsaMethod,
+            ModelsTried = Math.Max(1, candidates.Count) + 1,
             TrainingSeconds = Math.Round(stopwatch.Elapsed.TotalSeconds, 1),
             TrainRows = train.Count,
             TestRows = testSize,
@@ -77,7 +85,8 @@ internal sealed class SsaForecastEngine(ILogger<SsaForecastEngine> logger) : IFo
             }
         };
 
-        return new TrainedModel(result, modelZip!);
+        // Seasonal naive has no model file: the forecast is all there is to keep.
+        return new TrainedModel(result, modelZip ?? []);
     }
 
     // One value per period from the first to the last date; missing periods are filled by linear interpolation.
@@ -142,25 +151,45 @@ internal sealed class SsaForecastEngine(ILogger<SsaForecastEngine> logger) : IFo
             .Distinct()
             .ToList();
 
-    // Picks the window with the lowest error on the last periods of the training part, so the
-    // held-out test periods stay unseen.
-    private static int ChooseWindow(List<double> train, int testSize, List<int> candidates, int season)
+    // On the last periods of the training part (so the held-out test periods stay unseen): the SSA window with the
+    // lowest error, that error, and the seasonal naive error on the same periods. Too short to validate: SSA stays.
+    private static (int Window, double SsaError, double NaiveError) Validate(List<double> train, int testSize, List<int> candidates, int season)
     {
         var fallback = Math.Max(2, Math.Min(season, (train.Count - 1) / 2));
-        if (candidates.Count == 0)
-            return fallback;
-
         var validationSize = Math.Clamp(testSize, 1, train.Count / 4);
         var inner = train[..^validationSize];
         var validation = train[^validationSize..];
         var ml = new MLContext(Seed);
 
-        return candidates
+        var best = candidates
             .Where(w => 2 * w < inner.Count)
             .Select(w => (Window: w, Error: MeanAbsoluteError(validation, Fit(ml, inner, w, validationSize, nonNegative: false, save: false).Prediction.Value)))
-            .DefaultIfEmpty((Window: fallback, Error: 0.0))
-            .MinBy(c => c.Error)
-            .Window;
+            .DefaultIfEmpty((Window: fallback, Error: double.NaN))
+            .MinBy(c => c.Error);
+
+        if (double.IsNaN(best.Error))
+            return (best.Window, 0, double.PositiveInfinity);
+
+        var naive = Enumerable.Range(0, validationSize).Select(j => SeasonalNaive(inner, season, j)).ToList();
+        return (best.Window, best.Error, MeanAbsoluteError(validation, naive));
+    }
+
+    // Repeats the last season; the range widens by season like the textbook seasonal naive interval
+    // (Hyndman and Athanasopoulos): z * root mean square of the seasonal differences * sqrt(seasons ahead).
+    private static (List<double> Value, List<double> Lower, List<double> Upper) NaiveForecast(
+        List<double> values, int season, int horizon, bool nonNegative)
+    {
+        const double z95 = 1.96;
+        var differences = values.Count > season ? values.Skip(season).Select((v, i) => v - values[i]).ToList() : [];
+        var sd = differences.Count > 1 ? Math.Sqrt(differences.Sum(d => d * d) / differences.Count) : 0;
+
+        var point = Enumerable.Range(0, horizon).Select(j => SeasonalNaive(values, season, j)).ToList();
+        var width = Enumerable.Range(0, horizon).Select(j => z95 * sd * Math.Sqrt(j / season + 1)).ToList();
+        double Clamp(double v) => nonNegative ? Math.Max(0, v) : v;
+
+        return (point,
+            point.Zip(width, (p, w) => Clamp(p - w)).ToList(),
+            point.Zip(width, (p, w) => p + w).ToList());
     }
 
     private static ((List<double> Value, List<double> Lower, List<double> Upper) Prediction, byte[]? ModelZip) Fit(

@@ -45,7 +45,7 @@ public sealed class AnalysisPdfReport(IStringLocalizer<SharedResource> l)
                     if (result.Forecast is { } forecast)
                     {
                         column.Item().Element(c => Forecast(c, result, forecast));
-                        column.Item().Element(c => Details(c, ForecastDetails(result, forecast), l["Forecast_EvaluationNote"]));
+                        column.Item().Element(c => Details(c, ForecastDetails(result, forecast), ForecastText.EvaluationNote(l, result)));
                     }
                     else
                     {
@@ -219,7 +219,7 @@ public sealed class AnalysisPdfReport(IStringLocalizer<SharedResource> l)
 
     private IEnumerable<(string, string)> ForecastDetails(TrainingResult result, ForecastOutput forecast)
     {
-        yield return (l["Analysis_BestModel"], l["Forecast_Model", forecast.WindowSize]);
+        yield return (l["Analysis_BestModel"], ForecastText.Model(l, result));
         yield return (l["Analysis_Frequency"], l[$"Period_{forecast.Frequency}"]);
         yield return (l["Forecast_HistoryPeriods"], forecast.History.Count.ToString("N0"));
         yield return (l["Forecast_TestPeriods"], result.TestRows.ToString());

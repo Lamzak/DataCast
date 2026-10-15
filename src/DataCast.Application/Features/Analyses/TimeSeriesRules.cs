@@ -7,6 +7,10 @@ public static class TimeSeriesRules
 {
     public const int MaxHorizon = 60;
 
+    // Forecasting methods, stored as TrainingResult.BestTrainer.
+    public const string SsaMethod = "SSA";
+    public const string SeasonalNaiveMethod = "SeasonalNaive";
+
     public static readonly TimeFrequency[] Frequencies =
         [TimeFrequency.Daily, TimeFrequency.Weekly, TimeFrequency.Monthly, TimeFrequency.Quarterly, TimeFrequency.Yearly];
 

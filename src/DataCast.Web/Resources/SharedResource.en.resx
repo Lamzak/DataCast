@@ -978,4 +978,10 @@
   <data name="AiStatus_ModelMissing" xml:space="preserve">
     <value>Model &quot;{0}&quot; was not found at this endpoint. For local Ollama: ollama pull {0}</value>
   </data>
+  <data name="Forecast_ModelSeasonalNaive" xml:space="preserve">
+    <value>Repeat of last season (seasonal naive)</value>
+  </data>
+  <data name="Forecast_SeasonalNaiveChosen" xml:space="preserve">
+    <value>DataCast also tried SSA, but repeating last season was more accurate on the validation periods, so the forecast uses it. That is why the model and the baseline have the same errors.</value>
+  </data>
 </root>

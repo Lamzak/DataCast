@@ -978,4 +978,10 @@
   <data name="AiStatus_ModelMissing" xml:space="preserve">
     <value>Modeli &quot;{0}&quot; nuk gjendet në këtë adresë. Për Ollama lokal: ollama pull {0}</value>
   </data>
+  <data name="Forecast_ModelSeasonalNaive" xml:space="preserve">
+    <value>Përsëritja e sezonit të kaluar (seasonal naive)</value>
+  </data>
+  <data name="Forecast_SeasonalNaiveChosen" xml:space="preserve">
+    <value>DataCast provoi edhe SSA, por në periudhat e validimit përsëritja e sezonit të kaluar ishte më e saktë, prandaj parashikimi bazohet në të. Për këtë arsye modeli dhe baza kanë të njëjtat gabime.</value>
+  </data>
 </root>

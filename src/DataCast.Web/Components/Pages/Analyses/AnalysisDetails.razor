@@ -120,7 +120,7 @@ else
                         <MudText Typo="Typo.h6" Class="mb-3">@L["Analysis_ModelDetails"]</MudText>
                         <MudSimpleTable Dense="true" Elevation="0">
                             <tbody>
-                                <tr><td class="mud-text-secondary">@L["Analysis_BestModel"]</td><td>@L["Forecast_Model", forecast.WindowSize]</td></tr>
+                                <tr><td class="mud-text-secondary">@L["Analysis_BestModel"]</td><td>@ForecastText.Model(L, result)</td></tr>
                                 <tr><td class="mud-text-secondary">@L["Analysis_Frequency"]</td><td>@L[$"Period_{forecast.Frequency}"]</td></tr>
                                 <tr><td class="mud-text-secondary">@L["Forecast_HistoryPeriods"]</td><td>@forecast.History.Count.ToString("N0")</td></tr>
                                 <tr><td class="mud-text-secondary">@L["Forecast_TestPeriods"]</td><td>@result.TestRows</td></tr>
@@ -128,7 +128,7 @@ else
                                 <tr><td class="mud-text-secondary">@L["Analysis_TrainingTime"]</td><td>@L["Analysis_Seconds", result.TrainingSeconds]</td></tr>
                             </tbody>
                         </MudSimpleTable>
-                        <MudText Typo="Typo.caption" Class="mud-text-secondary d-block mt-3">@L["Forecast_EvaluationNote"]</MudText>
+                        <MudText Typo="Typo.caption" Class="mud-text-secondary d-block mt-3">@ForecastText.EvaluationNote(L, result)</MudText>
                     </MudPaper>
                 </MudItem>
             </MudGrid>

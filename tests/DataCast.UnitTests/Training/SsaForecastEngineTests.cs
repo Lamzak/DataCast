@@ -1,5 +1,7 @@
 using System.Text;
+using DataCast.Application.Common.Interfaces;
 using DataCast.Application.Common.Models;
+using DataCast.Application.Common.Results;
 using DataCast.Application.Features.Analyses;
 using DataCast.Domain.Enums;
 using DataCast.Infrastructure.Files;
@@ -94,6 +96,45 @@ public class SsaForecastEngineTests
         Assert.Equal((28 + 30) / 2.0, forecast.History[14].Value);
     }
 
+    [Fact]
+    public void Uses_seasonal_naive_when_it_beats_ssa_on_validation()
+    {
+        // The same twelve months every year: repeating last season is exact, SSA can only approximate it.
+        double[] pattern = [10, 12, 15, 20, 26, 31, 33, 30, 24, 18, 13, 11];
+        var result = Forecast(Enumerable.Range(0, 48).Select(i => pattern[i % 12]), horizon: 12);
+
+        Assert.Equal(TimeSeriesRules.SeasonalNaiveMethod, result.Value.Result.BestTrainer);
+        Assert.Empty(result.Value.ModelZip);
+        Assert.Equal(pattern, result.Value.Result.Forecast!.Forecast.Select(p => p.Value));
+        Assert.Equal(0, Metric(result.Value.Result.Metrics, "MeanAbsoluteError"));
+        Assert.Equal(result.Value.Result.BaselineMetrics, result.Value.Result.Metrics);
+    }
+
+    [Fact]
+    public void Keeps_ssa_when_the_series_trends()
+    {
+        // A steady rise with a small yearly wave: repeating last season always lags a year of growth.
+        var result = Forecast(Enumerable.Range(0, 60).Select(i => 100 + 5.0 * i + 3 * Math.Sin(2 * Math.PI * i / 12)), horizon: 12);
+
+        Assert.Equal(TimeSeriesRules.SsaMethod, result.Value.Result.BestTrainer);
+        Assert.NotEmpty(result.Value.ModelZip);
+        Assert.True(Metric(result.Value.Result.Metrics, "MeanAbsoluteError") < Metric(result.Value.Result.BaselineMetrics, "MeanAbsoluteError"));
+    }
+
+    private Result<TrainedModel> Forecast(IEnumerable<double> monthlyValues, int horizon)
+    {
+        var rows = monthlyValues.Select((v, i) => (string?[])[new DateTime(2020, 1, 1).AddMonths(i).ToString("yyyy-MM-dd"), v.ToString(System.Globalization.CultureInfo.InvariantCulture)]).ToList();
+        var data = new TabularData(["date", "value"], rows);
+        var format = new FileFormat();
+        var plan = new AnalysisPlan
+        {
+            TaskType = MlTaskType.Forecasting, TargetColumn = "value", DateColumn = "date",
+            Frequency = TimeFrequency.Monthly, Aggregation = SeriesAggregation.Sum, Horizon = horizon
+        };
+
+        return _engine.Forecast(data, format, _profiler.Profile(data, format), plan, TestContext.Current.CancellationToken);
+    }
+
     private async Task<TrainingResult> ForecastAsync(string file, string value, string date, int horizon)
     {
         Assert.SkipUnless(File.Exists(Path.Combine(SamplesRoot, file)), $"Sample {file} not downloaded.");
@@ -115,19 +156,11 @@ public class SsaForecastEngineTests
         Assert.True(forecast.IsSuccess, forecast.IsFailure ? forecast.FirstError!.Code : null);
         var result = forecast.Value.Result;
         TestContext.Current.TestOutputHelper?.WriteLine(
-            $"{file}: window {result.Forecast!.WindowSize}, test {result.TestRows} | SSA " +
+            $"{file}: {result.BestTrainer}, window {result.Forecast!.WindowSize}, test {result.TestRows} | model " +
             string.Join(", ", result.Metrics.Select(m => $"{m.Name}={m.Value}")) + " | seasonal naive " +
             string.Join(", ", result.BaselineMetrics.Select(m => $"{m.Name}={m.Value}")));
         return result;
     }
 
     private static double Metric(IEnumerable<MetricValue> metrics, string name) => metrics.Single(m => m.Name == name).Value;
-
-    private sealed class TestHostEnvironment : IHostEnvironment
-    {
-        public string EnvironmentName { get; set; } = "Test";
-        public string ApplicationName { get; set; } = "DataCast.UnitTests";
-        public string ContentRootPath { get; set; } = AppContext.BaseDirectory;
-        public IFileProvider ContentRootFileProvider { get; set; } = new NullFileProvider();
-    }
 }

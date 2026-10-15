@@ -75,8 +75,11 @@ public sealed class AnalysisJob(
                 return;
             }
 
-            using var model = new MemoryStream(trained.Value.ModelZip);
-            analysis.ModelPath = await storage.SaveAsync(model, ModelsFolder, ".zip", cancellationToken);
+            if (trained.Value.ModelZip.Length > 0)
+            {
+                using var model = new MemoryStream(trained.Value.ModelZip);
+                analysis.ModelPath = await storage.SaveAsync(model, ModelsFolder, ".zip", cancellationToken);
+            }
             analysis.Metrics = JsonDefaults.Serialize(trained.Value.Result);
             await SetStatusAsync(analysis, AnalysisStatus.Explaining, cancellationToken);
 

@@ -1,6 +1,7 @@
 using System.Globalization;
 using System.Text;
 using DataCast.Application.Common.Models;
+using DataCast.Application.Features.Analyses;
 using DataCast.Domain.Enums;
 
 namespace DataCast.Infrastructure.AI.Agent;
@@ -51,6 +52,9 @@ internal static class ResultFacts
     {
         facts.AppendLine($"Forecast: \"{plan.TargetColumn}\", {forecast.Frequency.ToString().ToLowerInvariant()} periods, " +
                          $"{forecast.Forecast.Count} periods ahead, from {forecast.History.Count} periods of history.");
+        facts.AppendLine(result.BestTrainer == TimeSeriesRules.SeasonalNaiveMethod
+            ? "Method: repeating the same period of the previous season, because it was more accurate than the SSA model on the validation periods."
+            : "Method: SSA (singular spectrum analysis), which learns the trend and seasonal cycles of the history.");
 
         foreach (var metric in result.Metrics)
         {
