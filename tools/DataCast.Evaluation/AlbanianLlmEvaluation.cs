@@ -1,6 +1,5 @@
 using System.Diagnostics;
 using System.Text;
-using System.Text.RegularExpressions;
 using DataCast.Application.Common.Models;
 using DataCast.Application.Features.Analyses.Validation;
 using DataCast.Domain.Enums;
@@ -14,13 +13,13 @@ namespace DataCast.Evaluation;
 // Week-1 check from the plan: can a model write good Albanian for DataCast? Runs the real agent (the same prompts,
 // plan validation with retry, and number guard as the app) on the Telco profile and writes
 // docs/evaluation/albanian-llm/<model>.md for a native speaker to judge.
-internal static partial class AlbanianLlmEvaluation
+internal static class AlbanianLlmEvaluation
 {
-    private const string Dataset = "classification/telco-customer-churn.csv";
-    private const string Question = "Cilët klientë ka gjasa të largohen?";
+    internal const string Dataset = "classification/telco-customer-churn.csv";
+    internal const string Question = "Cilët klientë ka gjasa të largohen?";
 
     // Results of the Telco churn analysis run in the app on 2026-10-14 (1,409 held-out test rows).
-    private static readonly TrainingResult ChurnResult = new()
+    internal static readonly TrainingResult ChurnResult = new()
     {
         TaskType = MlTaskType.BinaryClassification,
         PositiveClass = "Yes",
@@ -38,6 +37,8 @@ internal static partial class AlbanianLlmEvaluation
         ]
     };
 
+    internal static readonly AnalysisPlan ChurnPlan = new() { TaskType = MlTaskType.BinaryClassification, TargetColumn = "Churn", Language = "sq" };
+
     public static async Task RunAsync(EvaluationContext context, string model, string endpoint)
     {
         if (!context.SampleExists(Dataset))
@@ -48,18 +49,9 @@ internal static partial class AlbanianLlmEvaluation
 
         var (_, _, profile) = await context.LoadAsync(Dataset);
 
-        // Ollama Cloud needs a key: OLLAMA_API_KEY, or the web app's user secret Llm:Writer:ApiKey.
-        var settings = new LlmEndpointOptions
-        {
-            Endpoint = endpoint,
-            Model = model,
-            ApiKey = endpoint.Contains("localhost") ? null : Environment.GetEnvironmentVariable("OLLAMA_API_KEY") ?? context.WriterApiKey
-        };
-        var client = ChatClientFactory.Create(settings);
-        var agent = new AnalysisAgent(client, client, new AnalysisPlanValidator(),
-            Options.Create(new LlmOptions { Planner = settings, Writer = settings }), NullLogger<AnalysisAgent>.Instance);
+        var (agent, _) = context.CreateAgent(model, endpoint, NullLogger<AnalysisAgent>.Instance);
 
-        var where = endpoint.Contains("localhost") ? $"locally on {Environment.ProcessorCount} logical CPUs, no GPU" : $"on {endpoint}";
+        var where = EvaluationContext.IsLocal(endpoint) ? $"locally on {Environment.ProcessorCount} logical CPUs, no GPU" : $"on {endpoint}";
         var report = new StringBuilder()
             .AppendLine($"# Albanian output test: `{model}`")
             .AppendLine()
@@ -90,8 +82,8 @@ internal static partial class AlbanianLlmEvaluation
 
         // 3. Plain-language explanation of real results.
         stopwatch.Restart();
-        var churnPlan = new AnalysisPlan { TaskType = MlTaskType.BinaryClassification, TargetColumn = "Churn", Language = "sq" };
-        var explanation = await agent.ExplainAsync(Question, churnPlan, ChurnResult);
+
+        var explanation = await agent.ExplainAsync(Question, ChurnPlan, ChurnResult);
         AppendTask(report, "3. Explanation of the churn results", stopwatch.Elapsed.TotalSeconds,
             explanation.IsSuccess ? explanation.Value.Text : $"Failed: {explanation.FirstError!.Code}");
         if (explanation.IsSuccess)
@@ -107,7 +99,7 @@ internal static partial class AlbanianLlmEvaluation
             .AppendLine("Correct ML terms (1-5): ").AppendLine()
             .AppendLine("Notes: ");
 
-        var file = FileNameRegex().Replace(model, "-") + ".md";
+        var file = EvaluationContext.FileName(model) + ".md";
         Console.WriteLine($"Wrote {context.WriteReport(Path.Combine("albanian-llm", file), report.ToString())}");
     }
 
@@ -118,7 +110,4 @@ internal static partial class AlbanianLlmEvaluation
             .AppendLine("```text").AppendLine(body).AppendLine("```").AppendLine();
         Console.WriteLine($"{title}: {seconds:0.0} s");
     }
-
-    [GeneratedRegex("[^a-zA-Z0-9.-]")]
-    private static partial Regex FileNameRegex();
 }
