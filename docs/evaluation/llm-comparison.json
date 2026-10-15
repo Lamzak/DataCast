@@ -1,0 +1,2714 @@
+[
+  {
+    "model": "gemma3:4b",
+    "endpoint": "http://localhost:11434",
+    "run": 1,
+    "plans": [
+      {
+        "case": {
+          "file": "classification/telco-customer-churn.csv",
+          "question": "Cil\u00EBt klient\u00EB ka gjasa t\u00EB largohen?",
+          "tasks": [
+            0
+          ],
+          "target": "Churn",
+          "dateColumn": null
+        },
+        "valid": true,
+        "firstTry": true,
+        "taskRight": true,
+        "targetRight": true,
+        "fullyRight": true,
+        "corrections": 0,
+        "rejections": 0,
+        "seconds": 43.8785214,
+        "task": "BinaryClassification",
+        "target": "Churn",
+        "outcome": "correct (1 attempt(s))",
+        "notes": []
+      },
+      {
+        "case": {
+          "file": "classification/telco-customer-churn.csv",
+          "question": "Sa do t\u00EB paguaj\u00EB nj\u00EB klient n\u00EB muaj?",
+          "tasks": [
+            2
+          ],
+          "target": "MonthlyCharges",
+          "dateColumn": null
+        },
+        "valid": true,
+        "firstTry": true,
+        "taskRight": true,
+        "targetRight": true,
+        "fullyRight": true,
+        "corrections": 0,
+        "rejections": 0,
+        "seconds": 30.9008161,
+        "task": "Regression",
+        "target": "MonthlyCharges",
+        "outcome": "correct (1 attempt(s))",
+        "notes": []
+      },
+      {
+        "case": {
+          "file": "classification/telco-customer-churn.csv",
+          "question": "Cil\u00EBn metod\u00EB pagese ka gjasa t\u00EB zgjedh\u00EB nj\u00EB klient?",
+          "tasks": [
+            1
+          ],
+          "target": "PaymentMethod",
+          "dateColumn": null
+        },
+        "valid": true,
+        "firstTry": true,
+        "taskRight": true,
+        "targetRight": true,
+        "fullyRight": true,
+        "corrections": 0,
+        "rejections": 0,
+        "seconds": 33.0152311,
+        "task": "MulticlassClassification",
+        "target": "PaymentMethod",
+        "outcome": "correct (1 attempt(s))",
+        "notes": []
+      },
+      {
+        "case": {
+          "file": "classification/bank-marketing.csv",
+          "question": "Cil\u00EBt klient\u00EB do ta pranojn\u00EB depozit\u00EBn me afat?",
+          "tasks": [
+            0
+          ],
+          "target": "y",
+          "dateColumn": null
+        },
+        "valid": true,
+        "firstTry": true,
+        "taskRight": true,
+        "targetRight": true,
+        "fullyRight": true,
+        "corrections": 1,
+        "rejections": 0,
+        "seconds": 36.7277011,
+        "task": "BinaryClassification",
+        "target": "y",
+        "outcome": "correct (1 attempt(s))",
+        "notes": [
+          "- **Cil\u00EBt klient\u00EB do ta pranojn\u00EB depozit\u00EBn me afat?**: Plan attempt 1 corrected: task type Forecasting changed to BinaryClassification for \u0027y\u0027"
+        ]
+      },
+      {
+        "case": {
+          "file": "classification/bank-marketing.csv",
+          "question": "Sa do t\u00EB zgjas\u00EB telefonata me klientin?",
+          "tasks": [
+            2
+          ],
+          "target": "duration",
+          "dateColumn": null
+        },
+        "valid": true,
+        "firstTry": true,
+        "taskRight": true,
+        "targetRight": true,
+        "fullyRight": true,
+        "corrections": 0,
+        "rejections": 0,
+        "seconds": 26.9041147,
+        "task": "Regression",
+        "target": "duration",
+        "outcome": "correct (1 attempt(s))",
+        "notes": []
+      },
+      {
+        "case": {
+          "file": "classification/credit-card-default.xls",
+          "question": "Cil\u00EBt klient\u00EB nuk do ta paguajn\u00EB kredin\u00EB muajin e ardhsh\u00EBm?",
+          "tasks": [
+            0
+          ],
+          "target": "default payment next month",
+          "dateColumn": null
+        },
+        "valid": true,
+        "firstTry": true,
+        "taskRight": true,
+        "targetRight": true,
+        "fullyRight": true,
+        "corrections": 0,
+        "rejections": 0,
+        "seconds": 53.0304105,
+        "task": "BinaryClassification",
+        "target": "default payment next month",
+        "outcome": "correct (1 attempt(s))",
+        "notes": []
+      },
+      {
+        "case": {
+          "file": "classification/credit-card-default.xls",
+          "question": "Sa limit krediti duhet t\u0027i japim nj\u00EB klienti?",
+          "tasks": [
+            2
+          ],
+          "target": "LIMIT_BAL",
+          "dateColumn": null
+        },
+        "valid": true,
+        "firstTry": true,
+        "taskRight": true,
+        "targetRight": true,
+        "fullyRight": true,
+        "corrections": 0,
+        "rejections": 0,
+        "seconds": 36.593809,
+        "task": "Regression",
+        "target": "LIMIT_BAL",
+        "outcome": "correct (1 attempt(s))",
+        "notes": []
+      },
+      {
+        "case": {
+          "file": "regression/california-housing.csv",
+          "question": "Sa kushton nj\u00EB sht\u00EBpi n\u00EB nj\u00EB zon\u00EB t\u00EB caktuar?",
+          "tasks": [
+            2
+          ],
+          "target": "median_house_value",
+          "dateColumn": null
+        },
+        "valid": true,
+        "firstTry": true,
+        "taskRight": true,
+        "targetRight": true,
+        "fullyRight": true,
+        "corrections": 0,
+        "rejections": 0,
+        "seconds": 31.9850696,
+        "task": "Regression",
+        "target": "median_house_value",
+        "outcome": "correct (1 attempt(s))",
+        "notes": []
+      },
+      {
+        "case": {
+          "file": "regression/california-housing.csv",
+          "question": "Sa af\u00EBr oqeanit ndodhet nj\u00EB zon\u00EB?",
+          "tasks": [
+            1
+          ],
+          "target": "ocean_proximity",
+          "dateColumn": null
+        },
+        "valid": true,
+        "firstTry": true,
+        "taskRight": true,
+        "targetRight": true,
+        "fullyRight": true,
+        "corrections": 0,
+        "rejections": 0,
+        "seconds": 26.8183717,
+        "task": "MulticlassClassification",
+        "target": "ocean_proximity",
+        "outcome": "correct (1 attempt(s))",
+        "notes": []
+      },
+      {
+        "case": {
+          "file": "regression/wine-quality-red.csv",
+          "question": "\u00C7far\u00EB cil\u00EBsie do t\u00EB ket\u00EB vera?",
+          "tasks": [
+            2,
+            1
+          ],
+          "target": "quality",
+          "dateColumn": null
+        },
+        "valid": true,
+        "firstTry": true,
+        "taskRight": true,
+        "targetRight": true,
+        "fullyRight": true,
+        "corrections": 0,
+        "rejections": 0,
+        "seconds": 29.2699748,
+        "task": "MulticlassClassification",
+        "target": "quality",
+        "outcome": "correct (1 attempt(s))",
+        "notes": []
+      },
+      {
+        "case": {
+          "file": "regression/wine-quality-red.csv",
+          "question": "Sa alkool do t\u00EB ket\u00EB vera?",
+          "tasks": [
+            2
+          ],
+          "target": "alcohol",
+          "dateColumn": null
+        },
+        "valid": true,
+        "firstTry": true,
+        "taskRight": true,
+        "targetRight": true,
+        "fullyRight": true,
+        "corrections": 0,
+        "rejections": 0,
+        "seconds": 26.4997571,
+        "task": "Regression",
+        "target": "alcohol",
+        "outcome": "correct (1 attempt(s))",
+        "notes": []
+      },
+      {
+        "case": {
+          "file": "regression/concrete-strength.xls",
+          "question": "Sa i fort\u00EB do t\u00EB jet\u00EB betoni?",
+          "tasks": [
+            2
+          ],
+          "target": "Concrete compressive strength",
+          "dateColumn": null
+        },
+        "valid": true,
+        "firstTry": true,
+        "taskRight": true,
+        "targetRight": true,
+        "fullyRight": true,
+        "corrections": 0,
+        "rejections": 0,
+        "seconds": 36.5643402,
+        "task": "Regression",
+        "target": "Concrete compressive strength(MPa, megapascals)",
+        "outcome": "correct (1 attempt(s))",
+        "notes": []
+      },
+      {
+        "case": {
+          "file": "forecasting/airline-passengers.csv",
+          "question": "Sa pasagjer\u00EB do t\u00EB kemi n\u00EB 12 muajt e ardhsh\u00EBm?",
+          "tasks": [
+            3
+          ],
+          "target": "Passengers",
+          "dateColumn": "Month"
+        },
+        "valid": true,
+        "firstTry": true,
+        "taskRight": true,
+        "targetRight": true,
+        "fullyRight": true,
+        "corrections": 0,
+        "rejections": 0,
+        "seconds": 18.4861306,
+        "task": "Forecasting",
+        "target": "Passengers",
+        "outcome": "correct (1 attempt(s))",
+        "notes": []
+      },
+      {
+        "case": {
+          "file": "forecasting/monthly-car-sales.csv",
+          "question": "Sa vetura do t\u00EB shesim vitin e ardhsh\u00EBm?",
+          "tasks": [
+            3
+          ],
+          "target": "Sales",
+          "dateColumn": "Month"
+        },
+        "valid": true,
+        "firstTry": true,
+        "taskRight": true,
+        "targetRight": true,
+        "fullyRight": true,
+        "corrections": 0,
+        "rejections": 0,
+        "seconds": 16.5508873,
+        "task": "Forecasting",
+        "target": "Sales",
+        "outcome": "correct (1 attempt(s))",
+        "notes": []
+      },
+      {
+        "case": {
+          "file": "forecasting/champagne-sales-kosovo-format.csv",
+          "question": "Parashiko shitjet p\u00EBr 6 muajt e ardhsh\u00EBm.",
+          "tasks": [
+            3
+          ],
+          "target": "Shitjet (EUR)",
+          "dateColumn": "Data"
+        },
+        "valid": true,
+        "firstTry": true,
+        "taskRight": true,
+        "targetRight": true,
+        "fullyRight": true,
+        "corrections": 0,
+        "rejections": 0,
+        "seconds": 17.5318217,
+        "task": "Forecasting",
+        "target": "Shitjet (EUR)",
+        "outcome": "correct (1 attempt(s))",
+        "notes": []
+      },
+      {
+        "case": {
+          "file": "forecasting/kosovo-trade-monthly.xlsx",
+          "question": "Si do t\u00EB ecin eksportet e Kosov\u00EBs vitin e ardhsh\u00EBm?",
+          "tasks": [
+            3
+          ],
+          "target": "2 Eksportet (FOB)",
+          "dateColumn": "Column1"
+        },
+        "valid": true,
+        "firstTry": true,
+        "taskRight": true,
+        "targetRight": true,
+        "fullyRight": true,
+        "corrections": 0,
+        "rejections": 0,
+        "seconds": 27.4858813,
+        "task": "Forecasting",
+        "target": "2 Eksportet (FOB)",
+        "outcome": "correct (1 attempt(s))",
+        "notes": []
+      },
+      {
+        "case": {
+          "file": "forecasting/kosovo-trade-monthly.xlsx",
+          "question": "Sa do t\u00EB importoj\u00EB Kosova n\u00EB tre muajt e ardhsh\u00EBm?",
+          "tasks": [
+            3
+          ],
+          "target": "3 Importet (CIF)",
+          "dateColumn": "Column1"
+        },
+        "valid": true,
+        "firstTry": true,
+        "taskRight": true,
+        "targetRight": true,
+        "fullyRight": true,
+        "corrections": 0,
+        "rejections": 0,
+        "seconds": 23.3318744,
+        "task": "Forecasting",
+        "target": "3 Importet (CIF)",
+        "outcome": "correct (1 attempt(s))",
+        "notes": []
+      },
+      {
+        "case": {
+          "file": "forecasting/kosovo-electricity-monthly.xlsx",
+          "question": "Sa energji elektrike do t\u00EB konsumohet n\u00EB muajt e ardhsh\u00EBm?",
+          "tasks": [
+            3
+          ],
+          "target": "Konsumi i energjis\u00EB Elektrike",
+          "dateColumn": "Period"
+        },
+        "valid": true,
+        "firstTry": true,
+        "taskRight": true,
+        "targetRight": false,
+        "fullyRight": false,
+        "corrections": 0,
+        "rejections": 0,
+        "seconds": 41.2657109,
+        "task": "Forecasting",
+        "target": "Energjia Elektrike bruto n\u00EB Dispozicion (x)",
+        "outcome": "wrong (1 attempt(s))",
+        "notes": [
+          "- **Sa energji elektrike do t\u00EB konsumohet n\u00EB muajt e ardhsh\u00EBm?**: chose \u0060Energjia Elektrike bruto n\u00EB Dispozicion\u0060 (Forecasting). Model\u0027s reasoning: \u0022Ne do t\u00EB p\u00EBrdorim nj\u00EB model parashkimi n\u00EB koh\u00EB p\u00EBr t\u00EB parashykuar konsumin e energjis\u00EB elektrike n\u00EB muajt e ardhsh\u00EBm, duke marr\u00EB parasysh trendet historike t\u00EB \u00E7do shkaku.\u0022"
+        ]
+      },
+      {
+        "case": {
+          "file": "forecasting/daily-female-births.csv",
+          "question": "Sa lindje do t\u00EB ket\u00EB n\u00EB 30 dit\u00EBt e ardhshme?",
+          "tasks": [
+            3
+          ],
+          "target": "Births",
+          "dateColumn": "Date"
+        },
+        "valid": true,
+        "firstTry": true,
+        "taskRight": true,
+        "targetRight": true,
+        "fullyRight": true,
+        "corrections": 0,
+        "rejections": 0,
+        "seconds": 20.3447449,
+        "task": "Forecasting",
+        "target": "Births",
+        "outcome": "correct (1 attempt(s))",
+        "notes": []
+      }
+    ],
+    "questionsOk": true,
+    "questionsSeconds": 46.2761399,
+    "summaryOk": true,
+    "inventedNumbers": 0,
+    "summarySeconds": 42.5428721
+  },
+  {
+    "model": "gemma3:4b",
+    "endpoint": "http://localhost:11434",
+    "run": 2,
+    "plans": [
+      {
+        "case": {
+          "file": "classification/telco-customer-churn.csv",
+          "question": "Cil\u00EBt klient\u00EB ka gjasa t\u00EB largohen?",
+          "tasks": [
+            0
+          ],
+          "target": "Churn",
+          "dateColumn": null
+        },
+        "valid": true,
+        "firstTry": true,
+        "taskRight": true,
+        "targetRight": true,
+        "fullyRight": true,
+        "corrections": 0,
+        "rejections": 0,
+        "seconds": 30.3835541,
+        "task": "BinaryClassification",
+        "target": "Churn",
+        "outcome": "correct (1 attempt(s))",
+        "notes": []
+      },
+      {
+        "case": {
+          "file": "classification/telco-customer-churn.csv",
+          "question": "Sa do t\u00EB paguaj\u00EB nj\u00EB klient n\u00EB muaj?",
+          "tasks": [
+            2
+          ],
+          "target": "MonthlyCharges",
+          "dateColumn": null
+        },
+        "valid": true,
+        "firstTry": true,
+        "taskRight": true,
+        "targetRight": true,
+        "fullyRight": true,
+        "corrections": 0,
+        "rejections": 0,
+        "seconds": 30.0791505,
+        "task": "Regression",
+        "target": "MonthlyCharges",
+        "outcome": "correct (1 attempt(s))",
+        "notes": []
+      },
+      {
+        "case": {
+          "file": "classification/telco-customer-churn.csv",
+          "question": "Cil\u00EBn metod\u00EB pagese ka gjasa t\u00EB zgjedh\u00EB nj\u00EB klient?",
+          "tasks": [
+            1
+          ],
+          "target": "PaymentMethod",
+          "dateColumn": null
+        },
+        "valid": true,
+        "firstTry": true,
+        "taskRight": true,
+        "targetRight": true,
+        "fullyRight": true,
+        "corrections": 0,
+        "rejections": 0,
+        "seconds": 31.7442336,
+        "task": "MulticlassClassification",
+        "target": "PaymentMethod",
+        "outcome": "correct (1 attempt(s))",
+        "notes": []
+      },
+      {
+        "case": {
+          "file": "classification/bank-marketing.csv",
+          "question": "Cil\u00EBt klient\u00EB do ta pranojn\u00EB depozit\u00EBn me afat?",
+          "tasks": [
+            0
+          ],
+          "target": "y",
+          "dateColumn": null
+        },
+        "valid": true,
+        "firstTry": true,
+        "taskRight": true,
+        "targetRight": true,
+        "fullyRight": true,
+        "corrections": 1,
+        "rejections": 0,
+        "seconds": 32.6879577,
+        "task": "BinaryClassification",
+        "target": "y",
+        "outcome": "correct (1 attempt(s))",
+        "notes": [
+          "- **Cil\u00EBt klient\u00EB do ta pranojn\u00EB depozit\u00EBn me afat?**: Plan attempt 1 corrected: task type Forecasting changed to BinaryClassification for \u0027y\u0027"
+        ]
+      },
+      {
+        "case": {
+          "file": "classification/bank-marketing.csv",
+          "question": "Sa do t\u00EB zgjas\u00EB telefonata me klientin?",
+          "tasks": [
+            2
+          ],
+          "target": "duration",
+          "dateColumn": null
+        },
+        "valid": true,
+        "firstTry": true,
+        "taskRight": true,
+        "targetRight": true,
+        "fullyRight": true,
+        "corrections": 0,
+        "rejections": 0,
+        "seconds": 26.6641837,
+        "task": "Regression",
+        "target": "duration",
+        "outcome": "correct (1 attempt(s))",
+        "notes": []
+      },
+      {
+        "case": {
+          "file": "classification/credit-card-default.xls",
+          "question": "Cil\u00EBt klient\u00EB nuk do ta paguajn\u00EB kredin\u00EB muajin e ardhsh\u00EBm?",
+          "tasks": [
+            0
+          ],
+          "target": "default payment next month",
+          "dateColumn": null
+        },
+        "valid": true,
+        "firstTry": true,
+        "taskRight": true,
+        "targetRight": true,
+        "fullyRight": true,
+        "corrections": 0,
+        "rejections": 0,
+        "seconds": 41.1603916,
+        "task": "BinaryClassification",
+        "target": "default payment next month",
+        "outcome": "correct (1 attempt(s))",
+        "notes": []
+      },
+      {
+        "case": {
+          "file": "classification/credit-card-default.xls",
+          "question": "Sa limit krediti duhet t\u0027i japim nj\u00EB klienti?",
+          "tasks": [
+            2
+          ],
+          "target": "LIMIT_BAL",
+          "dateColumn": null
+        },
+        "valid": true,
+        "firstTry": true,
+        "taskRight": true,
+        "targetRight": true,
+        "fullyRight": true,
+        "corrections": 0,
+        "rejections": 0,
+        "seconds": 36.8256688,
+        "task": "Regression",
+        "target": "LIMIT_BAL",
+        "outcome": "correct (1 attempt(s))",
+        "notes": []
+      },
+      {
+        "case": {
+          "file": "regression/california-housing.csv",
+          "question": "Sa kushton nj\u00EB sht\u00EBpi n\u00EB nj\u00EB zon\u00EB t\u00EB caktuar?",
+          "tasks": [
+            2
+          ],
+          "target": "median_house_value",
+          "dateColumn": null
+        },
+        "valid": true,
+        "firstTry": true,
+        "taskRight": true,
+        "targetRight": true,
+        "fullyRight": true,
+        "corrections": 0,
+        "rejections": 0,
+        "seconds": 27.902084,
+        "task": "Regression",
+        "target": "median_house_value",
+        "outcome": "correct (1 attempt(s))",
+        "notes": []
+      },
+      {
+        "case": {
+          "file": "regression/california-housing.csv",
+          "question": "Sa af\u00EBr oqeanit ndodhet nj\u00EB zon\u00EB?",
+          "tasks": [
+            1
+          ],
+          "target": "ocean_proximity",
+          "dateColumn": null
+        },
+        "valid": true,
+        "firstTry": true,
+        "taskRight": true,
+        "targetRight": true,
+        "fullyRight": true,
+        "corrections": 0,
+        "rejections": 0,
+        "seconds": 27.639417,
+        "task": "MulticlassClassification",
+        "target": "ocean_proximity",
+        "outcome": "correct (1 attempt(s))",
+        "notes": []
+      },
+      {
+        "case": {
+          "file": "regression/wine-quality-red.csv",
+          "question": "\u00C7far\u00EB cil\u00EBsie do t\u00EB ket\u00EB vera?",
+          "tasks": [
+            2,
+            1
+          ],
+          "target": "quality",
+          "dateColumn": null
+        },
+        "valid": true,
+        "firstTry": true,
+        "taskRight": true,
+        "targetRight": true,
+        "fullyRight": true,
+        "corrections": 0,
+        "rejections": 0,
+        "seconds": 28.009867,
+        "task": "MulticlassClassification",
+        "target": "quality",
+        "outcome": "correct (1 attempt(s))",
+        "notes": []
+      },
+      {
+        "case": {
+          "file": "regression/wine-quality-red.csv",
+          "question": "Sa alkool do t\u00EB ket\u00EB vera?",
+          "tasks": [
+            2
+          ],
+          "target": "alcohol",
+          "dateColumn": null
+        },
+        "valid": true,
+        "firstTry": true,
+        "taskRight": true,
+        "targetRight": true,
+        "fullyRight": true,
+        "corrections": 0,
+        "rejections": 0,
+        "seconds": 26.794499,
+        "task": "Regression",
+        "target": "alcohol",
+        "outcome": "correct (1 attempt(s))",
+        "notes": []
+      },
+      {
+        "case": {
+          "file": "regression/concrete-strength.xls",
+          "question": "Sa i fort\u00EB do t\u00EB jet\u00EB betoni?",
+          "tasks": [
+            2
+          ],
+          "target": "Concrete compressive strength",
+          "dateColumn": null
+        },
+        "valid": true,
+        "firstTry": true,
+        "taskRight": true,
+        "targetRight": true,
+        "fullyRight": true,
+        "corrections": 0,
+        "rejections": 0,
+        "seconds": 26.7097531,
+        "task": "Regression",
+        "target": "Concrete compressive strength(MPa, megapascals)",
+        "outcome": "correct (1 attempt(s))",
+        "notes": []
+      },
+      {
+        "case": {
+          "file": "forecasting/airline-passengers.csv",
+          "question": "Sa pasagjer\u00EB do t\u00EB kemi n\u00EB 12 muajt e ardhsh\u00EBm?",
+          "tasks": [
+            3
+          ],
+          "target": "Passengers",
+          "dateColumn": "Month"
+        },
+        "valid": true,
+        "firstTry": true,
+        "taskRight": true,
+        "targetRight": true,
+        "fullyRight": true,
+        "corrections": 0,
+        "rejections": 0,
+        "seconds": 14.5571502,
+        "task": "Forecasting",
+        "target": "Passengers",
+        "outcome": "correct (1 attempt(s))",
+        "notes": []
+      },
+      {
+        "case": {
+          "file": "forecasting/monthly-car-sales.csv",
+          "question": "Sa vetura do t\u00EB shesim vitin e ardhsh\u00EBm?",
+          "tasks": [
+            3
+          ],
+          "target": "Sales",
+          "dateColumn": "Month"
+        },
+        "valid": true,
+        "firstTry": true,
+        "taskRight": true,
+        "targetRight": true,
+        "fullyRight": true,
+        "corrections": 0,
+        "rejections": 0,
+        "seconds": 12.0244834,
+        "task": "Forecasting",
+        "target": "Sales",
+        "outcome": "correct (1 attempt(s))",
+        "notes": []
+      },
+      {
+        "case": {
+          "file": "forecasting/champagne-sales-kosovo-format.csv",
+          "question": "Parashiko shitjet p\u00EBr 6 muajt e ardhsh\u00EBm.",
+          "tasks": [
+            3
+          ],
+          "target": "Shitjet (EUR)",
+          "dateColumn": "Data"
+        },
+        "valid": true,
+        "firstTry": true,
+        "taskRight": true,
+        "targetRight": true,
+        "fullyRight": true,
+        "corrections": 0,
+        "rejections": 0,
+        "seconds": 12.4918013,
+        "task": "Forecasting",
+        "target": "Shitjet (EUR)",
+        "outcome": "correct (1 attempt(s))",
+        "notes": []
+      },
+      {
+        "case": {
+          "file": "forecasting/kosovo-trade-monthly.xlsx",
+          "question": "Si do t\u00EB ecin eksportet e Kosov\u00EBs vitin e ardhsh\u00EBm?",
+          "tasks": [
+            3
+          ],
+          "target": "2 Eksportet (FOB)",
+          "dateColumn": "Column1"
+        },
+        "valid": true,
+        "firstTry": true,
+        "taskRight": true,
+        "targetRight": true,
+        "fullyRight": true,
+        "corrections": 0,
+        "rejections": 0,
+        "seconds": 27.5099616,
+        "task": "Forecasting",
+        "target": "2 Eksportet (FOB)",
+        "outcome": "correct (1 attempt(s))",
+        "notes": []
+      },
+      {
+        "case": {
+          "file": "forecasting/kosovo-trade-monthly.xlsx",
+          "question": "Sa do t\u00EB importoj\u00EB Kosova n\u00EB tre muajt e ardhsh\u00EBm?",
+          "tasks": [
+            3
+          ],
+          "target": "3 Importet (CIF)",
+          "dateColumn": "Column1"
+        },
+        "valid": true,
+        "firstTry": true,
+        "taskRight": true,
+        "targetRight": true,
+        "fullyRight": true,
+        "corrections": 0,
+        "rejections": 0,
+        "seconds": 23.7006156,
+        "task": "Forecasting",
+        "target": "3 Importet (CIF)",
+        "outcome": "correct (1 attempt(s))",
+        "notes": []
+      },
+      {
+        "case": {
+          "file": "forecasting/kosovo-electricity-monthly.xlsx",
+          "question": "Sa energji elektrike do t\u00EB konsumohet n\u00EB muajt e ardhsh\u00EBm?",
+          "tasks": [
+            3
+          ],
+          "target": "Konsumi i energjis\u00EB Elektrike",
+          "dateColumn": "Period"
+        },
+        "valid": true,
+        "firstTry": true,
+        "taskRight": true,
+        "targetRight": false,
+        "fullyRight": false,
+        "corrections": 0,
+        "rejections": 0,
+        "seconds": 25.7726549,
+        "task": "Forecasting",
+        "target": "Energjia Elektrike bruto n\u00EB Dispozicion (x)",
+        "outcome": "wrong (1 attempt(s))",
+        "notes": [
+          "- **Sa energji elektrike do t\u00EB konsumohet n\u00EB muajt e ardhsh\u00EBm?**: chose \u0060Energjia Elektrike bruto n\u00EB Dispozicion\u0060 (Forecasting). Model\u0027s reasoning: \u0022Ne do t\u00EB p\u00EBrdorim nj\u00EB model parashkimi n\u00EB koh\u00EB p\u00EBr t\u00EB parashykuar konsumin e energjis\u00EB elektrike n\u00EB muajt e ardhsh\u00EBm, duke marr\u00EB parasysh tendencat historike t\u00EB \u00E7do shkaku.\u0022"
+        ]
+      },
+      {
+        "case": {
+          "file": "forecasting/daily-female-births.csv",
+          "question": "Sa lindje do t\u00EB ket\u00EB n\u00EB 30 dit\u00EBt e ardhshme?",
+          "tasks": [
+            3
+          ],
+          "target": "Births",
+          "dateColumn": "Date"
+        },
+        "valid": true,
+        "firstTry": true,
+        "taskRight": true,
+        "targetRight": true,
+        "fullyRight": true,
+        "corrections": 0,
+        "rejections": 0,
+        "seconds": 15.3000946,
+        "task": "Forecasting",
+        "target": "Births",
+        "outcome": "correct (1 attempt(s))",
+        "notes": []
+      }
+    ],
+    "questionsOk": true,
+    "questionsSeconds": 49.9653741,
+    "summaryOk": true,
+    "inventedNumbers": 0,
+    "summarySeconds": 29.1259809
+  },
+  {
+    "model": "gemma3:4b",
+    "endpoint": "http://localhost:11434",
+    "run": 3,
+    "plans": [
+      {
+        "case": {
+          "file": "classification/telco-customer-churn.csv",
+          "question": "Cil\u00EBt klient\u00EB ka gjasa t\u00EB largohen?",
+          "tasks": [
+            0
+          ],
+          "target": "Churn",
+          "dateColumn": null
+        },
+        "valid": true,
+        "firstTry": true,
+        "taskRight": true,
+        "targetRight": true,
+        "fullyRight": true,
+        "corrections": 0,
+        "rejections": 0,
+        "seconds": 30.192155,
+        "task": "BinaryClassification",
+        "target": "Churn",
+        "outcome": "correct (1 attempt(s))",
+        "notes": []
+      },
+      {
+        "case": {
+          "file": "classification/telco-customer-churn.csv",
+          "question": "Sa do t\u00EB paguaj\u00EB nj\u00EB klient n\u00EB muaj?",
+          "tasks": [
+            2
+          ],
+          "target": "MonthlyCharges",
+          "dateColumn": null
+        },
+        "valid": true,
+        "firstTry": true,
+        "taskRight": true,
+        "targetRight": true,
+        "fullyRight": true,
+        "corrections": 0,
+        "rejections": 0,
+        "seconds": 28.6028424,
+        "task": "Regression",
+        "target": "MonthlyCharges",
+        "outcome": "correct (1 attempt(s))",
+        "notes": []
+      },
+      {
+        "case": {
+          "file": "classification/telco-customer-churn.csv",
+          "question": "Cil\u00EBn metod\u00EB pagese ka gjasa t\u00EB zgjedh\u00EB nj\u00EB klient?",
+          "tasks": [
+            1
+          ],
+          "target": "PaymentMethod",
+          "dateColumn": null
+        },
+        "valid": true,
+        "firstTry": true,
+        "taskRight": true,
+        "targetRight": true,
+        "fullyRight": true,
+        "corrections": 0,
+        "rejections": 0,
+        "seconds": 33.2499409,
+        "task": "MulticlassClassification",
+        "target": "PaymentMethod",
+        "outcome": "correct (1 attempt(s))",
+        "notes": []
+      },
+      {
+        "case": {
+          "file": "classification/bank-marketing.csv",
+          "question": "Cil\u00EBt klient\u00EB do ta pranojn\u00EB depozit\u00EBn me afat?",
+          "tasks": [
+            0
+          ],
+          "target": "y",
+          "dateColumn": null
+        },
+        "valid": true,
+        "firstTry": true,
+        "taskRight": true,
+        "targetRight": true,
+        "fullyRight": true,
+        "corrections": 1,
+        "rejections": 0,
+        "seconds": 29.3521567,
+        "task": "BinaryClassification",
+        "target": "y",
+        "outcome": "correct (1 attempt(s))",
+        "notes": [
+          "- **Cil\u00EBt klient\u00EB do ta pranojn\u00EB depozit\u00EBn me afat?**: Plan attempt 1 corrected: task type Forecasting changed to BinaryClassification for \u0027y\u0027"
+        ]
+      },
+      {
+        "case": {
+          "file": "classification/bank-marketing.csv",
+          "question": "Sa do t\u00EB zgjas\u00EB telefonata me klientin?",
+          "tasks": [
+            2
+          ],
+          "target": "duration",
+          "dateColumn": null
+        },
+        "valid": true,
+        "firstTry": true,
+        "taskRight": true,
+        "targetRight": true,
+        "fullyRight": true,
+        "corrections": 0,
+        "rejections": 0,
+        "seconds": 27.6587022,
+        "task": "Regression",
+        "target": "duration",
+        "outcome": "correct (1 attempt(s))",
+        "notes": []
+      },
+      {
+        "case": {
+          "file": "classification/credit-card-default.xls",
+          "question": "Cil\u00EBt klient\u00EB nuk do ta paguajn\u00EB kredin\u00EB muajin e ardhsh\u00EBm?",
+          "tasks": [
+            0
+          ],
+          "target": "default payment next month",
+          "dateColumn": null
+        },
+        "valid": true,
+        "firstTry": true,
+        "taskRight": true,
+        "targetRight": true,
+        "fullyRight": true,
+        "corrections": 0,
+        "rejections": 0,
+        "seconds": 40.4202524,
+        "task": "BinaryClassification",
+        "target": "default payment next month",
+        "outcome": "correct (1 attempt(s))",
+        "notes": []
+      },
+      {
+        "case": {
+          "file": "classification/credit-card-default.xls",
+          "question": "Sa limit krediti duhet t\u0027i japim nj\u00EB klienti?",
+          "tasks": [
+            2
+          ],
+          "target": "LIMIT_BAL",
+          "dateColumn": null
+        },
+        "valid": true,
+        "firstTry": true,
+        "taskRight": true,
+        "targetRight": true,
+        "fullyRight": true,
+        "corrections": 0,
+        "rejections": 0,
+        "seconds": 34.9536997,
+        "task": "Regression",
+        "target": "LIMIT_BAL",
+        "outcome": "correct (1 attempt(s))",
+        "notes": []
+      },
+      {
+        "case": {
+          "file": "regression/california-housing.csv",
+          "question": "Sa kushton nj\u00EB sht\u00EBpi n\u00EB nj\u00EB zon\u00EB t\u00EB caktuar?",
+          "tasks": [
+            2
+          ],
+          "target": "median_house_value",
+          "dateColumn": null
+        },
+        "valid": true,
+        "firstTry": true,
+        "taskRight": true,
+        "targetRight": true,
+        "fullyRight": true,
+        "corrections": 0,
+        "rejections": 0,
+        "seconds": 31.045784,
+        "task": "Regression",
+        "target": "median_house_value",
+        "outcome": "correct (1 attempt(s))",
+        "notes": []
+      },
+      {
+        "case": {
+          "file": "regression/california-housing.csv",
+          "question": "Sa af\u00EBr oqeanit ndodhet nj\u00EB zon\u00EB?",
+          "tasks": [
+            1
+          ],
+          "target": "ocean_proximity",
+          "dateColumn": null
+        },
+        "valid": true,
+        "firstTry": true,
+        "taskRight": true,
+        "targetRight": true,
+        "fullyRight": true,
+        "corrections": 0,
+        "rejections": 0,
+        "seconds": 27.9958286,
+        "task": "MulticlassClassification",
+        "target": "ocean_proximity",
+        "outcome": "correct (1 attempt(s))",
+        "notes": []
+      },
+      {
+        "case": {
+          "file": "regression/wine-quality-red.csv",
+          "question": "\u00C7far\u00EB cil\u00EBsie do t\u00EB ket\u00EB vera?",
+          "tasks": [
+            2,
+            1
+          ],
+          "target": "quality",
+          "dateColumn": null
+        },
+        "valid": true,
+        "firstTry": true,
+        "taskRight": true,
+        "targetRight": true,
+        "fullyRight": true,
+        "corrections": 0,
+        "rejections": 0,
+        "seconds": 28.848787,
+        "task": "MulticlassClassification",
+        "target": "quality",
+        "outcome": "correct (1 attempt(s))",
+        "notes": []
+      },
+      {
+        "case": {
+          "file": "regression/wine-quality-red.csv",
+          "question": "Sa alkool do t\u00EB ket\u00EB vera?",
+          "tasks": [
+            2
+          ],
+          "target": "alcohol",
+          "dateColumn": null
+        },
+        "valid": true,
+        "firstTry": true,
+        "taskRight": true,
+        "targetRight": true,
+        "fullyRight": true,
+        "corrections": 0,
+        "rejections": 0,
+        "seconds": 26.9909637,
+        "task": "Regression",
+        "target": "alcohol",
+        "outcome": "correct (1 attempt(s))",
+        "notes": []
+      },
+      {
+        "case": {
+          "file": "regression/concrete-strength.xls",
+          "question": "Sa i fort\u00EB do t\u00EB jet\u00EB betoni?",
+          "tasks": [
+            2
+          ],
+          "target": "Concrete compressive strength",
+          "dateColumn": null
+        },
+        "valid": true,
+        "firstTry": true,
+        "taskRight": true,
+        "targetRight": true,
+        "fullyRight": true,
+        "corrections": 0,
+        "rejections": 0,
+        "seconds": 25.0767088,
+        "task": "Regression",
+        "target": "Concrete compressive strength(MPa, megapascals)",
+        "outcome": "correct (1 attempt(s))",
+        "notes": []
+      },
+      {
+        "case": {
+          "file": "forecasting/airline-passengers.csv",
+          "question": "Sa pasagjer\u00EB do t\u00EB kemi n\u00EB 12 muajt e ardhsh\u00EBm?",
+          "tasks": [
+            3
+          ],
+          "target": "Passengers",
+          "dateColumn": "Month"
+        },
+        "valid": true,
+        "firstTry": true,
+        "taskRight": true,
+        "targetRight": true,
+        "fullyRight": true,
+        "corrections": 0,
+        "rejections": 0,
+        "seconds": 17.015594,
+        "task": "Forecasting",
+        "target": "Passengers",
+        "outcome": "correct (1 attempt(s))",
+        "notes": []
+      },
+      {
+        "case": {
+          "file": "forecasting/monthly-car-sales.csv",
+          "question": "Sa vetura do t\u00EB shesim vitin e ardhsh\u00EBm?",
+          "tasks": [
+            3
+          ],
+          "target": "Sales",
+          "dateColumn": "Month"
+        },
+        "valid": true,
+        "firstTry": true,
+        "taskRight": true,
+        "targetRight": true,
+        "fullyRight": true,
+        "corrections": 0,
+        "rejections": 0,
+        "seconds": 12.5789289,
+        "task": "Forecasting",
+        "target": "Sales",
+        "outcome": "correct (1 attempt(s))",
+        "notes": []
+      },
+      {
+        "case": {
+          "file": "forecasting/champagne-sales-kosovo-format.csv",
+          "question": "Parashiko shitjet p\u00EBr 6 muajt e ardhsh\u00EBm.",
+          "tasks": [
+            3
+          ],
+          "target": "Shitjet (EUR)",
+          "dateColumn": "Data"
+        },
+        "valid": true,
+        "firstTry": true,
+        "taskRight": true,
+        "targetRight": true,
+        "fullyRight": true,
+        "corrections": 0,
+        "rejections": 0,
+        "seconds": 11.6943878,
+        "task": "Forecasting",
+        "target": "Shitjet (EUR)",
+        "outcome": "correct (1 attempt(s))",
+        "notes": []
+      },
+      {
+        "case": {
+          "file": "forecasting/kosovo-trade-monthly.xlsx",
+          "question": "Si do t\u00EB ecin eksportet e Kosov\u00EBs vitin e ardhsh\u00EBm?",
+          "tasks": [
+            3
+          ],
+          "target": "2 Eksportet (FOB)",
+          "dateColumn": "Column1"
+        },
+        "valid": true,
+        "firstTry": true,
+        "taskRight": true,
+        "targetRight": true,
+        "fullyRight": true,
+        "corrections": 0,
+        "rejections": 0,
+        "seconds": 27.9032072,
+        "task": "Forecasting",
+        "target": "2 Eksportet (FOB)",
+        "outcome": "correct (1 attempt(s))",
+        "notes": []
+      },
+      {
+        "case": {
+          "file": "forecasting/kosovo-trade-monthly.xlsx",
+          "question": "Sa do t\u00EB importoj\u00EB Kosova n\u00EB tre muajt e ardhsh\u00EBm?",
+          "tasks": [
+            3
+          ],
+          "target": "3 Importet (CIF)",
+          "dateColumn": "Column1"
+        },
+        "valid": true,
+        "firstTry": true,
+        "taskRight": true,
+        "targetRight": true,
+        "fullyRight": true,
+        "corrections": 0,
+        "rejections": 0,
+        "seconds": 24.4805189,
+        "task": "Forecasting",
+        "target": "3 Importet (CIF)",
+        "outcome": "correct (1 attempt(s))",
+        "notes": []
+      },
+      {
+        "case": {
+          "file": "forecasting/kosovo-electricity-monthly.xlsx",
+          "question": "Sa energji elektrike do t\u00EB konsumohet n\u00EB muajt e ardhsh\u00EBm?",
+          "tasks": [
+            3
+          ],
+          "target": "Konsumi i energjis\u00EB Elektrike",
+          "dateColumn": "Period"
+        },
+        "valid": true,
+        "firstTry": true,
+        "taskRight": true,
+        "targetRight": false,
+        "fullyRight": false,
+        "corrections": 0,
+        "rejections": 0,
+        "seconds": 25.9049836,
+        "task": "Forecasting",
+        "target": "Energjia Elektrike bruto n\u00EB Dispozicion (x)",
+        "outcome": "wrong (1 attempt(s))",
+        "notes": [
+          "- **Sa energji elektrike do t\u00EB konsumohet n\u00EB muajt e ardhsh\u00EBm?**: chose \u0060Energjia Elektrike bruto n\u00EB Dispozicion\u0060 (Forecasting). Model\u0027s reasoning: \u0022Ne do t\u00EB p\u00EBrdorim nj\u00EB model parashkimi n\u00EB koh\u00EB p\u00EBr t\u00EB parashykuar konsumin e energjis\u00EB elektrike n\u00EB muajt e ardhsh\u00EBm, duke marr\u00EB parasysh tendencat historike t\u00EB \u00E7do shkaku.\u0022"
+        ]
+      },
+      {
+        "case": {
+          "file": "forecasting/daily-female-births.csv",
+          "question": "Sa lindje do t\u00EB ket\u00EB n\u00EB 30 dit\u00EBt e ardhshme?",
+          "tasks": [
+            3
+          ],
+          "target": "Births",
+          "dateColumn": "Date"
+        },
+        "valid": true,
+        "firstTry": true,
+        "taskRight": true,
+        "targetRight": true,
+        "fullyRight": true,
+        "corrections": 0,
+        "rejections": 0,
+        "seconds": 15.4241645,
+        "task": "Forecasting",
+        "target": "Births",
+        "outcome": "correct (1 attempt(s))",
+        "notes": []
+      }
+    ],
+    "questionsOk": true,
+    "questionsSeconds": 47.5475832,
+    "summaryOk": true,
+    "inventedNumbers": 0,
+    "summarySeconds": 32.2486287
+  },
+  {
+    "model": "gemma4:31b",
+    "endpoint": "https://ollama.com",
+    "run": 1,
+    "plans": [
+      {
+        "case": {
+          "file": "classification/telco-customer-churn.csv",
+          "question": "Cil\u00EBt klient\u00EB ka gjasa t\u00EB largohen?",
+          "tasks": [
+            0
+          ],
+          "target": "Churn",
+          "dateColumn": null
+        },
+        "valid": true,
+        "firstTry": true,
+        "taskRight": true,
+        "targetRight": true,
+        "fullyRight": true,
+        "corrections": 0,
+        "rejections": 0,
+        "seconds": 1.0005762,
+        "task": "BinaryClassification",
+        "target": "Churn",
+        "outcome": "correct (1 attempt(s))",
+        "notes": []
+      },
+      {
+        "case": {
+          "file": "classification/telco-customer-churn.csv",
+          "question": "Sa do t\u00EB paguaj\u00EB nj\u00EB klient n\u00EB muaj?",
+          "tasks": [
+            2
+          ],
+          "target": "MonthlyCharges",
+          "dateColumn": null
+        },
+        "valid": true,
+        "firstTry": true,
+        "taskRight": true,
+        "targetRight": true,
+        "fullyRight": true,
+        "corrections": 0,
+        "rejections": 0,
+        "seconds": 0.9898986,
+        "task": "Regression",
+        "target": "MonthlyCharges",
+        "outcome": "correct (1 attempt(s))",
+        "notes": []
+      },
+      {
+        "case": {
+          "file": "classification/telco-customer-churn.csv",
+          "question": "Cil\u00EBn metod\u00EB pagese ka gjasa t\u00EB zgjedh\u00EB nj\u00EB klient?",
+          "tasks": [
+            1
+          ],
+          "target": "PaymentMethod",
+          "dateColumn": null
+        },
+        "valid": true,
+        "firstTry": true,
+        "taskRight": true,
+        "targetRight": true,
+        "fullyRight": true,
+        "corrections": 0,
+        "rejections": 0,
+        "seconds": 1.0535311,
+        "task": "MulticlassClassification",
+        "target": "PaymentMethod",
+        "outcome": "correct (1 attempt(s))",
+        "notes": []
+      },
+      {
+        "case": {
+          "file": "classification/bank-marketing.csv",
+          "question": "Cil\u00EBt klient\u00EB do ta pranojn\u00EB depozit\u00EBn me afat?",
+          "tasks": [
+            0
+          ],
+          "target": "y",
+          "dateColumn": null
+        },
+        "valid": true,
+        "firstTry": true,
+        "taskRight": true,
+        "targetRight": true,
+        "fullyRight": true,
+        "corrections": 0,
+        "rejections": 0,
+        "seconds": 2.1026732,
+        "task": "BinaryClassification",
+        "target": "y",
+        "outcome": "correct (1 attempt(s))",
+        "notes": []
+      },
+      {
+        "case": {
+          "file": "classification/bank-marketing.csv",
+          "question": "Sa do t\u00EB zgjas\u00EB telefonata me klientin?",
+          "tasks": [
+            2
+          ],
+          "target": "duration",
+          "dateColumn": null
+        },
+        "valid": true,
+        "firstTry": true,
+        "taskRight": true,
+        "targetRight": true,
+        "fullyRight": true,
+        "corrections": 0,
+        "rejections": 0,
+        "seconds": 0.9260146,
+        "task": "Regression",
+        "target": "duration",
+        "outcome": "correct (1 attempt(s))",
+        "notes": []
+      },
+      {
+        "case": {
+          "file": "classification/credit-card-default.xls",
+          "question": "Cil\u00EBt klient\u00EB nuk do ta paguajn\u00EB kredin\u00EB muajin e ardhsh\u00EBm?",
+          "tasks": [
+            0
+          ],
+          "target": "default payment next month",
+          "dateColumn": null
+        },
+        "valid": true,
+        "firstTry": true,
+        "taskRight": true,
+        "targetRight": true,
+        "fullyRight": true,
+        "corrections": 0,
+        "rejections": 0,
+        "seconds": 1.2036418,
+        "task": "BinaryClassification",
+        "target": "default payment next month",
+        "outcome": "correct (1 attempt(s))",
+        "notes": []
+      },
+      {
+        "case": {
+          "file": "classification/credit-card-default.xls",
+          "question": "Sa limit krediti duhet t\u0027i japim nj\u00EB klienti?",
+          "tasks": [
+            2
+          ],
+          "target": "LIMIT_BAL",
+          "dateColumn": null
+        },
+        "valid": true,
+        "firstTry": true,
+        "taskRight": true,
+        "targetRight": true,
+        "fullyRight": true,
+        "corrections": 0,
+        "rejections": 0,
+        "seconds": 1.1722774,
+        "task": "Regression",
+        "target": "LIMIT_BAL",
+        "outcome": "correct (1 attempt(s))",
+        "notes": []
+      },
+      {
+        "case": {
+          "file": "regression/california-housing.csv",
+          "question": "Sa kushton nj\u00EB sht\u00EBpi n\u00EB nj\u00EB zon\u00EB t\u00EB caktuar?",
+          "tasks": [
+            2
+          ],
+          "target": "median_house_value",
+          "dateColumn": null
+        },
+        "valid": true,
+        "firstTry": true,
+        "taskRight": true,
+        "targetRight": true,
+        "fullyRight": true,
+        "corrections": 0,
+        "rejections": 0,
+        "seconds": 1.0057909,
+        "task": "Regression",
+        "target": "median_house_value",
+        "outcome": "correct (1 attempt(s))",
+        "notes": []
+      },
+      {
+        "case": {
+          "file": "regression/california-housing.csv",
+          "question": "Sa af\u00EBr oqeanit ndodhet nj\u00EB zon\u00EB?",
+          "tasks": [
+            1
+          ],
+          "target": "ocean_proximity",
+          "dateColumn": null
+        },
+        "valid": true,
+        "firstTry": true,
+        "taskRight": true,
+        "targetRight": true,
+        "fullyRight": true,
+        "corrections": 0,
+        "rejections": 0,
+        "seconds": 0.9056445,
+        "task": "MulticlassClassification",
+        "target": "ocean_proximity",
+        "outcome": "correct (1 attempt(s))",
+        "notes": []
+      },
+      {
+        "case": {
+          "file": "regression/wine-quality-red.csv",
+          "question": "\u00C7far\u00EB cil\u00EBsie do t\u00EB ket\u00EB vera?",
+          "tasks": [
+            2,
+            1
+          ],
+          "target": "quality",
+          "dateColumn": null
+        },
+        "valid": true,
+        "firstTry": true,
+        "taskRight": true,
+        "targetRight": true,
+        "fullyRight": true,
+        "corrections": 0,
+        "rejections": 0,
+        "seconds": 1.209441,
+        "task": "MulticlassClassification",
+        "target": "quality",
+        "outcome": "correct (1 attempt(s))",
+        "notes": []
+      },
+      {
+        "case": {
+          "file": "regression/wine-quality-red.csv",
+          "question": "Sa alkool do t\u00EB ket\u00EB vera?",
+          "tasks": [
+            2
+          ],
+          "target": "alcohol",
+          "dateColumn": null
+        },
+        "valid": true,
+        "firstTry": true,
+        "taskRight": true,
+        "targetRight": true,
+        "fullyRight": true,
+        "corrections": 0,
+        "rejections": 0,
+        "seconds": 0.9800385,
+        "task": "Regression",
+        "target": "alcohol",
+        "outcome": "correct (1 attempt(s))",
+        "notes": []
+      },
+      {
+        "case": {
+          "file": "regression/concrete-strength.xls",
+          "question": "Sa i fort\u00EB do t\u00EB jet\u00EB betoni?",
+          "tasks": [
+            2
+          ],
+          "target": "Concrete compressive strength",
+          "dateColumn": null
+        },
+        "valid": true,
+        "firstTry": true,
+        "taskRight": true,
+        "targetRight": true,
+        "fullyRight": true,
+        "corrections": 0,
+        "rejections": 0,
+        "seconds": 1.2103549,
+        "task": "Regression",
+        "target": "Concrete compressive strength(MPa, megapascals)",
+        "outcome": "correct (1 attempt(s))",
+        "notes": []
+      },
+      {
+        "case": {
+          "file": "forecasting/airline-passengers.csv",
+          "question": "Sa pasagjer\u00EB do t\u00EB kemi n\u00EB 12 muajt e ardhsh\u00EBm?",
+          "tasks": [
+            3
+          ],
+          "target": "Passengers",
+          "dateColumn": "Month"
+        },
+        "valid": true,
+        "firstTry": true,
+        "taskRight": true,
+        "targetRight": true,
+        "fullyRight": true,
+        "corrections": 0,
+        "rejections": 0,
+        "seconds": 0.7638604,
+        "task": "Forecasting",
+        "target": "Passengers",
+        "outcome": "correct (1 attempt(s))",
+        "notes": []
+      },
+      {
+        "case": {
+          "file": "forecasting/monthly-car-sales.csv",
+          "question": "Sa vetura do t\u00EB shesim vitin e ardhsh\u00EBm?",
+          "tasks": [
+            3
+          ],
+          "target": "Sales",
+          "dateColumn": "Month"
+        },
+        "valid": true,
+        "firstTry": true,
+        "taskRight": true,
+        "targetRight": true,
+        "fullyRight": true,
+        "corrections": 0,
+        "rejections": 0,
+        "seconds": 0.8657872,
+        "task": "Forecasting",
+        "target": "Sales",
+        "outcome": "correct (1 attempt(s))",
+        "notes": []
+      },
+      {
+        "case": {
+          "file": "forecasting/champagne-sales-kosovo-format.csv",
+          "question": "Parashiko shitjet p\u00EBr 6 muajt e ardhsh\u00EBm.",
+          "tasks": [
+            3
+          ],
+          "target": "Shitjet (EUR)",
+          "dateColumn": "Data"
+        },
+        "valid": true,
+        "firstTry": true,
+        "taskRight": true,
+        "targetRight": true,
+        "fullyRight": true,
+        "corrections": 0,
+        "rejections": 0,
+        "seconds": 0.8018392,
+        "task": "Forecasting",
+        "target": "Shitjet (EUR)",
+        "outcome": "correct (1 attempt(s))",
+        "notes": []
+      },
+      {
+        "case": {
+          "file": "forecasting/kosovo-trade-monthly.xlsx",
+          "question": "Si do t\u00EB ecin eksportet e Kosov\u00EBs vitin e ardhsh\u00EBm?",
+          "tasks": [
+            3
+          ],
+          "target": "2 Eksportet (FOB)",
+          "dateColumn": "Column1"
+        },
+        "valid": true,
+        "firstTry": true,
+        "taskRight": true,
+        "targetRight": true,
+        "fullyRight": true,
+        "corrections": 0,
+        "rejections": 0,
+        "seconds": 0.7982395,
+        "task": "Forecasting",
+        "target": "2 Eksportet (FOB)",
+        "outcome": "correct (1 attempt(s))",
+        "notes": []
+      },
+      {
+        "case": {
+          "file": "forecasting/kosovo-trade-monthly.xlsx",
+          "question": "Sa do t\u00EB importoj\u00EB Kosova n\u00EB tre muajt e ardhsh\u00EBm?",
+          "tasks": [
+            3
+          ],
+          "target": "3 Importet (CIF)",
+          "dateColumn": "Column1"
+        },
+        "valid": true,
+        "firstTry": true,
+        "taskRight": true,
+        "targetRight": true,
+        "fullyRight": true,
+        "corrections": 0,
+        "rejections": 0,
+        "seconds": 1.3124696,
+        "task": "Forecasting",
+        "target": "3 Importet (CIF)",
+        "outcome": "correct (1 attempt(s))",
+        "notes": []
+      },
+      {
+        "case": {
+          "file": "forecasting/kosovo-electricity-monthly.xlsx",
+          "question": "Sa energji elektrike do t\u00EB konsumohet n\u00EB muajt e ardhsh\u00EBm?",
+          "tasks": [
+            3
+          ],
+          "target": "Konsumi i energjis\u00EB Elektrike",
+          "dateColumn": "Period"
+        },
+        "valid": true,
+        "firstTry": true,
+        "taskRight": true,
+        "targetRight": true,
+        "fullyRight": true,
+        "corrections": 0,
+        "rejections": 0,
+        "seconds": 1.07476,
+        "task": "Forecasting",
+        "target": "Konsumi i energjis\u00EB Elektrike",
+        "outcome": "correct (1 attempt(s))",
+        "notes": []
+      },
+      {
+        "case": {
+          "file": "forecasting/daily-female-births.csv",
+          "question": "Sa lindje do t\u00EB ket\u00EB n\u00EB 30 dit\u00EBt e ardhshme?",
+          "tasks": [
+            3
+          ],
+          "target": "Births",
+          "dateColumn": "Date"
+        },
+        "valid": true,
+        "firstTry": true,
+        "taskRight": true,
+        "targetRight": true,
+        "fullyRight": true,
+        "corrections": 0,
+        "rejections": 0,
+        "seconds": 1.0684838,
+        "task": "Forecasting",
+        "target": "Births",
+        "outcome": "correct (1 attempt(s))",
+        "notes": []
+      }
+    ],
+    "questionsOk": true,
+    "questionsSeconds": 1.9356343,
+    "summaryOk": true,
+    "inventedNumbers": 0,
+    "summarySeconds": 1.2437369
+  },
+  {
+    "model": "gemma4:31b",
+    "endpoint": "https://ollama.com",
+    "run": 2,
+    "plans": [
+      {
+        "case": {
+          "file": "classification/telco-customer-churn.csv",
+          "question": "Cil\u00EBt klient\u00EB ka gjasa t\u00EB largohen?",
+          "tasks": [
+            0
+          ],
+          "target": "Churn",
+          "dateColumn": null
+        },
+        "valid": true,
+        "firstTry": true,
+        "taskRight": true,
+        "targetRight": true,
+        "fullyRight": true,
+        "corrections": 0,
+        "rejections": 0,
+        "seconds": 2.4134383,
+        "task": "BinaryClassification",
+        "target": "Churn",
+        "outcome": "correct (1 attempt(s))",
+        "notes": []
+      },
+      {
+        "case": {
+          "file": "classification/telco-customer-churn.csv",
+          "question": "Sa do t\u00EB paguaj\u00EB nj\u00EB klient n\u00EB muaj?",
+          "tasks": [
+            2
+          ],
+          "target": "MonthlyCharges",
+          "dateColumn": null
+        },
+        "valid": true,
+        "firstTry": true,
+        "taskRight": true,
+        "targetRight": true,
+        "fullyRight": true,
+        "corrections": 0,
+        "rejections": 0,
+        "seconds": 1.2636231,
+        "task": "Regression",
+        "target": "MonthlyCharges",
+        "outcome": "correct (1 attempt(s))",
+        "notes": []
+      },
+      {
+        "case": {
+          "file": "classification/telco-customer-churn.csv",
+          "question": "Cil\u00EBn metod\u00EB pagese ka gjasa t\u00EB zgjedh\u00EB nj\u00EB klient?",
+          "tasks": [
+            1
+          ],
+          "target": "PaymentMethod",
+          "dateColumn": null
+        },
+        "valid": true,
+        "firstTry": true,
+        "taskRight": true,
+        "targetRight": true,
+        "fullyRight": true,
+        "corrections": 0,
+        "rejections": 0,
+        "seconds": 1.0833392,
+        "task": "MulticlassClassification",
+        "target": "PaymentMethod",
+        "outcome": "correct (1 attempt(s))",
+        "notes": []
+      },
+      {
+        "case": {
+          "file": "classification/bank-marketing.csv",
+          "question": "Cil\u00EBt klient\u00EB do ta pranojn\u00EB depozit\u00EBn me afat?",
+          "tasks": [
+            0
+          ],
+          "target": "y",
+          "dateColumn": null
+        },
+        "valid": true,
+        "firstTry": true,
+        "taskRight": true,
+        "targetRight": true,
+        "fullyRight": true,
+        "corrections": 0,
+        "rejections": 0,
+        "seconds": 0.9822073,
+        "task": "BinaryClassification",
+        "target": "y",
+        "outcome": "correct (1 attempt(s))",
+        "notes": []
+      },
+      {
+        "case": {
+          "file": "classification/bank-marketing.csv",
+          "question": "Sa do t\u00EB zgjas\u00EB telefonata me klientin?",
+          "tasks": [
+            2
+          ],
+          "target": "duration",
+          "dateColumn": null
+        },
+        "valid": true,
+        "firstTry": true,
+        "taskRight": true,
+        "targetRight": true,
+        "fullyRight": true,
+        "corrections": 0,
+        "rejections": 0,
+        "seconds": 1.2133243,
+        "task": "Regression",
+        "target": "duration",
+        "outcome": "correct (1 attempt(s))",
+        "notes": []
+      },
+      {
+        "case": {
+          "file": "classification/credit-card-default.xls",
+          "question": "Cil\u00EBt klient\u00EB nuk do ta paguajn\u00EB kredin\u00EB muajin e ardhsh\u00EBm?",
+          "tasks": [
+            0
+          ],
+          "target": "default payment next month",
+          "dateColumn": null
+        },
+        "valid": true,
+        "firstTry": true,
+        "taskRight": true,
+        "targetRight": true,
+        "fullyRight": true,
+        "corrections": 0,
+        "rejections": 0,
+        "seconds": 1.2080061,
+        "task": "BinaryClassification",
+        "target": "default payment next month",
+        "outcome": "correct (1 attempt(s))",
+        "notes": []
+      },
+      {
+        "case": {
+          "file": "classification/credit-card-default.xls",
+          "question": "Sa limit krediti duhet t\u0027i japim nj\u00EB klienti?",
+          "tasks": [
+            2
+          ],
+          "target": "LIMIT_BAL",
+          "dateColumn": null
+        },
+        "valid": true,
+        "firstTry": true,
+        "taskRight": true,
+        "targetRight": true,
+        "fullyRight": true,
+        "corrections": 0,
+        "rejections": 0,
+        "seconds": 1.084248,
+        "task": "Regression",
+        "target": "LIMIT_BAL",
+        "outcome": "correct (1 attempt(s))",
+        "notes": []
+      },
+      {
+        "case": {
+          "file": "regression/california-housing.csv",
+          "question": "Sa kushton nj\u00EB sht\u00EBpi n\u00EB nj\u00EB zon\u00EB t\u00EB caktuar?",
+          "tasks": [
+            2
+          ],
+          "target": "median_house_value",
+          "dateColumn": null
+        },
+        "valid": true,
+        "firstTry": true,
+        "taskRight": true,
+        "targetRight": true,
+        "fullyRight": true,
+        "corrections": 0,
+        "rejections": 0,
+        "seconds": 0.8766237,
+        "task": "Regression",
+        "target": "median_house_value",
+        "outcome": "correct (1 attempt(s))",
+        "notes": []
+      },
+      {
+        "case": {
+          "file": "regression/california-housing.csv",
+          "question": "Sa af\u00EBr oqeanit ndodhet nj\u00EB zon\u00EB?",
+          "tasks": [
+            1
+          ],
+          "target": "ocean_proximity",
+          "dateColumn": null
+        },
+        "valid": true,
+        "firstTry": true,
+        "taskRight": true,
+        "targetRight": true,
+        "fullyRight": true,
+        "corrections": 0,
+        "rejections": 0,
+        "seconds": 0.8464422,
+        "task": "MulticlassClassification",
+        "target": "ocean_proximity",
+        "outcome": "correct (1 attempt(s))",
+        "notes": []
+      },
+      {
+        "case": {
+          "file": "regression/wine-quality-red.csv",
+          "question": "\u00C7far\u00EB cil\u00EBsie do t\u00EB ket\u00EB vera?",
+          "tasks": [
+            2,
+            1
+          ],
+          "target": "quality",
+          "dateColumn": null
+        },
+        "valid": true,
+        "firstTry": true,
+        "taskRight": true,
+        "targetRight": true,
+        "fullyRight": true,
+        "corrections": 0,
+        "rejections": 0,
+        "seconds": 1.0402582,
+        "task": "MulticlassClassification",
+        "target": "quality",
+        "outcome": "correct (1 attempt(s))",
+        "notes": []
+      },
+      {
+        "case": {
+          "file": "regression/wine-quality-red.csv",
+          "question": "Sa alkool do t\u00EB ket\u00EB vera?",
+          "tasks": [
+            2
+          ],
+          "target": "alcohol",
+          "dateColumn": null
+        },
+        "valid": true,
+        "firstTry": true,
+        "taskRight": true,
+        "targetRight": true,
+        "fullyRight": true,
+        "corrections": 0,
+        "rejections": 0,
+        "seconds": 0.9593893,
+        "task": "Regression",
+        "target": "alcohol",
+        "outcome": "correct (1 attempt(s))",
+        "notes": []
+      },
+      {
+        "case": {
+          "file": "regression/concrete-strength.xls",
+          "question": "Sa i fort\u00EB do t\u00EB jet\u00EB betoni?",
+          "tasks": [
+            2
+          ],
+          "target": "Concrete compressive strength",
+          "dateColumn": null
+        },
+        "valid": true,
+        "firstTry": true,
+        "taskRight": true,
+        "targetRight": true,
+        "fullyRight": true,
+        "corrections": 0,
+        "rejections": 0,
+        "seconds": 1.0229669,
+        "task": "Regression",
+        "target": "Concrete compressive strength(MPa, megapascals)",
+        "outcome": "correct (1 attempt(s))",
+        "notes": []
+      },
+      {
+        "case": {
+          "file": "forecasting/airline-passengers.csv",
+          "question": "Sa pasagjer\u00EB do t\u00EB kemi n\u00EB 12 muajt e ardhsh\u00EBm?",
+          "tasks": [
+            3
+          ],
+          "target": "Passengers",
+          "dateColumn": "Month"
+        },
+        "valid": true,
+        "firstTry": true,
+        "taskRight": true,
+        "targetRight": true,
+        "fullyRight": true,
+        "corrections": 0,
+        "rejections": 0,
+        "seconds": 0.7747042,
+        "task": "Forecasting",
+        "target": "Passengers",
+        "outcome": "correct (1 attempt(s))",
+        "notes": []
+      },
+      {
+        "case": {
+          "file": "forecasting/monthly-car-sales.csv",
+          "question": "Sa vetura do t\u00EB shesim vitin e ardhsh\u00EBm?",
+          "tasks": [
+            3
+          ],
+          "target": "Sales",
+          "dateColumn": "Month"
+        },
+        "valid": true,
+        "firstTry": true,
+        "taskRight": true,
+        "targetRight": true,
+        "fullyRight": true,
+        "corrections": 0,
+        "rejections": 0,
+        "seconds": 0.9235817,
+        "task": "Forecasting",
+        "target": "Sales",
+        "outcome": "correct (1 attempt(s))",
+        "notes": []
+      },
+      {
+        "case": {
+          "file": "forecasting/champagne-sales-kosovo-format.csv",
+          "question": "Parashiko shitjet p\u00EBr 6 muajt e ardhsh\u00EBm.",
+          "tasks": [
+            3
+          ],
+          "target": "Shitjet (EUR)",
+          "dateColumn": "Data"
+        },
+        "valid": true,
+        "firstTry": true,
+        "taskRight": true,
+        "targetRight": true,
+        "fullyRight": true,
+        "corrections": 0,
+        "rejections": 0,
+        "seconds": 0.7390883,
+        "task": "Forecasting",
+        "target": "Shitjet (EUR)",
+        "outcome": "correct (1 attempt(s))",
+        "notes": []
+      },
+      {
+        "case": {
+          "file": "forecasting/kosovo-trade-monthly.xlsx",
+          "question": "Si do t\u00EB ecin eksportet e Kosov\u00EBs vitin e ardhsh\u00EBm?",
+          "tasks": [
+            3
+          ],
+          "target": "2 Eksportet (FOB)",
+          "dateColumn": "Column1"
+        },
+        "valid": true,
+        "firstTry": true,
+        "taskRight": true,
+        "targetRight": true,
+        "fullyRight": true,
+        "corrections": 0,
+        "rejections": 0,
+        "seconds": 0.8982344,
+        "task": "Forecasting",
+        "target": "2 Eksportet (FOB)",
+        "outcome": "correct (1 attempt(s))",
+        "notes": []
+      },
+      {
+        "case": {
+          "file": "forecasting/kosovo-trade-monthly.xlsx",
+          "question": "Sa do t\u00EB importoj\u00EB Kosova n\u00EB tre muajt e ardhsh\u00EBm?",
+          "tasks": [
+            3
+          ],
+          "target": "3 Importet (CIF)",
+          "dateColumn": "Column1"
+        },
+        "valid": true,
+        "firstTry": true,
+        "taskRight": true,
+        "targetRight": true,
+        "fullyRight": true,
+        "corrections": 0,
+        "rejections": 0,
+        "seconds": 0.8576789,
+        "task": "Forecasting",
+        "target": "3 Importet (CIF)",
+        "outcome": "correct (1 attempt(s))",
+        "notes": []
+      },
+      {
+        "case": {
+          "file": "forecasting/kosovo-electricity-monthly.xlsx",
+          "question": "Sa energji elektrike do t\u00EB konsumohet n\u00EB muajt e ardhsh\u00EBm?",
+          "tasks": [
+            3
+          ],
+          "target": "Konsumi i energjis\u00EB Elektrike",
+          "dateColumn": "Period"
+        },
+        "valid": true,
+        "firstTry": true,
+        "taskRight": true,
+        "targetRight": true,
+        "fullyRight": true,
+        "corrections": 0,
+        "rejections": 0,
+        "seconds": 4.1552455,
+        "task": "Forecasting",
+        "target": "Konsumi i energjis\u00EB Elektrike",
+        "outcome": "correct (1 attempt(s))",
+        "notes": []
+      },
+      {
+        "case": {
+          "file": "forecasting/daily-female-births.csv",
+          "question": "Sa lindje do t\u00EB ket\u00EB n\u00EB 30 dit\u00EBt e ardhshme?",
+          "tasks": [
+            3
+          ],
+          "target": "Births",
+          "dateColumn": "Date"
+        },
+        "valid": true,
+        "firstTry": true,
+        "taskRight": true,
+        "targetRight": true,
+        "fullyRight": true,
+        "corrections": 0,
+        "rejections": 0,
+        "seconds": 0.7636802,
+        "task": "Forecasting",
+        "target": "Births",
+        "outcome": "correct (1 attempt(s))",
+        "notes": []
+      }
+    ],
+    "questionsOk": true,
+    "questionsSeconds": 1.7443461,
+    "summaryOk": true,
+    "inventedNumbers": 0,
+    "summarySeconds": 1.8946133
+  },
+  {
+    "model": "gemma4:31b",
+    "endpoint": "https://ollama.com",
+    "run": 3,
+    "plans": [
+      {
+        "case": {
+          "file": "classification/telco-customer-churn.csv",
+          "question": "Cil\u00EBt klient\u00EB ka gjasa t\u00EB largohen?",
+          "tasks": [
+            0
+          ],
+          "target": "Churn",
+          "dateColumn": null
+        },
+        "valid": true,
+        "firstTry": true,
+        "taskRight": true,
+        "targetRight": true,
+        "fullyRight": true,
+        "corrections": 0,
+        "rejections": 0,
+        "seconds": 1.482338,
+        "task": "BinaryClassification",
+        "target": "Churn",
+        "outcome": "correct (1 attempt(s))",
+        "notes": []
+      },
+      {
+        "case": {
+          "file": "classification/telco-customer-churn.csv",
+          "question": "Sa do t\u00EB paguaj\u00EB nj\u00EB klient n\u00EB muaj?",
+          "tasks": [
+            2
+          ],
+          "target": "MonthlyCharges",
+          "dateColumn": null
+        },
+        "valid": true,
+        "firstTry": true,
+        "taskRight": true,
+        "targetRight": true,
+        "fullyRight": true,
+        "corrections": 0,
+        "rejections": 0,
+        "seconds": 1.2307265,
+        "task": "Regression",
+        "target": "MonthlyCharges",
+        "outcome": "correct (1 attempt(s))",
+        "notes": []
+      },
+      {
+        "case": {
+          "file": "classification/telco-customer-churn.csv",
+          "question": "Cil\u00EBn metod\u00EB pagese ka gjasa t\u00EB zgjedh\u00EB nj\u00EB klient?",
+          "tasks": [
+            1
+          ],
+          "target": "PaymentMethod",
+          "dateColumn": null
+        },
+        "valid": true,
+        "firstTry": true,
+        "taskRight": true,
+        "targetRight": true,
+        "fullyRight": true,
+        "corrections": 0,
+        "rejections": 0,
+        "seconds": 0.9093303,
+        "task": "MulticlassClassification",
+        "target": "PaymentMethod",
+        "outcome": "correct (1 attempt(s))",
+        "notes": []
+      },
+      {
+        "case": {
+          "file": "classification/bank-marketing.csv",
+          "question": "Cil\u00EBt klient\u00EB do ta pranojn\u00EB depozit\u00EBn me afat?",
+          "tasks": [
+            0
+          ],
+          "target": "y",
+          "dateColumn": null
+        },
+        "valid": true,
+        "firstTry": true,
+        "taskRight": true,
+        "targetRight": true,
+        "fullyRight": true,
+        "corrections": 0,
+        "rejections": 0,
+        "seconds": 0.9639587,
+        "task": "BinaryClassification",
+        "target": "y",
+        "outcome": "correct (1 attempt(s))",
+        "notes": []
+      },
+      {
+        "case": {
+          "file": "classification/bank-marketing.csv",
+          "question": "Sa do t\u00EB zgjas\u00EB telefonata me klientin?",
+          "tasks": [
+            2
+          ],
+          "target": "duration",
+          "dateColumn": null
+        },
+        "valid": true,
+        "firstTry": true,
+        "taskRight": true,
+        "targetRight": true,
+        "fullyRight": true,
+        "corrections": 0,
+        "rejections": 0,
+        "seconds": 1.2169451,
+        "task": "Regression",
+        "target": "duration",
+        "outcome": "correct (1 attempt(s))",
+        "notes": []
+      },
+      {
+        "case": {
+          "file": "classification/credit-card-default.xls",
+          "question": "Cil\u00EBt klient\u00EB nuk do ta paguajn\u00EB kredin\u00EB muajin e ardhsh\u00EBm?",
+          "tasks": [
+            0
+          ],
+          "target": "default payment next month",
+          "dateColumn": null
+        },
+        "valid": true,
+        "firstTry": true,
+        "taskRight": true,
+        "targetRight": true,
+        "fullyRight": true,
+        "corrections": 0,
+        "rejections": 0,
+        "seconds": 1.1634535,
+        "task": "BinaryClassification",
+        "target": "default payment next month",
+        "outcome": "correct (1 attempt(s))",
+        "notes": []
+      },
+      {
+        "case": {
+          "file": "classification/credit-card-default.xls",
+          "question": "Sa limit krediti duhet t\u0027i japim nj\u00EB klienti?",
+          "tasks": [
+            2
+          ],
+          "target": "LIMIT_BAL",
+          "dateColumn": null
+        },
+        "valid": true,
+        "firstTry": true,
+        "taskRight": true,
+        "targetRight": true,
+        "fullyRight": true,
+        "corrections": 0,
+        "rejections": 0,
+        "seconds": 1.0788408,
+        "task": "Regression",
+        "target": "LIMIT_BAL",
+        "outcome": "correct (1 attempt(s))",
+        "notes": []
+      },
+      {
+        "case": {
+          "file": "regression/california-housing.csv",
+          "question": "Sa kushton nj\u00EB sht\u00EBpi n\u00EB nj\u00EB zon\u00EB t\u00EB caktuar?",
+          "tasks": [
+            2
+          ],
+          "target": "median_house_value",
+          "dateColumn": null
+        },
+        "valid": true,
+        "firstTry": true,
+        "taskRight": true,
+        "targetRight": true,
+        "fullyRight": true,
+        "corrections": 0,
+        "rejections": 0,
+        "seconds": 0.9214788,
+        "task": "Regression",
+        "target": "median_house_value",
+        "outcome": "correct (1 attempt(s))",
+        "notes": []
+      },
+      {
+        "case": {
+          "file": "regression/california-housing.csv",
+          "question": "Sa af\u00EBr oqeanit ndodhet nj\u00EB zon\u00EB?",
+          "tasks": [
+            1
+          ],
+          "target": "ocean_proximity",
+          "dateColumn": null
+        },
+        "valid": true,
+        "firstTry": true,
+        "taskRight": true,
+        "targetRight": true,
+        "fullyRight": true,
+        "corrections": 0,
+        "rejections": 0,
+        "seconds": 1.12221,
+        "task": "MulticlassClassification",
+        "target": "ocean_proximity",
+        "outcome": "correct (1 attempt(s))",
+        "notes": []
+      },
+      {
+        "case": {
+          "file": "regression/wine-quality-red.csv",
+          "question": "\u00C7far\u00EB cil\u00EBsie do t\u00EB ket\u00EB vera?",
+          "tasks": [
+            2,
+            1
+          ],
+          "target": "quality",
+          "dateColumn": null
+        },
+        "valid": true,
+        "firstTry": true,
+        "taskRight": true,
+        "targetRight": true,
+        "fullyRight": true,
+        "corrections": 0,
+        "rejections": 0,
+        "seconds": 0.9835733,
+        "task": "MulticlassClassification",
+        "target": "quality",
+        "outcome": "correct (1 attempt(s))",
+        "notes": []
+      },
+      {
+        "case": {
+          "file": "regression/wine-quality-red.csv",
+          "question": "Sa alkool do t\u00EB ket\u00EB vera?",
+          "tasks": [
+            2
+          ],
+          "target": "alcohol",
+          "dateColumn": null
+        },
+        "valid": true,
+        "firstTry": true,
+        "taskRight": true,
+        "targetRight": true,
+        "fullyRight": true,
+        "corrections": 0,
+        "rejections": 0,
+        "seconds": 0.906522,
+        "task": "Regression",
+        "target": "alcohol",
+        "outcome": "correct (1 attempt(s))",
+        "notes": []
+      },
+      {
+        "case": {
+          "file": "regression/concrete-strength.xls",
+          "question": "Sa i fort\u00EB do t\u00EB jet\u00EB betoni?",
+          "tasks": [
+            2
+          ],
+          "target": "Concrete compressive strength",
+          "dateColumn": null
+        },
+        "valid": true,
+        "firstTry": true,
+        "taskRight": true,
+        "targetRight": true,
+        "fullyRight": true,
+        "corrections": 0,
+        "rejections": 0,
+        "seconds": 1.0713479,
+        "task": "Regression",
+        "target": "Concrete compressive strength(MPa, megapascals)",
+        "outcome": "correct (1 attempt(s))",
+        "notes": []
+      },
+      {
+        "case": {
+          "file": "forecasting/airline-passengers.csv",
+          "question": "Sa pasagjer\u00EB do t\u00EB kemi n\u00EB 12 muajt e ardhsh\u00EBm?",
+          "tasks": [
+            3
+          ],
+          "target": "Passengers",
+          "dateColumn": "Month"
+        },
+        "valid": true,
+        "firstTry": true,
+        "taskRight": true,
+        "targetRight": true,
+        "fullyRight": true,
+        "corrections": 0,
+        "rejections": 0,
+        "seconds": 0.6996079,
+        "task": "Forecasting",
+        "target": "Passengers",
+        "outcome": "correct (1 attempt(s))",
+        "notes": []
+      },
+      {
+        "case": {
+          "file": "forecasting/monthly-car-sales.csv",
+          "question": "Sa vetura do t\u00EB shesim vitin e ardhsh\u00EBm?",
+          "tasks": [
+            3
+          ],
+          "target": "Sales",
+          "dateColumn": "Month"
+        },
+        "valid": true,
+        "firstTry": true,
+        "taskRight": true,
+        "targetRight": true,
+        "fullyRight": true,
+        "corrections": 0,
+        "rejections": 0,
+        "seconds": 0.7982405,
+        "task": "Forecasting",
+        "target": "Sales",
+        "outcome": "correct (1 attempt(s))",
+        "notes": []
+      },
+      {
+        "case": {
+          "file": "forecasting/champagne-sales-kosovo-format.csv",
+          "question": "Parashiko shitjet p\u00EBr 6 muajt e ardhsh\u00EBm.",
+          "tasks": [
+            3
+          ],
+          "target": "Shitjet (EUR)",
+          "dateColumn": "Data"
+        },
+        "valid": true,
+        "firstTry": true,
+        "taskRight": true,
+        "targetRight": true,
+        "fullyRight": true,
+        "corrections": 0,
+        "rejections": 0,
+        "seconds": 0.7133126,
+        "task": "Forecasting",
+        "target": "Shitjet (EUR)",
+        "outcome": "correct (1 attempt(s))",
+        "notes": []
+      },
+      {
+        "case": {
+          "file": "forecasting/kosovo-trade-monthly.xlsx",
+          "question": "Si do t\u00EB ecin eksportet e Kosov\u00EBs vitin e ardhsh\u00EBm?",
+          "tasks": [
+            3
+          ],
+          "target": "2 Eksportet (FOB)",
+          "dateColumn": "Column1"
+        },
+        "valid": true,
+        "firstTry": true,
+        "taskRight": true,
+        "targetRight": true,
+        "fullyRight": true,
+        "corrections": 0,
+        "rejections": 0,
+        "seconds": 0.8794652,
+        "task": "Forecasting",
+        "target": "2 Eksportet (FOB)",
+        "outcome": "correct (1 attempt(s))",
+        "notes": []
+      },
+      {
+        "case": {
+          "file": "forecasting/kosovo-trade-monthly.xlsx",
+          "question": "Sa do t\u00EB importoj\u00EB Kosova n\u00EB tre muajt e ardhsh\u00EBm?",
+          "tasks": [
+            3
+          ],
+          "target": "3 Importet (CIF)",
+          "dateColumn": "Column1"
+        },
+        "valid": true,
+        "firstTry": true,
+        "taskRight": true,
+        "targetRight": true,
+        "fullyRight": true,
+        "corrections": 0,
+        "rejections": 0,
+        "seconds": 0.8173807,
+        "task": "Forecasting",
+        "target": "3 Importet (CIF)",
+        "outcome": "correct (1 attempt(s))",
+        "notes": []
+      },
+      {
+        "case": {
+          "file": "forecasting/kosovo-electricity-monthly.xlsx",
+          "question": "Sa energji elektrike do t\u00EB konsumohet n\u00EB muajt e ardhsh\u00EBm?",
+          "tasks": [
+            3
+          ],
+          "target": "Konsumi i energjis\u00EB Elektrike",
+          "dateColumn": "Period"
+        },
+        "valid": true,
+        "firstTry": true,
+        "taskRight": true,
+        "targetRight": true,
+        "fullyRight": true,
+        "corrections": 0,
+        "rejections": 0,
+        "seconds": 1.1088935,
+        "task": "Forecasting",
+        "target": "Konsumi i energjis\u00EB Elektrike",
+        "outcome": "correct (1 attempt(s))",
+        "notes": []
+      },
+      {
+        "case": {
+          "file": "forecasting/daily-female-births.csv",
+          "question": "Sa lindje do t\u00EB ket\u00EB n\u00EB 30 dit\u00EBt e ardhshme?",
+          "tasks": [
+            3
+          ],
+          "target": "Births",
+          "dateColumn": "Date"
+        },
+        "valid": true,
+        "firstTry": true,
+        "taskRight": true,
+        "targetRight": true,
+        "fullyRight": true,
+        "corrections": 0,
+        "rejections": 0,
+        "seconds": 0.7919705,
+        "task": "Forecasting",
+        "target": "Births",
+        "outcome": "correct (1 attempt(s))",
+        "notes": []
+      }
+    ],
+    "questionsOk": true,
+    "questionsSeconds": 1.7364548,
+    "summaryOk": true,
+    "inventedNumbers": 0,
+    "summarySeconds": 1.2444008
+  }
+]
