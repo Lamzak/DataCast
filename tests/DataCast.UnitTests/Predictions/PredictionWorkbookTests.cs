@@ -27,4 +27,18 @@ public class PredictionWorkbookTests
         Assert.True(sheet.Cell(1, 1).Style.Font.Bold);
         Assert.NotEqual(sheet.Cell(2, 1).Style.Fill.BackgroundColor, sheet.Cell(2, 4).Style.Fill.BackgroundColor);
     }
+
+    // Regression output is invariant ("37206.1719"); with a decimal-comma upload it was written as text.
+    [Fact]
+    public void Writes_predicted_amounts_as_numbers_whatever_the_upload_format()
+    {
+        var data = new TabularData(["Data", "Shitjet (EUR)"], [["01.01.1964", "34821,55"]]);
+        var format = new FileFormat { DecimalSeparator = "," };
+
+        var bytes = new PredictionWorkbook().Write(data, format, ["Parashikimi"], [new RowPrediction("37206.1719", null)]);
+
+        using var workbook = new XLWorkbook(new MemoryStream(bytes));
+        Assert.Equal(37206.1719, workbook.Worksheet(1).Cell(2, 3).GetDouble());
+        Assert.Equal(34821.55, workbook.Worksheet(1).Cell(2, 2).GetDouble());
+    }
 }

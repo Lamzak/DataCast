@@ -1,3 +1,4 @@
+using System.Globalization;
 using ClosedXML.Excel;
 using DataCast.Application.Common.Interfaces;
 using DataCast.Application.Common.Models;
@@ -30,8 +31,11 @@ internal sealed class PredictionWorkbook : IPredictionWorkbook
             for (var c = 0; c < row.Length; c++)
                 sheet.Cell(r + 2, c + 1).Value = CellValue(row[c], parser);
 
+            // Predicted amounts come from the model in invariant format ("37206.17"), not the upload's ("37.206,17").
             var first = data.ColumnCount + 1;
-            sheet.Cell(r + 2, first).Value = CellValue(scored[r].Value, parser);
+            sheet.Cell(r + 2, first).Value = double.TryParse(scored[r].Value, NumberStyles.Float, CultureInfo.InvariantCulture, out var amount)
+                ? amount
+                : scored[r].Value;
             if (addedHeaders.Count > 1 && scored[r].Probability is { } probability)
                 sheet.Cell(r + 2, first + 1).Value = probability;
         }
