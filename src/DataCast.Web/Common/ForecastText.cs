@@ -16,4 +16,8 @@ public static class ForecastText
     // The evaluation note, plus why seasonal naive was used when it was.
     public static string EvaluationNote(IStringLocalizer<SharedResource> l, TrainingResult result) =>
         IsSeasonalNaive(result) ? $"{l["Forecast_SeasonalNaiveChosen"]} {l["Forecast_EvaluationNote"]}" : l["Forecast_EvaluationNote"];
+
+    // "Konsumi i energjisë Elektrike (MWh)"; no unit added when the name already has it, e.g. "Shitjet (EUR)".
+    public static string? AxisLabel(string? column, string? unit) =>
+        unit is null || column?.Contains(unit, StringComparison.OrdinalIgnoreCase) == true ? column : $"{column} ({unit})";
 }

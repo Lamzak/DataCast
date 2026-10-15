@@ -24,6 +24,12 @@ public sealed record TrainingResult
     // Permutation importance per original column, as shares that sum to 1.
     public IReadOnlyList<FeatureImportance> FeatureImportance { get; init; } = [];
 
+    // The unit of the predicted amount when the column name or file title names one (e.g. "MWh", "EUR").
+    public string? Unit { get; init; }
+
+    // The title rows of the uploaded file, which usually say what the data is and where it comes from.
+    public string? Source { get; init; }
+
     // Every algorithm tried, best first, scored on validation data inside the training rows (not the test rows).
     public IReadOnlyList<AlgorithmTrial> Algorithms { get; init; } = [];
 

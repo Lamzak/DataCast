@@ -18,6 +18,6 @@ public sealed class PlanQuestionQueryHandler(DatasetProfileReader profiles, IAna
         if (dataset.IsFailure)
             return Result<AgentPlan>.Failure(dataset.Errors);
 
-        return await agent.PlanAsync(dataset.Value.Name, dataset.Value.Profile, query.Question.Trim(), query.Language, cancellationToken);
+        return await agent.PlanAsync(dataset.Value.Description, dataset.Value.Profile, query.Question.Trim(), query.Language, cancellationToken);
     }
 }

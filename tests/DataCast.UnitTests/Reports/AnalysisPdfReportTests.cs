@@ -82,7 +82,7 @@ public class AnalysisPdfReportTests
     {
         var name = AnalysisPdfReport.FileName(Analysis(MlTaskType.Regression, new TrainingResult(), null) with { DatasetName = "Shitjet: 2024/25" });
 
-        Assert.Equal("DataCast-Shitjet--2024-25-2026-10-15.pdf", name);
+        Assert.Matches(@"^DataCast-Shitjet-2024-25-Churn-2026-10-1[56]-\d{4}\.pdf$", name);
     }
 
     private static AnalysisDto Analysis(MlTaskType task, TrainingResult result, AnalysisReport? report) =>

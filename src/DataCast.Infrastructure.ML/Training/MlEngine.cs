@@ -74,7 +74,9 @@ internal sealed class MlEngine(IOptions<TrainingOptions> options, ILogger<MlEngi
             Metrics = Evaluate(ml, plan.TaskType, model.Transform(testView)),
             BaselineMetrics = Baseline(plan.TaskType, train.Select(r => table.Label(r)!).ToList(), test.Select(r => table.Label(r)!).ToList()),
             FeatureImportance = importance,
-            Algorithms = algorithms
+            Algorithms = algorithms,
+            Unit = plan.TaskType == MlTaskType.Regression ? UnitRules.Detect(plan.TargetColumn, data.Title) : null,
+            Source = data.Title
         };
 
         using var stream = new MemoryStream();

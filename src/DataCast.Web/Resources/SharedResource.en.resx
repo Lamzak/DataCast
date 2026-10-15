@@ -1005,6 +1005,9 @@
   <data name="Algorithms_Selected" xml:space="preserve">
     <value>Selected</value>
   </data>
+  <data name="Forecast_TitleFor" xml:space="preserve">
+    <value>Forecast of &quot;{0}&quot;</value>
+  </data>
   <data name="Ask_NotAnswerable" xml:space="preserve">
     <value>This data cannot answer this question.</value>
   </data>
@@ -1028,6 +1031,9 @@
   </data>
   <data name="Datasets_Download" xml:space="preserve">
     <value>Download file</value>
+  </data>
+  <data name="Forecast_Source" xml:space="preserve">
+    <value>Data source: {0}</value>
   </data>
   <data name="Predictions_Subtitle" xml:space="preserve">
     <value>New files you ran through a trained model, e.g. this month&apos;s customer list after a &quot;Who will leave?&quot; analysis. Every row gets its own prediction. Forecasts over time are not here: they are on the analysis page.</value>

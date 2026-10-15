@@ -18,5 +18,8 @@
 
     [Parameter, EditorRequired] public ForecastOutput Output { get; set; } = null!;
 
-    protected override void OnParametersSet() => _svg = ForecastChartSvg.Build(Output);
+    // What the values are, shown along the y-axis.
+    [Parameter] public string? AxisLabel { get; set; }
+
+    protected override void OnParametersSet() => _svg = ForecastChartSvg.Build(Output, AxisLabel);
 }

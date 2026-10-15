@@ -25,7 +25,7 @@ public class ForecastChartSvgTests
     public void Adds_colours_only_when_given()
     {
         var themed = XDocument.Parse(ForecastChartSvg.Build(Output(values: [1, 2, 3, 4])));
-        var printed = XDocument.Parse(ForecastChartSvg.Build(Output(values: [1, 2, 3, 4]), Colors));
+        var printed = XDocument.Parse(ForecastChartSvg.Build(Output(values: [1, 2, 3, 4]), colors: Colors));
 
         Assert.All(themed.Descendants(Svg + "polyline"), p => Assert.Null(p.Attribute("stroke")));
         var forecast = printed.Descendants(Svg + "polyline").Single(p => (string?)p.Attribute("class") == "forecast");
@@ -41,6 +41,27 @@ public class ForecastChartSvgTests
         var coordinates = svg.Descendants(Svg + "polyline")
             .SelectMany(p => p.Attribute("points")!.Value.Split(' ', StringSplitOptions.RemoveEmptyEntries));
         Assert.DoesNotContain(coordinates, c => c.Contains("NaN") || c.Contains("Infinity"));
+    }
+
+    // Labels fall on calendar boundaries (here every January), not on every n-th month.
+    [Fact]
+    public void Labels_monthly_axes_on_januaries()
+    {
+        System.Globalization.CultureInfo.CurrentCulture = System.Globalization.CultureInfo.InvariantCulture;
+        var svg = XDocument.Parse(ForecastChartSvg.Build(Output(values: Enumerable.Range(0, 55).Select(i => 400.0 + i % 12 * 20).ToArray())));
+
+        var xLabels = svg.Descendants(Svg + "text").Where(t => (string?)t.Attribute("text-anchor") == "middle" && t.Attribute("transform") is null)
+            .Select(t => t.Value).ToList();
+        Assert.Equal(["Jan 2024", "Jan 2025", "Jan 2026", "Jan 2027", "Jan 2028"], xLabels);
+    }
+
+    [Fact]
+    public void Names_the_values_along_the_y_axis()
+    {
+        var svg = XDocument.Parse(ForecastChartSvg.Build(Output(values: [1, 2, 3, 4]), "Konsumi (MWh)"));
+
+        var label = svg.Descendants(Svg + "text").Single(t => t.Attribute("transform") is not null);
+        Assert.Equal("Konsumi (MWh)", label.Value);
     }
 
     private static ForecastOutput Output(double[] values, double forecast = 20, double spread = 1)

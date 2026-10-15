@@ -12,9 +12,11 @@ public sealed record ChartColors(string Grid, string Axis, string Divider, strin
 // (see app.css) and, when colours are given, presentation attributes as well.
 public static class ForecastChartSvg
 {
-    private const double Width = 800, Height = 300, Left = 64, Right = 16, Top = 12, Bottom = 32;
+    private const double Width = 800, Height = 300, Left = 76, Right = 16, Top = 12, Bottom = 32;
+    private const int MaxAxisLabelLength = 48;
 
-    public static string Build(ForecastOutput output, ChartColors? colors = null)
+    // AxisLabel names what the values are, e.g. "Konsumi i energjisë Elektrike (MWh)"; it runs up the left edge.
+    public static string Build(ForecastOutput output, string? axisLabel = null, ChartColors? colors = null)
     {
         var history = output.History;
         var forecast = output.Forecast;
@@ -49,8 +51,7 @@ public static class ForecastChartSvg
             Label(svg, Left - 8, Y(tick) + 4, "end", Compact(tick), colors);
         }
 
-        var step = Math.Max(1, (int)Math.Ceiling(periods.Count / 7.0));
-        for (var i = 0; i < periods.Count; i += step)
+        foreach (var i in TickIndexes(periods, output.Frequency))
             Label(svg, X(i), Height - 8, "middle", Formatters.Period(periods[i], output.Frequency, shortMonth: true), colors);
 
         svg.Append($"<polygon points=\"{bandPoints}\" class=\"band\"")
@@ -62,7 +63,42 @@ public static class ForecastChartSvg
         svg.Append($"<line x1=\"{F(X(lastHistory))}\" x2=\"{F(X(lastHistory))}\" y1=\"{F(Top)}\" y2=\"{F(Height - Bottom)}\" class=\"divider\"")
            .Append(colors is null ? "" : $" stroke=\"{colors.Divider}\" stroke-dasharray=\"2 4\"").Append(" />");
 
+        if (!string.IsNullOrWhiteSpace(axisLabel))
+        {
+            var label = axisLabel.Length <= MaxAxisLabelLength ? axisLabel : axisLabel[..(MaxAxisLabelLength - 1)] + "…";
+            var middle = F(Top + (Height - Top - Bottom) / 2);
+            svg.Append($"<text x=\"12\" y=\"{middle}\" text-anchor=\"middle\" transform=\"rotate(-90 12 {middle})\" class=\"axis axis-title\"")
+               .Append(colors is null ? "" : $" fill=\"{colors.Axis}\" font-size=\"11\" font-family=\"Arial\"")
+               .Append($">{WebUtility.HtmlEncode(label)}</text>");
+        }
+
         return svg.Append("</svg>").ToString();
+    }
+
+    // Labels on calendar boundaries (every January, or January and July, quarter starts...) with at most about 8 on
+    // the axis, so the labelled months follow a pattern instead of every n-th period.
+    private static IEnumerable<int> TickIndexes(List<DateTime> periods, TimeFrequency frequency)
+    {
+        const int maxTicks = 8;
+        int[] months = frequency switch
+        {
+            TimeFrequency.Monthly => [1, 2, 3, 6, 12, 24, 60],
+            TimeFrequency.Quarterly => [3, 6, 12, 24, 60],
+            TimeFrequency.Yearly => [12, 24, 60, 120],
+            _ => []
+        };
+
+        // Daily and weekly series: evenly spaced, as there is no natural calendar step for short periods.
+        if (months.Length == 0)
+        {
+            var step = Math.Max(1, (int)Math.Ceiling(periods.Count / (double)maxTicks));
+            return Enumerable.Range(0, periods.Count).Where(i => i % step == 0);
+        }
+
+        var spanMonths = (periods[^1].Year - periods[0].Year) * 12 + periods[^1].Month - periods[0].Month + 1;
+        var every = months.FirstOrDefault(m => spanMonths / m <= maxTicks, months[^1]);
+        return Enumerable.Range(0, periods.Count)
+            .Where(i => ((periods[i].Year * 12 + periods[i].Month - 1) % every) == 0);
     }
 
     private static void Line(StringBuilder svg, string points, string css, string? color, string? dash, double width)

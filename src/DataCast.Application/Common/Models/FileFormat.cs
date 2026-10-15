@@ -21,6 +21,10 @@ public sealed record FileFormat
     // Wide tables with periods across the columns are rotated so each period becomes a row.
     public bool Transpose { get; init; }
 
+    // Text of the title rows above the table (e.g. "Prodhimi dhe konsumi i energjisë elektrike sipas MWH"): it often
+    // names the topic and the unit, which the data rows do not.
+    public string? Title { get; init; }
+
     public string Encoding { get; init; } = "utf-8";
     public string? SheetName { get; init; }
 }

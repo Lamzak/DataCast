@@ -1005,6 +1005,9 @@
   <data name="Algorithms_Selected" xml:space="preserve">
     <value>I zgjedhur</value>
   </data>
+  <data name="Forecast_TitleFor" xml:space="preserve">
+    <value>Parashikimi i &quot;{0}&quot;</value>
+  </data>
   <data name="Ask_NotAnswerable" xml:space="preserve">
     <value>Këto të dhëna nuk mund t&apos;i përgjigjen kësaj pyetjeje.</value>
   </data>
@@ -1028,6 +1031,9 @@
   </data>
   <data name="Datasets_Download" xml:space="preserve">
     <value>Shkarko skedarin</value>
+  </data>
+  <data name="Forecast_Source" xml:space="preserve">
+    <value>Burimi i të dhënave: {0}</value>
   </data>
   <data name="Predictions_Subtitle" xml:space="preserve">
     <value>Skedarë të rinj që i keni kaluar nëpër një model të trajnuar, p.sh. lista e klientëve të këtij muaji pas analizës &quot;Kush largohet?&quot;. Çdo rresht merr parashikimin e vet. Parashikimet në kohë nuk janë këtu: ato shfaqen në faqen e analizës.</value>

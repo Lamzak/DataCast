@@ -1,3 +1,4 @@
+using DataCast.Application.Common;
 using DataCast.Application.Common.Models;
 using DataCast.Application.Features.Analyses.Dtos;
 using DataCast.Web.Common;
@@ -20,11 +21,9 @@ public sealed class AnalysisPdfReport(IStringLocalizer<SharedResource> l)
     private static readonly ChartColors PrintColors = new(
         Grid: "#E5E7EB", Axis: Muted, Divider: "#9CA3AF", History: Primary, Backtest: "#F59E0B", Forecast: "#10B981");
 
-    public static string FileName(AnalysisDto analysis)
-    {
-        var name = string.Concat(analysis.DatasetName.Select(c => char.IsLetterOrDigit(c) || c is '-' or '_' ? c : '-'));
-        return $"DataCast-{name}-{analysis.CreatedAt:yyyy-MM-dd}.pdf";
-    }
+    // Dataset, predicted column and when the analysis ran, so reports of different analyses never share a name.
+    public static string FileName(AnalysisDto analysis) =>
+        FileNames.Build(".pdf", analysis.CreatedAt, "DataCast", analysis.DatasetName, analysis.TargetColumn);
 
     public byte[] Generate(AnalysisDto analysis) =>
         Document.Create(document => document.Page(page =>
@@ -44,7 +43,7 @@ public sealed class AnalysisPdfReport(IStringLocalizer<SharedResource> l)
                     column.Item().Element(c => Metrics(c, result));
                     if (result.Forecast is { } forecast)
                     {
-                        column.Item().Element(c => Forecast(c, result, forecast));
+                        column.Item().Element(c => Forecast(c, analysis, result, forecast));
                         column.Item().Element(c => Details(c, ForecastDetails(result, forecast), ForecastText.EvaluationNote(l, result)));
                     }
                     else
@@ -124,13 +123,15 @@ public sealed class AnalysisPdfReport(IStringLocalizer<SharedResource> l)
             });
         });
 
-    private void Forecast(IContainer container, TrainingResult result, ForecastOutput forecast) =>
+    private void Forecast(IContainer container, AnalysisDto analysis, TrainingResult result, ForecastOutput forecast) =>
         container.Column(column =>
         {
             column.Spacing(6);
-            column.Item().Element(Heading).Text(l["Forecast_Title"].Value);
+            column.Item().Element(Heading).Text(l["Forecast_TitleFor", analysis.TargetColumn ?? string.Empty].Value);
             column.Item().Text(l["Forecast_ChartHint", result.TestRows].Value).FontSize(8).FontColor(Muted);
-            column.Item().Svg(SvgImage.FromText(ForecastChartSvg.Build(forecast, PrintColors)));
+            column.Item().Svg(SvgImage.FromText(ForecastChartSvg.Build(forecast, ForecastText.AxisLabel(analysis.TargetColumn, result.Unit), PrintColors)));
+            if (result.Source is not null)
+                column.Item().Text(l["Forecast_Source", result.Source].Value).FontSize(8).FontColor(Muted);
             column.Item().Text(text =>
             {
                 text.DefaultTextStyle(s => s.FontSize(8).FontColor(Muted));

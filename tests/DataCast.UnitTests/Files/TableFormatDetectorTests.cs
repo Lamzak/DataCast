@@ -159,4 +159,19 @@ public class TableFormatDetectorTests
 
         Assert.Equal("utf-8", name);
     }
+
+    // ASK exports put the topic and unit in a title row above the table; stacked header rows are not titles.
+    [Fact]
+    public void Reads_the_title_rows_above_the_table()
+    {
+        List<string?[]> rows =
+        [
+            ["Prodhimi dhe konsumi i energjisë elektrike sipas MWH dhe Viti/muaji", null, null],
+            [null, "Amvisnia", "Industri"],
+            ["2026M07", "350", "80"]
+        ];
+
+        Assert.Equal("Prodhimi dhe konsumi i energjisë elektrike sipas MWH dhe Viti/muaji", TableFormatDetector.Title(rows, skipRows: 1));
+        Assert.Null(TableFormatDetector.Title(rows, skipRows: 0));
+    }
 }

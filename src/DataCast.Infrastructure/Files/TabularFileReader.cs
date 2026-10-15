@@ -103,6 +103,7 @@ internal sealed class TabularFileReader(IFileStorage storage, ILogger<TabularFil
             HasHeader = layout.HasHeader,
             SkipRows = layout.SkipRows,
             Transpose = layout.Transpose,
+            Title = TableFormatDetector.Title(rows, layout.SkipRows),
             Encoding = encodingName
         };
 
@@ -137,6 +138,7 @@ internal sealed class TabularFileReader(IFileStorage storage, ILogger<TabularFil
                 HasHeader = layout.HasHeader,
                 SkipRows = layout.SkipRows,
                 Transpose = layout.Transpose,
+                Title = TableFormatDetector.Title(rows, layout.SkipRows),
                 Encoding = string.Empty,
                 SheetName = sheetName
             };
@@ -231,7 +233,10 @@ internal sealed class TabularFileReader(IFileStorage storage, ILogger<TabularFil
             .Select(r => r.Length == columnCount ? r : Resize(r, columnCount))
             .ToList();
 
-        return new TabularData(BuildHeaders(headerRow, columnCount), dataRows);
+        return new TabularData(BuildHeaders(headerRow, columnCount), dataRows)
+        {
+            Title = format.Title ?? TableFormatDetector.Title(rawRows, format.SkipRows)
+        };
     }
 
     private static List<string?[]> Transpose(List<string?[]> rows)

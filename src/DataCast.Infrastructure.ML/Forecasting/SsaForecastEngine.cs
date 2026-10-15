@@ -74,6 +74,8 @@ internal sealed class SsaForecastEngine(ILogger<SsaForecastEngine> logger, bool 
             Metrics = ErrorMetrics(actual, backtest.Value),
             BaselineMetrics = ErrorMetrics(actual, seasonalNaive),
             Algorithms = algorithms,
+            Unit = UnitRules.Detect(plan.TargetColumn, data.Title),
+            Source = data.Title,
             Forecast = new ForecastOutput
             {
                 Frequency = frequency,

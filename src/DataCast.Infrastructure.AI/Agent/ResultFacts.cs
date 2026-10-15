@@ -11,11 +11,16 @@ internal static class ResultFacts
 {
     private const int TopFactors = 5;
     private const int ForecastPeriodsShown = 3;
+    private const int MaxPeriodsListed = 24;
 
     public static string Format(string question, AnalysisPlan plan, TrainingResult result)
     {
         var facts = new StringBuilder()
             .AppendLine($"Question: {question}");
+        if (result.Source is not null)
+            facts.AppendLine($"The data file's title: {result.Source}");
+        if (result.Unit is not null)
+            facts.AppendLine($"Values of \"{plan.TargetColumn}\" are in {result.Unit}.");
 
         if (result.Forecast is { } forecast)
             AppendForecast(facts, plan, result, forecast);
@@ -63,11 +68,23 @@ internal static class ResultFacts
                              (baseline is null ? string.Empty : $" (seasonal baseline, same period one season earlier: {Value(baseline)})"));
         }
 
-        foreach (var point in forecast.Forecast.Take(ForecastPeriodsShown).Append(forecast.Forecast[^1]).Distinct())
+        // Every period for up to two years ahead, so questions like "the top 3 months of 2027" can be answered;
+        // longer horizons only the first periods and the last.
+        var shown = forecast.Forecast.Count <= MaxPeriodsListed
+            ? forecast.Forecast
+            : forecast.Forecast.Take(ForecastPeriodsShown).Append(forecast.Forecast[^1]).Distinct();
+        foreach (var point in shown)
         {
             facts.AppendLine($"Forecast for {point.Period:yyyy-MM-dd}: {Number(point.Value)} " +
                              $"(likely range {Number(point.Lower)} to {Number(point.Upper)}).");
         }
+
+        // Ranked here, not by the model: given only the dates in order, gemma4:31b named the wrong third-highest month.
+        var ranked = forecast.Forecast.OrderByDescending(p => p.Value).Take(MaxPeriodsListed).ToList();
+        facts.AppendLine("Forecast periods from highest to lowest: " +
+                         string.Join(", ", ranked.Select((p, i) => $"{i + 1}. {p.Period:yyyy-MM-dd} ({Number(p.Value)})")) + ".");
+        facts.AppendLine($"Highest forecast: {ranked[0].Period:yyyy-MM-dd} with {Number(ranked[0].Value)}. " +
+                         $"Lowest forecast: {forecast.Forecast.MinBy(p => p.Value)!.Period:yyyy-MM-dd} with {Number(forecast.Forecast.Min(p => p.Value))}.");
     }
 
     private static string Label(string metric) => metric switch

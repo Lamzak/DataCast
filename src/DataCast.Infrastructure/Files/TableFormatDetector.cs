@@ -9,6 +9,8 @@ internal sealed record TableLayout(int SkipRows, bool HasHeader, bool Transpose)
 // '1.234,56' numbers) and statistical office tables (title rows, periods across the columns).
 internal static partial class TableFormatDetector
 {
+    private const int MaxTitleLength = 300;
+
     private const int MaxStackedHeaderRows = 5;
 
     // Order matters: on equal consistency the earlier delimiter wins, so ';' beats ',' in files
@@ -104,6 +106,21 @@ internal static partial class TableFormatDetector
         return comma > dot
             ? (",", dotGrouping ? "." : null)
             : (".", commaGrouping ? "," : null);
+    }
+
+    // The title rows above the table: rows with a single filled cell, joined. Null when there are none.
+    public static string? Title(IReadOnlyList<string?[]> rows, int skipRows)
+    {
+        var titles = rows.Take(skipRows)
+            .Select(r => r.Where(c => !string.IsNullOrWhiteSpace(c)).Select(c => c!.Trim()).ToList())
+            .Where(cells => cells.Count == 1)
+            .Select(cells => cells[0])
+            .ToList();
+        if (titles.Count == 0)
+            return null;
+
+        var title = string.Join(" · ", titles);
+        return title.Length <= MaxTitleLength ? title : title[..MaxTitleLength];
     }
 
     // Finds where the table starts: skips title rows (much narrower than the table) and stacked

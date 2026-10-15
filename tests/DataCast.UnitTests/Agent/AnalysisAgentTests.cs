@@ -195,6 +195,43 @@ public class AnalysisAgentTests
         Assert.Equal(("sq", "writer-model"), (report.Value.Language, report.Value.Model));
     }
 
+    // A question about electricity asked of the trade data: the model refuses instead of picking another column.
+    [Fact]
+    public async Task Stops_when_the_data_cannot_answer_the_question()
+    {
+        var planner = new FakeChatClient("""{"answerable": false, "reason": "Të dhënat nuk kanë konsum të energjisë."}""");
+
+        var result = await Agent(planner).PlanAsync("telco", ChurnProfile, "Sa energji do të konsumohet?", "sq", Ct);
+
+        Assert.Equal(AgentErrors.NotAnswerableCode, result.FirstError!.Code);
+        Assert.Equal("Të dhënat nuk kanë konsum të energjisë.", result.FirstError.Message);
+        Assert.Single(planner.Calls);
+    }
+
+    // The writer used to see only the first forecast periods and the last, and called the last one the highest.
+    [Fact]
+    public void States_the_highest_and_lowest_forecast()
+    {
+        double[] values = [88352, 98432, 94144, 101972, 104784, 100530];
+        var result = new TrainingResult
+        {
+            TaskType = MlTaskType.Forecasting,
+            Forecast = new ForecastOutput
+            {
+                Frequency = TimeFrequency.Monthly,
+                Forecast = values.Select((v, i) => new ForecastPoint(new DateTime(2027, 3, 1).AddMonths(i), v, v - 100, v + 100)).ToList()
+            }
+        };
+        var plan = new AnalysisPlan { TaskType = MlTaskType.Forecasting, TargetColumn = "Eksportet" };
+
+        var facts = ResultFacts.Format("Cili muaj ka vlerën më të lartë?", plan, result);
+
+        Assert.Contains("Highest forecast: 2027-07-01 with 104784.", facts);
+        Assert.Contains("Lowest forecast: 2027-03-01 with 88352.", facts);
+        Assert.Contains("from highest to lowest: 1. 2027-07-01 (104784), 2. 2027-06-01 (101972), 3. 2027-08-01 (100530),", facts);
+        Assert.Equal(6, facts.Split("Forecast for ").Length - 1);
+    }
+
     private static CancellationToken Ct => TestContext.Current.CancellationToken;
 
     private static AnalysisAgent Agent(IChatClient planner, IChatClient? writer = null) =>
