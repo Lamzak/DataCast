@@ -71,6 +71,10 @@ internal static class PlanNormalizer
         if (features.Count == 0)
             features = AnalysisPlanRules.SuggestFeatures(profile, target);
 
+        // Nothing to learn from but the date: an amount over time is a forecast, not a regression on the date.
+        if (features.Count == 0 && task == MlTaskType.Regression && AnalysisPlanRules.SuggestDateColumn(profile) is not null)
+            return new(ForecastPlan(response, profile, target), [], $"task type {task} changed to Forecasting for '{target}': no inputs besides the date");
+
         return new(new AnalysisPlan
         {
             TaskType = task,

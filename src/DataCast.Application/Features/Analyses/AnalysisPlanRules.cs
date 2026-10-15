@@ -49,6 +49,9 @@ public static class AnalysisPlanRules
             .Select(c => c.Name)
             .ToList();
 
+    // Dates are not inputs: a model fed the raw date only memorizes past periods ("Data 100% important") and
+    // says nothing about new ones. Values over time are forecast instead.
     public static bool IsUsableFeature(ColumnProfile column) =>
-        !column.IsIdentifier && !column.IsConstant && column.MissingRatio < MaxFeatureMissingRatio;
+        !column.IsIdentifier && !column.IsConstant && column.MissingRatio < MaxFeatureMissingRatio
+        && column.DataType != ColumnDataType.DateTime;
 }

@@ -195,6 +195,19 @@ public class AnalysisAgentTests
         Assert.Equal(("sq", "writer-model"), (report.Value.Language, report.Value.Model));
     }
 
+    // "Which month had the lowest sales?" came back as a regression of sales on the date: a meaningless model with
+    // "Data 100% important". Dates are never inputs, so with nothing else to learn from it is a forecast.
+    [Fact]
+    public async Task Turns_a_regression_on_the_date_alone_into_a_forecast()
+    {
+        var planner = new FakeChatClient("""{"taskType": "Regression", "targetColumn": "Sales", "featureColumns": ["Month"]}""");
+
+        var result = await Agent(planner).PlanAsync("sales", SalesProfile, "?", "sq", Ct);
+
+        Assert.Equal(MlTaskType.Forecasting, result.Value.Plan.TaskType);
+        Assert.Equal("Month", result.Value.Plan.DateColumn);
+    }
+
     // A question about electricity asked of the trade data: the model refuses instead of picking another column.
     [Fact]
     public async Task Stops_when_the_data_cannot_answer_the_question()
