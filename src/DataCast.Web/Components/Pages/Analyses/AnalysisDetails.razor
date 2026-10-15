@@ -23,6 +23,8 @@ else
             <MudButton Href="@($"datasets/{_analysis.DatasetId}")" Variant="Variant.Outlined" StartIcon="@Icons.Material.Outlined.TableChart">
                 @_analysis.DatasetName
             </MudButton>
+            <MudButton OnClick="DeleteAsync" Disabled="IsRunning" Variant="Variant.Outlined" Color="Color.Error"
+                       StartIcon="@Icons.Material.Outlined.Delete">@L["Common_Delete"]</MudButton>
             @if (_analysis.Status == AnalysisStatus.Completed)
             {
                 <MudButton OnClick="DownloadPdfAsync" Disabled="_exporting" Variant="Variant.Outlined"

@@ -1,7 +1,7 @@
-using DataCast.Application.Features.Datasets.Queries.GetDatasetFile;
-using DataCast.Application.Common.Models;
+﻿using DataCast.Application.Common.Models;
 using DataCast.Application.Features.Datasets.Commands.DeleteDataset;
 using DataCast.Application.Features.Datasets.Dtos;
+using DataCast.Application.Features.Datasets.Queries.GetDatasetFile;
 using DataCast.Application.Features.Datasets.Queries.GetDatasetProfile;
 using DataCast.Domain.Enums;
 using DataCast.Web.Common;
@@ -59,13 +59,7 @@ public partial class DatasetDetails
 
     private async Task DeleteAsync()
     {
-        var confirmed = await DialogService.ShowMessageBoxAsync(
-            L["Profile_DeleteTitle"],
-            L["Profile_DeleteMessage"].Value,
-            yesText: L["Common_Delete"],
-            cancelText: L["Common_Cancel"]);
-
-        if (confirmed != true)
+        if (!await DialogService.ConfirmDeleteAsync(L, "Profile_DeleteTitle", "Profile_DeleteMessage"))
             return;
 
         var result = await Sender.Send(new DeleteDatasetCommand(Id));

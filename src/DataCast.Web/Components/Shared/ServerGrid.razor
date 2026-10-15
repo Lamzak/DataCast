@@ -93,6 +93,9 @@ else
         return new TableData<TItem> { Items = page?.Items ?? [], TotalItems = page?.TotalCount ?? 0 };
     }
 
+    // After a change such as a delete: reloads the current page.
+    public Task RefreshAsync() => _table?.ReloadServerData() ?? Task.CompletedTask;
+
     // A new search or filter starts again from the first page.
     private async Task ReloadAsync()
     {

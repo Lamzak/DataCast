@@ -271,7 +271,7 @@
     <value>Delete this dataset?</value>
   </data>
   <data name="Profile_DeleteMessage" xml:space="preserve">
-    <value>The file and all of its analyses will be permanently deleted.</value>
+    <value>The file and all its analyses, models and predictions are deleted for good.</value>
   </data>
   <data name="Quality_High" xml:space="preserve">
     <value>High</value>
@@ -1040,5 +1040,20 @@
   </data>
   <data name="Predict_Intro" xml:space="preserve">
     <value>Upload new rows with the same columns, for which you do not know &quot;{0}&quot; yet (e.g. this month&apos;s customers). The model fills it in; the result is your file with a &quot;Prediction&quot; column at the end.</value>
+  </data>
+  <data name="Analysis_DeleteTitle" xml:space="preserve">
+    <value>Delete the analysis?</value>
+  </data>
+  <data name="Analysis_DeleteMessage" xml:space="preserve">
+    <value>The analysis, its model and the predictions made with it are deleted for good.</value>
+  </data>
+  <data name="Prediction_DeleteTitle" xml:space="preserve">
+    <value>Delete the prediction?</value>
+  </data>
+  <data name="Prediction_DeleteMessage" xml:space="preserve">
+    <value>The result file is deleted for good. The analysis and its model stay.</value>
+  </data>
+  <data name="Error_Analysis_StillRunning" xml:space="preserve">
+    <value>The analysis is still running. Delete it once it has finished.</value>
   </data>
 </root>

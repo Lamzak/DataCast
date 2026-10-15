@@ -11,13 +11,14 @@
     </Actions>
 </PageHeader>
 
-<ServerGrid TItem="AnalysisListItemDto" Load="LoadAsync" Filters="_filters" OnRowClick="Open">
+<ServerGrid @ref="_grid" TItem="AnalysisListItemDto" Load="LoadAsync" Filters="_filters" OnRowClick="Open">
     <HeaderContent>
         <MudTh><GridSortLabel TItem="AnalysisListItemDto" SortLabel="@AnalysisColumns.Question">@L["Analysis_Question"]</GridSortLabel></MudTh>
         <MudTh><GridSortLabel TItem="AnalysisListItemDto" SortLabel="@AnalysisColumns.Dataset">@L["Analysis_Dataset"]</GridSortLabel></MudTh>
         <MudTh><GridSortLabel TItem="AnalysisListItemDto" SortLabel="@AnalysisColumns.TaskType">@L["Analysis_TaskType"]</GridSortLabel></MudTh>
         <MudTh><GridSortLabel TItem="AnalysisListItemDto" SortLabel="@AnalysisColumns.Status">@L["Analysis_Status"]</GridSortLabel></MudTh>
         <MudTh><GridSortLabel TItem="AnalysisListItemDto" SortLabel="@AnalysisColumns.Created" InitialDirection="SortDirection.Descending">@L["Analysis_Created"]</GridSortLabel></MudTh>
+        <MudTh></MudTh>
     </HeaderContent>
     <RowTemplate>
         <MudTd DataLabel="@L["Analysis_Question"]"><b>@context.Question</b></MudTd>
@@ -25,6 +26,9 @@
         <MudTd DataLabel="@L["Analysis_TaskType"]">@L[$"TaskType_{context.TaskType}"]</MudTd>
         <MudTd DataLabel="@L["Analysis_Status"]"><StatusChip Status="context.Status" /></MudTd>
         <MudTd DataLabel="@L["Analysis_Created"]">@Formatters.DateTime(context.CreatedAt)</MudTd>
+        <MudTd Style="text-align: right">
+            <GridAction Icon="@Icons.Material.Outlined.Delete" Label="@L["Common_Delete"]" Color="Color.Error" OnClick="@(() => DeleteAsync(context))" />
+        </MudTd>
     </RowTemplate>
     <EmptyContent>
         <EmptyState Icon="@Icons.Material.Outlined.Insights"

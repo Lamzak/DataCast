@@ -6,7 +6,7 @@
 
 <PageHeader Title="@L["Predictions_Title"]" Subtitle="@L["Predictions_Subtitle"]" />
 
-<ServerGrid TItem="PredictionListItemDto" Load="LoadAsync" Filters="_filters">
+<ServerGrid @ref="_grid" TItem="PredictionListItemDto" Load="LoadAsync" Filters="_filters">
     <HeaderContent>
         <MudTh><GridSortLabel TItem="PredictionListItemDto" SortLabel="@PredictionColumns.File">@L["Predictions_File"]</GridSortLabel></MudTh>
         <MudTh><GridSortLabel TItem="PredictionListItemDto" SortLabel="@PredictionColumns.Analysis">@L["Predictions_Analysis"]</GridSortLabel></MudTh>
@@ -22,8 +22,8 @@
         <MudTd DataLabel="@L["Datasets_Rows"]" Style="text-align: right">@context.RowCount.ToString("N0")</MudTd>
         <MudTd DataLabel="@L["Analysis_Created"]">@Formatters.DateTime(context.CreatedAt)</MudTd>
         <MudTd Style="text-align: right">
-            <MudButton Size="Size.Small" Variant="Variant.Text" StartIcon="@Icons.Material.Outlined.Download"
-                       OnClick="@(() => DownloadAsync(context))">@L["Predictions_Download"]</MudButton>
+            <GridAction Icon="@Icons.Material.Outlined.Download" Label="@L["Predictions_Download"]" OnClick="@(() => DownloadAsync(context))" />
+            <GridAction Icon="@Icons.Material.Outlined.Delete" Label="@L["Common_Delete"]" Color="Color.Error" OnClick="@(() => DeleteAsync(context))" />
         </MudTd>
     </RowTemplate>
     <EmptyContent>

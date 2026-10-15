@@ -271,7 +271,7 @@
     <value>Të fshihen këto të dhëna?</value>
   </data>
   <data name="Profile_DeleteMessage" xml:space="preserve">
-    <value>Skedari dhe të gjitha analizat e tij do të fshihen përgjithmonë.</value>
+    <value>Skedari dhe të gjitha analizat, modelet dhe parashikimet e tij fshihen përgjithmonë.</value>
   </data>
   <data name="Quality_High" xml:space="preserve">
     <value>E lartë</value>
@@ -1040,5 +1040,20 @@
   </data>
   <data name="Predict_Intro" xml:space="preserve">
     <value>Ngarkoni rreshta të rinj me të njëjtat kolona, për të cilët ende nuk e dini &quot;{0}&quot; (p.sh. klientët e këtij muaji). Modeli i plotëson me parashikimin; rezultati është skedari juaj me kolonën &quot;Parashikimi&quot; në fund.</value>
+  </data>
+  <data name="Analysis_DeleteTitle" xml:space="preserve">
+    <value>Të fshihet analiza?</value>
+  </data>
+  <data name="Analysis_DeleteMessage" xml:space="preserve">
+    <value>Analiza, modeli i saj dhe parashikimet e bëra me të fshihen përgjithmonë.</value>
+  </data>
+  <data name="Prediction_DeleteTitle" xml:space="preserve">
+    <value>Të fshihet parashikimi?</value>
+  </data>
+  <data name="Prediction_DeleteMessage" xml:space="preserve">
+    <value>Skedari i rezultatit fshihet përgjithmonë. Analiza dhe modeli mbeten.</value>
+  </data>
+  <data name="Error_Analysis_StillRunning" xml:space="preserve">
+    <value>Analiza është ende në punë. Fshijeni kur të përfundojë.</value>
   </data>
 </root>

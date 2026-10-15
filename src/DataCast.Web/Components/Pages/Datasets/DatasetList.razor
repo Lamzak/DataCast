@@ -11,7 +11,7 @@
     </Actions>
 </PageHeader>
 
-<ServerGrid TItem="DatasetListItemDto" Load="LoadAsync" OnRowClick="Open">
+<ServerGrid @ref="_grid" TItem="DatasetListItemDto" Load="LoadAsync" OnRowClick="Open">
     <HeaderContent>
         <MudTh><GridSortLabel TItem="DatasetListItemDto" SortLabel="@DatasetColumns.Name">@L["Datasets_Name"]</GridSortLabel></MudTh>
         <MudTh><GridSortLabel TItem="DatasetListItemDto" SortLabel="@DatasetColumns.File">@L["Datasets_File"]</GridSortLabel></MudTh>
@@ -35,13 +35,8 @@
         </MudTd>
         <MudTd DataLabel="@L["Datasets_Uploaded"]">@Formatters.DateTime(context.CreatedAt)</MudTd>
         <MudTd Style="text-align: right">
-            @* Stops the click from also opening the dataset. *@
-            <span @onclick:stopPropagation="true">
-                <MudTooltip Text="@L["Datasets_Download"]">
-                    <MudIconButton Icon="@Icons.Material.Outlined.Download" Size="Size.Small" OnClick="@(() => DownloadAsync(context))"
-                                   aria-label="@L["Datasets_Download"]" />
-                </MudTooltip>
-            </span>
+            <GridAction Icon="@Icons.Material.Outlined.Download" Label="@L["Datasets_Download"]" OnClick="@(() => DownloadAsync(context))" />
+            <GridAction Icon="@Icons.Material.Outlined.Delete" Label="@L["Common_Delete"]" Color="Color.Error" OnClick="@(() => DeleteAsync(context))" />
         </MudTd>
     </RowTemplate>
     <EmptyContent>

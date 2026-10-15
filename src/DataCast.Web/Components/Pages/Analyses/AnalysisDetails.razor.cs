@@ -1,5 +1,6 @@
-using DataCast.Application.Common.Interfaces;
+﻿using DataCast.Application.Common.Interfaces;
 using DataCast.Application.Common.Models;
+using DataCast.Application.Features.Analyses.Commands.DeleteAnalysis;
 using DataCast.Application.Features.Analyses.Dtos;
 using DataCast.Application.Features.Analyses.Queries.GetAnalysis;
 using DataCast.Domain.Enums;
@@ -9,6 +10,7 @@ using DataCast.Web.Resources;
 using Mediator;
 using Microsoft.AspNetCore.Components;
 using Microsoft.Extensions.Localization;
+using MudBlazor;
 
 namespace DataCast.Web.Components.Pages.Analyses;
 
@@ -21,6 +23,9 @@ public partial class AnalysisDetails : IDisposable
     [Inject] private IStringLocalizer<SharedResource> L { get; set; } = null!;
     [Inject] private AnalysisPdfReport PdfReport { get; set; } = null!;
     [Inject] private FileDownloader Downloader { get; set; } = null!;
+    [Inject] private ResultHandler ResultHandler { get; set; } = null!;
+    [Inject] private IDialogService DialogService { get; set; } = null!;
+    [Inject] private NavigationManager Navigation { get; set; } = null!;
 
     private AnalysisDto? _analysis;
     private bool _loaded;
@@ -84,6 +89,15 @@ public partial class AnalysisDetails : IDisposable
         {
             _exporting = false;
         }
+    }
+
+    private async Task DeleteAsync()
+    {
+        if (!await DialogService.ConfirmDeleteAsync(L, "Analysis_DeleteTitle", "Analysis_DeleteMessage"))
+            return;
+
+        if (ResultHandler.Handle(await Sender.Send(new DeleteAnalysisCommand(Id))))
+            Navigation.NavigateTo("analyses");
     }
 
     public void Dispose() => Notifier.ProgressChanged -= OnProgressAsync;

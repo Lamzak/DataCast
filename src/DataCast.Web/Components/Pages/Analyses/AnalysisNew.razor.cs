@@ -1,10 +1,10 @@
-using DataCast.Application.Features.Agent;
-using System.Globalization;
+﻿using System.Globalization;
 using DataCast.Application.Common.Models;
 using DataCast.Application.Features.Agent.Queries.PlanQuestion;
 using DataCast.Application.Features.Agent.Queries.SuggestQuestions;
-using DataCast.Application.Features.Analyses;
+using DataCast.Application.Features.Agent;
 using DataCast.Application.Features.Analyses.Commands.CreateAnalysis;
+using DataCast.Application.Features.Analyses;
 using DataCast.Application.Features.Datasets.Dtos;
 using DataCast.Application.Features.Datasets.Queries.GetDatasetProfile;
 using DataCast.Application.Features.Datasets.Queries.GetDatasets;

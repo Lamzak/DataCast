@@ -1,0 +1,14 @@
+@* An icon button in a ServerGrid row (download, delete). The click stays on the button, so it does not also
+   open the row. *@
+<span @onclick:stopPropagation="true">
+    <MudTooltip Text="@Label">
+        <MudIconButton Icon="@Icon" Color="Color" Size="Size.Small" OnClick="OnClick" aria-label="@Label" />
+    </MudTooltip>
+</span>
+
+@code {
+    [Parameter, EditorRequired] public string Icon { get; set; } = string.Empty;
+    [Parameter, EditorRequired] public string Label { get; set; } = string.Empty;
+    [Parameter] public Color Color { get; set; } = Color.Default;
+    [Parameter] public EventCallback OnClick { get; set; }
+}
