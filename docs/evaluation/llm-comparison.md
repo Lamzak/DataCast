@@ -4,7 +4,8 @@ Generated 2026-10-15 by `tools/DataCast.Evaluation llm-comparison 3`. Every mode
 with the same prompts, plan normalizer, validator (one retry) and number guard. It sees only the dataset profile, never rows.
 Each model answered the 19 Albanian business questions of the agent-plan evaluation, suggested questions for the
 Telco dataset and explained the Telco churn results, 3 times, because LLM output varies between runs. Values are the
-mean over the runs, with the range in brackets. The raw results are in `llm-comparison.json`.
+mean over the runs, with the range in brackets. The raw results are in `llm-comparison.json`. Language scores come from a
+blind review of the texts from these same runs (`llm-review/review-sheet.md`).
 
 | Model | Where it runs |
 |---|---|
@@ -21,20 +22,20 @@ mean over the runs, with the range in brackets. The raw results are in `llm-comp
 | Valid plan (at most one retry) | 19/19, 100% | 19/19, 100% |
 | Valid on the first try | 19/19, 100% | 19/19, 100% |
 | Questions right in every run | 18/19 | 19/19 |
-| Time per question | 27.6 s (max 53.0 s) | 1.1 s (max 4.2 s) |
+| Time per question | 29.9 s (max 61.1 s) | 1.3 s (max 7.0 s) |
 
 ## Writing: suggestions and summaries
 
 | Measure | `gemma3:4b` | `gemma4:31b` |
 |---|---|---|
 | Suggested questions readable | 3/3 | 3/3 |
-| Time for suggestions | 47.9 s (max 50.0 s) | 1.8 s (max 1.9 s) |
+| Time for suggestions | 52.8 s (max 54.3 s) | 2.2 s (max 2.8 s) |
 | Summary written | 3/3 | 3/3 |
 | Summaries with an invented number | 0/3 | 0/3 |
-| Time for a summary | 34.6 s (max 42.5 s) | 1.5 s (max 1.9 s) |
-| Grammar and spelling (native speaker, 1-5) | pending | pending |
-| Natural for a business owner (native speaker, 1-5) | pending | pending |
-| Correct ML terms (native speaker, 1-5) | pending | pending |
+| Time for a summary | 37.7 s (max 40.4 s) | 1.4 s (max 1.5 s) |
+| Grammar and spelling (blind native speaker review, 1-5) | pending | pending |
+| Natural for a business owner (blind native speaker review, 1-5) | pending | pending |
+| Correct ML terms (blind native speaker review, 1-5) | pending | pending |
 
 ## Safeguards: how often the deterministic layer stepped in
 
