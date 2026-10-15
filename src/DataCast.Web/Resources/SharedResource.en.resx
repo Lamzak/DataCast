@@ -823,7 +823,7 @@
     <value>Predictions by value</value>
   </data>
   <data name="Predict_Download" xml:space="preserve">
-    <value>Download the result (CSV)</value>
+    <value>Download the result (Excel)</value>
   </data>
   <data name="Predict_Another" xml:space="preserve">
     <value>Predict another file</value>

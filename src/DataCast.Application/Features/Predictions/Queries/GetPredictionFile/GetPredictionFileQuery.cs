@@ -1,14 +1,14 @@
-using DataCast.Application.Common;
-using DataCast.Application.Common.Interfaces;
+﻿using DataCast.Application.Common.Interfaces;
 using DataCast.Application.Common.Models;
 using DataCast.Application.Common.Results;
+using DataCast.Application.Common;
 using DataCast.Application.Features.Predictions.Dtos;
 using DataCast.Domain.Entities;
 using Mediator;
 
 namespace DataCast.Application.Features.Predictions.Queries.GetPredictionFile;
 
-// The scored CSV, named after the uploaded file and when it was scored.
+// The scored file (Excel; CSV for predictions made before), named after the upload and when it was scored.
 public sealed record GetPredictionFileQuery(Guid Id) : IQuery<Result<FileDto>>;
 
 public sealed class GetPredictionFileQueryHandler(IBaseRepository<Prediction> repository, IFileStorage storage)
@@ -25,7 +25,7 @@ public sealed class GetPredictionFileQueryHandler(IBaseRepository<Prediction> re
         using var buffer = new MemoryStream();
         await stream.CopyToAsync(buffer, cancellationToken);
 
-        var name = FileNames.Build(".csv", prediction.CreatedAt, Path.GetFileNameWithoutExtension(prediction.FileName), "parashikime");
+        var name = FileNames.Build(Path.GetExtension(prediction.ResultPath), prediction.CreatedAt, Path.GetFileNameWithoutExtension(prediction.FileName), "parashikime");
         return new FileDto(name, buffer.ToArray());
     }
 }

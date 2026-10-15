@@ -28,7 +28,8 @@ public sealed class PredictCommandHandler(
     IFileStorage storage,
     ITabularFileReader reader,
     IDatasetProfiler profiler,
-    IPredictionEngine engine)
+    IPredictionEngine engine,
+    IPredictionWorkbook workbook)
     : ICommandHandler<PredictCommand, Result<PredictionResultDto>>
 {
     private const string PredictionsFolder = "predictions";
@@ -108,12 +109,8 @@ public sealed class PredictCommandHandler(
         var addedHeaders = hasProbability ? new[] { command.PredictionColumn, command.ProbabilityColumn } : [command.PredictionColumn];
 
         // The file keeps the original columns first; the preview shows the predictions first.
-        var fileRows = data.Rows.Select((row, i) => row.Concat(Added(scored[i])).ToArray());
-        var delimiter = format.FileType == SourceFileType.Csv && format.Delimiter != "," ? format.Delimiter : ";";
-        var csv = PredictionCsvWriter.Write([.. data.Headers, .. addedHeaders], fileRows, delimiter);
-
-        using var content = new MemoryStream(csv);
-        var resultPath = await storage.SaveAsync(content, PredictionsFolder, ".csv", cancellationToken);
+        using var content = new MemoryStream(workbook.Write(data, format, addedHeaders, scored));
+        var resultPath = await storage.SaveAsync(content, PredictionsFolder, IPredictionWorkbook.Extension, cancellationToken);
 
         var summary = Summarize(scored, task);
         var prediction = new Prediction

@@ -823,7 +823,7 @@
     <value>Parashikimet sipas vlerës</value>
   </data>
   <data name="Predict_Download" xml:space="preserve">
-    <value>Shkarko rezultatin (CSV)</value>
+    <value>Shkarko rezultatin (Excel)</value>
   </data>
   <data name="Predict_Another" xml:space="preserve">
     <value>Parashiko një skedar tjetër</value>
