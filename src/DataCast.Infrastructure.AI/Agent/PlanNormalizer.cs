@@ -28,7 +28,7 @@ internal static class PlanNormalizer
         PlanResponse? response;
         try
         {
-            response = JsonSerializer.Deserialize<PlanResponse>(StripCodeFence(json), Options);
+            response = JsonSerializer.Deserialize<PlanResponse>(JsonReply.Unwrap(json), Options);
         }
         catch (JsonException)
         {
@@ -102,19 +102,11 @@ internal static class PlanNormalizer
         _ => null
     };
 
+    // The profile shows column names in quotes, and models sometimes copy the quotes along with the name.
     private static string? MatchColumn(DatasetProfile profile, string? name) =>
         string.IsNullOrWhiteSpace(name)
             ? null
-            : profile.Columns.FirstOrDefault(c => string.Equals(c.Name, name.Trim(), StringComparison.OrdinalIgnoreCase))?.Name;
+            : profile.Columns.FirstOrDefault(c => string.Equals(c.Name, name.Trim().Trim(Quotes), StringComparison.OrdinalIgnoreCase))?.Name;
 
-    private static string StripCodeFence(string text)
-    {
-        var trimmed = text.Trim();
-        if (!trimmed.StartsWith("```"))
-            return trimmed;
-
-        var start = trimmed.IndexOf('{');
-        var end = trimmed.LastIndexOf('}');
-        return start >= 0 && end > start ? trimmed[start..(end + 1)] : trimmed;
-    }
+    private static readonly char[] Quotes = ['"', '\'', '`', '“', '”', '„', '«', '»'];
 }

@@ -39,7 +39,7 @@ internal sealed class AnalysisAgent(
 
         try
         {
-            var questions = JsonSerializer.Deserialize<QuestionsResponse>(reply.Value.Text, ReadOptions)?.Questions ?? [];
+            var questions = JsonSerializer.Deserialize<QuestionsResponse>(JsonReply.Unwrap(reply.Value.Text), ReadOptions)?.Questions ?? [];
             var usable = questions
                 .Where(q => !string.IsNullOrWhiteSpace(q.Question))
                 .Select(q => new SuggestedQuestion(q.Question!.Trim(), q.Reason?.Trim() ?? string.Empty))

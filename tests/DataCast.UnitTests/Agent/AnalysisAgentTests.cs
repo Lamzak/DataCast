@@ -85,6 +85,18 @@ public class AnalysisAgentTests
         Assert.Equal(expected, result.Value.Plan.TaskType);
     }
 
+    // gemma4 copied the quotes the profile puts around column names.
+    [Fact]
+    public async Task Matches_column_names_written_with_quotes()
+    {
+        var planner = new FakeChatClient("""{"taskType": "Regression", "targetColumn": "\"tenure\"", "featureColumns": ["“Contract”"]}""");
+
+        var result = await Agent(planner).PlanAsync("telco", ChurnProfile, "?", "sq", Ct);
+
+        Assert.Equal("tenure", result.Value.Plan.TargetColumn);
+        Assert.Equal(["Contract"], result.Value.Plan.FeatureColumns);
+    }
+
     [Fact]
     public async Task Keeps_a_task_type_the_target_column_allows()
     {
@@ -140,6 +152,22 @@ public class AnalysisAgentTests
     {
         var writer = new FakeChatClient(
             """{"questions": [{"question": "Cilët klientë largohen?", "reason": "Për t'i mbajtur."}, {"question": " ", "reason": ""}]}""");
+
+        var result = await Agent(new FakeChatClient(), writer).SuggestQuestionsAsync("telco", ChurnProfile, "sq", Ct);
+
+        Assert.Equal("Cilët klientë largohen?", Assert.Single(result.Value).Question);
+    }
+
+    // gemma4 on Ollama Cloud fences its JSON even in JSON mode.
+    [Fact]
+    public async Task Reads_questions_inside_a_code_fence()
+    {
+        var writer = new FakeChatClient(
+            """
+            ```json
+            {"questions": [{"question": "Cilët klientë largohen?", "reason": "Për t'i mbajtur."}]}
+            ```
+            """);
 
         var result = await Agent(new FakeChatClient(), writer).SuggestQuestionsAsync("telco", ChurnProfile, "sq", Ct);
 
