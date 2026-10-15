@@ -42,7 +42,7 @@ internal sealed class SsaForecastEngine(ILogger<SsaForecastEngine> logger, bool 
         var actual = values[^testSize..];
 
         var candidates = WindowCandidates(train.Count - Math.Clamp(testSize, 1, train.Count / 4), season);
-        var (window, ssaError, naiveError) = Validate(train, testSize, candidates, season);
+        var (window, ssaError, naiveError, algorithms) = Validate(train, testSize, candidates, season);
         var nonNegative = values.All(v => v >= 0);
 
         // Seasonal naive is used when it beat SSA on the validation periods; the test periods stay unseen by the choice.
@@ -73,6 +73,7 @@ internal sealed class SsaForecastEngine(ILogger<SsaForecastEngine> logger, bool 
             TestRows = testSize,
             Metrics = ErrorMetrics(actual, backtest.Value),
             BaselineMetrics = ErrorMetrics(actual, seasonalNaive),
+            Algorithms = algorithms,
             Forecast = new ForecastOutput
             {
                 Frequency = frequency,
@@ -152,28 +153,35 @@ internal sealed class SsaForecastEngine(ILogger<SsaForecastEngine> logger, bool 
             .ToList();
 
     // On the last periods of the training part (so the held-out test periods stay unseen): the SSA window with the
-    // lowest error, that error, and the seasonal naive error on the same periods. Too short to validate: SSA stays.
-    private static (int Window, double SsaError, double NaiveError) Validate(List<double> train, int testSize, List<int> candidates, int season)
+    // lowest error, that error, the seasonal naive error on the same periods, and both as algorithm trials (mean
+    // absolute error, lower is better). Too short to validate: SSA stays and there is nothing to compare.
+    private static (int Window, double SsaError, double NaiveError, List<AlgorithmTrial> Algorithms) Validate(
+        List<double> train, int testSize, List<int> candidates, int season)
     {
         var fallback = Math.Max(2, Math.Min(season, (train.Count - 1) / 2));
         var validationSize = Math.Clamp(testSize, 1, train.Count / 4);
         var inner = train[..^validationSize];
         var validation = train[^validationSize..];
         var ml = new MLContext(Seed);
+        var stopwatch = Stopwatch.StartNew();
 
-        var best = candidates
+        var windows = candidates
             .Where(w => 2 * w < inner.Count)
             .Select(w => (Window: w, Error: MeanAbsoluteError(validation, Fit(ml, inner, w, validationSize, nonNegative: false, save: false).Prediction.Value)))
-            .DefaultIfEmpty((Window: fallback, Error: double.NaN))
-            .MinBy(c => c.Error);
+            .ToList();
+        var ssaSeconds = stopwatch.Elapsed.TotalSeconds;
+        if (windows.Count == 0)
+            return (fallback, 0, double.PositiveInfinity, []);
 
-        if (double.IsNaN(best.Error))
-            return (best.Window, 0, double.PositiveInfinity);
-
+        var best = windows.MinBy(w => w.Error);
         var naive = Enumerable.Range(0, validationSize).Select(j => SeasonalNaive(inner, season, j)).ToList();
-        return (best.Window, best.Error, MeanAbsoluteError(validation, naive));
-    }
+        var naiveError = MeanAbsoluteError(validation, naive);
 
+        // Sorted on the unrounded errors, so a near tie still lists the chosen method first.
+        var ssa = new AlgorithmTrial(TimeSeriesRules.SsaMethod, "MeanAbsoluteError", Math.Round(best.Error, 4), windows.Count, Math.Round(ssaSeconds, 1), best.Window);
+        var seasonalNaive = new AlgorithmTrial(TimeSeriesRules.SeasonalNaiveMethod, "MeanAbsoluteError", Math.Round(naiveError, 4), 1, 0);
+        return (best.Window, best.Error, naiveError, naiveError < best.Error ? [seasonalNaive, ssa] : [ssa, seasonalNaive]);
+    }
     // Repeats the last season; the range widens by season like the textbook seasonal naive interval
     // (Hyndman and Athanasopoulos): z * root mean square of the seasonal differences * sqrt(seasons ahead).
     private static (List<double> Value, List<double> Lower, List<double> Upper) NaiveForecast(

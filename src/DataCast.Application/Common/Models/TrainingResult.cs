@@ -24,6 +24,9 @@ public sealed record TrainingResult
     // Permutation importance per original column, as shares that sum to 1.
     public IReadOnlyList<FeatureImportance> FeatureImportance { get; init; } = [];
 
+    // Every algorithm tried, best first, scored on validation data inside the training rows (not the test rows).
+    public IReadOnlyList<AlgorithmTrial> Algorithms { get; init; } = [];
+
     // Forecasting only.
     public ForecastOutput? Forecast { get; init; }
 }
@@ -50,3 +53,7 @@ public sealed record ForecastPoint(DateTime Period, double Value, double Lower, 
 public sealed record MetricValue(string Name, double Value);
 
 public sealed record FeatureImportance(string Column, double Importance);
+
+// One algorithm's best validation score (Metric is a MetricValue name), how often it ran with different settings,
+// and its total time. Window is the SSA window size for forecasts.
+public sealed record AlgorithmTrial(string Algorithm, string Metric, double Score, int Runs, double Seconds, int? Window = null);

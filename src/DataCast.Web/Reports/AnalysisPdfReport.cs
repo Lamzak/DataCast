@@ -52,6 +52,9 @@ public sealed class AnalysisPdfReport(IStringLocalizer<SharedResource> l)
                         column.Item().Element(c => Importance(c, result));
                         column.Item().Element(c => Details(c, ModelDetails(analysis, result), l["Analysis_EvaluationNote"]));
                     }
+
+                    if (result.Algorithms.Count > 0)
+                        column.Item().Element(c => Algorithms(c, result));
                 }
             });
             page.Footer().AlignCenter().Text(text =>
@@ -204,6 +207,47 @@ public sealed class AnalysisPdfReport(IStringLocalizer<SharedResource> l)
                 });
             }
             column.Item().PaddingTop(4).Text(note).FontSize(8).FontColor(Muted);
+        });
+
+    private void Algorithms(IContainer container, TrainingResult result) =>
+        container.Column(column =>
+        {
+            column.Spacing(6);
+            column.Item().Element(Heading).Text(l["Algorithms_Title"].Value);
+            column.Item().Text(l["Algorithms_Hint"].Value).FontSize(8).FontColor(Muted);
+            column.Item().Table(table =>
+            {
+                table.ColumnsDefinition(columns =>
+                {
+                    columns.RelativeColumn(4);
+                    columns.RelativeColumn(2);
+                    columns.RelativeColumn(1);
+                    columns.RelativeColumn(1);
+                });
+                table.Header(header =>
+                {
+                    header.Cell().Element(HeaderCell).Text(l["Algorithms_Algorithm"].Value);
+                    header.Cell().Element(HeaderCell).AlignRight().Text(l["Algorithms_Score", l[$"Metric_{result.Algorithms[0].Metric}"]].Value);
+                    header.Cell().Element(HeaderCell).AlignRight().Text(l["Algorithms_Runs"].Value);
+                    header.Cell().Element(HeaderCell).AlignRight().Text(l["Algorithms_Time"].Value);
+                });
+
+                foreach (var algorithm in result.Algorithms)
+                {
+                    var chosen = algorithm.Algorithm == result.BestTrainer;
+                    table.Cell().Element(Cell).Text(text =>
+                    {
+                        var name = text.Span(AlgorithmText.Name(l, algorithm));
+                        if (!chosen)
+                            return;
+                        name.SemiBold();
+                        text.Span($"  {l["Algorithms_Selected"]}").FontSize(8).FontColor(Primary);
+                    });
+                    table.Cell().Element(Cell).AlignRight().Text(MetricFormatter.Format(algorithm.Metric, algorithm.Score));
+                    table.Cell().Element(Cell).AlignRight().Text(algorithm.Runs.ToString());
+                    table.Cell().Element(Cell).AlignRight().Text(AlgorithmText.Seconds(algorithm.Seconds)).FontColor(Muted);
+                }
+            });
         });
 
     private IEnumerable<(string, string)> ModelDetails(AnalysisDto analysis, TrainingResult result)

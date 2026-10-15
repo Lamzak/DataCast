@@ -40,7 +40,8 @@ public class AnalysisPdfReportTests
             PositiveClass = "Yes",
             Metrics = [new("Accuracy", 0.81), new("AreaUnderRocCurve", 0.84), new("F1Score", 0.55), new("PositiveRecall", 0.5)],
             BaselineMetrics = [new("Accuracy", 0.74)],
-            FeatureImportance = [new("Contract", 0.6), new("tenure", 0.4), new("gender", 0)]
+            FeatureImportance = [new("Contract", 0.6), new("tenure", 0.4), new("gender", 0)],
+            Algorithms = [new("FastTreeBinary", "AreaUnderRocCurve", 0.84, 3, 6.2), new("LightGbmBinary", "AreaUnderRocCurve", 0.83, 2, 0.05)]
         };
         var report = new AnalysisReport { Text = "Klientët me kontratë mujore largohen më shpesh.", Model = "test", UnverifiedNumbers = ["47%"] };
 

@@ -42,12 +42,10 @@ internal sealed class MlEngine(IOptions<TrainingOptions> options, ILogger<MlEngi
         var testView = Load(test);
 
         var stopwatch = Stopwatch.StartNew();
-        ITransformer model;
-        string trainer;
-        int modelsTried;
+        Experiment experiment;
         try
         {
-            (model, trainer, modelsTried) = RunExperiment(ml, plan.TaskType, trainView, table.ColumnInformation(), onModelTried, cancellationToken);
+            experiment = RunExperiment(ml, plan.TaskType, trainView, table.ColumnInformation(), onModelTried, cancellationToken);
         }
         catch (Exception ex) when (ex.GetBaseException() is TimeoutException)
         {
@@ -56,6 +54,7 @@ internal sealed class MlEngine(IOptions<TrainingOptions> options, ILogger<MlEngi
             return AnalysisErrors.TrainingTimedOut;
         }
         stopwatch.Stop();
+        var (model, trainer, modelsTried, algorithms) = experiment;
 
         logger.LogInformation("AutoML picked {Trainer} after {Models} models in {Seconds:0.0}s", trainer, modelsTried, stopwatch.Elapsed.TotalSeconds);
 
@@ -74,7 +73,8 @@ internal sealed class MlEngine(IOptions<TrainingOptions> options, ILogger<MlEngi
             NegativeClass = table.NegativeClass,
             Metrics = Evaluate(ml, plan.TaskType, model.Transform(testView)),
             BaselineMetrics = Baseline(plan.TaskType, train.Select(r => table.Label(r)!).ToList(), test.Select(r => table.Label(r)!).ToList()),
-            FeatureImportance = importance
+            FeatureImportance = importance,
+            Algorithms = algorithms
         };
 
         using var stream = new MemoryStream();
@@ -91,7 +91,7 @@ internal sealed class MlEngine(IOptions<TrainingOptions> options, ILogger<MlEngi
         return (shuffled[testCount..].ToList(), shuffled[..testCount].ToList());
     }
 
-    private (ITransformer Model, string Trainer, int ModelsTried) RunExperiment(
+    private Experiment RunExperiment(
         MLContext ml,
         MlTaskType task,
         IDataView train,
@@ -108,31 +108,33 @@ internal sealed class MlEngine(IOptions<TrainingOptions> options, ILogger<MlEngi
                 MaxExperimentTimeInSeconds = seconds,
                 CancellationToken = cancellationToken,
                 OptimizingMetric = BinaryClassificationMetric.AreaUnderRocCurve
-            }), train, columns, onModelTried),
+            }), train, columns, onModelTried, "AreaUnderRocCurve", m => m.AreaUnderRocCurve),
 
             MlTaskType.MulticlassClassification => Run(ml.Auto().CreateMulticlassClassificationExperiment(new MulticlassExperimentSettings
             {
                 MaxExperimentTimeInSeconds = seconds,
                 CancellationToken = cancellationToken,
                 OptimizingMetric = MulticlassClassificationMetric.MicroAccuracy
-            }), train, columns, onModelTried),
+            }), train, columns, onModelTried, "MicroAccuracy", m => m.MicroAccuracy),
 
             MlTaskType.Regression => Run(ml.Auto().CreateRegressionExperiment(new RegressionExperimentSettings
             {
                 MaxExperimentTimeInSeconds = seconds,
                 CancellationToken = cancellationToken,
                 OptimizingMetric = RegressionMetric.RSquared
-            }), train, columns, onModelTried),
+            }), train, columns, onModelTried, "RSquared", m => m.RSquared),
 
             _ => throw new NotSupportedException($"Task type {task} is not trained by AutoML.")
         };
     }
 
-    private static (ITransformer Model, string Trainer, int ModelsTried) Run<TMetrics, TSettings>(
+    private static Experiment Run<TMetrics, TSettings>(
         ExperimentBase<TMetrics, TSettings> experiment,
         IDataView train,
         ColumnInformation columns,
-        Action<int>? onModelTried)
+        Action<int>? onModelTried,
+        string metric,
+        Func<TMetrics, double> score)
         where TMetrics : class
         where TSettings : ExperimentSettings
     {
@@ -140,11 +142,24 @@ internal sealed class MlEngine(IOptions<TrainingOptions> options, ILogger<MlEngi
         var progress = new CallbackProgress<RunDetail<TMetrics>>(_ => onModelTried?.Invoke(Interlocked.Increment(ref tried)));
         var result = experiment.Execute(train, columns, preFeaturizer: null, progressHandler: progress);
 
-        // AutoML names the whole pipeline ("ReplaceMissingValues=>...=>FastTreeBinary"); keep the algorithm. Multiclass
-        // pipelines end with a key-to-value mapping that AutoML calls "Unknown".
-        var trainer = result.BestRun.TrainerName.Split("=>").LastOrDefault(step => step != "Unknown") ?? result.BestRun.TrainerName;
-        return (result.BestRun.Model, trainer, Math.Max(tried, result.RunDetails.Count()));
+        // The optimized metrics are all "higher is better" (AUC, micro accuracy, R squared).
+        var algorithms = result.RunDetails
+            .Where(r => r.ValidationMetrics is not null && double.IsFinite(score(r.ValidationMetrics)))
+            .GroupBy(r => Algorithm(r.TrainerName))
+            .Select(g => new AlgorithmTrial(g.Key, metric, Math.Round(g.Max(r => score(r.ValidationMetrics)), 4), g.Count(),
+                Math.Round(g.Sum(r => r.RuntimeInSeconds), 1)))
+            .OrderByDescending(a => a.Score)
+            .ToList();
+
+        return new Experiment(result.BestRun.Model, Algorithm(result.BestRun.TrainerName), Math.Max(tried, result.RunDetails.Count()), algorithms);
     }
+
+    // AutoML names the whole pipeline ("ReplaceMissingValues=>...=>FastTreeBinary"); keep the algorithm. Multiclass
+    // pipelines end with a key-to-value mapping that AutoML calls "Unknown".
+    private static string Algorithm(string pipeline) =>
+        pipeline.Split("=>").LastOrDefault(step => step != "Unknown") ?? pipeline;
+
+    private sealed record Experiment(ITransformer Model, string Trainer, int ModelsTried, List<AlgorithmTrial> Algorithms);
 
     private static List<MetricValue> Evaluate(MLContext ml, MlTaskType task, IDataView scored)
     {

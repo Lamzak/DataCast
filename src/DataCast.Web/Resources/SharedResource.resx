@@ -984,4 +984,25 @@
   <data name="Forecast_SeasonalNaiveChosen" xml:space="preserve">
     <value>DataCast provoi edhe SSA, por në periudhat e validimit përsëritja e sezonit të kaluar ishte më e saktë, prandaj parashikimi bazohet në të. Për këtë arsye modeli dhe baza kanë të njëjtat gabime.</value>
   </data>
+  <data name="Algorithms_Title" xml:space="preserve">
+    <value>Algoritmet e provuara</value>
+  </data>
+  <data name="Algorithms_Hint" xml:space="preserve">
+    <value>DataCast provoi këto algoritme dhe zgjodhi më të mirin. Rezultatet maten në të dhëna validimi brenda pjesës së trajnimit; rezultati përfundimtar në të dhënat e testimit (më lart) vlen vetëm për algoritmin e zgjedhur.</value>
+  </data>
+  <data name="Algorithms_Algorithm" xml:space="preserve">
+    <value>Algoritmi</value>
+  </data>
+  <data name="Algorithms_Score" xml:space="preserve">
+    <value>Rezultati ({0})</value>
+  </data>
+  <data name="Algorithms_Runs" xml:space="preserve">
+    <value>Provime</value>
+  </data>
+  <data name="Algorithms_Time" xml:space="preserve">
+    <value>Koha</value>
+  </data>
+  <data name="Algorithms_Selected" xml:space="preserve">
+    <value>I zgjedhur</value>
+  </data>
 </root>

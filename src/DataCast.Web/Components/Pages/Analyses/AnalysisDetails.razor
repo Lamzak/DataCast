@@ -176,5 +176,10 @@ else
                 </MudItem>
             </MudGrid>
         }
+
+        @if (result.Algorithms.Count > 0)
+        {
+            <AlgorithmTable Result="result" />
+        }
     }
 }

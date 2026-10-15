@@ -984,4 +984,25 @@
   <data name="Forecast_SeasonalNaiveChosen" xml:space="preserve">
     <value>DataCast also tried SSA, but repeating last season was more accurate on the validation periods, so the forecast uses it. That is why the model and the baseline have the same errors.</value>
   </data>
+  <data name="Algorithms_Title" xml:space="preserve">
+    <value>Algorithms tried</value>
+  </data>
+  <data name="Algorithms_Hint" xml:space="preserve">
+    <value>DataCast tried these algorithms and chose the best. Scores are measured on validation data within the training part; the final result on the test data (above) applies to the chosen algorithm only.</value>
+  </data>
+  <data name="Algorithms_Algorithm" xml:space="preserve">
+    <value>Algorithm</value>
+  </data>
+  <data name="Algorithms_Score" xml:space="preserve">
+    <value>Score ({0})</value>
+  </data>
+  <data name="Algorithms_Runs" xml:space="preserve">
+    <value>Runs</value>
+  </data>
+  <data name="Algorithms_Time" xml:space="preserve">
+    <value>Time</value>
+  </data>
+  <data name="Algorithms_Selected" xml:space="preserve">
+    <value>Selected</value>
+  </data>
 </root>

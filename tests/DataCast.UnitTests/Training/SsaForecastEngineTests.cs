@@ -108,6 +108,8 @@ public class SsaForecastEngineTests
         Assert.Equal(pattern, result.Value.Result.Forecast!.Forecast.Select(p => p.Value));
         Assert.Equal(0, Metric(result.Value.Result.Metrics, "MeanAbsoluteError"));
         Assert.Equal(result.Value.Result.BaselineMetrics, result.Value.Result.Metrics);
+        Assert.Equal([TimeSeriesRules.SeasonalNaiveMethod, TimeSeriesRules.SsaMethod], result.Value.Result.Algorithms.Select(a => a.Algorithm));
+        Assert.Equal(0, result.Value.Result.Algorithms[0].Score);
     }
 
     [Fact]
@@ -118,6 +120,8 @@ public class SsaForecastEngineTests
 
         Assert.Equal(TimeSeriesRules.SsaMethod, result.Value.Result.BestTrainer);
         Assert.NotEmpty(result.Value.ModelZip);
+        Assert.Equal(TimeSeriesRules.SsaMethod, result.Value.Result.Algorithms[0].Algorithm);
+        Assert.True(result.Value.Result.Algorithms[0].Runs > 1);
         Assert.True(Metric(result.Value.Result.Metrics, "MeanAbsoluteError") < Metric(result.Value.Result.BaselineMetrics, "MeanAbsoluteError"));
     }
 

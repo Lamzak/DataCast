@@ -1,0 +1,45 @@
+@using DataCast.Application.Common.Models
+@inject IStringLocalizer<SharedResource> L
+
+@* Every algorithm the training tried, best first; the chosen one is marked. *@
+<MudPaper Elevation="0" Outlined="true" Class="pa-4 mt-4">
+    <MudText Typo="Typo.h6">@L["Algorithms_Title"]</MudText>
+    <MudText Typo="Typo.caption" Class="mud-text-secondary d-block mb-3">@L["Algorithms_Hint"]</MudText>
+    <MudSimpleTable Dense="true" Hover="true" Elevation="0">
+        <thead>
+            <tr>
+                <th>@L["Algorithms_Algorithm"]</th>
+                <th style="text-align: right">@L["Algorithms_Score", L[$"Metric_{Result.Algorithms[0].Metric}"]]</th>
+                <th style="text-align: right">@L["Algorithms_Runs"]</th>
+                <th style="text-align: right">@L["Algorithms_Time"]</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var algorithm in Result.Algorithms)
+            {
+                var chosen = algorithm.Algorithm == Result.BestTrainer;
+                <tr>
+                    <td>
+                        @if (chosen)
+                        {
+                            <b>@AlgorithmText.Name(L, algorithm)</b>
+                            <MudChip T="string" Size="Size.Small" Color="Color.Primary" Variant="Variant.Text">@L["Algorithms_Selected"]</MudChip>
+                        }
+                        else
+                        {
+                            @AlgorithmText.Name(L, algorithm)
+                        }
+                    </td>
+                    <td style="text-align: right">@MetricFormatter.Format(algorithm.Metric, algorithm.Score)</td>
+                    <td style="text-align: right">@algorithm.Runs</td>
+                    <td style="text-align: right" class="mud-text-secondary">@AlgorithmText.Seconds(algorithm.Seconds)</td>
+                </tr>
+            }
+        </tbody>
+    </MudSimpleTable>
+</MudPaper>
+
+@code {
+    // Only shown when Algorithms is not empty.
+    [Parameter, EditorRequired] public TrainingResult Result { get; set; } = null!;
+}
