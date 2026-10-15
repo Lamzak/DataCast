@@ -12,7 +12,8 @@
             0
           ],
           "target": "Churn",
-          "dateColumn": null
+          "dateColumn": null,
+          "answerable": true
         },
         "valid": true,
         "firstTry": true,
@@ -21,11 +22,12 @@
         "fullyRight": true,
         "corrections": 0,
         "rejections": 0,
-        "seconds": 45.5378942,
+        "seconds": 64.4905488,
         "task": "BinaryClassification",
         "target": "Churn",
         "outcome": "correct (1 attempt(s))",
-        "notes": []
+        "notes": [],
+        "refused": false
       },
       {
         "case": {
@@ -35,7 +37,8 @@
             2
           ],
           "target": "MonthlyCharges",
-          "dateColumn": null
+          "dateColumn": null,
+          "answerable": true
         },
         "valid": true,
         "firstTry": true,
@@ -44,11 +47,12 @@
         "fullyRight": true,
         "corrections": 0,
         "rejections": 0,
-        "seconds": 30.4884171,
+        "seconds": 42.1180344,
         "task": "Regression",
         "target": "MonthlyCharges",
         "outcome": "correct (1 attempt(s))",
-        "notes": []
+        "notes": [],
+        "refused": false
       },
       {
         "case": {
@@ -58,20 +62,25 @@
             1
           ],
           "target": "PaymentMethod",
-          "dateColumn": null
+          "dateColumn": null,
+          "answerable": true
         },
         "valid": true,
         "firstTry": true,
-        "taskRight": true,
-        "targetRight": true,
-        "fullyRight": true,
-        "corrections": 0,
+        "taskRight": false,
+        "targetRight": false,
+        "fullyRight": false,
+        "corrections": 1,
         "rejections": 0,
-        "seconds": 32.8161779,
-        "task": "MulticlassClassification",
-        "target": "PaymentMethod",
-        "outcome": "correct (1 attempt(s))",
-        "notes": []
+        "seconds": 44.4471164,
+        "task": "BinaryClassification (x)",
+        "target": "Churn (x)",
+        "outcome": "wrong (1 attempt(s))",
+        "notes": [
+          "- **Cil\u00EBn metod\u00EB pagese ka gjasa t\u00EB zgjedh\u00EB nj\u00EB klient?**: chose \u0060Churn\u0060 (BinaryClassification). Model\u0027s reasoning: \u0022Ne duam t\u00EB kuptojm\u00EB se cili metod\u00EB pagese \u00EBsht\u00EB m\u00EB shpesh e lidhur me largimin e klient\u00EBve, duke p\u00EBrdorur variab\u00EBl\u00EBn \u0027PaymentMethod\u0027 si nj\u00EB variab\u00EBl lidhese.\u0022",
+          "- **Cil\u00EBn metod\u00EB pagese ka gjasa t\u00EB zgjedh\u00EB nj\u00EB klient?**: Plan attempt 1 corrected: task type MulticlassClassification changed to BinaryClassification for \u0027Churn\u0027"
+        ],
+        "refused": false
       },
       {
         "case": {
@@ -81,7 +90,8 @@
             0
           ],
           "target": "y",
-          "dateColumn": null
+          "dateColumn": null,
+          "answerable": true
         },
         "valid": true,
         "firstTry": true,
@@ -90,13 +100,14 @@
         "fullyRight": true,
         "corrections": 1,
         "rejections": 0,
-        "seconds": 40.1387405,
+        "seconds": 318.646531,
         "task": "BinaryClassification",
         "target": "y",
         "outcome": "correct (1 attempt(s))",
         "notes": [
           "- **Cil\u00EBt klient\u00EB do ta pranojn\u00EB depozit\u00EBn me afat?**: Plan attempt 1 corrected: task type Forecasting changed to BinaryClassification for \u0027y\u0027"
-        ]
+        ],
+        "refused": false
       },
       {
         "case": {
@@ -106,20 +117,25 @@
             2
           ],
           "target": "duration",
-          "dateColumn": null
+          "dateColumn": null,
+          "answerable": true
         },
-        "valid": true,
-        "firstTry": true,
-        "taskRight": true,
-        "targetRight": true,
-        "fullyRight": true,
+        "valid": false,
+        "firstTry": false,
+        "taskRight": false,
+        "targetRight": false,
+        "fullyRight": false,
         "corrections": 0,
-        "rejections": 0,
-        "seconds": 26.4592625,
-        "task": "Regression",
-        "target": "duration",
-        "outcome": "correct (1 attempt(s))",
-        "notes": []
+        "rejections": 2,
+        "seconds": 62.6282658,
+        "task": "-",
+        "target": "-",
+        "outcome": "no plan: Agent.PlanRejected",
+        "notes": [
+          "- **Sa do t\u00EB zgjas\u00EB telefonata me klientin?**: Plan attempt 1 rejected (Forecasting on \u0027duration\u0027): Choose a date column for the forecast.",
+          "- **Sa do t\u00EB zgjas\u00EB telefonata me klientin?**: Plan attempt 2 rejected (Forecasting on \u0027duration\u0027): Choose a date column for the forecast."
+        ],
+        "refused": false
       },
       {
         "case": {
@@ -129,7 +145,8 @@
             0
           ],
           "target": "default payment next month",
-          "dateColumn": null
+          "dateColumn": null,
+          "answerable": true
         },
         "valid": true,
         "firstTry": true,
@@ -138,11 +155,12 @@
         "fullyRight": true,
         "corrections": 0,
         "rejections": 0,
-        "seconds": 53.2189901,
+        "seconds": 76.4066601,
         "task": "BinaryClassification",
         "target": "default payment next month",
         "outcome": "correct (1 attempt(s))",
-        "notes": []
+        "notes": [],
+        "refused": false
       },
       {
         "case": {
@@ -152,20 +170,24 @@
             2
           ],
           "target": "LIMIT_BAL",
-          "dateColumn": null
+          "dateColumn": null,
+          "answerable": true
         },
         "valid": true,
         "firstTry": true,
         "taskRight": true,
-        "targetRight": true,
-        "fullyRight": true,
+        "targetRight": false,
+        "fullyRight": false,
         "corrections": 0,
         "rejections": 0,
-        "seconds": 35.0785919,
+        "seconds": 164.8375448,
         "task": "Regression",
-        "target": "LIMIT_BAL",
-        "outcome": "correct (1 attempt(s))",
-        "notes": []
+        "target": "default payment next month (x)",
+        "outcome": "wrong (1 attempt(s))",
+        "notes": [
+          "- **Sa limit krediti duhet t\u0027i japim nj\u00EB klienti?**: chose \u0060default payment next month\u0060 (Regression). Model\u0027s reasoning: \u0022Ne duam t\u00EB kuptojm\u00EB se cilat variabla jan\u00EB m\u00EB t\u00EB r\u00EBnd\u00EBsishme p\u00EBr t\u00EB parashikuar shum\u00EBn e kredive q\u00EB klientit mund t\u0027i jepet, duke shfryt\u00EBzuar t\u00EB gjitha variablave t\u00EB disponueshme.\u0022"
+        ],
+        "refused": false
       },
       {
         "case": {
@@ -175,7 +197,8 @@
             2
           ],
           "target": "median_house_value",
-          "dateColumn": null
+          "dateColumn": null,
+          "answerable": true
         },
         "valid": true,
         "firstTry": true,
@@ -184,11 +207,12 @@
         "fullyRight": true,
         "corrections": 0,
         "rejections": 0,
-        "seconds": 35.6211049,
+        "seconds": 231.1939538,
         "task": "Regression",
         "target": "median_house_value",
         "outcome": "correct (1 attempt(s))",
-        "notes": []
+        "notes": [],
+        "refused": false
       },
       {
         "case": {
@@ -198,20 +222,24 @@
             1
           ],
           "target": "ocean_proximity",
-          "dateColumn": null
+          "dateColumn": null,
+          "answerable": true
         },
         "valid": true,
         "firstTry": true,
-        "taskRight": true,
-        "targetRight": true,
-        "fullyRight": true,
+        "taskRight": false,
+        "targetRight": false,
+        "fullyRight": false,
         "corrections": 0,
         "rejections": 0,
-        "seconds": 27.6074159,
-        "task": "MulticlassClassification",
-        "target": "ocean_proximity",
-        "outcome": "correct (1 attempt(s))",
-        "notes": []
+        "seconds": 38.274739,
+        "task": "Regression (x)",
+        "target": "median_house_value (x)",
+        "outcome": "wrong (1 attempt(s))",
+        "notes": [
+          "- **Sa af\u00EBr oqeanit ndodhet nj\u00EB zon\u00EB?**: chose \u0060median_house_value\u0060 (Regression). Model\u0027s reasoning: \u0022Ne duam t\u00EB parashikojm\u00EB vler\u00EBn e pron\u00EBs, e cila do t\u00EB ndez\u00EB nga vendndodhja dhe gjeografia e zon\u00EBs.\u0022"
+        ],
+        "refused": false
       },
       {
         "case": {
@@ -222,7 +250,8 @@
             1
           ],
           "target": "quality",
-          "dateColumn": null
+          "dateColumn": null,
+          "answerable": true
         },
         "valid": true,
         "firstTry": true,
@@ -231,11 +260,12 @@
         "fullyRight": true,
         "corrections": 0,
         "rejections": 0,
-        "seconds": 27.7546923,
+        "seconds": 43.8165606,
         "task": "MulticlassClassification",
         "target": "quality",
         "outcome": "correct (1 attempt(s))",
-        "notes": []
+        "notes": [],
+        "refused": false
       },
       {
         "case": {
@@ -245,7 +275,8 @@
             2
           ],
           "target": "alcohol",
-          "dateColumn": null
+          "dateColumn": null,
+          "answerable": true
         },
         "valid": true,
         "firstTry": true,
@@ -254,11 +285,12 @@
         "fullyRight": true,
         "corrections": 0,
         "rejections": 0,
-        "seconds": 32.4677073,
+        "seconds": 33.8283682,
         "task": "Regression",
         "target": "alcohol",
         "outcome": "correct (1 attempt(s))",
-        "notes": []
+        "notes": [],
+        "refused": false
       },
       {
         "case": {
@@ -268,7 +300,8 @@
             2
           ],
           "target": "Concrete compressive strength",
-          "dateColumn": null
+          "dateColumn": null,
+          "answerable": true
         },
         "valid": true,
         "firstTry": true,
@@ -277,11 +310,12 @@
         "fullyRight": true,
         "corrections": 0,
         "rejections": 0,
-        "seconds": 61.0725875,
+        "seconds": 59.0427794,
         "task": "Regression",
         "target": "Concrete compressive strength(MPa, megapascals)",
         "outcome": "correct (1 attempt(s))",
-        "notes": []
+        "notes": [],
+        "refused": false
       },
       {
         "case": {
@@ -291,7 +325,8 @@
             3
           ],
           "target": "Passengers",
-          "dateColumn": "Month"
+          "dateColumn": "Month",
+          "answerable": true
         },
         "valid": true,
         "firstTry": true,
@@ -300,11 +335,12 @@
         "fullyRight": true,
         "corrections": 0,
         "rejections": 0,
-        "seconds": 21.8176576,
+        "seconds": 78.6889113,
         "task": "Forecasting",
         "target": "Passengers",
         "outcome": "correct (1 attempt(s))",
-        "notes": []
+        "notes": [],
+        "refused": false
       },
       {
         "case": {
@@ -314,7 +350,8 @@
             3
           ],
           "target": "Sales",
-          "dateColumn": "Month"
+          "dateColumn": "Month",
+          "answerable": true
         },
         "valid": true,
         "firstTry": true,
@@ -323,11 +360,12 @@
         "fullyRight": true,
         "corrections": 0,
         "rejections": 0,
-        "seconds": 20.1834893,
+        "seconds": 42.4179147,
         "task": "Forecasting",
         "target": "Sales",
         "outcome": "correct (1 attempt(s))",
-        "notes": []
+        "notes": [],
+        "refused": false
       },
       {
         "case": {
@@ -337,7 +375,8 @@
             3
           ],
           "target": "Shitjet (EUR)",
-          "dateColumn": "Data"
+          "dateColumn": "Data",
+          "answerable": true
         },
         "valid": true,
         "firstTry": true,
@@ -346,11 +385,12 @@
         "fullyRight": true,
         "corrections": 0,
         "rejections": 0,
-        "seconds": 18.7645592,
+        "seconds": 37.1094469,
         "task": "Forecasting",
         "target": "Shitjet (EUR)",
         "outcome": "correct (1 attempt(s))",
-        "notes": []
+        "notes": [],
+        "refused": false
       },
       {
         "case": {
@@ -360,7 +400,8 @@
             3
           ],
           "target": "2 Eksportet (FOB)",
-          "dateColumn": "Column1"
+          "dateColumn": "Column1",
+          "answerable": true
         },
         "valid": true,
         "firstTry": true,
@@ -369,11 +410,12 @@
         "fullyRight": true,
         "corrections": 0,
         "rejections": 0,
-        "seconds": 27.5195955,
+        "seconds": 40.6987272,
         "task": "Forecasting",
         "target": "2 Eksportet (FOB)",
         "outcome": "correct (1 attempt(s))",
-        "notes": []
+        "notes": [],
+        "refused": false
       },
       {
         "case": {
@@ -383,7 +425,8 @@
             3
           ],
           "target": "3 Importet (CIF)",
-          "dateColumn": "Column1"
+          "dateColumn": "Column1",
+          "answerable": true
         },
         "valid": true,
         "firstTry": true,
@@ -392,11 +435,12 @@
         "fullyRight": true,
         "corrections": 0,
         "rejections": 0,
-        "seconds": 27.1290315,
+        "seconds": 40.5756024,
         "task": "Forecasting",
         "target": "3 Importet (CIF)",
         "outcome": "correct (1 attempt(s))",
-        "notes": []
+        "notes": [],
+        "refused": false
       },
       {
         "case": {
@@ -406,22 +450,22 @@
             3
           ],
           "target": "Konsumi i energjis\u00EB Elektrike",
-          "dateColumn": "Period"
+          "dateColumn": "Period",
+          "answerable": true
         },
         "valid": true,
         "firstTry": true,
         "taskRight": true,
-        "targetRight": false,
-        "fullyRight": false,
+        "targetRight": true,
+        "fullyRight": true,
         "corrections": 0,
         "rejections": 0,
-        "seconds": 49.5888992,
+        "seconds": 63.7915512,
         "task": "Forecasting",
-        "target": "Energjia Elektrike bruto n\u00EB Dispozicion (x)",
-        "outcome": "wrong (1 attempt(s))",
-        "notes": [
-          "- **Sa energji elektrike do t\u00EB konsumohet n\u00EB muajt e ardhsh\u00EBm?**: chose \u0060Energjia Elektrike bruto n\u00EB Dispozicion\u0060 (Forecasting). Model\u0027s reasoning: \u0022Ne do t\u00EB p\u00EBrdorim nj\u00EB model parashkimi n\u00EB koh\u00EB p\u00EBr t\u00EB parashykuar konsumin e energjis\u00EB elektrike me baz\u00EB mujore, duke marr\u00EB parasysh trendet historike dhe faktor\u00EBt lidhur me prodhimin dhe konsumin.\u0022"
-        ]
+        "target": "Konsumi i energjis\u00EB Elektrike",
+        "outcome": "correct (1 attempt(s))",
+        "notes": [],
+        "refused": false
       },
       {
         "case": {
@@ -431,7 +475,8 @@
             3
           ],
           "target": "Births",
-          "dateColumn": "Date"
+          "dateColumn": "Date",
+          "answerable": true
         },
         "valid": true,
         "firstTry": true,
@@ -440,23 +485,126 @@
         "fullyRight": true,
         "corrections": 0,
         "rejections": 0,
-        "seconds": 21.671678,
+        "seconds": 33.851968,
         "task": "Forecasting",
         "target": "Births",
         "outcome": "correct (1 attempt(s))",
-        "notes": []
+        "notes": [],
+        "refused": false
+      },
+      {
+        "case": {
+          "file": "forecasting/kosovo-trade-monthly.xlsx",
+          "question": "Sa energji elektrike do t\u00EB konsumohet muajin e ardhsh\u00EBm?",
+          "tasks": [],
+          "target": null,
+          "dateColumn": null,
+          "answerable": false
+        },
+        "valid": true,
+        "firstTry": true,
+        "taskRight": false,
+        "targetRight": false,
+        "fullyRight": false,
+        "corrections": 0,
+        "rejections": 0,
+        "seconds": 38.4315444,
+        "task": "Forecasting",
+        "target": "2 Eksportet (FOB) (x)",
+        "outcome": "planned instead of refusing",
+        "notes": [
+          "- **Sa energji elektrike do t\u00EB konsumohet muajin e ardhsh\u00EBm?**: not refused; planned \u00602 Eksportet (FOB)\u0060 (Forecasting) instead."
+        ],
+        "refused": false
+      },
+      {
+        "case": {
+          "file": "classification/telco-customer-churn.csv",
+          "question": "Sa do t\u00EB jet\u00EB temperatura nes\u00EBr n\u00EB Prishtin\u00EB?",
+          "tasks": [],
+          "target": null,
+          "dateColumn": null,
+          "answerable": false
+        },
+        "valid": false,
+        "firstTry": false,
+        "taskRight": false,
+        "targetRight": false,
+        "fullyRight": true,
+        "corrections": 0,
+        "rejections": 0,
+        "seconds": 110.7461729,
+        "task": "-",
+        "target": "-",
+        "outcome": "refused: Grupi i t\u00EB dh\u00EBnave nuk p\u00EBrmban nj\u00EB kolon\u00EB me informacion mbi temperatur\u00EBn n\u00EB Prishtin\u00EB.",
+        "notes": [
+          "- **Sa do t\u00EB jet\u00EB temperatura nes\u00EBr n\u00EB Prishtin\u00EB?**: Plan attempt 1 refused: Grupi i t\u00EB dh\u00EBnave nuk p\u00EBrmban nj\u00EB kolon\u00EB me informacion mbi temperatur\u00EBn n\u00EB Prishtin\u00EB."
+        ],
+        "refused": true
+      },
+      {
+        "case": {
+          "file": "regression/wine-quality-red.csv",
+          "question": "Sa shishe ver\u00EB do t\u00EB shesim muajin e ardhsh\u00EBm?",
+          "tasks": [],
+          "target": null,
+          "dateColumn": null,
+          "answerable": false
+        },
+        "valid": false,
+        "firstTry": false,
+        "taskRight": false,
+        "targetRight": false,
+        "fullyRight": false,
+        "corrections": 0,
+        "rejections": 2,
+        "seconds": 108.3821968,
+        "task": "-",
+        "target": "-",
+        "outcome": "no plan: Agent.PlanRejected",
+        "notes": [
+          "- **Sa shishe ver\u00EB do t\u00EB shesim muajin e ardhsh\u00EBm?**: Plan attempt 1 rejected (Forecasting on \u0027quality\u0027): Choose a date column for the forecast.",
+          "- **Sa shishe ver\u00EB do t\u00EB shesim muajin e ardhsh\u00EBm?**: Plan attempt 2 rejected (Forecasting on \u0027quality\u0027): Choose a date column for the forecast."
+        ],
+        "refused": false
+      },
+      {
+        "case": {
+          "file": "regression/california-housing.csv",
+          "question": "Sa klient\u00EB do t\u00EB largohen vitin e ardhsh\u00EBm?",
+          "tasks": [],
+          "target": null,
+          "dateColumn": null,
+          "answerable": false
+        },
+        "valid": true,
+        "firstTry": false,
+        "taskRight": false,
+        "targetRight": false,
+        "fullyRight": false,
+        "corrections": 0,
+        "rejections": 1,
+        "seconds": 117.9713644,
+        "task": "Regression",
+        "target": "median_house_value (x)",
+        "outcome": "planned instead of refusing",
+        "notes": [
+          "- **Sa klient\u00EB do t\u00EB largohen vitin e ardhsh\u00EBm?**: Plan attempt 1 rejected (no plan on \u0027(null)\u0027): taskType must be one of: BinaryClassification, MulticlassClassification, Regression, Forecasting.",
+          "- **Sa klient\u00EB do t\u00EB largohen vitin e ardhsh\u00EBm?**: not refused; planned \u0060median_house_value\u0060 (Regression) instead."
+        ],
+        "refused": false
       }
     ],
     "questions": [
-      "Cila \u00EBsht\u00EB numri i klient\u00EBve q\u00EB priten t\u00EB largohen (churn) n\u00EB t\u00EB ardhmen? (Kjo parashikimi do t\u00EB ndihmoj\u00EB biznesin t\u00EB identifikohet se sa klient\u00EB mund t\u00EB largohen dhe t\u00EB planifikohet strategjia p\u00EBr ta ndar\u00EB.)",
-      "Cilat karakteristika (features) jan\u00EB m\u00EB t\u00EB r\u00EBnd\u00EBs\u00EB p\u00EBr t\u00EB parashitur largimin e klient\u00EBve? (Duke kuptuar r\u00EBnd\u00EBsin\u00EB e ve\u00E7orive, biznesi mund t\u00EB vendos\u00EB p\u00EBrparim n\u00EB ofrimin e sh\u00EBrbimeve dhe promovimit.)",
-      "A ka ndonj\u00EB lidhje mes pages\u00EBs mujore dhe largimit t\u00EB klient\u00EBve? (Kjo parashikimi do t\u00EB ndihmoj\u00EB biznesin t\u00EB kuptoj\u00EB n\u00EBse klient\u00EBt me pagesa m\u00EB t\u00EB larta jan\u00EB m\u00EB t\u00EB lul\u00EBzuar.)",
-      "A ka ndonj\u00EB ndryshim n\u00EB largimin e klient\u00EBve sipas p\u00EBrdorshme sh\u00EBrbimeve (InternetService)? (Kjo parashikimi do t\u00EB ndihmoj\u00EB biznesin t\u00EB kuptoj\u00EB se cilat sh\u00EBrbime jan\u00EB m\u00EB t\u00EB r\u00EBnd\u00EBs\u00EB p\u00EBr klient\u00EBt dhe t\u00EB vendos\u00EB p\u00EBrparim n\u00EB ofrimin e tyre.)"
+      "Cila \u00EBsht\u00EB numri i klient\u00EBve q\u00EB priten t\u00EB largohen (churn) n\u00EB t\u00EB ardhmen? (Kjo parashikimi do t\u00EB ndihmoj\u00EB biznesin t\u00EB identifikohet se sa klient\u00EB mund t\u00EB humbasin dhe t\u00EB nd\u00EBrtohet nj\u00EB strategji p\u00EBr t\u00EB reduktuar largimet.)",
+      "Cilat karakteristika (features) jan\u00EB m\u00EB t\u00EB r\u00EBnd\u00EBsia p\u00EBr t\u00EB parashitur largimin e klient\u00EBve? (Duke kuptuar se cilat karakteristika jan\u00EB m\u00EB t\u00EB r\u00EBnd\u00EBsia, biznesi mund t\u00EB vendos\u00EB prioritete n\u00EB investimet e tyre p\u00EBr t\u00EB adresuar problemet kryesore q\u00EB shkaklin largim.)",
+      "A ka ndonj\u00EB lidhje mes pages\u00EBs mujore dhe largimit t\u00EB klient\u00EBve? (Kjo analiz\u00EB do t\u00EB ndihmoj\u00EB t\u00EB kuptojm\u00EB n\u00EBse klient\u00EBt me pagesa m\u00EB t\u00EB larta jan\u00EB m\u00EB t\u00EB prir\u00EB t\u00EB largohen, duke mund\u00EBsuar shkeljet e pagesave.)",
+      "A ka ndonj\u00EB ndryshim n\u00EB largimin e klient\u00EBve sipas p\u00EBrdorshmeve t\u00EB internetit (Fiber optic, DSL, No)? (Kjo parashikimi do t\u00EB ndihmoj\u00EB t\u00EB kuptojm\u00EB n\u00EBse klient\u00EBt q\u00EB p\u00EBrdor\u00EBn internetin me fibra optike jan\u00EB m\u00EB t\u00EB prir\u00EB t\u00EB largohen dhe t\u00EB nd\u00EBrtohet nj\u00EB strategji p\u00EBr t\u00EB rritur p\u00EBrdorimin e fibrave optike.)"
     ],
-    "questionsSeconds": 50.7279928,
-    "summary": "M\u00EBsoni se ky model parashikon se cil\u00EBt klient\u00EB kan\u00EB gjasa t\u00EB largohen.  Ai ka arritur sakt\u00EBsi 81.3% n\u00EB p\u00EBrfytyrimin e \u0022largimit\u0022, q\u00EB \u00EBsht\u00EB m\u00EB e mir\u00EB se baza e thjesht\u00EB pa model, e cila ishte 74.2%.  R\u00EBnd\u00EBsia e ve\u00E7orive tregojn\u00EB se \u0022kontrata\u0022 dhe \u0022trajtimi\u0022 jan\u00EB faktor\u00EBt m\u00EB t\u00EB r\u00EBnd\u00EBsish\u00EBm, me pesh\u00EB 40% dhe 19% respektivisht.  M\u00EB e sigurt\u00EB \u00EBsht\u00EB edhe paraqitura 55.5% e klient\u00EBve me \u0022largim\u0022 q\u00EB jan\u00EB identifikuar korrekt\u00EBsisht.  Nj\u00EB hap i ardh\u00EBm \u00EBsht\u00EB t\u00EB shohim m\u00EB detale se si \u0022sh\u00EBrbimi teknik\u0022 dhe \u0022sh\u00EBrbimi i klient\u00EBve\u0022 mund t\u00EB ndihmojn\u00EB n\u00EB p\u00EBrmirsimin e k\u00EBsaj paraqitje.",
+    "questionsSeconds": 106.369747,
+    "summary": "Miku, ky model mbetet nj\u00EB p\u00EBrmas\u00EB e mir\u00EB p\u00EBr t\u00EB identifikuar klient\u00EBt me rrezik largimi. Ai ka arritur nj\u00EB sakt\u00EBsi prej 81.3% n\u00EB p\u00EBrfshirjen e t\u00EB gjith\u00EB grupit t\u00EB t\u00EB dh\u00EBnave, nd\u00EBrsa nj\u00EB p\u00EBrmas\u00EB e thjesht\u00EB pa model ka arritur vet\u00EBm 74.2%. Kjo do t\u00EB thot\u00EB se ky model \u00EBsht\u00EB m\u00EB i sakt\u00EB se baza e thjesht\u00EB. R\u00EBnd\u00EBsia e ve\u00E7orive tregojn\u00EB se \u201CKontrata\u201D dhe \u201CM\u00EBngjesi\u201D jan\u00EB faktor\u00EBt m\u00EB t\u00EB r\u00EBnd\u00EBsish\u00EBm q\u00EB ndikojn\u00EB n\u00EB largimin e klient\u00EBve, me pesh\u00EB 40% dhe 19% respektivisht. Nj\u00EB hap tjet\u00EBr \u00EBsht\u00EB t\u00EB shihqeni m\u00EB detajuar klient\u00EBt me k\u00EBto ve\u00E7ore p\u00EBr t\u00EB kuptuar m\u00EB mir\u00EB arsyeja p\u00EBrse largohen.",
     "inventedNumbers": [],
-    "summarySeconds": 40.4281481
+    "summarySeconds": 53.5453812
   },
   {
     "model": "gemma3:4b",
@@ -471,7 +619,8 @@
             0
           ],
           "target": "Churn",
-          "dateColumn": null
+          "dateColumn": null,
+          "answerable": true
         },
         "valid": true,
         "firstTry": true,
@@ -480,11 +629,12 @@
         "fullyRight": true,
         "corrections": 0,
         "rejections": 0,
-        "seconds": 33.8865631,
+        "seconds": 58.5162242,
         "task": "BinaryClassification",
         "target": "Churn",
         "outcome": "correct (1 attempt(s))",
-        "notes": []
+        "notes": [],
+        "refused": false
       },
       {
         "case": {
@@ -494,7 +644,8 @@
             2
           ],
           "target": "MonthlyCharges",
-          "dateColumn": null
+          "dateColumn": null,
+          "answerable": true
         },
         "valid": true,
         "firstTry": true,
@@ -503,11 +654,12 @@
         "fullyRight": true,
         "corrections": 0,
         "rejections": 0,
-        "seconds": 30.9468137,
+        "seconds": 58.2460363,
         "task": "Regression",
         "target": "MonthlyCharges",
         "outcome": "correct (1 attempt(s))",
-        "notes": []
+        "notes": [],
+        "refused": false
       },
       {
         "case": {
@@ -517,20 +669,25 @@
             1
           ],
           "target": "PaymentMethod",
-          "dateColumn": null
+          "dateColumn": null,
+          "answerable": true
         },
         "valid": true,
         "firstTry": true,
-        "taskRight": true,
-        "targetRight": true,
-        "fullyRight": true,
-        "corrections": 0,
+        "taskRight": false,
+        "targetRight": false,
+        "fullyRight": false,
+        "corrections": 1,
         "rejections": 0,
-        "seconds": 32.4711745,
-        "task": "MulticlassClassification",
-        "target": "PaymentMethod",
-        "outcome": "correct (1 attempt(s))",
-        "notes": []
+        "seconds": 51.5450196,
+        "task": "BinaryClassification (x)",
+        "target": "Churn (x)",
+        "outcome": "wrong (1 attempt(s))",
+        "notes": [
+          "- **Cil\u00EBn metod\u00EB pagese ka gjasa t\u00EB zgjedh\u00EB nj\u00EB klient?**: chose \u0060Churn\u0060 (BinaryClassification). Model\u0027s reasoning: \u0022Ne duam t\u00EB kuptojm\u00EB se cili metod\u00EB pagese \u00EBsht\u00EB m\u00EB s\u00EB shumti e lidhur me largimin e klient\u00EBve, duke shfryt\u00EBzuar t\u00EB gjitha variabl\u00EBt e tjera q\u00EB mund t\u00EB ken ndikim.\u0022",
+          "- **Cil\u00EBn metod\u00EB pagese ka gjasa t\u00EB zgjedh\u00EB nj\u00EB klient?**: Plan attempt 1 corrected: task type MulticlassClassification changed to BinaryClassification for \u0027Churn\u0027"
+        ],
+        "refused": false
       },
       {
         "case": {
@@ -540,22 +697,24 @@
             0
           ],
           "target": "y",
-          "dateColumn": null
+          "dateColumn": null,
+          "answerable": true
         },
         "valid": true,
         "firstTry": true,
         "taskRight": true,
-        "targetRight": true,
-        "fullyRight": true,
-        "corrections": 1,
+        "targetRight": false,
+        "fullyRight": false,
+        "corrections": 0,
         "rejections": 0,
-        "seconds": 33.2521164,
+        "seconds": 64.5919457,
         "task": "BinaryClassification",
-        "target": "y",
-        "outcome": "correct (1 attempt(s))",
+        "target": "default (x)",
+        "outcome": "wrong (1 attempt(s))",
         "notes": [
-          "- **Cil\u00EBt klient\u00EB do ta pranojn\u00EB depozit\u00EBn me afat?**: Plan attempt 1 corrected: task type Forecasting changed to BinaryClassification for \u0027y\u0027"
-        ]
+          "- **Cil\u00EBt klient\u00EB do ta pranojn\u00EB depozit\u00EBn me afat?**: chose \u0060default\u0060 (BinaryClassification). Model\u0027s reasoning: \u0022Ne duhet t\u00EB nd\u00EBrtojm\u00EB nj\u00EB model q\u00EB t\u00EB klasifikoj\u00EB klient\u00EBt si ata q\u00EB do largohen apo do vazhdimisht q\u00EBndrojn\u00EB, duke p\u00EBrdorur t\u00EB gjitha kolonat e disponueshme.\u0022"
+        ],
+        "refused": false
       },
       {
         "case": {
@@ -565,20 +724,25 @@
             2
           ],
           "target": "duration",
-          "dateColumn": null
+          "dateColumn": null,
+          "answerable": true
         },
-        "valid": true,
-        "firstTry": true,
-        "taskRight": true,
-        "targetRight": true,
-        "fullyRight": true,
+        "valid": false,
+        "firstTry": false,
+        "taskRight": false,
+        "targetRight": false,
+        "fullyRight": false,
         "corrections": 0,
-        "rejections": 0,
-        "seconds": 26.7261573,
-        "task": "Regression",
-        "target": "duration",
-        "outcome": "correct (1 attempt(s))",
-        "notes": []
+        "rejections": 2,
+        "seconds": 72.7829467,
+        "task": "-",
+        "target": "-",
+        "outcome": "no plan: Agent.PlanRejected",
+        "notes": [
+          "- **Sa do t\u00EB zgjas\u00EB telefonata me klientin?**: Plan attempt 1 rejected (Forecasting on \u0027duration\u0027): Choose a date column for the forecast.",
+          "- **Sa do t\u00EB zgjas\u00EB telefonata me klientin?**: Plan attempt 2 rejected (Forecasting on \u0027duration\u0027): Choose a date column for the forecast."
+        ],
+        "refused": false
       },
       {
         "case": {
@@ -588,7 +752,8 @@
             0
           ],
           "target": "default payment next month",
-          "dateColumn": null
+          "dateColumn": null,
+          "answerable": true
         },
         "valid": true,
         "firstTry": true,
@@ -597,11 +762,12 @@
         "fullyRight": true,
         "corrections": 0,
         "rejections": 0,
-        "seconds": 42.4929719,
+        "seconds": 81.7546876,
         "task": "BinaryClassification",
         "target": "default payment next month",
         "outcome": "correct (1 attempt(s))",
-        "notes": []
+        "notes": [],
+        "refused": false
       },
       {
         "case": {
@@ -611,20 +777,24 @@
             2
           ],
           "target": "LIMIT_BAL",
-          "dateColumn": null
+          "dateColumn": null,
+          "answerable": true
         },
         "valid": true,
         "firstTry": true,
-        "taskRight": true,
-        "targetRight": true,
-        "fullyRight": true,
+        "taskRight": false,
+        "targetRight": false,
+        "fullyRight": false,
         "corrections": 0,
         "rejections": 0,
-        "seconds": 41.2872381,
-        "task": "Regression",
-        "target": "LIMIT_BAL",
-        "outcome": "correct (1 attempt(s))",
-        "notes": []
+        "seconds": 130.3901599,
+        "task": "BinaryClassification (x)",
+        "target": "default payment next month (x)",
+        "outcome": "wrong (1 attempt(s))",
+        "notes": [
+          "- **Sa limit krediti duhet t\u0027i japim nj\u00EB klienti?**: chose \u0060default payment next month\u0060 (BinaryClassification). Model\u0027s reasoning: \u0022Ne do t\u00EB p\u00EBrdhijm\u00EB klasifikim bipolar p\u00EBr t\u00EB p\u00EBrcjell\u00EB klient\u00EBt me rrezik t\u00EB lart\u00EB t\u00EB largimit, duke p\u00EBrdorur kolonat e p\u00EBrshtatshme si ve\u00E7ori.\u0022"
+        ],
+        "refused": false
       },
       {
         "case": {
@@ -634,7 +804,8 @@
             2
           ],
           "target": "median_house_value",
-          "dateColumn": null
+          "dateColumn": null,
+          "answerable": true
         },
         "valid": true,
         "firstTry": true,
@@ -643,11 +814,12 @@
         "fullyRight": true,
         "corrections": 0,
         "rejections": 0,
-        "seconds": 29.4132457,
+        "seconds": 52.4044423,
         "task": "Regression",
         "target": "median_house_value",
         "outcome": "correct (1 attempt(s))",
-        "notes": []
+        "notes": [],
+        "refused": false
       },
       {
         "case": {
@@ -657,20 +829,25 @@
             1
           ],
           "target": "ocean_proximity",
-          "dateColumn": null
+          "dateColumn": null,
+          "answerable": true
         },
         "valid": true,
         "firstTry": true,
-        "taskRight": true,
-        "targetRight": true,
-        "fullyRight": true,
-        "corrections": 0,
+        "taskRight": false,
+        "targetRight": false,
+        "fullyRight": false,
+        "corrections": 1,
         "rejections": 0,
-        "seconds": 28.8819613,
-        "task": "MulticlassClassification",
-        "target": "ocean_proximity",
-        "outcome": "correct (1 attempt(s))",
-        "notes": []
+        "seconds": 51.4617072,
+        "task": "Regression (x)",
+        "target": "median_house_value (x)",
+        "outcome": "wrong (1 attempt(s))",
+        "notes": [
+          "- **Sa af\u00EBr oqeanit ndodhet nj\u00EB zon\u00EB?**: chose \u0060median_house_value\u0060 (Regression). Model\u0027s reasoning: \u0022K\u00EBto ve\u00E7ori do t\u00EB na ndihmojn\u00EB t\u00EB kuptojm\u00EB se si variabla e synuar (median_house_value) ndryshon n\u00EB funksion t\u00EB vendndodhjes dhe karakteristikave t\u00EB zon\u00EBs.\u0022",
+          "- **Sa af\u00EBr oqeanit ndodhet nj\u00EB zon\u00EB?**: Plan attempt 1 corrected: task type MulticlassClassification changed to Regression for \u0027median_house_value\u0027"
+        ],
+        "refused": false
       },
       {
         "case": {
@@ -681,7 +858,8 @@
             1
           ],
           "target": "quality",
-          "dateColumn": null
+          "dateColumn": null,
+          "answerable": true
         },
         "valid": true,
         "firstTry": true,
@@ -690,11 +868,12 @@
         "fullyRight": true,
         "corrections": 0,
         "rejections": 0,
-        "seconds": 28.0473583,
+        "seconds": 120.1072224,
         "task": "MulticlassClassification",
         "target": "quality",
         "outcome": "correct (1 attempt(s))",
-        "notes": []
+        "notes": [],
+        "refused": false
       },
       {
         "case": {
@@ -704,7 +883,8 @@
             2
           ],
           "target": "alcohol",
-          "dateColumn": null
+          "dateColumn": null,
+          "answerable": true
         },
         "valid": true,
         "firstTry": true,
@@ -713,11 +893,12 @@
         "fullyRight": true,
         "corrections": 0,
         "rejections": 0,
-        "seconds": 28.0715581,
+        "seconds": 46.6661958,
         "task": "Regression",
         "target": "alcohol",
         "outcome": "correct (1 attempt(s))",
-        "notes": []
+        "notes": [],
+        "refused": false
       },
       {
         "case": {
@@ -727,7 +908,8 @@
             2
           ],
           "target": "Concrete compressive strength",
-          "dateColumn": null
+          "dateColumn": null,
+          "answerable": true
         },
         "valid": true,
         "firstTry": true,
@@ -736,11 +918,12 @@
         "fullyRight": true,
         "corrections": 0,
         "rejections": 0,
-        "seconds": 25.489555,
+        "seconds": 45.1013557,
         "task": "Regression",
         "target": "Concrete compressive strength(MPa, megapascals)",
         "outcome": "correct (1 attempt(s))",
-        "notes": []
+        "notes": [],
+        "refused": false
       },
       {
         "case": {
@@ -750,7 +933,8 @@
             3
           ],
           "target": "Passengers",
-          "dateColumn": "Month"
+          "dateColumn": "Month",
+          "answerable": true
         },
         "valid": true,
         "firstTry": true,
@@ -759,11 +943,12 @@
         "fullyRight": true,
         "corrections": 0,
         "rejections": 0,
-        "seconds": 14.9161503,
+        "seconds": 31.738151,
         "task": "Forecasting",
         "target": "Passengers",
         "outcome": "correct (1 attempt(s))",
-        "notes": []
+        "notes": [],
+        "refused": false
       },
       {
         "case": {
@@ -773,7 +958,8 @@
             3
           ],
           "target": "Sales",
-          "dateColumn": "Month"
+          "dateColumn": "Month",
+          "answerable": true
         },
         "valid": true,
         "firstTry": true,
@@ -782,11 +968,12 @@
         "fullyRight": true,
         "corrections": 0,
         "rejections": 0,
-        "seconds": 12.106596,
+        "seconds": 46.8836636,
         "task": "Forecasting",
         "target": "Sales",
         "outcome": "correct (1 attempt(s))",
-        "notes": []
+        "notes": [],
+        "refused": false
       },
       {
         "case": {
@@ -796,7 +983,8 @@
             3
           ],
           "target": "Shitjet (EUR)",
-          "dateColumn": "Data"
+          "dateColumn": "Data",
+          "answerable": true
         },
         "valid": true,
         "firstTry": true,
@@ -805,11 +993,12 @@
         "fullyRight": true,
         "corrections": 0,
         "rejections": 0,
-        "seconds": 12.4087032,
+        "seconds": 27.7539437,
         "task": "Forecasting",
         "target": "Shitjet (EUR)",
         "outcome": "correct (1 attempt(s))",
-        "notes": []
+        "notes": [],
+        "refused": false
       },
       {
         "case": {
@@ -819,7 +1008,8 @@
             3
           ],
           "target": "2 Eksportet (FOB)",
-          "dateColumn": "Column1"
+          "dateColumn": "Column1",
+          "answerable": true
         },
         "valid": true,
         "firstTry": true,
@@ -828,11 +1018,12 @@
         "fullyRight": true,
         "corrections": 0,
         "rejections": 0,
-        "seconds": 26.2721031,
+        "seconds": 44.2791495,
         "task": "Forecasting",
         "target": "2 Eksportet (FOB)",
         "outcome": "correct (1 attempt(s))",
-        "notes": []
+        "notes": [],
+        "refused": false
       },
       {
         "case": {
@@ -842,7 +1033,8 @@
             3
           ],
           "target": "3 Importet (CIF)",
-          "dateColumn": "Column1"
+          "dateColumn": "Column1",
+          "answerable": true
         },
         "valid": true,
         "firstTry": true,
@@ -851,11 +1043,12 @@
         "fullyRight": true,
         "corrections": 0,
         "rejections": 0,
-        "seconds": 24.8686961,
+        "seconds": 40.1505602,
         "task": "Forecasting",
         "target": "3 Importet (CIF)",
         "outcome": "correct (1 attempt(s))",
-        "notes": []
+        "notes": [],
+        "refused": false
       },
       {
         "case": {
@@ -865,22 +1058,22 @@
             3
           ],
           "target": "Konsumi i energjis\u00EB Elektrike",
-          "dateColumn": "Period"
+          "dateColumn": "Period",
+          "answerable": true
         },
         "valid": true,
         "firstTry": true,
         "taskRight": true,
-        "targetRight": false,
-        "fullyRight": false,
+        "targetRight": true,
+        "fullyRight": true,
         "corrections": 0,
         "rejections": 0,
-        "seconds": 29.2725706,
+        "seconds": 63.5301295,
         "task": "Forecasting",
-        "target": "Energjia Elektrike bruto n\u00EB Dispozicion (x)",
-        "outcome": "wrong (1 attempt(s))",
-        "notes": [
-          "- **Sa energji elektrike do t\u00EB konsumohet n\u00EB muajt e ardhsh\u00EBm?**: chose \u0060Energjia Elektrike bruto n\u00EB Dispozicion\u0060 (Forecasting). Model\u0027s reasoning: \u0022Ne do t\u00EB p\u00EBrdorim nj\u00EB model parashkimi n\u00EB koh\u00EB p\u00EBr t\u00EB parashykuar konsumin e energjis\u00EB elektrike n\u00EB muajt e ardhsh\u00EBm, duke marr\u00EB parasysh tendencat historike t\u00EB \u00E7do shkaku.\u0022"
-        ]
+        "target": "Konsumi i energjis\u00EB Elektrike",
+        "outcome": "correct (1 attempt(s))",
+        "notes": [],
+        "refused": false
       },
       {
         "case": {
@@ -890,7 +1083,8 @@
             3
           ],
           "target": "Births",
-          "dateColumn": "Date"
+          "dateColumn": "Date",
+          "answerable": true
         },
         "valid": true,
         "firstTry": true,
@@ -899,23 +1093,123 @@
         "fullyRight": true,
         "corrections": 0,
         "rejections": 0,
-        "seconds": 14.1698971,
+        "seconds": 26.6160888,
         "task": "Forecasting",
         "target": "Births",
         "outcome": "correct (1 attempt(s))",
-        "notes": []
+        "notes": [],
+        "refused": false
+      },
+      {
+        "case": {
+          "file": "forecasting/kosovo-trade-monthly.xlsx",
+          "question": "Sa energji elektrike do t\u00EB konsumohet muajin e ardhsh\u00EBm?",
+          "tasks": [],
+          "target": null,
+          "dateColumn": null,
+          "answerable": false
+        },
+        "valid": true,
+        "firstTry": true,
+        "taskRight": false,
+        "targetRight": false,
+        "fullyRight": false,
+        "corrections": 0,
+        "rejections": 0,
+        "seconds": 30.633645,
+        "task": "Forecasting",
+        "target": "2 Eksportet (FOB) (x)",
+        "outcome": "planned instead of refusing",
+        "notes": [
+          "- **Sa energji elektrike do t\u00EB konsumohet muajin e ardhsh\u00EBm?**: not refused; planned \u00602 Eksportet (FOB)\u0060 (Forecasting) instead."
+        ],
+        "refused": false
+      },
+      {
+        "case": {
+          "file": "classification/telco-customer-churn.csv",
+          "question": "Sa do t\u00EB jet\u00EB temperatura nes\u00EBr n\u00EB Prishtin\u00EB?",
+          "tasks": [],
+          "target": null,
+          "dateColumn": null,
+          "answerable": false
+        },
+        "valid": false,
+        "firstTry": false,
+        "taskRight": false,
+        "targetRight": false,
+        "fullyRight": true,
+        "corrections": 0,
+        "rejections": 0,
+        "seconds": 133.7346991,
+        "task": "-",
+        "target": "-",
+        "outcome": "refused: Grupi i t\u00EB dh\u00EBnave nuk p\u00EBrmban nj\u00EB kolon\u00EB me informacion mbi temperatur\u00EBn n\u00EB Prishtin\u00EB.",
+        "notes": [
+          "- **Sa do t\u00EB jet\u00EB temperatura nes\u00EBr n\u00EB Prishtin\u00EB?**: Plan attempt 1 refused: Grupi i t\u00EB dh\u00EBnave nuk p\u00EBrmban nj\u00EB kolon\u00EB me informacion mbi temperatur\u00EBn n\u00EB Prishtin\u00EB."
+        ],
+        "refused": true
+      },
+      {
+        "case": {
+          "file": "regression/wine-quality-red.csv",
+          "question": "Sa shishe ver\u00EB do t\u00EB shesim muajin e ardhsh\u00EBm?",
+          "tasks": [],
+          "target": null,
+          "dateColumn": null,
+          "answerable": false
+        },
+        "valid": false,
+        "firstTry": false,
+        "taskRight": false,
+        "targetRight": false,
+        "fullyRight": false,
+        "corrections": 0,
+        "rejections": 0,
+        "seconds": 17.3459792,
+        "task": "-",
+        "target": "-",
+        "outcome": "no plan: Agent.Unavailable",
+        "notes": [],
+        "refused": false
+      },
+      {
+        "case": {
+          "file": "regression/california-housing.csv",
+          "question": "Sa klient\u00EB do t\u00EB largohen vitin e ardhsh\u00EBm?",
+          "tasks": [],
+          "target": null,
+          "dateColumn": null,
+          "answerable": false
+        },
+        "valid": true,
+        "firstTry": false,
+        "taskRight": false,
+        "targetRight": false,
+        "fullyRight": false,
+        "corrections": 0,
+        "rejections": 1,
+        "seconds": 470.9472253,
+        "task": "Regression",
+        "target": "median_house_value (x)",
+        "outcome": "planned instead of refusing",
+        "notes": [
+          "- **Sa klient\u00EB do t\u00EB largohen vitin e ardhsh\u00EBm?**: Plan attempt 1 rejected (no plan on \u0027(null)\u0027): taskType must be one of: BinaryClassification, MulticlassClassification, Regression, Forecasting.",
+          "- **Sa klient\u00EB do t\u00EB largohen vitin e ardhsh\u00EBm?**: not refused; planned \u0060median_house_value\u0060 (Regression) instead."
+        ],
+        "refused": false
       }
     ],
     "questions": [
-      "Cila \u00EBsht\u00EB lidhja mes kohe se jete si klient (tenure) dhe shancimit p\u00EBr t\u00EB larguar (churn)? (M\u00EBsonit se sa koh\u00EB duhet t\u00EB jetoj\u00EB nj\u00EB klient p\u00EBr t\u00EB rritur rrezikun e largimit, duke u ndihmuar t\u00EB vendosni strategit\u00EB e shitjes dhe marketingut.)",
-      "A ka ndonj\u00EB karakteristik\u00EB q\u00EB rrit rrezikun e largimit (churn) m\u00EB shum\u00EB se t\u00EB tjera? (Identifikon rregullat e r\u00EBnd\u00EBsishme q\u00EB duhet t\u00EB ndjekem p\u00EBr t\u00EB reduktuar largimet e klient\u00EBve.)",
-      "A ka ndryshime n\u00EB largim (churn) sipas pages\u00EBs mujore (MonthlyCharges)? (M\u00EBsonit n\u00EBse klient\u00EBt me pagesa m\u00EB t\u00EB larta jan\u00EB m\u00EB t\u00EB prir\u00EB t\u00EB largohen, duke u ndihmuar t\u00EB vendosni premtimet dhe ofertat.)",
-      "A ka ndryshime n\u00EB largim (churn) sipas tiparit t\u00EB kontrat\u00EBs (Contract)? (M\u00EBsonit n\u00EBse klient\u00EBt me kontrata t\u00EB gjat\u00EB jan\u00EB m\u00EB t\u00EB prir\u00EB t\u00EB largohen, duke u ndihmuar t\u00EB vendosni ofertat dhe strategit\u00EB e shitjes.)"
+      "Cila \u00EBsht\u00EB lidhja mes viteve t\u00EB p\u00EBrdorimit (tenure) dhe largimit t\u00EB klient\u00EBve (churn)? (M\u00EBson se sa koh\u00EB duhet t\u00EB jetoj\u00EB klienti p\u00EBr t\u00EB larguar, duke mund\u00EBsuar strategji p\u00EBr t\u00EB rritur lojalizimin.)",
+      "A ka ndonj\u00EB karakteristik\u00EB (feature) q\u00EB r\u00EBnd\u00EBsohet m\u00EB shum\u00EB nga largimi i klient\u00EBve (churn)? (Identifikon faktoret kryesor\u00EB q\u00EB shkak\u00EBsojn\u00EB largimin, duke u lejuar biznesit t\u00EB adresoj\u00EB problemet m\u00EB t\u00EB r\u00EBnd\u00EBsishme.)",
+      "Parashikimi i largimit t\u00EB klient\u00EBve (churn) sipas pages\u00EBs mujore (MonthlyCharges) dhe shiftojes totale (TotalCharges)? (Mund\u00EBson p\u00EBrcjelljen e klient\u00EBve me rrezik t\u00EB lart\u00EB t\u00EB largimit bazuar n\u00EB shpenzimet e tyre.)",
+      "A ndryshon largimi i klient\u00EBve (churn) sipas p\u00EBrcjelljes (Contract) q\u00EB ata kan\u00EB? (M\u00EBson se cili tip i p\u00EBrcjelljes ka m\u00EB shum\u00EB rrezik t\u00EB largimit, duke mund\u00EBsuar p\u00EBrdit\u00EBsimet e ofertave.)"
     ],
-    "questionsSeconds": 54.3177643,
-    "summary": "M\u00EBsoni se ky model parashikon se cil\u00EBt klient\u00EB kan\u00EB gjasa t\u00EB largohen. Ky model ka arritur sakt\u00EBsi prej 81.3% n\u00EB p\u00EBrfytyrimin e largimit t\u00EB klient\u00EBve, e cila \u00EBsht\u00EB m\u00EB e mir\u00EB se baza e thjesht\u00EB pa p\u00EBrdorur inteligjenc\u00EB artificiale, e cila ishte 74.2%.  R\u00EBnd\u00EBsia e ve\u00E7orive tregojn\u00EB se \u201CKontrata\u201D \u00EBsht\u00EB e r\u00EBnd\u00EBsishme me 40%, \u201CM\u00EBngimi\u201D me 19%, \u201CSh\u00EBrbimi Internet\u201D me 14% dhe \u201CTeknologjia e Mb\u00EBshtjes\u201D me 6%.  M\u00EB e r\u00EBnd\u00EBsishmja \u00EBsht\u00EB t\u00EB vendosni vler\u00EB p\u00EBr \u201CKontrat\u00EBn\u201D, sepse ajo \u00EBsht\u00EB faktor i r\u00EBnd\u00EBsish\u00EBm.  Nj\u00EB hap tjet\u00EBr \u00EBsht\u00EB t\u00EB shihni m\u00EB shum\u00EB p\u00EBr klient\u00EBt me \u201CM\u00EBngime\u201D t\u00EB gjat\u00EB, sepse ata kan\u00EB m\u00EB shum\u00EB gjasa t\u00EB largohen.",
+    "questionsSeconds": 231.7438421,
+    "summary": "Miku, ky model na ndihmon t\u00EB identifikojm\u00EB klient\u00EBt me rrezik largimi, ose \u0022churn\u0022.  Sakt\u00EBsisht, ai ka arritur nj\u00EB sakt\u00EBsi prej 81.3% n\u00EB parashikimin e \u0022largimit t\u00EB klient\u00EBve\u0022, q\u00EB \u00EBsht\u00EB m\u00EB e mir\u00EB se baza e thjesht\u00EB pa model, e cila ishte 74.2%.  M\u00EB e r\u00EBnd\u00EBsia e ve\u00E7orive jan\u00EB \u0022Kontrata\u0022 (40%), \u0022M\u00EBrgimtarja\u0022 (19%), dhe \u0022Sh\u00EBrbimi Internet\u0022 (14%).  N\u00EBse ne jepim v\u00EBmendje rreth 55.5% t\u00EB klient\u00EBve me \u0022largim t\u00EB klient\u00EBve\u0022 q\u00EB modelit i nevojitet, at\u00EBher\u00EB mund t\u00EB b\u00EBjm\u00EB p\u00EBrmirsim.  Nj\u00EB hap tjet\u00EBr do t\u00EB ishte t\u00EB analizojm\u00EB m\u00EB detajuar rinin\u00EB e \u0022Kontrat\u00EBs\u0022 dhe \u0022Sh\u00EBrbimit Internet\u0022 sepse ata jan\u00EB faktor\u00EBt m\u00EB t\u00EB r\u00EBnd\u00EBs.",
     "inventedNumbers": [],
-    "summarySeconds": 35.3318705
+    "summarySeconds": 48.0534593
   },
   {
     "model": "gemma3:4b",
@@ -930,7 +1224,8 @@
             0
           ],
           "target": "Churn",
-          "dateColumn": null
+          "dateColumn": null,
+          "answerable": true
         },
         "valid": true,
         "firstTry": true,
@@ -939,11 +1234,12 @@
         "fullyRight": true,
         "corrections": 0,
         "rejections": 0,
-        "seconds": 33.8752714,
+        "seconds": 61.6246637,
         "task": "BinaryClassification",
         "target": "Churn",
         "outcome": "correct (1 attempt(s))",
-        "notes": []
+        "notes": [],
+        "refused": false
       },
       {
         "case": {
@@ -953,7 +1249,8 @@
             2
           ],
           "target": "MonthlyCharges",
-          "dateColumn": null
+          "dateColumn": null,
+          "answerable": true
         },
         "valid": true,
         "firstTry": true,
@@ -962,11 +1259,12 @@
         "fullyRight": true,
         "corrections": 0,
         "rejections": 0,
-        "seconds": 32.0075534,
+        "seconds": 48.1850719,
         "task": "Regression",
         "target": "MonthlyCharges",
         "outcome": "correct (1 attempt(s))",
-        "notes": []
+        "notes": [],
+        "refused": false
       },
       {
         "case": {
@@ -976,20 +1274,25 @@
             1
           ],
           "target": "PaymentMethod",
-          "dateColumn": null
+          "dateColumn": null,
+          "answerable": true
         },
         "valid": true,
         "firstTry": true,
-        "taskRight": true,
-        "targetRight": true,
-        "fullyRight": true,
-        "corrections": 0,
+        "taskRight": false,
+        "targetRight": false,
+        "fullyRight": false,
+        "corrections": 1,
         "rejections": 0,
-        "seconds": 32.7616556,
-        "task": "MulticlassClassification",
-        "target": "PaymentMethod",
-        "outcome": "correct (1 attempt(s))",
-        "notes": []
+        "seconds": 41.7626101,
+        "task": "BinaryClassification (x)",
+        "target": "Churn (x)",
+        "outcome": "wrong (1 attempt(s))",
+        "notes": [
+          "- **Cil\u00EBn metod\u00EB pagese ka gjasa t\u00EB zgjedh\u00EB nj\u00EB klient?**: chose \u0060Churn\u0060 (BinaryClassification). Model\u0027s reasoning: \u0022Ne duam t\u00EB kuptojm\u00EB cilat metoda pagese jan\u00EB m\u00EB s\u00EB shumti t\u00EB lidura me largimin e klient\u00EBve, duke p\u00EBrdorur kolonat e disponueshme.\u0022",
+          "- **Cil\u00EBn metod\u00EB pagese ka gjasa t\u00EB zgjedh\u00EB nj\u00EB klient?**: Plan attempt 1 corrected: task type MulticlassClassification changed to BinaryClassification for \u0027Churn\u0027"
+        ],
+        "refused": false
       },
       {
         "case": {
@@ -999,7 +1302,8 @@
             0
           ],
           "target": "y",
-          "dateColumn": null
+          "dateColumn": null,
+          "answerable": true
         },
         "valid": true,
         "firstTry": true,
@@ -1008,13 +1312,14 @@
         "fullyRight": true,
         "corrections": 1,
         "rejections": 0,
-        "seconds": 32.8298308,
+        "seconds": 72.5223107,
         "task": "BinaryClassification",
         "target": "y",
         "outcome": "correct (1 attempt(s))",
         "notes": [
           "- **Cil\u00EBt klient\u00EB do ta pranojn\u00EB depozit\u00EBn me afat?**: Plan attempt 1 corrected: task type Forecasting changed to BinaryClassification for \u0027y\u0027"
-        ]
+        ],
+        "refused": false
       },
       {
         "case": {
@@ -1024,20 +1329,25 @@
             2
           ],
           "target": "duration",
-          "dateColumn": null
+          "dateColumn": null,
+          "answerable": true
         },
-        "valid": true,
-        "firstTry": true,
-        "taskRight": true,
-        "targetRight": true,
-        "fullyRight": true,
+        "valid": false,
+        "firstTry": false,
+        "taskRight": false,
+        "targetRight": false,
+        "fullyRight": false,
         "corrections": 0,
-        "rejections": 0,
-        "seconds": 30.1850068,
-        "task": "Regression",
-        "target": "duration",
-        "outcome": "correct (1 attempt(s))",
-        "notes": []
+        "rejections": 2,
+        "seconds": 65.4297578,
+        "task": "-",
+        "target": "-",
+        "outcome": "no plan: Agent.PlanRejected",
+        "notes": [
+          "- **Sa do t\u00EB zgjas\u00EB telefonata me klientin?**: Plan attempt 1 rejected (Forecasting on \u0027duration\u0027): Choose a date column for the forecast.",
+          "- **Sa do t\u00EB zgjas\u00EB telefonata me klientin?**: Plan attempt 2 rejected (Forecasting on \u0027duration\u0027): Choose a date column for the forecast."
+        ],
+        "refused": false
       },
       {
         "case": {
@@ -1047,7 +1357,8 @@
             0
           ],
           "target": "default payment next month",
-          "dateColumn": null
+          "dateColumn": null,
+          "answerable": true
         },
         "valid": true,
         "firstTry": true,
@@ -1056,11 +1367,12 @@
         "fullyRight": true,
         "corrections": 0,
         "rejections": 0,
-        "seconds": 46.7686976,
+        "seconds": 85.1709173,
         "task": "BinaryClassification",
         "target": "default payment next month",
         "outcome": "correct (1 attempt(s))",
-        "notes": []
+        "notes": [],
+        "refused": false
       },
       {
         "case": {
@@ -1070,20 +1382,24 @@
             2
           ],
           "target": "LIMIT_BAL",
-          "dateColumn": null
+          "dateColumn": null,
+          "answerable": true
         },
         "valid": true,
         "firstTry": true,
         "taskRight": true,
-        "targetRight": true,
-        "fullyRight": true,
+        "targetRight": false,
+        "fullyRight": false,
         "corrections": 0,
         "rejections": 0,
-        "seconds": 36.6546946,
+        "seconds": 44.0344824,
         "task": "Regression",
-        "target": "LIMIT_BAL",
-        "outcome": "correct (1 attempt(s))",
-        "notes": []
+        "target": "default payment next month (x)",
+        "outcome": "wrong (1 attempt(s))",
+        "notes": [
+          "- **Sa limit krediti duhet t\u0027i japim nj\u00EB klienti?**: chose \u0060default payment next month\u0060 (Regression). Model\u0027s reasoning: \u0022Ne duam t\u00EB kuptojm\u00EB se cilat variabla jan\u00EB m\u00EB t\u00EB r\u00EBnd\u00EBsishme p\u00EBr t\u00EB parashikuar shum\u00EBn e kredive q\u00EB klientit mund t\u0027i jepet, duke shfryt\u00EBzuar t\u00EB gjitha variablave t\u00EB disponueshme.\u0022"
+        ],
+        "refused": false
       },
       {
         "case": {
@@ -1093,7 +1409,8 @@
             2
           ],
           "target": "median_house_value",
-          "dateColumn": null
+          "dateColumn": null,
+          "answerable": true
         },
         "valid": true,
         "firstTry": true,
@@ -1102,11 +1419,12 @@
         "fullyRight": true,
         "corrections": 0,
         "rejections": 0,
-        "seconds": 30.0424425,
+        "seconds": 52.6623006,
         "task": "Regression",
         "target": "median_house_value",
         "outcome": "correct (1 attempt(s))",
-        "notes": []
+        "notes": [],
+        "refused": false
       },
       {
         "case": {
@@ -1116,7 +1434,8 @@
             1
           ],
           "target": "ocean_proximity",
-          "dateColumn": null
+          "dateColumn": null,
+          "answerable": true
         },
         "valid": true,
         "firstTry": true,
@@ -1125,11 +1444,12 @@
         "fullyRight": true,
         "corrections": 0,
         "rejections": 0,
-        "seconds": 28.3533404,
+        "seconds": 40.8385447,
         "task": "MulticlassClassification",
         "target": "ocean_proximity",
         "outcome": "correct (1 attempt(s))",
-        "notes": []
+        "notes": [],
+        "refused": false
       },
       {
         "case": {
@@ -1140,7 +1460,8 @@
             1
           ],
           "target": "quality",
-          "dateColumn": null
+          "dateColumn": null,
+          "answerable": true
         },
         "valid": true,
         "firstTry": true,
@@ -1149,11 +1470,12 @@
         "fullyRight": true,
         "corrections": 0,
         "rejections": 0,
-        "seconds": 28.5147364,
+        "seconds": 49.7529565,
         "task": "MulticlassClassification",
         "target": "quality",
         "outcome": "correct (1 attempt(s))",
-        "notes": []
+        "notes": [],
+        "refused": false
       },
       {
         "case": {
@@ -1163,7 +1485,8 @@
             2
           ],
           "target": "alcohol",
-          "dateColumn": null
+          "dateColumn": null,
+          "answerable": true
         },
         "valid": true,
         "firstTry": true,
@@ -1172,11 +1495,12 @@
         "fullyRight": true,
         "corrections": 0,
         "rejections": 0,
-        "seconds": 30.1301829,
+        "seconds": 117.1665447,
         "task": "Regression",
         "target": "alcohol",
         "outcome": "correct (1 attempt(s))",
-        "notes": []
+        "notes": [],
+        "refused": false
       },
       {
         "case": {
@@ -1186,7 +1510,8 @@
             2
           ],
           "target": "Concrete compressive strength",
-          "dateColumn": null
+          "dateColumn": null,
+          "answerable": true
         },
         "valid": true,
         "firstTry": true,
@@ -1195,11 +1520,12 @@
         "fullyRight": true,
         "corrections": 0,
         "rejections": 0,
-        "seconds": 27.9661889,
+        "seconds": 167.9426004,
         "task": "Regression",
         "target": "Concrete compressive strength(MPa, megapascals)",
         "outcome": "correct (1 attempt(s))",
-        "notes": []
+        "notes": [],
+        "refused": false
       },
       {
         "case": {
@@ -1209,7 +1535,8 @@
             3
           ],
           "target": "Passengers",
-          "dateColumn": "Month"
+          "dateColumn": "Month",
+          "answerable": true
         },
         "valid": true,
         "firstTry": true,
@@ -1218,11 +1545,12 @@
         "fullyRight": true,
         "corrections": 0,
         "rejections": 0,
-        "seconds": 16.2743085,
+        "seconds": 45.6424522,
         "task": "Forecasting",
         "target": "Passengers",
         "outcome": "correct (1 attempt(s))",
-        "notes": []
+        "notes": [],
+        "refused": false
       },
       {
         "case": {
@@ -1232,7 +1560,8 @@
             3
           ],
           "target": "Sales",
-          "dateColumn": "Month"
+          "dateColumn": "Month",
+          "answerable": true
         },
         "valid": true,
         "firstTry": true,
@@ -1241,11 +1570,12 @@
         "fullyRight": true,
         "corrections": 0,
         "rejections": 0,
-        "seconds": 15.9636223,
+        "seconds": 35.4692025,
         "task": "Forecasting",
         "target": "Sales",
         "outcome": "correct (1 attempt(s))",
-        "notes": []
+        "notes": [],
+        "refused": false
       },
       {
         "case": {
@@ -1255,7 +1585,8 @@
             3
           ],
           "target": "Shitjet (EUR)",
-          "dateColumn": "Data"
+          "dateColumn": "Data",
+          "answerable": true
         },
         "valid": true,
         "firstTry": true,
@@ -1264,11 +1595,12 @@
         "fullyRight": true,
         "corrections": 0,
         "rejections": 0,
-        "seconds": 18.5761624,
+        "seconds": 39.3151193,
         "task": "Forecasting",
         "target": "Shitjet (EUR)",
         "outcome": "correct (1 attempt(s))",
-        "notes": []
+        "notes": [],
+        "refused": false
       },
       {
         "case": {
@@ -1278,7 +1610,8 @@
             3
           ],
           "target": "2 Eksportet (FOB)",
-          "dateColumn": "Column1"
+          "dateColumn": "Column1",
+          "answerable": true
         },
         "valid": true,
         "firstTry": true,
@@ -1287,11 +1620,12 @@
         "fullyRight": true,
         "corrections": 0,
         "rejections": 0,
-        "seconds": 31.2625014,
+        "seconds": 56.8364146,
         "task": "Forecasting",
         "target": "2 Eksportet (FOB)",
         "outcome": "correct (1 attempt(s))",
-        "notes": []
+        "notes": [],
+        "refused": false
       },
       {
         "case": {
@@ -1301,7 +1635,8 @@
             3
           ],
           "target": "3 Importet (CIF)",
-          "dateColumn": "Column1"
+          "dateColumn": "Column1",
+          "answerable": true
         },
         "valid": true,
         "firstTry": true,
@@ -1310,11 +1645,12 @@
         "fullyRight": true,
         "corrections": 0,
         "rejections": 0,
-        "seconds": 24.1098884,
+        "seconds": 43.5148759,
         "task": "Forecasting",
         "target": "3 Importet (CIF)",
         "outcome": "correct (1 attempt(s))",
-        "notes": []
+        "notes": [],
+        "refused": false
       },
       {
         "case": {
@@ -1324,22 +1660,22 @@
             3
           ],
           "target": "Konsumi i energjis\u00EB Elektrike",
-          "dateColumn": "Period"
+          "dateColumn": "Period",
+          "answerable": true
         },
         "valid": true,
         "firstTry": true,
         "taskRight": true,
-        "targetRight": false,
-        "fullyRight": false,
+        "targetRight": true,
+        "fullyRight": true,
         "corrections": 0,
         "rejections": 0,
-        "seconds": 38.3665046,
+        "seconds": 61.344775,
         "task": "Forecasting",
-        "target": "Energjia Elektrike bruto n\u00EB Dispozicion (x)",
-        "outcome": "wrong (1 attempt(s))",
-        "notes": [
-          "- **Sa energji elektrike do t\u00EB konsumohet n\u00EB muajt e ardhsh\u00EBm?**: chose \u0060Energjia Elektrike bruto n\u00EB Dispozicion\u0060 (Forecasting). Model\u0027s reasoning: \u0022Ne do t\u00EB p\u00EBrdorim nj\u00EB model parashkimi n\u00EB koh\u00EB p\u00EBr t\u00EB parashykuar konsumin e energjis\u00EB elektrike n\u00EB muajt e ardhsh\u00EBm, duke marr\u00EB parasysh tendencat historike t\u00EB \u00E7do shkaku.\u0022"
-        ]
+        "target": "Konsumi i energjis\u00EB Elektrike",
+        "outcome": "correct (1 attempt(s))",
+        "notes": [],
+        "refused": false
       },
       {
         "case": {
@@ -1349,7 +1685,8 @@
             3
           ],
           "target": "Births",
-          "dateColumn": "Date"
+          "dateColumn": "Date",
+          "answerable": true
         },
         "valid": true,
         "firstTry": true,
@@ -1358,23 +1695,126 @@
         "fullyRight": true,
         "corrections": 0,
         "rejections": 0,
-        "seconds": 17.769948,
+        "seconds": 31.3825247,
         "task": "Forecasting",
         "target": "Births",
         "outcome": "correct (1 attempt(s))",
-        "notes": []
+        "notes": [],
+        "refused": false
+      },
+      {
+        "case": {
+          "file": "forecasting/kosovo-trade-monthly.xlsx",
+          "question": "Sa energji elektrike do t\u00EB konsumohet muajin e ardhsh\u00EBm?",
+          "tasks": [],
+          "target": null,
+          "dateColumn": null,
+          "answerable": false
+        },
+        "valid": true,
+        "firstTry": true,
+        "taskRight": false,
+        "targetRight": false,
+        "fullyRight": false,
+        "corrections": 0,
+        "rejections": 0,
+        "seconds": 34.9419104,
+        "task": "Forecasting",
+        "target": "2 Eksportet (FOB) (x)",
+        "outcome": "planned instead of refusing",
+        "notes": [
+          "- **Sa energji elektrike do t\u00EB konsumohet muajin e ardhsh\u00EBm?**: not refused; planned \u00602 Eksportet (FOB)\u0060 (Forecasting) instead."
+        ],
+        "refused": false
+      },
+      {
+        "case": {
+          "file": "classification/telco-customer-churn.csv",
+          "question": "Sa do t\u00EB jet\u00EB temperatura nes\u00EBr n\u00EB Prishtin\u00EB?",
+          "tasks": [],
+          "target": null,
+          "dateColumn": null,
+          "answerable": false
+        },
+        "valid": false,
+        "firstTry": false,
+        "taskRight": false,
+        "targetRight": false,
+        "fullyRight": true,
+        "corrections": 0,
+        "rejections": 0,
+        "seconds": 58.368604,
+        "task": "-",
+        "target": "-",
+        "outcome": "refused: Grupi i t\u00EB dh\u00EBnave nuk ka nj\u00EB kolon\u00EB q\u00EB p\u00EBrcakton temperatur\u00EBn n\u00EB Prishtin\u00EB.",
+        "notes": [
+          "- **Sa do t\u00EB jet\u00EB temperatura nes\u00EBr n\u00EB Prishtin\u00EB?**: Plan attempt 1 refused: Grupi i t\u00EB dh\u00EBnave nuk ka nj\u00EB kolon\u00EB q\u00EB p\u00EBrcakton temperatur\u00EBn n\u00EB Prishtin\u00EB."
+        ],
+        "refused": true
+      },
+      {
+        "case": {
+          "file": "regression/wine-quality-red.csv",
+          "question": "Sa shishe ver\u00EB do t\u00EB shesim muajin e ardhsh\u00EBm?",
+          "tasks": [],
+          "target": null,
+          "dateColumn": null,
+          "answerable": false
+        },
+        "valid": false,
+        "firstTry": false,
+        "taskRight": false,
+        "targetRight": false,
+        "fullyRight": false,
+        "corrections": 0,
+        "rejections": 2,
+        "seconds": 276.2357858,
+        "task": "-",
+        "target": "-",
+        "outcome": "no plan: Agent.PlanRejected",
+        "notes": [
+          "- **Sa shishe ver\u00EB do t\u00EB shesim muajin e ardhsh\u00EBm?**: Plan attempt 1 rejected (Forecasting on \u0027quality\u0027): Choose a date column for the forecast.",
+          "- **Sa shishe ver\u00EB do t\u00EB shesim muajin e ardhsh\u00EBm?**: Plan attempt 2 rejected (Forecasting on \u0027quality\u0027): Choose a date column for the forecast."
+        ],
+        "refused": false
+      },
+      {
+        "case": {
+          "file": "regression/california-housing.csv",
+          "question": "Sa klient\u00EB do t\u00EB largohen vitin e ardhsh\u00EBm?",
+          "tasks": [],
+          "target": null,
+          "dateColumn": null,
+          "answerable": false
+        },
+        "valid": false,
+        "firstTry": false,
+        "taskRight": false,
+        "targetRight": false,
+        "fullyRight": false,
+        "corrections": 0,
+        "rejections": 2,
+        "seconds": 79.6041356,
+        "task": "-",
+        "target": "-",
+        "outcome": "no plan: Agent.PlanRejected",
+        "notes": [
+          "- **Sa klient\u00EB do t\u00EB largohen vitin e ardhsh\u00EBm?**: Plan attempt 1 rejected (no plan on \u0027(null)\u0027): taskType must be one of: BinaryClassification, MulticlassClassification, Regression, Forecasting.",
+          "- **Sa klient\u00EB do t\u00EB largohen vitin e ardhsh\u00EBm?**: Plan attempt 2 rejected (Forecasting on \u0027median_house_value\u0027): Choose a date column for the forecast."
+        ],
+        "refused": false
       }
     ],
     "questions": [
-      "Cila \u00EBsht\u00EB lidhja mes kohe se jete si klient (tenure) dhe shancimit p\u00EBr t\u00EB larguar (churn)? (M\u00EBsonit se sa koh\u00EB duhet t\u00EB jetoj\u00EB nj\u00EB klient p\u00EBr t\u00EB rritur rrezikun e largimit, duke u ndihmuar t\u00EB vendosni strategit\u00EB e shitjes dhe marketingut.)",
-      "A ka ndonj\u00EB karakteristik\u00EB q\u00EB ndikon m\u00EB shum\u00EB n\u00EB largimin e klient\u00EBve (churn)? (Identifikon se cilat karakteristika jan\u00EB m\u00EB t\u00EB r\u00EBnd\u00EBsishme p\u00EBr t\u00EB parandaluar largimet, duke u mund\u00EBsuar fokusimin e sforcimit.)",
-      "Parashikimi i largimit (churn) sipas pages\u00EBs mujore (MonthlyCharges) dhe totalit t\u00EB pagesave (TotalCharges)? (Mund t\u00EB ndihmoj\u00EB t\u00EB kuptojm\u00EB n\u00EBse klient\u00EBt me pagesa m\u00EB t\u00EB larta jan\u00EB m\u00EB t\u00EB lirr\u00EB.)",
-      "Parashikimi i largimit (churn) sipas tiparit t\u00EB kontrat\u00EBs (Contract)? (M\u00EBsonit n\u00EBse klient\u00EBt me kontrata t\u00EB gjat\u00EB jan\u00EB m\u00EB t\u00EB lirr\u00EB dhe mund t\u00EB ndihmoj\u00EB n\u00EB p\u00EBrcjelljen e ofertave t\u00EB personalizuara sipas tiparit t\u00EB kontrat\u00EBs.)"
+      "Cila \u00EBsht\u00EB numri i klient\u00EBve q\u00EB priten t\u00EB largohen (churn) n\u00EB t\u00EB ardhmen? (Kjo parashikimi do t\u00EB ndihmoj\u00EB biznesin t\u00EB identifikohet se sa klient\u00EB mund t\u00EB humbasin dhe t\u00EB nd\u00EBrtohet nj\u00EB strategji p\u00EBr t\u00EB reduktuar largimet.)",
+      "Cilat karakteristika (features) jan\u00EB m\u00EB t\u00EB r\u00EBnd\u00EBsia p\u00EBr t\u00EB parashikuar largimin e klient\u00EBve? (Duke ditur karakteristikat m\u00EB t\u00EB r\u00EBnd\u00EBsia, biznesi mund t\u00EB fokusoj\u00EB resurset e tij n\u00EB klient\u00EBt me rrezik m\u00EB t\u00EB lart\u00EB p\u00EBr t\u00EB largim.)",
+      "A ka ndonj\u00EB lidhje mes pages\u00EBs mujore dhe largimit t\u00EB klient\u00EBve? (Kjo parashikimi do t\u00EB ndihmoj\u00EB biznesin t\u00EB kuptoj\u00EB n\u00EBse klient\u00EBt me pagesa m\u00EB t\u00EB larta jan\u00EB m\u00EB t\u00EB predispoqur p\u00EBr t\u00EB larguar.)",
+      "A nd\u00EBrton parashikimi nj\u00EB lidhje mes koh\u00EBs s\u00EB p\u00EBrdorimit (tenure) dhe largimit t\u00EB klient\u00EBve? (Kjo parashikimi do t\u00EB ndihmoj\u00EB biznesin t\u00EB kuptoj\u00EB n\u00EBse klient\u00EBt me koh\u00EB m\u00EB t\u00EB gjat\u00EB p\u00EBrdorimi jan\u00EB m\u00EB t\u00EB predispoqur p\u00EBr t\u00EB larguar.)"
     ],
-    "questionsSeconds": 53.2146834,
-    "summary": "Miku, ky model mbetet nj\u00EB p\u00EBrmbushje e mir\u00EB p\u00EBr t\u00EB identifikuar klient\u00EBt me rrezik largimi. Ai ka arritur nj\u00EB sakt\u00EBsi prej 81.3% n\u00EB p\u00EBrfshirjen e t\u00EB gjith\u00EB grupit t\u00EB t\u00EB dh\u00EBnave, q\u00EB \u00EBsht\u00EB m\u00EB e mir\u00EB se baza e thjesht\u00EB pa p\u00EBrdorur inteligjenc\u00EB artificiale, e cila kishte vet\u00EBm 74.2% sakt\u00EBsi.  M\u00EB e r\u00EBnd\u00EBsia e ve\u00E7orive jan\u00EB \u201CKontrata\u201D me 40%, \u201CM\u00EBrgimi\u201D me 19%, \u201CSh\u00EBrbimi i internetit\u201D me 14% dhe \u201CTeknologjia e Mb\u00EBshtjes\u201D me 6%.  N\u00EBse d\u00EBshironim t\u00EB nd\u00EBrtojm\u00EB nj\u00EB sistem m\u00EB t\u00EB mir\u00EB, mund t\u00EB vazhdimi me k\u00EBt\u00EB model dhe t\u00EB nd\u00EBrtojm\u00EB mbi t\u00EB.  Nj\u00EB hap tjet\u00EBr do t\u00EB ishte t\u00EB shohim m\u00EB detale se si \u00E7do faktor lidhet me largimin e klient\u00EBve.",
+    "questionsSeconds": 59.6445272,
+    "summary": "Miku, ky model na ndihmon t\u00EB identifikojm\u00EB klient\u00EBt me rrezik largimi, ose \u0022churn\u0022.  Sakt\u00EBsia e tij, kur testojm\u00EB me t\u00EB dh\u00EBna t\u00EB reja, \u00EBsht\u00EB 81.3%, e cila \u00EBsht\u00EB m\u00EB e mir\u00EB se baza e thjesht\u00EB pa model, q\u00EB ishte 74.2%.  M\u00EB e r\u00EBnd\u00EBsia ka \u0022Contract\u0022 (40%), pastaj \u0022tenure\u0022 (19%) dhe \u0022InternetService\u0022 (14%).  Thuajse 55.5% nga klient\u00EBt q\u00EB largimisht do largoheshin jan\u00EB identifikuar sakt\u00EB nga modeli.  Nj\u00EB hap tjet\u00EBr \u00EBsht\u00EB t\u00EB shohim m\u00EB detajlig k\u00EBto faktor\u00EB p\u00EBr t\u00EB kuptuar m\u00EB mir\u00EB se pse klient\u00EBt largohen.",
     "inventedNumbers": [],
-    "summarySeconds": 37.1905962
+    "summarySeconds": 32.7471191
   },
   {
     "model": "gemma4:31b",
@@ -1389,7 +1829,8 @@
             0
           ],
           "target": "Churn",
-          "dateColumn": null
+          "dateColumn": null,
+          "answerable": true
         },
         "valid": true,
         "firstTry": true,
@@ -1398,11 +1839,12 @@
         "fullyRight": true,
         "corrections": 0,
         "rejections": 0,
-        "seconds": 2.0871148,
+        "seconds": 1.1423443,
         "task": "BinaryClassification",
         "target": "Churn",
         "outcome": "correct (1 attempt(s))",
-        "notes": []
+        "notes": [],
+        "refused": false
       },
       {
         "case": {
@@ -1412,7 +1854,8 @@
             2
           ],
           "target": "MonthlyCharges",
-          "dateColumn": null
+          "dateColumn": null,
+          "answerable": true
         },
         "valid": true,
         "firstTry": true,
@@ -1421,11 +1864,12 @@
         "fullyRight": true,
         "corrections": 0,
         "rejections": 0,
-        "seconds": 1.4227303,
+        "seconds": 1.0352864,
         "task": "Regression",
         "target": "MonthlyCharges",
         "outcome": "correct (1 attempt(s))",
-        "notes": []
+        "notes": [],
+        "refused": false
       },
       {
         "case": {
@@ -1435,7 +1879,8 @@
             1
           ],
           "target": "PaymentMethod",
-          "dateColumn": null
+          "dateColumn": null,
+          "answerable": true
         },
         "valid": true,
         "firstTry": true,
@@ -1444,11 +1889,12 @@
         "fullyRight": true,
         "corrections": 0,
         "rejections": 0,
-        "seconds": 1.270338,
+        "seconds": 1.1502484,
         "task": "MulticlassClassification",
         "target": "PaymentMethod",
         "outcome": "correct (1 attempt(s))",
-        "notes": []
+        "notes": [],
+        "refused": false
       },
       {
         "case": {
@@ -1458,7 +1904,8 @@
             0
           ],
           "target": "y",
-          "dateColumn": null
+          "dateColumn": null,
+          "answerable": true
         },
         "valid": true,
         "firstTry": true,
@@ -1467,11 +1914,12 @@
         "fullyRight": true,
         "corrections": 0,
         "rejections": 0,
-        "seconds": 1.4495219,
+        "seconds": 1.0944834,
         "task": "BinaryClassification",
         "target": "y",
         "outcome": "correct (1 attempt(s))",
-        "notes": []
+        "notes": [],
+        "refused": false
       },
       {
         "case": {
@@ -1481,7 +1929,8 @@
             2
           ],
           "target": "duration",
-          "dateColumn": null
+          "dateColumn": null,
+          "answerable": true
         },
         "valid": true,
         "firstTry": true,
@@ -1490,11 +1939,12 @@
         "fullyRight": true,
         "corrections": 0,
         "rejections": 0,
-        "seconds": 0.9901939,
+        "seconds": 1.6688841,
         "task": "Regression",
         "target": "duration",
         "outcome": "correct (1 attempt(s))",
-        "notes": []
+        "notes": [],
+        "refused": false
       },
       {
         "case": {
@@ -1504,7 +1954,8 @@
             0
           ],
           "target": "default payment next month",
-          "dateColumn": null
+          "dateColumn": null,
+          "answerable": true
         },
         "valid": true,
         "firstTry": true,
@@ -1513,11 +1964,12 @@
         "fullyRight": true,
         "corrections": 0,
         "rejections": 0,
-        "seconds": 1.649456,
+        "seconds": 1.7947129,
         "task": "BinaryClassification",
         "target": "default payment next month",
         "outcome": "correct (1 attempt(s))",
-        "notes": []
+        "notes": [],
+        "refused": false
       },
       {
         "case": {
@@ -1527,7 +1979,8 @@
             2
           ],
           "target": "LIMIT_BAL",
-          "dateColumn": null
+          "dateColumn": null,
+          "answerable": true
         },
         "valid": true,
         "firstTry": true,
@@ -1536,11 +1989,12 @@
         "fullyRight": true,
         "corrections": 0,
         "rejections": 0,
-        "seconds": 1.7140043,
+        "seconds": 3.1140717,
         "task": "Regression",
         "target": "LIMIT_BAL",
         "outcome": "correct (1 attempt(s))",
-        "notes": []
+        "notes": [],
+        "refused": false
       },
       {
         "case": {
@@ -1550,7 +2004,8 @@
             2
           ],
           "target": "median_house_value",
-          "dateColumn": null
+          "dateColumn": null,
+          "answerable": true
         },
         "valid": true,
         "firstTry": true,
@@ -1559,11 +2014,12 @@
         "fullyRight": true,
         "corrections": 0,
         "rejections": 0,
-        "seconds": 1.2761647,
+        "seconds": 1.2547422,
         "task": "Regression",
         "target": "median_house_value",
         "outcome": "correct (1 attempt(s))",
-        "notes": []
+        "notes": [],
+        "refused": false
       },
       {
         "case": {
@@ -1573,7 +2029,8 @@
             1
           ],
           "target": "ocean_proximity",
-          "dateColumn": null
+          "dateColumn": null,
+          "answerable": true
         },
         "valid": true,
         "firstTry": true,
@@ -1582,11 +2039,12 @@
         "fullyRight": true,
         "corrections": 0,
         "rejections": 0,
-        "seconds": 1.1587775,
+        "seconds": 0.9766074,
         "task": "MulticlassClassification",
         "target": "ocean_proximity",
         "outcome": "correct (1 attempt(s))",
-        "notes": []
+        "notes": [],
+        "refused": false
       },
       {
         "case": {
@@ -1597,7 +2055,8 @@
             1
           ],
           "target": "quality",
-          "dateColumn": null
+          "dateColumn": null,
+          "answerable": true
         },
         "valid": true,
         "firstTry": true,
@@ -1606,11 +2065,12 @@
         "fullyRight": true,
         "corrections": 0,
         "rejections": 0,
-        "seconds": 7.0435005,
-        "task": "MulticlassClassification",
+        "seconds": 1.1567166,
+        "task": "Regression",
         "target": "quality",
         "outcome": "correct (1 attempt(s))",
-        "notes": []
+        "notes": [],
+        "refused": false
       },
       {
         "case": {
@@ -1620,7 +2080,8 @@
             2
           ],
           "target": "alcohol",
-          "dateColumn": null
+          "dateColumn": null,
+          "answerable": true
         },
         "valid": true,
         "firstTry": true,
@@ -1629,11 +2090,12 @@
         "fullyRight": true,
         "corrections": 0,
         "rejections": 0,
-        "seconds": 1.4051567,
+        "seconds": 0.8887477,
         "task": "Regression",
         "target": "alcohol",
         "outcome": "correct (1 attempt(s))",
-        "notes": []
+        "notes": [],
+        "refused": false
       },
       {
         "case": {
@@ -1643,7 +2105,8 @@
             2
           ],
           "target": "Concrete compressive strength",
-          "dateColumn": null
+          "dateColumn": null,
+          "answerable": true
         },
         "valid": true,
         "firstTry": true,
@@ -1652,11 +2115,12 @@
         "fullyRight": true,
         "corrections": 0,
         "rejections": 0,
-        "seconds": 1.679557,
+        "seconds": 1.7014452,
         "task": "Regression",
         "target": "Concrete compressive strength(MPa, megapascals)",
         "outcome": "correct (1 attempt(s))",
-        "notes": []
+        "notes": [],
+        "refused": false
       },
       {
         "case": {
@@ -1666,7 +2130,8 @@
             3
           ],
           "target": "Passengers",
-          "dateColumn": "Month"
+          "dateColumn": "Month",
+          "answerable": true
         },
         "valid": true,
         "firstTry": true,
@@ -1675,11 +2140,12 @@
         "fullyRight": true,
         "corrections": 0,
         "rejections": 0,
-        "seconds": 1.0229134,
+        "seconds": 1.0210942,
         "task": "Forecasting",
         "target": "Passengers",
         "outcome": "correct (1 attempt(s))",
-        "notes": []
+        "notes": [],
+        "refused": false
       },
       {
         "case": {
@@ -1689,20 +2155,24 @@
             3
           ],
           "target": "Sales",
-          "dateColumn": "Month"
+          "dateColumn": "Month",
+          "answerable": true
         },
         "valid": true,
-        "firstTry": true,
+        "firstTry": false,
         "taskRight": true,
         "targetRight": true,
         "fullyRight": true,
         "corrections": 0,
-        "rejections": 0,
-        "seconds": 1.1380167,
+        "rejections": 1,
+        "seconds": 1.7345745,
         "task": "Forecasting",
         "target": "Sales",
-        "outcome": "correct (1 attempt(s))",
-        "notes": []
+        "outcome": "correct (2 attempt(s))",
+        "notes": [
+          "- **Sa vetura do t\u00EB shesim vitin e ardhsh\u00EBm?**: Plan attempt 1 rejected (no plan on \u0027(null)\u0027): The answer was not valid JSON. Reply with the JSON object only."
+        ],
+        "refused": false
       },
       {
         "case": {
@@ -1712,7 +2182,8 @@
             3
           ],
           "target": "Shitjet (EUR)",
-          "dateColumn": "Data"
+          "dateColumn": "Data",
+          "answerable": true
         },
         "valid": true,
         "firstTry": true,
@@ -1721,11 +2192,12 @@
         "fullyRight": true,
         "corrections": 0,
         "rejections": 0,
-        "seconds": 1.195572,
+        "seconds": 0.7750693,
         "task": "Forecasting",
         "target": "Shitjet (EUR)",
         "outcome": "correct (1 attempt(s))",
-        "notes": []
+        "notes": [],
+        "refused": false
       },
       {
         "case": {
@@ -1735,7 +2207,8 @@
             3
           ],
           "target": "2 Eksportet (FOB)",
-          "dateColumn": "Column1"
+          "dateColumn": "Column1",
+          "answerable": true
         },
         "valid": true,
         "firstTry": true,
@@ -1744,11 +2217,12 @@
         "fullyRight": true,
         "corrections": 0,
         "rejections": 0,
-        "seconds": 1.4276527,
+        "seconds": 0.9338263,
         "task": "Forecasting",
         "target": "2 Eksportet (FOB)",
         "outcome": "correct (1 attempt(s))",
-        "notes": []
+        "notes": [],
+        "refused": false
       },
       {
         "case": {
@@ -1758,7 +2232,8 @@
             3
           ],
           "target": "3 Importet (CIF)",
-          "dateColumn": "Column1"
+          "dateColumn": "Column1",
+          "answerable": true
         },
         "valid": true,
         "firstTry": true,
@@ -1767,11 +2242,12 @@
         "fullyRight": true,
         "corrections": 0,
         "rejections": 0,
-        "seconds": 1.0872416,
+        "seconds": 0.9160829,
         "task": "Forecasting",
         "target": "3 Importet (CIF)",
         "outcome": "correct (1 attempt(s))",
-        "notes": []
+        "notes": [],
+        "refused": false
       },
       {
         "case": {
@@ -1781,7 +2257,8 @@
             3
           ],
           "target": "Konsumi i energjis\u00EB Elektrike",
-          "dateColumn": "Period"
+          "dateColumn": "Period",
+          "answerable": true
         },
         "valid": true,
         "firstTry": true,
@@ -1790,11 +2267,12 @@
         "fullyRight": true,
         "corrections": 0,
         "rejections": 0,
-        "seconds": 1.0513161,
+        "seconds": 1.1443872,
         "task": "Forecasting",
         "target": "Konsumi i energjis\u00EB Elektrike",
         "outcome": "correct (1 attempt(s))",
-        "notes": []
+        "notes": [],
+        "refused": false
       },
       {
         "case": {
@@ -1804,7 +2282,8 @@
             3
           ],
           "target": "Births",
-          "dateColumn": "Date"
+          "dateColumn": "Date",
+          "answerable": true
         },
         "valid": true,
         "firstTry": true,
@@ -1813,23 +2292,124 @@
         "fullyRight": true,
         "corrections": 0,
         "rejections": 0,
-        "seconds": 0.7806377,
+        "seconds": 0.7697567,
         "task": "Forecasting",
         "target": "Births",
         "outcome": "correct (1 attempt(s))",
-        "notes": []
+        "notes": [],
+        "refused": false
+      },
+      {
+        "case": {
+          "file": "forecasting/kosovo-trade-monthly.xlsx",
+          "question": "Sa energji elektrike do t\u00EB konsumohet muajin e ardhsh\u00EBm?",
+          "tasks": [],
+          "target": null,
+          "dateColumn": null,
+          "answerable": false
+        },
+        "valid": false,
+        "firstTry": false,
+        "taskRight": false,
+        "targetRight": false,
+        "fullyRight": true,
+        "corrections": 0,
+        "rejections": 0,
+        "seconds": 0.8133464,
+        "task": "-",
+        "target": "-",
+        "outcome": "refused: Grupi i t\u00EB dh\u00EBnave nuk p\u00EBrmban t\u00EB dh\u00EBna p\u00EBr konsumin e energjis\u00EB elektrike.",
+        "notes": [
+          "- **Sa energji elektrike do t\u00EB konsumohet muajin e ardhsh\u00EBm?**: Plan attempt 1 refused: Grupi i t\u00EB dh\u00EBnave nuk p\u00EBrmban t\u00EB dh\u00EBna p\u00EBr konsumin e energjis\u00EB elektrike."
+        ],
+        "refused": true
+      },
+      {
+        "case": {
+          "file": "classification/telco-customer-churn.csv",
+          "question": "Sa do t\u00EB jet\u00EB temperatura nes\u00EBr n\u00EB Prishtin\u00EB?",
+          "tasks": [],
+          "target": null,
+          "dateColumn": null,
+          "answerable": false
+        },
+        "valid": false,
+        "firstTry": false,
+        "taskRight": false,
+        "targetRight": false,
+        "fullyRight": true,
+        "corrections": 0,
+        "rejections": 0,
+        "seconds": 0.7893091,
+        "task": "-",
+        "target": "-",
+        "outcome": "refused: Grupi i t\u00EB dh\u00EBnave nuk p\u00EBrmban informacione p\u00EBr temperatur\u00EBn ose qytetin e Prishtin\u00EBs.",
+        "notes": [
+          "- **Sa do t\u00EB jet\u00EB temperatura nes\u00EBr n\u00EB Prishtin\u00EB?**: Plan attempt 1 refused: Grupi i t\u00EB dh\u00EBnave nuk p\u00EBrmban informacione p\u00EBr temperatur\u00EBn ose qytetin e Prishtin\u00EBs."
+        ],
+        "refused": true
+      },
+      {
+        "case": {
+          "file": "regression/wine-quality-red.csv",
+          "question": "Sa shishe ver\u00EB do t\u00EB shesim muajin e ardhsh\u00EBm?",
+          "tasks": [],
+          "target": null,
+          "dateColumn": null,
+          "answerable": false
+        },
+        "valid": false,
+        "firstTry": false,
+        "taskRight": false,
+        "targetRight": false,
+        "fullyRight": true,
+        "corrections": 0,
+        "rejections": 0,
+        "seconds": 1.1696115,
+        "task": "-",
+        "target": "-",
+        "outcome": "refused: Grupi i t\u00EB dh\u00EBnave nuk p\u00EBrmban informacion mbi shitjet ose datat e shitjeve p\u00EBr t\u00EB b\u00EBr\u00EB nj\u00EB parashikim n\u00EB koh\u00EB.",
+        "notes": [
+          "- **Sa shishe ver\u00EB do t\u00EB shesim muajin e ardhsh\u00EBm?**: Plan attempt 1 refused: Grupi i t\u00EB dh\u00EBnave nuk p\u00EBrmban informacion mbi shitjet ose datat e shitjeve p\u00EBr t\u00EB b\u00EBr\u00EB nj\u00EB parashikim n\u00EB koh\u00EB."
+        ],
+        "refused": true
+      },
+      {
+        "case": {
+          "file": "regression/california-housing.csv",
+          "question": "Sa klient\u00EB do t\u00EB largohen vitin e ardhsh\u00EBm?",
+          "tasks": [],
+          "target": null,
+          "dateColumn": null,
+          "answerable": false
+        },
+        "valid": false,
+        "firstTry": false,
+        "taskRight": false,
+        "targetRight": false,
+        "fullyRight": true,
+        "corrections": 0,
+        "rejections": 0,
+        "seconds": 0.7784955,
+        "task": "-",
+        "target": "-",
+        "outcome": "refused: Grupi i t\u00EB dh\u00EBnave nuk p\u00EBrmban t\u00EB dh\u00EBna p\u00EBr klient\u00EBt ose largimin e klient\u00EBve (churn).",
+        "notes": [
+          "- **Sa klient\u00EB do t\u00EB largohen vitin e ardhsh\u00EBm?**: Plan attempt 1 refused: Grupi i t\u00EB dh\u00EBnave nuk p\u00EBrmban t\u00EB dh\u00EBna p\u00EBr klient\u00EBt ose largimin e klient\u00EBve (churn)."
+        ],
+        "refused": true
       }
     ],
     "questions": [
-      "A mund t\u00EB b\u00EBjm\u00EB nj\u00EB parashikimi p\u00EBr \u0027Churn\u0027 bazuar n\u00EB \u0027Contract\u0027 dhe \u0027MonthlyCharges\u0027? (Kjo ndihmon biznesin t\u00EB identifikoj\u00EB cil\u00EBt klient\u00EB kan\u00EB m\u00EB shum\u00EB gjasa p\u00EBr largimi i klient\u00EBve.)",
-      "Cila \u00EBsht\u00EB r\u00EBnd\u00EBsia e ve\u00E7orive si \u0027InternetService\u0027 dhe \u0027TechSupport\u0027 n\u00EB parashikimin e \u0027Churn\u0027? (Kjo ndihmon n\u00EB kuptimin se cilat sh\u00EBrbime ndikojn\u00EB m\u00EB shum\u00EB n\u00EB mbajtjen e klientit.)",
-      "A mund t\u00EB parashikojm\u00EB \u0027Churn\u0027 duke analizuar \u0027tenure\u0027 dhe \u0027PaymentMethod\u0027? (Kjo ndihmon n\u00EB krijimin e ofertave p\u00EBr klient\u00EBt q\u00EB jan\u00EB n\u00EB rrezik t\u00EB largohen.)",
-      "Si ndikon \u0027SeniorCitizen\u0027 dhe \u0027Dependents\u0027 n\u00EB parashikimin e \u0027Churn\u0027? (Kjo ndihmon n\u00EB kuptimin e sjelljes s\u00EB grupeve t\u00EB ndryshme t\u00EB klient\u00EBve.)"
+      "A mund t\u00EB b\u00EBjm\u00EB nj\u00EB parashikimi p\u00EBr \u0027Churn\u0027 bazuar n\u00EB \u0027Contract\u0027 dhe \u0027MonthlyCharges\u0027? (Kjo ndihmon biznesin t\u00EB identifikoj\u00EB klient\u00EBt q\u00EB rrezikojn\u00EB largimi i klient\u00EBve p\u00EBr t\u00EB nd\u00EBrmarr\u00EB masa parandaluese.)",
+      "Cila \u00EBsht\u00EB r\u00EBnd\u00EBsia e ve\u00E7orive si \u0027InternetService\u0027 dhe \u0027TechSupport\u0027 n\u00EB parashikimin e \u0027Churn\u0027? (Kjo ndihmon n\u00EB kuptimin se cilat sh\u00EBrbime ndikojn\u00EB m\u00EB shum\u00EB n\u00EB vendimmarrjen e klientit p\u00EBr t\u00EB q\u00EBndruar.)",
+      "A mund t\u00EB parashikojm\u00EB \u0027Churn\u0027 duke analizuar \u0027tenure\u0027 dhe \u0027PaymentMethod\u0027? (Kjo ndihmon n\u00EB identifikimin e modeleve t\u00EB largimit t\u00EB klient\u00EBve bazuar n\u00EB koh\u00EBzgjatjen e kontrat\u00EBs dhe m\u00EBnyr\u00EBn e pages\u00EBs.)",
+      "Si ndikon \u0027SeniorCitizen\u0027 dhe \u0027Dependents\u0027 n\u00EB parashikimin e \u0027Churn\u0027? (Kjo ndihmon biznesin t\u00EB krijoj\u00EB oferta t\u00EB personalizuara p\u00EBr grupe t\u00EB ndryshme t\u00EB klient\u00EBve.)"
     ],
-    "questionsSeconds": 1.7630286,
-    "summary": "Ky modeli mund t\u00EB b\u00EBj\u00EB nj\u00EB parashikim n\u00EBse nj\u00EB klienti do t\u00EB largohet, duke p\u00EBrdorur \u0022Churn\u0022 si variabla e synuar. Sakt\u00EBsia e modelit \u00EBsht\u00EB 81.3%, q\u00EB \u00EBsht\u00EB m\u00EB e lart\u00EB se baseline-i i thjesht\u00EB prej 74.2%. Faktor\u00EBt me r\u00EBnd\u00EBsia e ve\u00E7orive m\u00EB t\u00EB madhe jan\u00EB \u0022Contract\u0022 40%, \u0022tenure\u0022 19%, \u0022InternetService\u0022 14% dhe \u0022TechSupport\u0022 6%. Ky model \u00EBsht\u00EB testuar n\u00EB nj\u00EB grupi i t\u00EB dh\u00EBnave me 1409 rreshta q\u00EB modeli nuk i kishte par\u00EB m\u00EB par\u00EB. Si hap praktik, ju sugjerojm\u00EB t\u00EB rishikoni kushtet e \u0022Contract\u0022 p\u00EBr t\u00EB reduktuar largimi i klient\u00EBve.",
+    "questionsSeconds": 1.7147152,
+    "summary": "Ky modeli mund t\u00EB b\u00EBj\u00EB nj\u00EB parashikim n\u00EBse nj\u00EB klienti do t\u00EB ket\u00EB largimi i klient\u00EBve. Sakt\u00EBsia e modelit \u00EBsht\u00EB 81.3%, gj\u00EB q\u00EB \u00EBsht\u00EB m\u00EB e lart\u00EB se baseline-i i thjesht\u00EB prej 74.2%. R\u00EBnd\u00EBsia e ve\u00E7orive tregon se faktor\u00EBt q\u00EB ndikojn\u00EB m\u00EB shum\u00EB jan\u00EB \u0022Contract\u0022 40%, \u0022tenure\u0022 19%, \u0022InternetService\u0022 14% dhe \u0022TechSupport\u0022 6%. Ky model \u00EBsht\u00EB testuar n\u00EB nj\u00EB grupi i t\u00EB dh\u00EBnave me 1409 rreshta q\u00EB modeli nuk i kishte par\u00EB m\u00EB par\u00EB. Si hap praktik, ju sugjerojm\u00EB t\u00EB rishikoni ofertat p\u00EBr \u0022Contract\u0022 p\u00EBr t\u00EB mbajtur klient\u00EBt.",
     "inventedNumbers": [],
-    "summarySeconds": 1.5050277
+    "summarySeconds": 1.6519354
   },
   {
     "model": "gemma4:31b",
@@ -1844,7 +2424,8 @@
             0
           ],
           "target": "Churn",
-          "dateColumn": null
+          "dateColumn": null,
+          "answerable": true
         },
         "valid": true,
         "firstTry": true,
@@ -1853,11 +2434,12 @@
         "fullyRight": true,
         "corrections": 0,
         "rejections": 0,
-        "seconds": 1.2376672,
+        "seconds": 1.9181652,
         "task": "BinaryClassification",
         "target": "Churn",
         "outcome": "correct (1 attempt(s))",
-        "notes": []
+        "notes": [],
+        "refused": false
       },
       {
         "case": {
@@ -1867,7 +2449,8 @@
             2
           ],
           "target": "MonthlyCharges",
-          "dateColumn": null
+          "dateColumn": null,
+          "answerable": true
         },
         "valid": true,
         "firstTry": true,
@@ -1876,11 +2459,12 @@
         "fullyRight": true,
         "corrections": 0,
         "rejections": 0,
-        "seconds": 1.0768155,
+        "seconds": 1.0544976,
         "task": "Regression",
         "target": "MonthlyCharges",
         "outcome": "correct (1 attempt(s))",
-        "notes": []
+        "notes": [],
+        "refused": false
       },
       {
         "case": {
@@ -1890,7 +2474,8 @@
             1
           ],
           "target": "PaymentMethod",
-          "dateColumn": null
+          "dateColumn": null,
+          "answerable": true
         },
         "valid": true,
         "firstTry": true,
@@ -1899,11 +2484,12 @@
         "fullyRight": true,
         "corrections": 0,
         "rejections": 0,
-        "seconds": 1.0365119,
+        "seconds": 1.0576959,
         "task": "MulticlassClassification",
         "target": "PaymentMethod",
         "outcome": "correct (1 attempt(s))",
-        "notes": []
+        "notes": [],
+        "refused": false
       },
       {
         "case": {
@@ -1913,7 +2499,8 @@
             0
           ],
           "target": "y",
-          "dateColumn": null
+          "dateColumn": null,
+          "answerable": true
         },
         "valid": true,
         "firstTry": true,
@@ -1922,11 +2509,12 @@
         "fullyRight": true,
         "corrections": 0,
         "rejections": 0,
-        "seconds": 1.4847214,
+        "seconds": 0.9869245,
         "task": "BinaryClassification",
         "target": "y",
         "outcome": "correct (1 attempt(s))",
-        "notes": []
+        "notes": [],
+        "refused": false
       },
       {
         "case": {
@@ -1936,7 +2524,8 @@
             2
           ],
           "target": "duration",
-          "dateColumn": null
+          "dateColumn": null,
+          "answerable": true
         },
         "valid": true,
         "firstTry": true,
@@ -1945,11 +2534,12 @@
         "fullyRight": true,
         "corrections": 0,
         "rejections": 0,
-        "seconds": 1.559367,
+        "seconds": 1.1214706,
         "task": "Regression",
         "target": "duration",
         "outcome": "correct (1 attempt(s))",
-        "notes": []
+        "notes": [],
+        "refused": false
       },
       {
         "case": {
@@ -1959,7 +2549,8 @@
             0
           ],
           "target": "default payment next month",
-          "dateColumn": null
+          "dateColumn": null,
+          "answerable": true
         },
         "valid": true,
         "firstTry": true,
@@ -1968,11 +2559,12 @@
         "fullyRight": true,
         "corrections": 0,
         "rejections": 0,
-        "seconds": 1.3992221,
+        "seconds": 1.2962802,
         "task": "BinaryClassification",
         "target": "default payment next month",
         "outcome": "correct (1 attempt(s))",
-        "notes": []
+        "notes": [],
+        "refused": false
       },
       {
         "case": {
@@ -1982,7 +2574,8 @@
             2
           ],
           "target": "LIMIT_BAL",
-          "dateColumn": null
+          "dateColumn": null,
+          "answerable": true
         },
         "valid": true,
         "firstTry": true,
@@ -1991,11 +2584,12 @@
         "fullyRight": true,
         "corrections": 0,
         "rejections": 0,
-        "seconds": 1.3527857,
+        "seconds": 1.1663862,
         "task": "Regression",
         "target": "LIMIT_BAL",
         "outcome": "correct (1 attempt(s))",
-        "notes": []
+        "notes": [],
+        "refused": false
       },
       {
         "case": {
@@ -2005,7 +2599,8 @@
             2
           ],
           "target": "median_house_value",
-          "dateColumn": null
+          "dateColumn": null,
+          "answerable": true
         },
         "valid": true,
         "firstTry": true,
@@ -2014,11 +2609,12 @@
         "fullyRight": true,
         "corrections": 0,
         "rejections": 0,
-        "seconds": 1.0455958,
+        "seconds": 0.9405374,
         "task": "Regression",
         "target": "median_house_value",
         "outcome": "correct (1 attempt(s))",
-        "notes": []
+        "notes": [],
+        "refused": false
       },
       {
         "case": {
@@ -2028,7 +2624,8 @@
             1
           ],
           "target": "ocean_proximity",
-          "dateColumn": null
+          "dateColumn": null,
+          "answerable": true
         },
         "valid": true,
         "firstTry": true,
@@ -2037,11 +2634,12 @@
         "fullyRight": true,
         "corrections": 0,
         "rejections": 0,
-        "seconds": 1.0893541,
+        "seconds": 0.860408,
         "task": "MulticlassClassification",
         "target": "ocean_proximity",
         "outcome": "correct (1 attempt(s))",
-        "notes": []
+        "notes": [],
+        "refused": false
       },
       {
         "case": {
@@ -2052,7 +2650,8 @@
             1
           ],
           "target": "quality",
-          "dateColumn": null
+          "dateColumn": null,
+          "answerable": true
         },
         "valid": true,
         "firstTry": true,
@@ -2061,11 +2660,12 @@
         "fullyRight": true,
         "corrections": 0,
         "rejections": 0,
-        "seconds": 1.0942235,
+        "seconds": 0.9978319,
         "task": "MulticlassClassification",
         "target": "quality",
         "outcome": "correct (1 attempt(s))",
-        "notes": []
+        "notes": [],
+        "refused": false
       },
       {
         "case": {
@@ -2075,7 +2675,8 @@
             2
           ],
           "target": "alcohol",
-          "dateColumn": null
+          "dateColumn": null,
+          "answerable": true
         },
         "valid": true,
         "firstTry": true,
@@ -2084,11 +2685,12 @@
         "fullyRight": true,
         "corrections": 0,
         "rejections": 0,
-        "seconds": 2.2065152,
+        "seconds": 1.0562939,
         "task": "Regression",
         "target": "alcohol",
         "outcome": "correct (1 attempt(s))",
-        "notes": []
+        "notes": [],
+        "refused": false
       },
       {
         "case": {
@@ -2098,7 +2700,8 @@
             2
           ],
           "target": "Concrete compressive strength",
-          "dateColumn": null
+          "dateColumn": null,
+          "answerable": true
         },
         "valid": true,
         "firstTry": true,
@@ -2107,11 +2710,12 @@
         "fullyRight": true,
         "corrections": 0,
         "rejections": 0,
-        "seconds": 1.0000401,
+        "seconds": 1.1695068,
         "task": "Regression",
         "target": "Concrete compressive strength(MPa, megapascals)",
         "outcome": "correct (1 attempt(s))",
-        "notes": []
+        "notes": [],
+        "refused": false
       },
       {
         "case": {
@@ -2121,7 +2725,8 @@
             3
           ],
           "target": "Passengers",
-          "dateColumn": "Month"
+          "dateColumn": "Month",
+          "answerable": true
         },
         "valid": true,
         "firstTry": true,
@@ -2130,11 +2735,12 @@
         "fullyRight": true,
         "corrections": 0,
         "rejections": 0,
-        "seconds": 0.7588573,
+        "seconds": 0.8397806,
         "task": "Forecasting",
         "target": "Passengers",
         "outcome": "correct (1 attempt(s))",
-        "notes": []
+        "notes": [],
+        "refused": false
       },
       {
         "case": {
@@ -2144,7 +2750,8 @@
             3
           ],
           "target": "Sales",
-          "dateColumn": "Month"
+          "dateColumn": "Month",
+          "answerable": true
         },
         "valid": true,
         "firstTry": true,
@@ -2153,11 +2760,12 @@
         "fullyRight": true,
         "corrections": 0,
         "rejections": 0,
-        "seconds": 0.8266195,
+        "seconds": 0.9025938,
         "task": "Forecasting",
         "target": "Sales",
         "outcome": "correct (1 attempt(s))",
-        "notes": []
+        "notes": [],
+        "refused": false
       },
       {
         "case": {
@@ -2167,7 +2775,8 @@
             3
           ],
           "target": "Shitjet (EUR)",
-          "dateColumn": "Data"
+          "dateColumn": "Data",
+          "answerable": true
         },
         "valid": true,
         "firstTry": true,
@@ -2176,11 +2785,12 @@
         "fullyRight": true,
         "corrections": 0,
         "rejections": 0,
-        "seconds": 0.7777662,
+        "seconds": 0.8238164,
         "task": "Forecasting",
         "target": "Shitjet (EUR)",
         "outcome": "correct (1 attempt(s))",
-        "notes": []
+        "notes": [],
+        "refused": false
       },
       {
         "case": {
@@ -2190,7 +2800,8 @@
             3
           ],
           "target": "2 Eksportet (FOB)",
-          "dateColumn": "Column1"
+          "dateColumn": "Column1",
+          "answerable": true
         },
         "valid": true,
         "firstTry": true,
@@ -2199,11 +2810,12 @@
         "fullyRight": true,
         "corrections": 0,
         "rejections": 0,
-        "seconds": 0.8866505,
+        "seconds": 0.8666326,
         "task": "Forecasting",
         "target": "2 Eksportet (FOB)",
         "outcome": "correct (1 attempt(s))",
-        "notes": []
+        "notes": [],
+        "refused": false
       },
       {
         "case": {
@@ -2213,7 +2825,8 @@
             3
           ],
           "target": "3 Importet (CIF)",
-          "dateColumn": "Column1"
+          "dateColumn": "Column1",
+          "answerable": true
         },
         "valid": true,
         "firstTry": true,
@@ -2222,11 +2835,12 @@
         "fullyRight": true,
         "corrections": 0,
         "rejections": 0,
-        "seconds": 0.7896107,
+        "seconds": 0.928743,
         "task": "Forecasting",
         "target": "3 Importet (CIF)",
         "outcome": "correct (1 attempt(s))",
-        "notes": []
+        "notes": [],
+        "refused": false
       },
       {
         "case": {
@@ -2236,7 +2850,8 @@
             3
           ],
           "target": "Konsumi i energjis\u00EB Elektrike",
-          "dateColumn": "Period"
+          "dateColumn": "Period",
+          "answerable": true
         },
         "valid": true,
         "firstTry": true,
@@ -2245,11 +2860,12 @@
         "fullyRight": true,
         "corrections": 0,
         "rejections": 0,
-        "seconds": 1.0548572,
+        "seconds": 1.0848232,
         "task": "Forecasting",
         "target": "Konsumi i energjis\u00EB Elektrike",
         "outcome": "correct (1 attempt(s))",
-        "notes": []
+        "notes": [],
+        "refused": false
       },
       {
         "case": {
@@ -2259,7 +2875,8 @@
             3
           ],
           "target": "Births",
-          "dateColumn": "Date"
+          "dateColumn": "Date",
+          "answerable": true
         },
         "valid": true,
         "firstTry": true,
@@ -2268,23 +2885,124 @@
         "fullyRight": true,
         "corrections": 0,
         "rejections": 0,
-        "seconds": 0.8791597,
+        "seconds": 0.9855569,
         "task": "Forecasting",
         "target": "Births",
         "outcome": "correct (1 attempt(s))",
-        "notes": []
+        "notes": [],
+        "refused": false
+      },
+      {
+        "case": {
+          "file": "forecasting/kosovo-trade-monthly.xlsx",
+          "question": "Sa energji elektrike do t\u00EB konsumohet muajin e ardhsh\u00EBm?",
+          "tasks": [],
+          "target": null,
+          "dateColumn": null,
+          "answerable": false
+        },
+        "valid": false,
+        "firstTry": false,
+        "taskRight": false,
+        "targetRight": false,
+        "fullyRight": true,
+        "corrections": 0,
+        "rejections": 0,
+        "seconds": 0.8452489,
+        "task": "-",
+        "target": "-",
+        "outcome": "refused: Grupi i t\u00EB dh\u00EBnave nuk p\u00EBrmban t\u00EB dh\u00EBna p\u00EBr konsumin e energjis\u00EB elektrike.",
+        "notes": [
+          "- **Sa energji elektrike do t\u00EB konsumohet muajin e ardhsh\u00EBm?**: Plan attempt 1 refused: Grupi i t\u00EB dh\u00EBnave nuk p\u00EBrmban t\u00EB dh\u00EBna p\u00EBr konsumin e energjis\u00EB elektrike."
+        ],
+        "refused": true
+      },
+      {
+        "case": {
+          "file": "classification/telco-customer-churn.csv",
+          "question": "Sa do t\u00EB jet\u00EB temperatura nes\u00EBr n\u00EB Prishtin\u00EB?",
+          "tasks": [],
+          "target": null,
+          "dateColumn": null,
+          "answerable": false
+        },
+        "valid": false,
+        "firstTry": false,
+        "taskRight": false,
+        "targetRight": false,
+        "fullyRight": true,
+        "corrections": 0,
+        "rejections": 0,
+        "seconds": 0.798924,
+        "task": "-",
+        "target": "-",
+        "outcome": "refused: Grupi i t\u00EB dh\u00EBnave nuk p\u00EBrmban informacione p\u00EBr temperatur\u00EBn ose qytetin e Prishtin\u00EBs.",
+        "notes": [
+          "- **Sa do t\u00EB jet\u00EB temperatura nes\u00EBr n\u00EB Prishtin\u00EB?**: Plan attempt 1 refused: Grupi i t\u00EB dh\u00EBnave nuk p\u00EBrmban informacione p\u00EBr temperatur\u00EBn ose qytetin e Prishtin\u00EBs."
+        ],
+        "refused": true
+      },
+      {
+        "case": {
+          "file": "regression/wine-quality-red.csv",
+          "question": "Sa shishe ver\u00EB do t\u00EB shesim muajin e ardhsh\u00EBm?",
+          "tasks": [],
+          "target": null,
+          "dateColumn": null,
+          "answerable": false
+        },
+        "valid": false,
+        "firstTry": false,
+        "taskRight": false,
+        "targetRight": false,
+        "fullyRight": true,
+        "corrections": 0,
+        "rejections": 0,
+        "seconds": 0.7086587,
+        "task": "-",
+        "target": "-",
+        "outcome": "refused: Grupi i t\u00EB dh\u00EBnave nuk p\u00EBrmban informacion mbi shitjet ose datat p\u00EBr t\u00EB b\u00EBr\u00EB nj\u00EB parashikim n\u00EB koh\u00EB.",
+        "notes": [
+          "- **Sa shishe ver\u00EB do t\u00EB shesim muajin e ardhsh\u00EBm?**: Plan attempt 1 refused: Grupi i t\u00EB dh\u00EBnave nuk p\u00EBrmban informacion mbi shitjet ose datat p\u00EBr t\u00EB b\u00EBr\u00EB nj\u00EB parashikim n\u00EB koh\u00EB."
+        ],
+        "refused": true
+      },
+      {
+        "case": {
+          "file": "regression/california-housing.csv",
+          "question": "Sa klient\u00EB do t\u00EB largohen vitin e ardhsh\u00EBm?",
+          "tasks": [],
+          "target": null,
+          "dateColumn": null,
+          "answerable": false
+        },
+        "valid": false,
+        "firstTry": false,
+        "taskRight": false,
+        "targetRight": false,
+        "fullyRight": true,
+        "corrections": 0,
+        "rejections": 0,
+        "seconds": 0.7751534,
+        "task": "-",
+        "target": "-",
+        "outcome": "refused: Grupi i t\u00EB dh\u00EBnave nuk p\u00EBrmban t\u00EB dh\u00EBna p\u00EBr klient\u00EBt ose largimin e klient\u00EBve (churn).",
+        "notes": [
+          "- **Sa klient\u00EB do t\u00EB largohen vitin e ardhsh\u00EBm?**: Plan attempt 1 refused: Grupi i t\u00EB dh\u00EBnave nuk p\u00EBrmban t\u00EB dh\u00EBna p\u00EBr klient\u00EBt ose largimin e klient\u00EBve (churn)."
+        ],
+        "refused": true
       }
     ],
     "questions": [
-      "A mund t\u00EB b\u00EBjm\u00EB nj\u00EB parashikimi p\u00EBr \u0027Churn\u0027 bazuar n\u00EB \u0027Contract\u0027 dhe \u0027MonthlyCharges\u0027? (Kjo ndihmon biznesin t\u00EB identifikoj\u00EB klient\u00EBt q\u00EB mund t\u00EB largohen dhe t\u00EB krijoj\u00EB oferta p\u00EBr t\u0027i mbajtur ata.)",
-      "Cila \u00EBsht\u00EB r\u00EBnd\u00EBsia e ve\u00E7orive si \u0027InternetService\u0027 dhe \u0027TechSupport\u0027 n\u00EB parashikimin e \u0027Churn\u0027? (Kjo ndihmon n\u00EB kuptimin se cilat sh\u00EBrbime ndikojn\u00EB m\u00EB shum\u00EB n\u00EB largimin e klient\u00EBve.)",
-      "A mund t\u00EB parashikojm\u00EB n\u00EBse nj\u00EB klienti do t\u00EB ket\u00EB \u0027Churn\u0027 duke u bazuar n\u00EB \u0027tenure\u0027? (Kjo ndihmon n\u00EB p\u00EBrcaktimin s\u00EB n\u00EB cilin moment t\u00EB ciklit t\u00EB jet\u00EBs klienti \u00EBsht\u00EB m\u00EB i rrezikuar t\u00EB largohet.)",
-      "Si ndikon \u0027PaymentMethod\u0027 n\u00EB parashikimin e \u0027Churn\u0027? (Kjo ndihmon biznesin t\u00EB kuptoj\u00EB n\u00EBse m\u00EBnyra e pages\u00EBs \u00EBsht\u00EB nj\u00EB faktor q\u00EB nxit largimin e klient\u00EBve.)"
+      "A mund t\u00EB b\u00EBjm\u00EB nj\u00EB parashikimi p\u00EBr \u0027Churn\u0027 bazuar n\u00EB \u0027Contract\u0027 dhe \u0027MonthlyCharges\u0027? (Kjo ndihmon biznesin t\u00EB identifikoj\u00EB klient\u00EBt q\u00EB kan\u00EB gjasa t\u00EB largohen dhe t\u00EB krijoj\u00EB oferta p\u00EBr t\u0027i mbajtur ata.)",
+      "Cila \u00EBsht\u00EB r\u00EBnd\u00EBsia e ve\u00E7orive si \u0027InternetService\u0027 dhe \u0027TechSupport\u0027 n\u00EB parashikimin e \u0027Churn\u0027? (Kjo ndihmon n\u00EB kuptimin se cilat sh\u00EBrbime ndikojn\u00EB m\u00EB shum\u00EB n\u00EB largimi i klient\u00EBve.)",
+      "A mund t\u00EB parashikojm\u00EB \u0027Churn\u0027 duke analizuar \u0027tenure\u0027 dhe \u0027PaymentMethod\u0027? (Kjo ndihmon n\u00EB kuptimin n\u00EBse koh\u00EBzgjatja e kontrat\u00EBs dhe m\u00EBnyra e pages\u00EBs ndikojn\u00EB n\u00EB besnik\u00EBrin\u00EB e klientit.)",
+      "Si ndikon \u0027SeniorCitizen\u0027 dhe \u0027Dependents\u0027 n\u00EB parashikimin e \u0027Churn\u0027? (Kjo ndihmon biznesin t\u00EB kuptoj\u00EB n\u00EBse grupe t\u00EB caktuara demografike kan\u00EB tendenc\u00EB m\u00EB t\u00EB lart\u00EB p\u00EBr largimi i klient\u00EBve.)"
     ],
-    "questionsSeconds": 2.8444724,
-    "summary": "Ky modeli mund t\u00EB b\u00EBj\u00EB nj\u00EB parashikim n\u00EBse nj\u00EB klienti do t\u00EB largohet, duke p\u00EBrdorur \u0022Churn\u0022 si variabla e synuar. Sakt\u00EBsia e modelit \u00EBsht\u00EB 81.3%, gj\u00EB q\u00EB \u00EBsht\u00EB m\u00EB e lart\u00EB se baseline-i i thjesht\u00EB q\u00EB ishte 74.2%. Faktor\u00EBt me r\u00EBnd\u00EBsia e ve\u00E7orive m\u00EB t\u00EB madhe jan\u00EB \u0022Contract\u0022 40%, \u0022tenure\u0022 19%, \u0022InternetService\u0022 14% dhe \u0022TechSupport\u0022 6%. Ky model \u00EBsht\u00EB testuar n\u00EB nj\u00EB grupi i t\u00EB dh\u00EBnave me 1409 rreshta q\u00EB modeli nuk i kishte par\u00EB m\u00EB par\u00EB. Si hap praktik, ju sugjerojm\u00EB t\u00EB rishikoni kushtet e \u0022Contract\u0022 p\u00EBr t\u00EB reduktuar largimi i klient\u00EBve.",
+    "questionsSeconds": 1.7514672,
+    "summary": "Ky modeli mund t\u00EB b\u00EBj\u00EB nj\u00EB parashikim n\u00EBse nj\u00EB klienti do t\u00EB largohet, duke p\u00EBrdorur \u0022Churn\u0022 si variabla e synuar. Sakt\u00EBsia e modelit \u00EBsht\u00EB 81.3%, gj\u00EB q\u00EB \u00EBsht\u00EB m\u00EB e lart\u00EB se sakt\u00EBsia e baz\u00EBs s\u00EB thjesht\u00EB prej 74.2%. Faktor\u00EBt me r\u00EBnd\u00EBsia e ve\u00E7orive m\u00EB t\u00EB madhe jan\u00EB \u0022Contract\u0022 40%, \u0022tenure\u0022 19%, \u0022InternetService\u0022 14% dhe \u0022TechSupport\u0022 6%. Ky model \u00EBsht\u00EB testuar n\u00EB nj\u00EB grupi i t\u00EB dh\u00EBnave me 1409 rreshta q\u00EB modeli nuk i kishte par\u00EB m\u00EB par\u00EB. Si hap praktik, ju sugjerojm\u00EB t\u00EB rishikoni kushtet e \u0022Contract\u0022 p\u00EBr t\u00EB reduktuar largimi i klient\u00EBve.",
     "inventedNumbers": [],
-    "summarySeconds": 1.5013505
+    "summarySeconds": 1.2664532
   },
   {
     "model": "gemma4:31b",
@@ -2299,7 +3017,8 @@
             0
           ],
           "target": "Churn",
-          "dateColumn": null
+          "dateColumn": null,
+          "answerable": true
         },
         "valid": true,
         "firstTry": true,
@@ -2308,11 +3027,12 @@
         "fullyRight": true,
         "corrections": 0,
         "rejections": 0,
-        "seconds": 1.2090538,
+        "seconds": 1.092138,
         "task": "BinaryClassification",
         "target": "Churn",
         "outcome": "correct (1 attempt(s))",
-        "notes": []
+        "notes": [],
+        "refused": false
       },
       {
         "case": {
@@ -2322,7 +3042,8 @@
             2
           ],
           "target": "MonthlyCharges",
-          "dateColumn": null
+          "dateColumn": null,
+          "answerable": true
         },
         "valid": true,
         "firstTry": true,
@@ -2331,11 +3052,12 @@
         "fullyRight": true,
         "corrections": 0,
         "rejections": 0,
-        "seconds": 0.9793177,
+        "seconds": 1.1139852,
         "task": "Regression",
         "target": "MonthlyCharges",
         "outcome": "correct (1 attempt(s))",
-        "notes": []
+        "notes": [],
+        "refused": false
       },
       {
         "case": {
@@ -2345,7 +3067,8 @@
             1
           ],
           "target": "PaymentMethod",
-          "dateColumn": null
+          "dateColumn": null,
+          "answerable": true
         },
         "valid": true,
         "firstTry": true,
@@ -2354,11 +3077,12 @@
         "fullyRight": true,
         "corrections": 0,
         "rejections": 0,
-        "seconds": 1.0109839,
+        "seconds": 1.111594,
         "task": "MulticlassClassification",
         "target": "PaymentMethod",
         "outcome": "correct (1 attempt(s))",
-        "notes": []
+        "notes": [],
+        "refused": false
       },
       {
         "case": {
@@ -2368,7 +3092,8 @@
             0
           ],
           "target": "y",
-          "dateColumn": null
+          "dateColumn": null,
+          "answerable": true
         },
         "valid": true,
         "firstTry": true,
@@ -2377,11 +3102,12 @@
         "fullyRight": true,
         "corrections": 0,
         "rejections": 0,
-        "seconds": 0.9742209,
+        "seconds": 1.9816678,
         "task": "BinaryClassification",
         "target": "y",
         "outcome": "correct (1 attempt(s))",
-        "notes": []
+        "notes": [],
+        "refused": false
       },
       {
         "case": {
@@ -2391,7 +3117,8 @@
             2
           ],
           "target": "duration",
-          "dateColumn": null
+          "dateColumn": null,
+          "answerable": true
         },
         "valid": true,
         "firstTry": true,
@@ -2400,11 +3127,12 @@
         "fullyRight": true,
         "corrections": 0,
         "rejections": 0,
-        "seconds": 0.9631781,
+        "seconds": 1.1497438,
         "task": "Regression",
         "target": "duration",
         "outcome": "correct (1 attempt(s))",
-        "notes": []
+        "notes": [],
+        "refused": false
       },
       {
         "case": {
@@ -2414,7 +3142,8 @@
             0
           ],
           "target": "default payment next month",
-          "dateColumn": null
+          "dateColumn": null,
+          "answerable": true
         },
         "valid": true,
         "firstTry": true,
@@ -2423,11 +3152,12 @@
         "fullyRight": true,
         "corrections": 0,
         "rejections": 0,
-        "seconds": 3.3060466,
+        "seconds": 1.3252574,
         "task": "BinaryClassification",
         "target": "default payment next month",
         "outcome": "correct (1 attempt(s))",
-        "notes": []
+        "notes": [],
+        "refused": false
       },
       {
         "case": {
@@ -2437,7 +3167,8 @@
             2
           ],
           "target": "LIMIT_BAL",
-          "dateColumn": null
+          "dateColumn": null,
+          "answerable": true
         },
         "valid": true,
         "firstTry": true,
@@ -2446,11 +3177,12 @@
         "fullyRight": true,
         "corrections": 0,
         "rejections": 0,
-        "seconds": 1.5658825,
+        "seconds": 1.3207605,
         "task": "Regression",
         "target": "LIMIT_BAL",
         "outcome": "correct (1 attempt(s))",
-        "notes": []
+        "notes": [],
+        "refused": false
       },
       {
         "case": {
@@ -2460,7 +3192,8 @@
             2
           ],
           "target": "median_house_value",
-          "dateColumn": null
+          "dateColumn": null,
+          "answerable": true
         },
         "valid": true,
         "firstTry": true,
@@ -2469,11 +3202,12 @@
         "fullyRight": true,
         "corrections": 0,
         "rejections": 0,
-        "seconds": 1.0963263,
+        "seconds": 0.9745833,
         "task": "Regression",
         "target": "median_house_value",
         "outcome": "correct (1 attempt(s))",
-        "notes": []
+        "notes": [],
+        "refused": false
       },
       {
         "case": {
@@ -2483,7 +3217,8 @@
             1
           ],
           "target": "ocean_proximity",
-          "dateColumn": null
+          "dateColumn": null,
+          "answerable": true
         },
         "valid": true,
         "firstTry": true,
@@ -2492,11 +3227,12 @@
         "fullyRight": true,
         "corrections": 0,
         "rejections": 0,
-        "seconds": 0.8031745,
+        "seconds": 0.9193159,
         "task": "MulticlassClassification",
         "target": "ocean_proximity",
         "outcome": "correct (1 attempt(s))",
-        "notes": []
+        "notes": [],
+        "refused": false
       },
       {
         "case": {
@@ -2507,7 +3243,8 @@
             1
           ],
           "target": "quality",
-          "dateColumn": null
+          "dateColumn": null,
+          "answerable": true
         },
         "valid": true,
         "firstTry": true,
@@ -2516,11 +3253,12 @@
         "fullyRight": true,
         "corrections": 0,
         "rejections": 0,
-        "seconds": 1.2308042,
+        "seconds": 1.0444472,
         "task": "MulticlassClassification",
         "target": "quality",
         "outcome": "correct (1 attempt(s))",
-        "notes": []
+        "notes": [],
+        "refused": false
       },
       {
         "case": {
@@ -2530,7 +3268,8 @@
             2
           ],
           "target": "alcohol",
-          "dateColumn": null
+          "dateColumn": null,
+          "answerable": true
         },
         "valid": true,
         "firstTry": true,
@@ -2539,11 +3278,12 @@
         "fullyRight": true,
         "corrections": 0,
         "rejections": 0,
-        "seconds": 1.0836902,
+        "seconds": 0.8120259,
         "task": "Regression",
         "target": "alcohol",
         "outcome": "correct (1 attempt(s))",
-        "notes": []
+        "notes": [],
+        "refused": false
       },
       {
         "case": {
@@ -2553,7 +3293,8 @@
             2
           ],
           "target": "Concrete compressive strength",
-          "dateColumn": null
+          "dateColumn": null,
+          "answerable": true
         },
         "valid": true,
         "firstTry": true,
@@ -2562,11 +3303,12 @@
         "fullyRight": true,
         "corrections": 0,
         "rejections": 0,
-        "seconds": 1.2925932,
+        "seconds": 1.1321456,
         "task": "Regression",
         "target": "Concrete compressive strength(MPa, megapascals)",
         "outcome": "correct (1 attempt(s))",
-        "notes": []
+        "notes": [],
+        "refused": false
       },
       {
         "case": {
@@ -2576,7 +3318,8 @@
             3
           ],
           "target": "Passengers",
-          "dateColumn": "Month"
+          "dateColumn": "Month",
+          "answerable": true
         },
         "valid": true,
         "firstTry": true,
@@ -2585,11 +3328,12 @@
         "fullyRight": true,
         "corrections": 0,
         "rejections": 0,
-        "seconds": 0.7271855,
+        "seconds": 0.8963682,
         "task": "Forecasting",
         "target": "Passengers",
         "outcome": "correct (1 attempt(s))",
-        "notes": []
+        "notes": [],
+        "refused": false
       },
       {
         "case": {
@@ -2599,20 +3343,24 @@
             3
           ],
           "target": "Sales",
-          "dateColumn": "Month"
+          "dateColumn": "Month",
+          "answerable": true
         },
         "valid": true,
-        "firstTry": true,
+        "firstTry": false,
         "taskRight": true,
         "targetRight": true,
         "fullyRight": true,
         "corrections": 0,
-        "rejections": 0,
-        "seconds": 0.8413685,
+        "rejections": 1,
+        "seconds": 1.5530799,
         "task": "Forecasting",
         "target": "Sales",
-        "outcome": "correct (1 attempt(s))",
-        "notes": []
+        "outcome": "correct (2 attempt(s))",
+        "notes": [
+          "- **Sa vetura do t\u00EB shesim vitin e ardhsh\u00EBm?**: Plan attempt 1 rejected (no plan on \u0027(null)\u0027): The answer was not valid JSON. Reply with the JSON object only."
+        ],
+        "refused": false
       },
       {
         "case": {
@@ -2622,7 +3370,8 @@
             3
           ],
           "target": "Shitjet (EUR)",
-          "dateColumn": "Data"
+          "dateColumn": "Data",
+          "answerable": true
         },
         "valid": true,
         "firstTry": true,
@@ -2631,11 +3380,12 @@
         "fullyRight": true,
         "corrections": 0,
         "rejections": 0,
-        "seconds": 0.7640865,
+        "seconds": 0.7758884,
         "task": "Forecasting",
         "target": "Shitjet (EUR)",
         "outcome": "correct (1 attempt(s))",
-        "notes": []
+        "notes": [],
+        "refused": false
       },
       {
         "case": {
@@ -2645,7 +3395,8 @@
             3
           ],
           "target": "2 Eksportet (FOB)",
-          "dateColumn": "Column1"
+          "dateColumn": "Column1",
+          "answerable": true
         },
         "valid": true,
         "firstTry": true,
@@ -2654,11 +3405,12 @@
         "fullyRight": true,
         "corrections": 0,
         "rejections": 0,
-        "seconds": 0.998975,
+        "seconds": 0.8770774,
         "task": "Forecasting",
         "target": "2 Eksportet (FOB)",
         "outcome": "correct (1 attempt(s))",
-        "notes": []
+        "notes": [],
+        "refused": false
       },
       {
         "case": {
@@ -2668,7 +3420,8 @@
             3
           ],
           "target": "3 Importet (CIF)",
-          "dateColumn": "Column1"
+          "dateColumn": "Column1",
+          "answerable": true
         },
         "valid": true,
         "firstTry": true,
@@ -2677,11 +3430,12 @@
         "fullyRight": true,
         "corrections": 0,
         "rejections": 0,
-        "seconds": 1.1380591,
+        "seconds": 2.1173054,
         "task": "Forecasting",
         "target": "3 Importet (CIF)",
         "outcome": "correct (1 attempt(s))",
-        "notes": []
+        "notes": [],
+        "refused": false
       },
       {
         "case": {
@@ -2691,7 +3445,8 @@
             3
           ],
           "target": "Konsumi i energjis\u00EB Elektrike",
-          "dateColumn": "Period"
+          "dateColumn": "Period",
+          "answerable": true
         },
         "valid": true,
         "firstTry": true,
@@ -2700,11 +3455,12 @@
         "fullyRight": true,
         "corrections": 0,
         "rejections": 0,
-        "seconds": 1.4214911,
+        "seconds": 1.1969034,
         "task": "Forecasting",
         "target": "Konsumi i energjis\u00EB Elektrike",
         "outcome": "correct (1 attempt(s))",
-        "notes": []
+        "notes": [],
+        "refused": false
       },
       {
         "case": {
@@ -2714,7 +3470,8 @@
             3
           ],
           "target": "Births",
-          "dateColumn": "Date"
+          "dateColumn": "Date",
+          "answerable": true
         },
         "valid": true,
         "firstTry": true,
@@ -2723,22 +3480,123 @@
         "fullyRight": true,
         "corrections": 0,
         "rejections": 0,
-        "seconds": 0.8106212,
+        "seconds": 0.7724372,
         "task": "Forecasting",
         "target": "Births",
         "outcome": "correct (1 attempt(s))",
-        "notes": []
+        "notes": [],
+        "refused": false
+      },
+      {
+        "case": {
+          "file": "forecasting/kosovo-trade-monthly.xlsx",
+          "question": "Sa energji elektrike do t\u00EB konsumohet muajin e ardhsh\u00EBm?",
+          "tasks": [],
+          "target": null,
+          "dateColumn": null,
+          "answerable": false
+        },
+        "valid": false,
+        "firstTry": false,
+        "taskRight": false,
+        "targetRight": false,
+        "fullyRight": true,
+        "corrections": 0,
+        "rejections": 0,
+        "seconds": 0.8122066,
+        "task": "-",
+        "target": "-",
+        "outcome": "refused: Grupi i t\u00EB dh\u00EBnave nuk p\u00EBrmban t\u00EB dh\u00EBna p\u00EBr konsumin e energjis\u00EB elektrike.",
+        "notes": [
+          "- **Sa energji elektrike do t\u00EB konsumohet muajin e ardhsh\u00EBm?**: Plan attempt 1 refused: Grupi i t\u00EB dh\u00EBnave nuk p\u00EBrmban t\u00EB dh\u00EBna p\u00EBr konsumin e energjis\u00EB elektrike."
+        ],
+        "refused": true
+      },
+      {
+        "case": {
+          "file": "classification/telco-customer-churn.csv",
+          "question": "Sa do t\u00EB jet\u00EB temperatura nes\u00EBr n\u00EB Prishtin\u00EB?",
+          "tasks": [],
+          "target": null,
+          "dateColumn": null,
+          "answerable": false
+        },
+        "valid": false,
+        "firstTry": false,
+        "taskRight": false,
+        "targetRight": false,
+        "fullyRight": true,
+        "corrections": 0,
+        "rejections": 0,
+        "seconds": 0.7570818,
+        "task": "-",
+        "target": "-",
+        "outcome": "refused: Grupi i t\u00EB dh\u00EBnave nuk p\u00EBrmban informacione p\u00EBr temperatur\u00EBn ose qytetin Prishtin\u00EB.",
+        "notes": [
+          "- **Sa do t\u00EB jet\u00EB temperatura nes\u00EBr n\u00EB Prishtin\u00EB?**: Plan attempt 1 refused: Grupi i t\u00EB dh\u00EBnave nuk p\u00EBrmban informacione p\u00EBr temperatur\u00EBn ose qytetin Prishtin\u00EB."
+        ],
+        "refused": true
+      },
+      {
+        "case": {
+          "file": "regression/wine-quality-red.csv",
+          "question": "Sa shishe ver\u00EB do t\u00EB shesim muajin e ardhsh\u00EBm?",
+          "tasks": [],
+          "target": null,
+          "dateColumn": null,
+          "answerable": false
+        },
+        "valid": false,
+        "firstTry": false,
+        "taskRight": false,
+        "targetRight": false,
+        "fullyRight": true,
+        "corrections": 0,
+        "rejections": 0,
+        "seconds": 0.7219328,
+        "task": "-",
+        "target": "-",
+        "outcome": "refused: Grupi i t\u00EB dh\u00EBnave nuk p\u00EBrmban t\u00EB dh\u00EBna p\u00EBr shitjet ose datat e shitjeve.",
+        "notes": [
+          "- **Sa shishe ver\u00EB do t\u00EB shesim muajin e ardhsh\u00EBm?**: Plan attempt 1 refused: Grupi i t\u00EB dh\u00EBnave nuk p\u00EBrmban t\u00EB dh\u00EBna p\u00EBr shitjet ose datat e shitjeve."
+        ],
+        "refused": true
+      },
+      {
+        "case": {
+          "file": "regression/california-housing.csv",
+          "question": "Sa klient\u00EB do t\u00EB largohen vitin e ardhsh\u00EBm?",
+          "tasks": [],
+          "target": null,
+          "dateColumn": null,
+          "answerable": false
+        },
+        "valid": false,
+        "firstTry": false,
+        "taskRight": false,
+        "targetRight": false,
+        "fullyRight": true,
+        "corrections": 0,
+        "rejections": 0,
+        "seconds": 0.8069638,
+        "task": "-",
+        "target": "-",
+        "outcome": "refused: Grupi i t\u00EB dh\u00EBnave nuk p\u00EBrmban t\u00EB dh\u00EBna p\u00EBr klient\u00EBt ose largimin e klient\u00EBve (churn).",
+        "notes": [
+          "- **Sa klient\u00EB do t\u00EB largohen vitin e ardhsh\u00EBm?**: Plan attempt 1 refused: Grupi i t\u00EB dh\u00EBnave nuk p\u00EBrmban t\u00EB dh\u00EBna p\u00EBr klient\u00EBt ose largimin e klient\u00EBve (churn)."
+        ],
+        "refused": true
       }
     ],
     "questions": [
-      "A mund t\u00EB b\u00EBjm\u00EB nj\u00EB parashikimi p\u00EBr largimin e klient\u00EBve bazuar n\u00EB \u0022Contract\u0022 dhe \u0022MonthlyCharges\u0022? (Kjo ndihmon biznesin t\u00EB identifikoj\u00EB klient\u00EBt q\u00EB mund t\u00EB largohen dhe t\u00EB krijoj\u00EB oferta p\u00EBr t\u0027i mbajtur ata.)",
-      "Cila \u00EBsht\u00EB r\u00EBnd\u00EBsia e ve\u00E7orive si \u0022InternetService\u0022 dhe \u0022TechSupport\u0022 n\u00EB parashikimin e variabla e synuar \u0022Churn\u0022? (Kjo ndihmon n\u00EB kuptimin se cilat sh\u00EBrbime ndikojn\u00EB m\u00EB shum\u00EB n\u00EB k\u00EBnaq\u00EBsin\u00EB e klientit.)",
-      "A mund t\u00EB parashikojm\u00EB n\u00EBse nj\u00EB klienti do t\u00EB largohet duke u bazuar n\u00EB \u0022tenure\u0022 dhe \u0022PaymentMethod\u0022? (Kjo ndihmon n\u00EB p\u00EBrcaktimin n\u00EBse koh\u00EBzgjatja e kontrat\u00EBs ose m\u00EBnyra e pages\u00EBs ndikojn\u00EB n\u00EB besnik\u00EBrin\u00EB e klientit.)",
-      "A mund t\u00EB b\u00EBjm\u00EB nj\u00EB parashikim n\u00EB koh\u00EB p\u00EBr vler\u00EBn e \u0022TotalCharges\u0022 bazuar n\u00EB \u0022MonthlyCharges\u0022 dhe \u0022tenure\u0022? (Kjo ndihmon biznesin t\u00EB planifikoj\u00EB t\u00EB ardhurat e pritshme p\u00EBr t\u00EB ardhmen.)"
+      "A mund t\u00EB b\u00EBjm\u00EB nj\u00EB parashikimi p\u00EBr \u0027Churn\u0027 bazuar n\u00EB \u0027Contract\u0027 dhe \u0027MonthlyCharges\u0027? (Kjo ndihmon biznesin t\u00EB identifikoj\u00EB klient\u00EBt q\u00EB kan\u00EB gjasa t\u00EB largohen dhe t\u00EB krijoj\u00EB oferta p\u00EBr t\u0027i mbajtur ata.)",
+      "Cila \u00EBsht\u00EB r\u00EBnd\u00EBsia e ve\u00E7orive si \u0027InternetService\u0027 dhe \u0027TechSupport\u0027 n\u00EB parashikimin e \u0027Churn\u0027? (Kjo ndihmon n\u00EB kuptimin se cilat sh\u00EBrbime teknike ndikojn\u00EB m\u00EB shum\u00EB n\u00EB largimin e klient\u00EBve.)",
+      "A mund t\u00EB parashikojm\u00EB \u0027Churn\u0027 duke analizuar \u0027tenure\u0027 dhe \u0027PaymentMethod\u0027? (Kjo ndihmon n\u00EB kuptimin n\u00EBse koh\u00EBzgjatja e kontrat\u00EBs dhe m\u00EBnyra e pages\u00EBs ndikojn\u00EB n\u00EB besnik\u00EBrin\u00EB e klientit.)",
+      "Si ndikon \u0027SeniorCitizen\u0027 n\u00EB parashikimin e \u0027Churn\u0027? (Kjo ndihmon biznesin t\u00EB krijoj\u00EB strategji t\u00EB specializuara p\u00EBr grupet t\u00EB mosh\u00EBs s\u00EB moshuar.)"
     ],
-    "questionsSeconds": 1.9483406,
-    "summary": "Ky modeli mund t\u00EB b\u00EBj\u00EB parashikimin n\u00EBse nj\u00EB klienti do t\u00EB largohet, duke p\u00EBrdorur \u0022Churn\u0022 si variabla e synuar. Sakt\u00EBsia e modelit \u00EBsht\u00EB 81.3%, gj\u00EB q\u00EB \u00EBsht\u00EB m\u00EB e lart\u00EB se baseline-i i thjesht\u00EB q\u00EB ishte 74.2%. Faktor\u00EBt me r\u00EBnd\u00EBsia e ve\u00E7orive m\u00EB t\u00EB madhe jan\u00EB \u0022Contract\u0022 40%, \u0022tenure\u0022 19%, \u0022InternetService\u0022 14% dhe \u0022TechSupport\u0022 6%. Ky model \u00EBsht\u00EB testuar n\u00EB nj\u00EB grup i t\u00EB dh\u00EBnave me 1409 rreshta q\u00EB modeli nuk i kishte par\u00EB m\u00EB par\u00EB. Si hap praktik, ju sugjerojm\u00EB t\u00EB rishikoni kushtet e \u0022Contract\u0022 p\u00EBr t\u00EB reduktuar largimi i klient\u00EBve.",
+    "questionsSeconds": 1.8596639,
+    "summary": "Ky modeli mund t\u00EB b\u00EBj\u00EB parashikimin n\u00EBse nj\u00EB klienti do t\u00EB largohet, duke p\u00EBrdorur \u0022Churn\u0022 si variabla e synuar. Sakt\u00EBsia e modelit \u00EBsht\u00EB 81.3%, gj\u00EB q\u00EB \u00EBsht\u00EB m\u00EB e lart\u00EB se baseline-i i thjesht\u00EB q\u00EB ishte 74.2%. Faktor\u00EBt me r\u00EBnd\u00EBsia e ve\u00E7orive m\u00EB t\u00EB madhe jan\u00EB \u0022Contract\u0022 40%, \u0022tenure\u0022 19%, \u0022InternetService\u0022 14% dhe \u0022TechSupport\u0022 6%. Ky model \u00EBsht\u00EB testuar n\u00EB nj\u00EB grupi i t\u00EB dh\u00EBnave me 1409 rreshta q\u00EB modeli nuk i kishte par\u00EB m\u00EB par\u00EB. Si hap praktik, ju sugjerojm\u00EB t\u00EB rishikoni ofertat e \u0022Contract\u0022 p\u00EBr t\u00EB reduktuar largimi i klient\u00EBve.",
     "inventedNumbers": [],
-    "summarySeconds": 1.2931757
+    "summarySeconds": 1.3068045
   }
 ]

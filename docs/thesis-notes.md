@@ -53,8 +53,13 @@ to 2-4 pages and two models.
 
 - Models: `gemma3:4b` locally (Ollama in Docker, CPU only, 12 logical CPUs) vs `gemma4:31b` on Ollama Cloud. Same
   family, so the comparison isolates size and hosting rather than vendor.
-- Results (3 runs each, `evaluation/llm-comparison.md`): planning 18/19 vs 19/19 fully correct, both stable across
-  runs; about 28 s vs 1 s per question; no invented numbers in either model's summaries in those runs.
+- Results (3 runs each, `evaluation/llm-comparison.md`): before the refusal check, planning 18/19 vs 19/19 fully
+  correct, both stable across runs; about 28 s vs 1 s per question; no invented numbers in either model's summaries.
+- With the refusal check and 4 unanswerable questions (latest run): gemma3:4b refused 1/4 (only the obvious weather
+  question; it "answered" the electricity-from-trade-data question in every run) and its planning dropped to 15/19;
+  gemma4:31b refused 4/4, planned 19/19 and wrongly refused nothing. Finding: one more instruction in the prompt cost
+  the 4B model accuracy on its normal task, while the 31B model handles both. The local timings of that run (76 s per
+  question) are inflated by other work on the same machine; use the earlier 28 s.
 - Main finding: with the safeguards, the small local model plans almost as well as the large cloud model (the task
   correction recovers the bank question in every run). What no rule can fix is meaning: the local model picks
   "available" instead of "consumption" for electricity in every run. The cloud model's clear wins are speed and,

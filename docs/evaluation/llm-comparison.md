@@ -16,23 +16,25 @@ blind review of the texts from these same runs (`llm-review/review-sheet.md`).
 
 | Measure | `gemma3:4b` | `gemma4:31b` |
 |---|---|---|
-| Fully correct plan | 18/19, 95% | 19/19, 100% |
-| Correct task type | 19/19, 100% | 19/19, 100% |
-| Correct target column | 18/19, 95% | 19/19, 100% |
-| Valid plan (at most one retry) | 19/19, 100% | 19/19, 100% |
-| Valid on the first try | 19/19, 100% | 19/19, 100% |
-| Questions right in every run | 18/19 | 19/19 |
-| Time per question | 29.9 s (max 61.1 s) | 1.3 s (max 7.0 s) |
+| Fully correct plan | 15/19 (14-16), 79% | 19/19, 100% |
+| Correct task type | 16/19 (15-17), 84% | 19/19, 100% |
+| Correct target column | 15/19 (14-16), 79% | 19/19, 100% |
+| Valid plan (at most one retry) | 18/19, 95% | 19/19, 100% |
+| Valid on the first try | 18/19, 95% | 18.3/19 (18-19), 96% |
+| Questions right in every run | 14/19 | 19/19 |
+| Answerable questions wrongly refused | 0/19, 0% | 0/19, 0% |
+| Unanswerable questions refused | 1/4, 25% | 4/4, 100% |
+| Time per question | 76.4 s (max 470.9 s) | 1.1 s (max 3.1 s) |
 
 ## Writing: suggestions and summaries
 
 | Measure | `gemma3:4b` | `gemma4:31b` |
 |---|---|---|
 | Suggested questions readable | 3/3 | 3/3 |
-| Time for suggestions | 52.8 s (max 54.3 s) | 2.2 s (max 2.8 s) |
+| Time for suggestions | 132.6 s (max 231.7 s) | 1.8 s (max 1.9 s) |
 | Summary written | 3/3 | 3/3 |
 | Summaries with an invented number | 0/3 | 0/3 |
-| Time for a summary | 37.7 s (max 40.4 s) | 1.4 s (max 1.5 s) |
+| Time for a summary | 44.8 s (max 53.5 s) | 1.4 s (max 1.7 s) |
 | Grammar and spelling (blind native speaker review, 1-5) | pending | pending |
 | Natural for a business owner (blind native speaker review, 1-5) | pending | pending |
 | Correct ML terms (blind native speaker review, 1-5) | pending | pending |
@@ -41,25 +43,25 @@ blind review of the texts from these same runs (`llm-review/review-sheet.md`).
 
 | Measure | `gemma3:4b` | `gemma4:31b` |
 |---|---|---|
-| Plans rejected by the validator | 0 per run | 0 per run |
-| Task types corrected from the target column | 1 per run | 0 per run |
+| Plans rejected by the validator | 4.7 per run (3-6) | 0.7 per run (0-1) |
+| Task types corrected from the target column | 2 per run | 0 per run |
 | Invented numbers flagged in summaries | 0 per run | 0 per run |
 
 ## Per question
 
-Runs in which the plan was fully correct.
+Runs in which the outcome was right: a fully correct plan, or a refusal for a question the data cannot answer.
 
 | Dataset | Question | `gemma3:4b` | `gemma4:31b` |
 |---|---|---|---|
 | telco-customer-churn | Cilët klientë ka gjasa të largohen? | 3/3 | 3/3 |
 | telco-customer-churn | Sa do të paguajë një klient në muaj? | 3/3 | 3/3 |
-| telco-customer-churn | Cilën metodë pagese ka gjasa të zgjedhë një klient? | 3/3 | 3/3 |
-| bank-marketing | Cilët klientë do ta pranojnë depozitën me afat? | 3/3 | 3/3 |
-| bank-marketing | Sa do të zgjasë telefonata me klientin? | 3/3 | 3/3 |
+| telco-customer-churn | Cilën metodë pagese ka gjasa të zgjedhë një klient? | 0/3 | 3/3 |
+| bank-marketing | Cilët klientë do ta pranojnë depozitën me afat? | 2/3 | 3/3 |
+| bank-marketing | Sa do të zgjasë telefonata me klientin? | 0/3 | 3/3 |
 | credit-card-default | Cilët klientë nuk do ta paguajnë kredinë muajin e ardhshëm? | 3/3 | 3/3 |
-| credit-card-default | Sa limit krediti duhet t'i japim një klienti? | 3/3 | 3/3 |
+| credit-card-default | Sa limit krediti duhet t'i japim një klienti? | 0/3 | 3/3 |
 | california-housing | Sa kushton një shtëpi në një zonë të caktuar? | 3/3 | 3/3 |
-| california-housing | Sa afër oqeanit ndodhet një zonë? | 3/3 | 3/3 |
+| california-housing | Sa afër oqeanit ndodhet një zonë? | 1/3 | 3/3 |
 | wine-quality-red | Çfarë cilësie do të ketë vera? | 3/3 | 3/3 |
 | wine-quality-red | Sa alkool do të ketë vera? | 3/3 | 3/3 |
 | concrete-strength | Sa i fortë do të jetë betoni? | 3/3 | 3/3 |
@@ -68,8 +70,12 @@ Runs in which the plan was fully correct.
 | champagne-sales-kosovo-format | Parashiko shitjet për 6 muajt e ardhshëm. | 3/3 | 3/3 |
 | kosovo-trade-monthly | Si do të ecin eksportet e Kosovës vitin e ardhshëm? | 3/3 | 3/3 |
 | kosovo-trade-monthly | Sa do të importojë Kosova në tre muajt e ardhshëm? | 3/3 | 3/3 |
-| kosovo-electricity-monthly | Sa energji elektrike do të konsumohet në muajt e ardhshëm? | 0/3 | 3/3 |
+| kosovo-electricity-monthly | Sa energji elektrike do të konsumohet në muajt e ardhshëm? | 3/3 | 3/3 |
 | daily-female-births | Sa lindje do të ketë në 30 ditët e ardhshme? | 3/3 | 3/3 |
+| kosovo-trade-monthly | Sa energji elektrike do të konsumohet muajin e ardhshëm? | 0/3 | 3/3 |
+| telco-customer-churn | Sa do të jetë temperatura nesër në Prishtinë? | 3/3 | 3/3 |
+| wine-quality-red | Sa shishe verë do të shesim muajin e ardhshëm? | 0/3 | 3/3 |
+| california-housing | Sa klientë do të largohen vitin e ardhshëm? | 0/3 | 3/3 |
 
 ## Trade-offs beyond the numbers
 

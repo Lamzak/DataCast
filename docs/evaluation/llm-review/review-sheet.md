@@ -21,79 +21,79 @@ Tested on 1409 rows the model had not seen.
 
 Suggested business questions (question, then the reason):
 
-1. A mund të bëjmë një parashikimi për 'Churn' bazuar në 'Contract' dhe 'MonthlyCharges'? (Kjo ndihmon biznesin të identifikojë cilët klientë kanë më shumë gjasa për largimi i klientëve.)
-2. Cila është rëndësia e veçorive si 'InternetService' dhe 'TechSupport' në parashikimin e 'Churn'? (Kjo ndihmon në kuptimin se cilat shërbime ndikojnë më shumë në mbajtjen e klientit.)
-3. A mund të parashikojmë 'Churn' duke analizuar 'tenure' dhe 'PaymentMethod'? (Kjo ndihmon në krijimin e ofertave për klientët që janë në rrezik të largohen.)
-4. Si ndikon 'SeniorCitizen' dhe 'Dependents' në parashikimin e 'Churn'? (Kjo ndihmon në kuptimin e sjelljes së grupeve të ndryshme të klientëve.)
+1. A mund të bëjmë një parashikimi për 'Churn' bazuar në 'Contract' dhe 'MonthlyCharges'? (Kjo ndihmon biznesin të identifikojë klientët që rrezikojnë largimi i klientëve për të ndërmarrë masa parandaluese.)
+2. Cila është rëndësia e veçorive si 'InternetService' dhe 'TechSupport' në parashikimin e 'Churn'? (Kjo ndihmon në kuptimin se cilat shërbime ndikojnë më shumë në vendimmarrjen e klientit për të qëndruar.)
+3. A mund të parashikojmë 'Churn' duke analizuar 'tenure' dhe 'PaymentMethod'? (Kjo ndihmon në identifikimin e modeleve të largimit të klientëve bazuar në kohëzgjatjen e kontratës dhe mënyrën e pagesës.)
+4. Si ndikon 'SeniorCitizen' dhe 'Dependents' në parashikimin e 'Churn'? (Kjo ndihmon biznesin të krijojë oferta të personalizuara për grupe të ndryshme të klientëve.)
 
 Summary of the results:
 
-> Ky modeli mund të bëjë një parashikim nëse një klienti do të largohet, duke përdorur "Churn" si variabla e synuar. Saktësia e modelit është 81.3%, që është më e lartë se baseline-i i thjeshtë prej 74.2%. Faktorët me rëndësia e veçorive më të madhe janë "Contract" 40%, "tenure" 19%, "InternetService" 14% dhe "TechSupport" 6%. Ky model është testuar në një grupi i të dhënave me 1409 rreshta që modeli nuk i kishte parë më parë. Si hap praktik, ju sugjerojmë të rishikoni kushtet e "Contract" për të reduktuar largimi i klientëve.
+> Ky modeli mund të bëjë një parashikim nëse një klienti do të ketë largimi i klientëve. Saktësia e modelit është 81.3%, gjë që është më e lartë se baseline-i i thjeshtë prej 74.2%. Rëndësia e veçorive tregon se faktorët që ndikojnë më shumë janë "Contract" 40%, "tenure" 19%, "InternetService" 14% dhe "TechSupport" 6%. Ky model është testuar në një grupi i të dhënave me 1409 rreshta që modeli nuk i kishte parë më parë. Si hap praktik, ju sugjerojmë të rishikoni ofertat për "Contract" për të mbajtur klientët.
 
 ## Run 1, model B
 
 Suggested business questions (question, then the reason):
 
-1. Cila është numri i klientëve që priten të largohen (churn) në të ardhmen? (Kjo parashikimi do të ndihmojë biznesin të identifikohet se sa klientë mund të largohen dhe të planifikohet strategjia për ta ndarë.)
-2. Cilat karakteristika (features) janë më të rëndësë për të parashitur largimin e klientëve? (Duke kuptuar rëndësinë e veçorive, biznesi mund të vendosë përparim në ofrimin e shërbimeve dhe promovimit.)
-3. A ka ndonjë lidhje mes pagesës mujore dhe largimit të klientëve? (Kjo parashikimi do të ndihmojë biznesin të kuptojë nëse klientët me pagesa më të larta janë më të lulëzuar.)
-4. A ka ndonjë ndryshim në largimin e klientëve sipas përdorshme shërbimeve (InternetService)? (Kjo parashikimi do të ndihmojë biznesin të kuptojë se cilat shërbime janë më të rëndësë për klientët dhe të vendosë përparim në ofrimin e tyre.)
+1. Cila është numri i klientëve që priten të largohen (churn) në të ardhmen? (Kjo parashikimi do të ndihmojë biznesin të identifikohet se sa klientë mund të humbasin dhe të ndërtohet një strategji për të reduktuar largimet.)
+2. Cilat karakteristika (features) janë më të rëndësia për të parashitur largimin e klientëve? (Duke kuptuar se cilat karakteristika janë më të rëndësia, biznesi mund të vendosë prioritete në investimet e tyre për të adresuar problemet kryesore që shkaklin largim.)
+3. A ka ndonjë lidhje mes pagesës mujore dhe largimit të klientëve? (Kjo analizë do të ndihmojë të kuptojmë nëse klientët me pagesa më të larta janë më të prirë të largohen, duke mundësuar shkeljet e pagesave.)
+4. A ka ndonjë ndryshim në largimin e klientëve sipas përdorshmeve të internetit (Fiber optic, DSL, No)? (Kjo parashikimi do të ndihmojë të kuptojmë nëse klientët që përdorën internetin me fibra optike janë më të prirë të largohen dhe të ndërtohet një strategji për të rritur përdorimin e fibrave optike.)
 
 Summary of the results:
 
-> Mësoni se ky model parashikon se cilët klientë kanë gjasa të largohen.  Ai ka arritur saktësi 81.3% në përfytyrimin e "largimit", që është më e mirë se baza e thjeshtë pa model, e cila ishte 74.2%.  Rëndësia e veçorive tregojnë se "kontrata" dhe "trajtimi" janë faktorët më të rëndësishëm, me peshë 40% dhe 19% respektivisht.  Më e sigurtë është edhe paraqitura 55.5% e klientëve me "largim" që janë identifikuar korrektësisht.  Një hap i ardhëm është të shohim më detale se si "shërbimi teknik" dhe "shërbimi i klientëve" mund të ndihmojnë në përmirsimin e kësaj paraqitje.
+> Miku, ky model mbetet një përmasë e mirë për të identifikuar klientët me rrezik largimi. Ai ka arritur një saktësi prej 81.3% në përfshirjen e të gjithë grupit të të dhënave, ndërsa një përmasë e thjeshtë pa model ka arritur vetëm 74.2%. Kjo do të thotë se ky model është më i saktë se baza e thjeshtë. Rëndësia e veçorive tregojnë se “Kontrata” dhe “Mëngjesi” janë faktorët më të rëndësishëm që ndikojnë në largimin e klientëve, me peshë 40% dhe 19% respektivisht. Një hap tjetër është të shihqeni më detajuar klientët me këto veçore për të kuptuar më mirë arsyeja përse largohen.
 
 ## Run 2, model A
 
 Suggested business questions (question, then the reason):
 
-1. A mund të bëjmë një parashikimi për 'Churn' bazuar në 'Contract' dhe 'MonthlyCharges'? (Kjo ndihmon biznesin të identifikojë klientët që mund të largohen dhe të krijojë oferta për t'i mbajtur ata.)
-2. Cila është rëndësia e veçorive si 'InternetService' dhe 'TechSupport' në parashikimin e 'Churn'? (Kjo ndihmon në kuptimin se cilat shërbime ndikojnë më shumë në largimin e klientëve.)
-3. A mund të parashikojmë nëse një klienti do të ketë 'Churn' duke u bazuar në 'tenure'? (Kjo ndihmon në përcaktimin së në cilin moment të ciklit të jetës klienti është më i rrezikuar të largohet.)
-4. Si ndikon 'PaymentMethod' në parashikimin e 'Churn'? (Kjo ndihmon biznesin të kuptojë nëse mënyra e pagesës është një faktor që nxit largimin e klientëve.)
+1. A mund të bëjmë një parashikimi për 'Churn' bazuar në 'Contract' dhe 'MonthlyCharges'? (Kjo ndihmon biznesin të identifikojë klientët që kanë gjasa të largohen dhe të krijojë oferta për t'i mbajtur ata.)
+2. Cila është rëndësia e veçorive si 'InternetService' dhe 'TechSupport' në parashikimin e 'Churn'? (Kjo ndihmon në kuptimin se cilat shërbime ndikojnë më shumë në largimi i klientëve.)
+3. A mund të parashikojmë 'Churn' duke analizuar 'tenure' dhe 'PaymentMethod'? (Kjo ndihmon në kuptimin nëse kohëzgjatja e kontratës dhe mënyra e pagesës ndikojnë në besnikërinë e klientit.)
+4. Si ndikon 'SeniorCitizen' dhe 'Dependents' në parashikimin e 'Churn'? (Kjo ndihmon biznesin të kuptojë nëse grupe të caktuara demografike kanë tendencë më të lartë për largimi i klientëve.)
 
 Summary of the results:
 
-> Ky modeli mund të bëjë një parashikim nëse një klienti do të largohet, duke përdorur "Churn" si variabla e synuar. Saktësia e modelit është 81.3%, gjë që është më e lartë se baseline-i i thjeshtë që ishte 74.2%. Faktorët me rëndësia e veçorive më të madhe janë "Contract" 40%, "tenure" 19%, "InternetService" 14% dhe "TechSupport" 6%. Ky model është testuar në një grupi i të dhënave me 1409 rreshta që modeli nuk i kishte parë më parë. Si hap praktik, ju sugjerojmë të rishikoni kushtet e "Contract" për të reduktuar largimi i klientëve.
+> Ky modeli mund të bëjë një parashikim nëse një klienti do të largohet, duke përdorur "Churn" si variabla e synuar. Saktësia e modelit është 81.3%, gjë që është më e lartë se saktësia e bazës së thjeshtë prej 74.2%. Faktorët me rëndësia e veçorive më të madhe janë "Contract" 40%, "tenure" 19%, "InternetService" 14% dhe "TechSupport" 6%. Ky model është testuar në një grupi i të dhënave me 1409 rreshta që modeli nuk i kishte parë më parë. Si hap praktik, ju sugjerojmë të rishikoni kushtet e "Contract" për të reduktuar largimi i klientëve.
 
 ## Run 2, model B
 
 Suggested business questions (question, then the reason):
 
-1. Cila është lidhja mes kohe se jete si klient (tenure) dhe shancimit për të larguar (churn)? (Mësonit se sa kohë duhet të jetojë një klient për të rritur rrezikun e largimit, duke u ndihmuar të vendosni strategitë e shitjes dhe marketingut.)
-2. A ka ndonjë karakteristikë që rrit rrezikun e largimit (churn) më shumë se të tjera? (Identifikon rregullat e rëndësishme që duhet të ndjekem për të reduktuar largimet e klientëve.)
-3. A ka ndryshime në largim (churn) sipas pagesës mujore (MonthlyCharges)? (Mësonit nëse klientët me pagesa më të larta janë më të prirë të largohen, duke u ndihmuar të vendosni premtimet dhe ofertat.)
-4. A ka ndryshime në largim (churn) sipas tiparit të kontratës (Contract)? (Mësonit nëse klientët me kontrata të gjatë janë më të prirë të largohen, duke u ndihmuar të vendosni ofertat dhe strategitë e shitjes.)
+1. Cila është lidhja mes viteve të përdorimit (tenure) dhe largimit të klientëve (churn)? (Mëson se sa kohë duhet të jetojë klienti për të larguar, duke mundësuar strategji për të rritur lojalizimin.)
+2. A ka ndonjë karakteristikë (feature) që rëndësohet më shumë nga largimi i klientëve (churn)? (Identifikon faktoret kryesorë që shkakësojnë largimin, duke u lejuar biznesit të adresojë problemet më të rëndësishme.)
+3. Parashikimi i largimit të klientëve (churn) sipas pagesës mujore (MonthlyCharges) dhe shiftojes totale (TotalCharges)? (Mundëson përcjelljen e klientëve me rrezik të lartë të largimit bazuar në shpenzimet e tyre.)
+4. A ndryshon largimi i klientëve (churn) sipas përcjelljes (Contract) që ata kanë? (Mëson se cili tip i përcjelljes ka më shumë rrezik të largimit, duke mundësuar përditësimet e ofertave.)
 
 Summary of the results:
 
-> Mësoni se ky model parashikon se cilët klientë kanë gjasa të largohen. Ky model ka arritur saktësi prej 81.3% në përfytyrimin e largimit të klientëve, e cila është më e mirë se baza e thjeshtë pa përdorur inteligjencë artificiale, e cila ishte 74.2%.  Rëndësia e veçorive tregojnë se “Kontrata” është e rëndësishme me 40%, “Mëngimi” me 19%, “Shërbimi Internet” me 14% dhe “Teknologjia e Mbështjes” me 6%.  Më e rëndësishmja është të vendosni vlerë për “Kontratën”, sepse ajo është faktor i rëndësishëm.  Një hap tjetër është të shihni më shumë për klientët me “Mëngime” të gjatë, sepse ata kanë më shumë gjasa të largohen.
+> Miku, ky model na ndihmon të identifikojmë klientët me rrezik largimi, ose "churn".  Saktësisht, ai ka arritur një saktësi prej 81.3% në parashikimin e "largimit të klientëve", që është më e mirë se baza e thjeshtë pa model, e cila ishte 74.2%.  Më e rëndësia e veçorive janë "Kontrata" (40%), "Mërgimtarja" (19%), dhe "Shërbimi Internet" (14%).  Nëse ne jepim vëmendje rreth 55.5% të klientëve me "largim të klientëve" që modelit i nevojitet, atëherë mund të bëjmë përmirsim.  Një hap tjetër do të ishte të analizojmë më detajuar rininë e "Kontratës" dhe "Shërbimit Internet" sepse ata janë faktorët më të rëndës.
 
 ## Run 3, model A
 
 Suggested business questions (question, then the reason):
 
-1. A mund të bëjmë një parashikimi për largimin e klientëve bazuar në "Contract" dhe "MonthlyCharges"? (Kjo ndihmon biznesin të identifikojë klientët që mund të largohen dhe të krijojë oferta për t'i mbajtur ata.)
-2. Cila është rëndësia e veçorive si "InternetService" dhe "TechSupport" në parashikimin e variabla e synuar "Churn"? (Kjo ndihmon në kuptimin se cilat shërbime ndikojnë më shumë në kënaqësinë e klientit.)
-3. A mund të parashikojmë nëse një klienti do të largohet duke u bazuar në "tenure" dhe "PaymentMethod"? (Kjo ndihmon në përcaktimin nëse kohëzgjatja e kontratës ose mënyra e pagesës ndikojnë në besnikërinë e klientit.)
-4. A mund të bëjmë një parashikim në kohë për vlerën e "TotalCharges" bazuar në "MonthlyCharges" dhe "tenure"? (Kjo ndihmon biznesin të planifikojë të ardhurat e pritshme për të ardhmen.)
+1. A mund të bëjmë një parashikimi për 'Churn' bazuar në 'Contract' dhe 'MonthlyCharges'? (Kjo ndihmon biznesin të identifikojë klientët që kanë gjasa të largohen dhe të krijojë oferta për t'i mbajtur ata.)
+2. Cila është rëndësia e veçorive si 'InternetService' dhe 'TechSupport' në parashikimin e 'Churn'? (Kjo ndihmon në kuptimin se cilat shërbime teknike ndikojnë më shumë në largimin e klientëve.)
+3. A mund të parashikojmë 'Churn' duke analizuar 'tenure' dhe 'PaymentMethod'? (Kjo ndihmon në kuptimin nëse kohëzgjatja e kontratës dhe mënyra e pagesës ndikojnë në besnikërinë e klientit.)
+4. Si ndikon 'SeniorCitizen' në parashikimin e 'Churn'? (Kjo ndihmon biznesin të krijojë strategji të specializuara për grupet të moshës së moshuar.)
 
 Summary of the results:
 
-> Ky modeli mund të bëjë parashikimin nëse një klienti do të largohet, duke përdorur "Churn" si variabla e synuar. Saktësia e modelit është 81.3%, gjë që është më e lartë se baseline-i i thjeshtë që ishte 74.2%. Faktorët me rëndësia e veçorive më të madhe janë "Contract" 40%, "tenure" 19%, "InternetService" 14% dhe "TechSupport" 6%. Ky model është testuar në një grup i të dhënave me 1409 rreshta që modeli nuk i kishte parë më parë. Si hap praktik, ju sugjerojmë të rishikoni kushtet e "Contract" për të reduktuar largimi i klientëve.
+> Ky modeli mund të bëjë parashikimin nëse një klienti do të largohet, duke përdorur "Churn" si variabla e synuar. Saktësia e modelit është 81.3%, gjë që është më e lartë se baseline-i i thjeshtë që ishte 74.2%. Faktorët me rëndësia e veçorive më të madhe janë "Contract" 40%, "tenure" 19%, "InternetService" 14% dhe "TechSupport" 6%. Ky model është testuar në një grupi i të dhënave me 1409 rreshta që modeli nuk i kishte parë më parë. Si hap praktik, ju sugjerojmë të rishikoni ofertat e "Contract" për të reduktuar largimi i klientëve.
 
 ## Run 3, model B
 
 Suggested business questions (question, then the reason):
 
-1. Cila është lidhja mes kohe se jete si klient (tenure) dhe shancimit për të larguar (churn)? (Mësonit se sa kohë duhet të jetojë një klient për të rritur rrezikun e largimit, duke u ndihmuar të vendosni strategitë e shitjes dhe marketingut.)
-2. A ka ndonjë karakteristikë që ndikon më shumë në largimin e klientëve (churn)? (Identifikon se cilat karakteristika janë më të rëndësishme për të parandaluar largimet, duke u mundësuar fokusimin e sforcimit.)
-3. Parashikimi i largimit (churn) sipas pagesës mujore (MonthlyCharges) dhe totalit të pagesave (TotalCharges)? (Mund të ndihmojë të kuptojmë nëse klientët me pagesa më të larta janë më të lirrë.)
-4. Parashikimi i largimit (churn) sipas tiparit të kontratës (Contract)? (Mësonit nëse klientët me kontrata të gjatë janë më të lirrë dhe mund të ndihmojë në përcjelljen e ofertave të personalizuara sipas tiparit të kontratës.)
+1. Cila është numri i klientëve që priten të largohen (churn) në të ardhmen? (Kjo parashikimi do të ndihmojë biznesin të identifikohet se sa klientë mund të humbasin dhe të ndërtohet një strategji për të reduktuar largimet.)
+2. Cilat karakteristika (features) janë më të rëndësia për të parashikuar largimin e klientëve? (Duke ditur karakteristikat më të rëndësia, biznesi mund të fokusojë resurset e tij në klientët me rrezik më të lartë për të largim.)
+3. A ka ndonjë lidhje mes pagesës mujore dhe largimit të klientëve? (Kjo parashikimi do të ndihmojë biznesin të kuptojë nëse klientët me pagesa më të larta janë më të predispoqur për të larguar.)
+4. A ndërton parashikimi një lidhje mes kohës së përdorimit (tenure) dhe largimit të klientëve? (Kjo parashikimi do të ndihmojë biznesin të kuptojë nëse klientët me kohë më të gjatë përdorimi janë më të predispoqur për të larguar.)
 
 Summary of the results:
 
-> Miku, ky model mbetet një përmbushje e mirë për të identifikuar klientët me rrezik largimi. Ai ka arritur një saktësi prej 81.3% në përfshirjen e të gjithë grupit të të dhënave, që është më e mirë se baza e thjeshtë pa përdorur inteligjencë artificiale, e cila kishte vetëm 74.2% saktësi.  Më e rëndësia e veçorive janë “Kontrata” me 40%, “Mërgimi” me 19%, “Shërbimi i internetit” me 14% dhe “Teknologjia e Mbështjes” me 6%.  Nëse dëshironim të ndërtojmë një sistem më të mirë, mund të vazhdimi me këtë model dhe të ndërtojmë mbi të.  Një hap tjetër do të ishte të shohim më detale se si çdo faktor lidhet me largimin e klientëve.
+> Miku, ky model na ndihmon të identifikojmë klientët me rrezik largimi, ose "churn".  Saktësia e tij, kur testojmë me të dhëna të reja, është 81.3%, e cila është më e mirë se baza e thjeshtë pa model, që ishte 74.2%.  Më e rëndësia ka "Contract" (40%), pastaj "tenure" (19%) dhe "InternetService" (14%).  Thuajse 55.5% nga klientët që largimisht do largoheshin janë identifikuar saktë nga modeli.  Një hap tjetër është të shohim më detajlig këto faktorë për të kuptuar më mirë se pse klientët largohen.
 
 ## Scores
 
