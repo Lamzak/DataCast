@@ -1134,4 +1134,7 @@
   <data name="Describe_Overall" xml:space="preserve">
     <value>Summary of &quot;{0}&quot;</value>
   </data>
+  <data name="Predict_ColumnProbabilityOf" xml:space="preserve">
+    <value>Chance that {0} = {1}</value>
+  </data>
 </root>

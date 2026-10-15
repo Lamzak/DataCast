@@ -1,4 +1,4 @@
-using DataCast.Application.Features.Analyses.Dtos;
+﻿using DataCast.Application.Features.Analyses.Dtos;
 using DataCast.Application.Features.Analyses.Queries.GetAnalysis;
 using DataCast.Application.Features.Predictions.Commands.Predict;
 using DataCast.Application.Features.Predictions.Dtos;
@@ -29,7 +29,12 @@ public partial class PredictionNew
     // The prediction and, for yes/no models, the probability come first in the preview.
     private int AddedColumns => HasProbability ? 2 : 1;
 
-    private bool HasProbability => _result?.Headers.Contains(L["Predict_ColumnProbability"].Value) == true;
+    private bool HasProbability => _result?.Headers.Contains(ProbabilityColumn) == true;
+
+    // Only yes/no models have it, and it is always the chance of the "yes" case: "Gjasat që Churn = Yes".
+    private string ProbabilityColumn => _analysis?.Result?.PositiveClass is { } positive
+        ? L["Predict_ColumnProbabilityOf", _analysis.TargetColumn ?? string.Empty, positive]
+        : L["Predict_ColumnProbability"];
 
     protected override async Task OnParametersSetAsync()
     {
@@ -46,7 +51,7 @@ public partial class PredictionNew
             // The command validates the size before the stream is read.
             await using var stream = file.OpenReadStream(Math.Max(file.Size, 1));
             var result = await Sender.Send(new PredictCommand(
-                Id, file.Name, file.Size, stream, L["Predict_ColumnPrediction"], L["Predict_ColumnProbability"]));
+                Id, file.Name, file.Size, stream, L["Predict_ColumnPrediction"], ProbabilityColumn));
             if (ResultHandler.Handle(result))
                 _result = result.Value;
         }

@@ -74,13 +74,16 @@ public sealed class PredictCommandHandler(
             if (missing.Count > 0)
                 return PredictionErrors.MissingColumns(missing);
 
-            var newProfile = await Task.Run(() => profiler.Profile(data.Value, format), cancellationToken);
+            // A previous DataCast result uploaded again gets its prediction columns replaced, not duplicated.
+            var rows = WithoutColumns(data.Value, [command.PredictionColumn, command.ProbabilityColumn], plan.FeatureColumns);
+
+            var newProfile = await Task.Run(() => profiler.Profile(rows, format), cancellationToken);
             await using var model = storage.OpenRead(analysis.ModelPath);
-            var scored = engine.Predict(data.Value, format, newProfile, training.Value.Profile, plan, result, model);
+            var scored = engine.Predict(rows, format, newProfile, training.Value.Profile, plan, result, model);
             if (scored.IsFailure)
                 return Result<PredictionResultDto>.Failure(scored.Errors);
 
-            return await SaveAsync(command, analysis.UserId, format, data.Value, scored.Value, plan.TaskType, cancellationToken);
+            return await SaveAsync(command, analysis.UserId, format, rows, scored.Value, plan.TaskType, cancellationToken);
         }
         finally
         {
@@ -126,6 +129,22 @@ public sealed class PredictCommandHandler(
 
         var preview = data.Rows.Take(PreviewRows).Select((row, i) => Added(scored[i]).Concat(row).ToArray()).ToList();
         return new PredictionResultDto(prediction.Id, data.RowCount, summary, [.. addedHeaders, .. data.Headers], preview);
+    }
+
+    // The data without the named columns; columns the model reads are always kept.
+    internal static TabularData WithoutColumns(TabularData data, IReadOnlyCollection<string> drop, IReadOnlyCollection<string> keep)
+    {
+        var kept = data.Headers.Select((name, index) => (name, index))
+            .Where(h => keep.Contains(h.name) || !drop.Contains(h.name))
+            .Select(h => h.index)
+            .ToArray();
+        if (kept.Length == data.ColumnCount)
+            return data;
+
+        return new TabularData(kept.Select(i => data.Headers[i]).ToList(), data.Rows.Select(r => kept.Select(i => r[i]).ToArray()).ToList())
+        {
+            Title = data.Title
+        };
     }
 
     private static PredictionSummary Summarize(IReadOnlyList<RowPrediction> scored, MlTaskType task)
