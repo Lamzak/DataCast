@@ -26,8 +26,14 @@ to present them.
 ## Chapter 5: evaluation (main results)
 
 - Prediction: AutoML beats the naive baseline in 10/10 cases (`evaluation/prediction.md`).
-- Forecasting: SSA vs seasonal naive, SSA wins 4/9 (`evaluation/forecasting.md`); state the SSA limits from
-  SESSION-CONTEXT section 3.
+- Forecasting (`evaluation/forecasting.md`): SSA alone beats seasonal naive on only 4/9 series. DataCast now
+  chooses between them on a validation split: at least as accurate as seasonal naive on 8/9, average MAPE 10.6%
+  vs 13.0% for SSA alone and 11.1% for seasonal naive. State the SSA limits from SESSION-CONTEXT section 3.
+- Thesis angle for the forecast selection: the evaluation exposed a weakness and the platform responds to it, the
+  same principle as AutoML keeping its best model. Methodological point: the choice uses the last periods of the
+  training part, never the test periods, otherwise the reported errors would be optimistic. Honest caveat: the
+  validation choice matched the better method on the test periods in 6/9 series; for Quebec car sales it picked
+  seasonal naive (10.8%) when SSA would have done better (6.9%), because a short validation window is noisy.
 - Agent: plan accuracy per model (`evaluation/agent-plans/`, `evaluation/llm-comparison.md`).
 
 ## Side finding: local vs cloud LLM (a subsection of Chapter 5, not the main topic)
@@ -118,10 +124,6 @@ Draft paragraph for the tenancy item, to edit:
 
 - **Kosovo case study** (Chapter 5 subsection, not UI): how DataCast handles real ASK statistics files (title rows,
   wide period tables, footnotes) and the Kosovo trade and electricity forecasts, in `evaluation/kosovo-case-study.md`.
-- **Forecast model selection:** the seasonal naive baseline is already computed on the held-out periods for every
-  forecast; use whichever of SSA and seasonal naive wins there. Almost no extra time (SSA trains in about 0.5 s per
-  series, seasonal naive is instant). Thesis angle: the evaluation found SSA wins only 4/9 series, and the platform
-  responds to that finding, the same principle as AutoML keeping its best model.
 - **Alpha testing / usability study** (real users, Chapter 5): 5-8 non-technical participants, three tasks (upload a
   file, ask a question, explain the result in their own words), then the SUS questionnaire (System Usability Scale,
   score out of 100; Albanian versions exist). Needs public hosting:
