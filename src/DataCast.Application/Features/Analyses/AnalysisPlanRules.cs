@@ -28,6 +28,15 @@ public static class AnalysisPlanRules
 
     public static bool CanBeTarget(ColumnProfile column) => SuggestTaskType(column) is not null;
 
+    // Whether the column's values allow the task; AnalysisPlanValidator rejects the same cases with specific errors.
+    public static bool TaskFits(MlTaskType task, ColumnProfile target) => task switch
+    {
+        MlTaskType.Regression or MlTaskType.Forecasting => target.DataType == ColumnDataType.Numeric,
+        MlTaskType.BinaryClassification => target.DistinctCount == 2,
+        MlTaskType.MulticlassClassification => target.DistinctCount is >= 3 and <= MaxClasses,
+        _ => false
+    };
+
     public static IEnumerable<ColumnProfile> DateColumns(DatasetProfile profile) =>
         profile.Columns.Where(c => c is { DataType: ColumnDataType.DateTime, Date: not null });
 

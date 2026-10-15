@@ -67,7 +67,10 @@ internal sealed class AnalysisAgent(
             if (reply.IsFailure)
                 return Result<AgentPlan>.Failure(reply.Errors);
 
-            var (plan, problems) = PlanNormalizer.Normalize(reply.Value.Text, profile);
+            var (plan, problems, correction) = PlanNormalizer.Normalize(reply.Value.Text, profile);
+            if (correction is not null)
+                logger.LogInformation("Plan attempt {Attempt} corrected: {Correction}", attempt, correction);
+
             if (plan is not null)
             {
                 parsedOnce = true;

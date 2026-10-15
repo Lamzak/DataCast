@@ -57,7 +57,7 @@ public class AnalysisAgentTests
     public async Task Retries_once_with_the_validation_problems()
     {
         var planner = new FakeChatClient(
-            """{"taskType": "Regression", "targetColumn": "Contract", "featureColumns": ["tenure"]}""",
+            """{"taskType": "Regression", "targetColumn": "customerID", "featureColumns": ["tenure"]}""",
             """{"taskType": "BinaryClassification", "targetColumn": "Churn", "featureColumns": ["tenure"]}""");
 
         var result = await Agent(planner).PlanAsync("telco", ChurnProfile, "Kush largohet?", "sq", Ct);
@@ -65,13 +65,41 @@ public class AnalysisAgentTests
         Assert.Equal(2, result.Value.Attempts);
         var retry = planner.Calls[1];
         Assert.Equal(4, retry.Count);
-        Assert.Contains("numeric column", retry[^1].Text);
+        Assert.Contains("identifier", retry[^1].Text);
+    }
+
+    [Theory]
+    [InlineData("Regression", "Churn", MlTaskType.BinaryClassification)]
+    [InlineData("MulticlassClassification", "Churn", MlTaskType.BinaryClassification)]
+    [InlineData("BinaryClassification", "Contract", MlTaskType.MulticlassClassification)]
+    [InlineData("Regression", "Contract", MlTaskType.MulticlassClassification)]
+    [InlineData("BinaryClassification", "tenure", MlTaskType.Regression)]
+    [InlineData("Forecasting", "Churn", MlTaskType.BinaryClassification)]
+    public async Task Corrects_a_task_type_the_target_column_does_not_allow(string asked, string target, MlTaskType expected)
+    {
+        var planner = new FakeChatClient($$"""{"taskType": "{{asked}}", "targetColumn": "{{target}}", "featureColumns": []}""");
+
+        var result = await Agent(planner).PlanAsync("telco", ChurnProfile, "?", "sq", Ct);
+
+        Assert.Equal(1, result.Value.Attempts);
+        Assert.Equal(expected, result.Value.Plan.TaskType);
+    }
+
+    [Fact]
+    public async Task Keeps_a_task_type_the_target_column_allows()
+    {
+        // tenure has 60 values: both a number and a category fit, so the model's choice stands.
+        var planner = new FakeChatClient("""{"taskType": "MulticlassClassification", "targetColumn": "tenure", "featureColumns": []}""");
+
+        var result = await Agent(planner).PlanAsync("telco", ChurnProfile, "?", "sq", Ct);
+
+        Assert.Equal(MlTaskType.MulticlassClassification, result.Value.Plan.TaskType);
     }
 
     [Fact]
     public async Task Gives_up_after_two_rejected_plans()
     {
-        const string wrong = """{"taskType": "Regression", "targetColumn": "Contract", "featureColumns": ["tenure"]}""";
+        const string wrong = """{"taskType": "Regression", "targetColumn": "customerID", "featureColumns": ["tenure"]}""";
 
         var result = await Agent(new FakeChatClient(wrong, wrong)).PlanAsync("telco", ChurnProfile, "?", "en", Ct);
 
