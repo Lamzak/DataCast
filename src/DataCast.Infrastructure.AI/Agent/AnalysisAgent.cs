@@ -80,7 +80,8 @@ internal sealed class AnalysisAgent(
                 problems = validation.Errors.Select(e => e.ErrorMessage).ToList();
             }
 
-            logger.LogInformation("Plan attempt {Attempt} rejected: {Problems}", attempt, problems);
+            logger.LogInformation("Plan attempt {Attempt} rejected ({TaskType} on '{Target}'): {Problems}",
+                attempt, plan?.TaskType.ToString() ?? "no plan", plan?.TargetColumn, problems);
             messages.Add(new ChatMessage(ChatRole.Assistant, reply.Value.Text));
             messages.Add(new ChatMessage(ChatRole.User, AgentPrompts.RetryPlan(problems)));
         }
