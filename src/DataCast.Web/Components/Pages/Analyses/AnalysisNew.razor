@@ -167,6 +167,62 @@ else
                             </MudPaper>
                         </MudItem>
                     }
+                    else if (_target is not null && IsDescription)
+                    {
+                        <MudItem xs="12" md="7">
+                            <MudPaper Elevation="0" Outlined="true" Class="pa-4">
+                                <MudText Typo="Typo.h6">@L["Analysis_DescriptionSettings"]</MudText>
+                                <MudText Typo="Typo.body2" Class="mud-text-secondary mb-4">@L["Analysis_DescriptionHint"]</MudText>
+
+                                <MudGrid Spacing="3">
+                                    <MudItem xs="12" sm="6">
+                                        <MudSelect T="string" Value="_dateColumn" ValueChanged="SetDateColumn" Label="@L["Analysis_ByPeriod"]"
+                                                   Clearable="true" Variant="Variant.Outlined">
+                                            @foreach (var column in AnalysisPlanRules.DateColumns(_profile.Profile))
+                                            {
+                                                <MudSelectItem Value="column.Name">@column.Name</MudSelectItem>
+                                            }
+                                        </MudSelect>
+                                    </MudItem>
+                                    <MudItem xs="12" sm="6">
+                                        <MudSelect T="TimeFrequency" Value="_frequency" ValueChanged="SetFrequency" Label="@L["Analysis_Frequency"]"
+                                                   Disabled="@(_dateColumn is null)" Variant="Variant.Outlined" ToStringFunc="@(f => L[$"Period_{f}"])">
+                                            @foreach (var frequency in TimeSeriesRules.Frequencies)
+                                            {
+                                                <MudSelectItem Value="frequency">@L[$"Period_{frequency}"]</MudSelectItem>
+                                            }
+                                        </MudSelect>
+                                    </MudItem>
+                                    <MudItem xs="12" sm="6">
+                                        <MudSelect T="string" Value="_groupBy" ValueChanged="SetGroupBy" Label="@L["Analysis_GroupBy"]"
+                                                   Clearable="true" Variant="Variant.Outlined">
+                                            @foreach (var column in GroupColumns)
+                                            {
+                                                <MudSelectItem Value="column.Name">@column.Name</MudSelectItem>
+                                            }
+                                        </MudSelect>
+                                    </MudItem>
+                                    @if (TargetIsNumeric)
+                                    {
+                                        <MudItem xs="12" sm="6">
+                                            <MudSelect T="SeriesAggregation" @bind-Value="_aggregation" Label="@L["Analysis_Aggregation"]"
+                                                       HelperText="@L["Analysis_AggregationHint"]" Variant="Variant.Outlined" ToStringFunc="@(a => L[$"Aggregation_{a}"])">
+                                                <MudSelectItem Value="SeriesAggregation.Sum">@L["Aggregation_Sum"]</MudSelectItem>
+                                                <MudSelectItem Value="SeriesAggregation.Mean">@L["Aggregation_Mean"]</MudSelectItem>
+                                            </MudSelect>
+                                        </MudItem>
+                                    }
+                                </MudGrid>
+
+                                <div class="d-flex justify-end mt-4">
+                                    <MudButton Variant="Variant.Filled" Color="Color.Primary" StartIcon="@Icons.Material.Outlined.QueryStats"
+                                               OnClick="StartAsync" Disabled="_starting">
+                                        @L["Analysis_StartDescription"]
+                                    </MudButton>
+                                </div>
+                            </MudPaper>
+                        </MudItem>
+                    }
                     else if (_target is not null)
                     {
                         <MudItem xs="12" md="7">

@@ -104,7 +104,8 @@ internal sealed class AnalysisAgent(
     {
         var facts = ResultFacts.Format(question, plan, result);
         var stopwatch = Stopwatch.StartNew();
-        var reply = await AskAsync(writer, Conversation(plan.Language, AgentPrompts.Explain(facts)), TextOptions, cancellationToken);
+        var prompt = result.Description is null ? AgentPrompts.Explain(facts) : AgentPrompts.Describe(facts);
+        var reply = await AskAsync(writer, Conversation(plan.Language, prompt), TextOptions, cancellationToken);
         if (reply.IsFailure)
             return Result<AnalysisReport>.Failure(reply.Errors);
 

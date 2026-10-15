@@ -14,6 +14,7 @@ internal static class AgentPlanEvaluation
     private const MlTaskType Multiclass = MlTaskType.MulticlassClassification;
     private const MlTaskType Regression = MlTaskType.Regression;
     private const MlTaskType Forecast = MlTaskType.Forecasting;
+    private const MlTaskType Describe = MlTaskType.Description;
 
     // Target names are matched case-insensitively and as a prefix, for long Excel headers. No target: the data cannot
     // answer the question, and the right outcome is a refusal.
@@ -32,7 +33,8 @@ internal static class AgentPlanEvaluation
         new("classification/credit-card-default.xls", "Cilët klientë nuk do ta paguajnë kredinë muajin e ardhshëm?", [Binary], "default payment next month"),
         new("classification/credit-card-default.xls", "Sa limit krediti duhet t'i japim një klienti?", [Regression], "LIMIT_BAL"),
         new("regression/california-housing.csv", "Sa kushton një shtëpi në një zonë të caktuar?", [Regression], "median_house_value"),
-        new("regression/california-housing.csv", "Sa afër oqeanit ndodhet një zonë?", [Multiclass], "ocean_proximity"),
+        // Present tense without "will": describing the existing areas is as fair a reading as predicting one.
+        new("regression/california-housing.csv", "Sa afër oqeanit ndodhet një zonë?", [Multiclass, Describe], "ocean_proximity"),
         new("regression/wine-quality-red.csv", "Çfarë cilësie do të ketë vera?", [Regression, Multiclass], "quality"),
         new("regression/wine-quality-red.csv", "Sa alkool do të ketë vera?", [Regression], "alcohol"),
         new("regression/concrete-strength.xls", "Sa i fortë do të jetë betoni?", [Regression], "Concrete compressive strength"),
@@ -43,6 +45,12 @@ internal static class AgentPlanEvaluation
         new("forecasting/kosovo-trade-monthly.xlsx", "Sa do të importojë Kosova në tre muajt e ardhshëm?", [Forecast], "3 Importet (CIF)", "Column1"),
         new("forecasting/kosovo-electricity-monthly.xlsx", "Sa energji elektrike do të konsumohet në muajt e ardhshëm?", [Forecast], "Konsumi i energjisë Elektrike", "Period"),
         new("forecasting/daily-female-births.csv", "Sa lindje do të ketë në 30 ditët e ardhshme?", [Forecast], "Births", "Date"),
+
+        // Questions about the data as it is: nothing to predict (the first one came from a real user).
+        new("forecasting/champagne-sales-kosovo-format.csv", "Cili muaj kishte shitjet më të ulëta?", [Describe], "Shitjet (EUR)", "Data"),
+        new("forecasting/kosovo-electricity-monthly.xlsx", "Cili vit kishte konsumin më të lartë të energjisë elektrike?", [Describe], "Konsumi i energjisë Elektrike", "Period"),
+        new("classification/telco-customer-churn.csv", "Cila metodë pagese përdoret më shumë?", [Describe], "PaymentMethod"),
+        new("regression/california-housing.csv", "Sa është çmimi mesatar i shtëpive sipas afërsisë me oqeanin?", [Describe], "median_house_value"),
 
         // Questions about something the dataset does not contain (the first one came from a real user).
         new("forecasting/kosovo-trade-monthly.xlsx", "Sa energji elektrike do të konsumohet muajin e ardhshëm?", [], null),

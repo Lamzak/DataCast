@@ -30,7 +30,7 @@ else
                 <MudButton OnClick="DownloadPdfAsync" Disabled="_exporting" Variant="Variant.Outlined"
                            StartIcon="@Icons.Material.Outlined.PictureAsPdf">@L["Report_Download"]</MudButton>
             }
-            @if (_analysis is { Status: AnalysisStatus.Completed } && _analysis.TaskType != MlTaskType.Forecasting)
+            @if (_analysis is { Status: AnalysisStatus.Completed } && _analysis.TaskType is not (MlTaskType.Forecasting or MlTaskType.Description))
             {
                 <MudButton Href="@($"analyses/{Id}/predict")" Variant="Variant.Filled" Color="Color.Primary"
                            StartIcon="@Icons.Material.Outlined.AutoGraph">@L["Predict_Title"]</MudButton>
@@ -57,7 +57,12 @@ else
         <AiSummaryCard Report="_analysis.Report" />
     }
 
-    @if (_analysis is { Status: AnalysisStatus.Completed or AnalysisStatus.Explaining, Result: { } result })
+    @if (_analysis is { Status: AnalysisStatus.Completed or AnalysisStatus.Explaining, Result: { Description: not null } described })
+    {
+        <DescriptionView Result="described" Target="@(_analysis.TargetColumn ?? string.Empty)" />
+    }
+
+    @if (_analysis is { Status: AnalysisStatus.Completed or AnalysisStatus.Explaining, Result: { Description: null } result })
     {
         <MudGrid Spacing="3" Class="mb-1">
             @foreach (var name in MetricFormatter.HeadlineFor(result))

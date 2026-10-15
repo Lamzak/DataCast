@@ -16,6 +16,10 @@ public sealed record AnalysisPlan
     public SeriesAggregation Aggregation { get; init; } = SeriesAggregation.Sum;
     public int? Horizon { get; init; }
 
+    // Description only: compare the target across the values of this column (e.g. house price by "ocean_proximity").
+    // DateColumn breaks it down by period instead; with neither, the whole column is described.
+    public string? GroupBy { get; init; }
+
     // The agent's explanation of why it chose this plan.
     public string? Reasoning { get; init; }
 

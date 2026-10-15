@@ -38,7 +38,11 @@ public sealed class AnalysisPdfReport(IStringLocalizer<SharedResource> l)
                 column.Spacing(18);
                 if (analysis.Report is { } report)
                     column.Item().Element(c => Summary(c, report));
-                if (analysis.Result is { } result)
+                if (analysis.Result is { Description: { } description } described)
+                {
+                    column.Item().Element(c => Description(c, analysis, described, description));
+                }
+                else if (analysis.Result is { } result)
                 {
                     column.Item().Element(c => Metrics(c, result));
                     if (result.Forecast is { } forecast)
@@ -208,6 +212,67 @@ public sealed class AnalysisPdfReport(IStringLocalizer<SharedResource> l)
                 });
             }
             column.Item().PaddingTop(4).Text(note).FontSize(8).FontColor(Muted);
+        });
+
+    // Figures straight from the data: summary, the chart or ranked list, the highest and lowest, and the years.
+    private void Description(IContainer container, AnalysisDto analysis, TrainingResult result, DescriptionOutput output) =>
+        container.Column(column =>
+        {
+            column.Spacing(8);
+            var target = analysis.TargetColumn ?? string.Empty;
+            column.Item().Element(Heading).Text(DescriptionText.Title(l, output, target));
+            column.Item().Text(l["Describe_Note"].Value).FontSize(8).FontColor(Muted);
+
+            if (output.Statistics is { } s)
+            {
+                (string Label, string Value)[] stats =
+                [
+                    (l["Describe_Total"], DescriptionText.WithUnit(Formatters.Number(s.Sum), result.Unit)),
+                    (l["Describe_Average"], DescriptionText.WithUnit(Formatters.Number(s.Mean), result.Unit)),
+                    (l["Describe_Lowest"], DescriptionText.WithUnit(Formatters.Number(s.Min), result.Unit)),
+                    (l["Describe_Highest"], DescriptionText.WithUnit(Formatters.Number(s.Max), result.Unit)),
+                    (l["Describe_Rows"], output.RowsUsed.ToString("N0"))
+                ];
+                foreach (var (label, value) in stats)
+                {
+                    column.Item().BorderBottom(1).BorderColor(Border).PaddingVertical(3).Row(row =>
+                    {
+                        row.RelativeItem().Text(label).FontColor(Muted);
+                        row.RelativeItem().Text(value);
+                    });
+                }
+            }
+
+            if (DescriptionText.IsOverTime(output))
+            {
+                column.Item().Svg(SvgImage.FromText(ForecastChartSvg.Build(DescriptionText.History(output), ForecastText.AxisLabel(target, result.Unit), PrintColors)));
+                column.Item().Element(c => ValueTable(c, l["Describe_Top"], output, output.Values.OrderByDescending(v => v.Value).Take(DescriptionText.TopCount), result.Unit));
+                column.Item().Element(c => ValueTable(c, l["Describe_Bottom"], output, output.Values.OrderBy(v => v.Value).Take(DescriptionText.TopCount), result.Unit));
+                if (output.Years.Count > 1)
+                    column.Item().Element(c => ValueTable(c, l["Describe_Years"], output, output.Years, result.Unit));
+            }
+            else
+            {
+                column.Item().Element(c => ValueTable(c, null, output, output.Values.Take(DescriptionText.MaxBars), result.Unit));
+            }
+
+            if (result.Source is not null)
+                column.Item().Text(l["Forecast_Source", result.Source].Value).FontSize(8).FontColor(Muted);
+        });
+
+    private void ValueTable(IContainer container, string? title, DescriptionOutput output, IEnumerable<DescribedValue> values, string? unit) =>
+        container.Column(column =>
+        {
+            if (title is not null)
+                column.Item().PaddingTop(4).Text(title).SemiBold();
+            foreach (var value in values)
+            {
+                column.Item().BorderBottom(1).BorderColor(Border).PaddingVertical(3).Row(row =>
+                {
+                    row.RelativeItem().Text(DescriptionText.Label(output, value));
+                    row.ConstantItem(150).AlignRight().Text(DescriptionText.Value(output, value, unit)).Bold();
+                });
+            }
         });
 
     private void Algorithms(IContainer container, TrainingResult result) =>

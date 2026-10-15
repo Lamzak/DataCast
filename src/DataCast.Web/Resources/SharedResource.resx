@@ -1056,4 +1056,82 @@
   <data name="Error_Analysis_StillRunning" xml:space="preserve">
     <value>Analiza është ende në punë. Fshijeni kur të përfundojë.</value>
   </data>
+  <data name="TaskType_Description" xml:space="preserve">
+    <value>Përshkrim i të dhënave</value>
+  </data>
+  <data name="Analysis_DescriptionSettings" xml:space="preserve">
+    <value>Si të përshkruhen të dhënat</value>
+  </data>
+  <data name="Analysis_DescriptionHint" xml:space="preserve">
+    <value>Asgjë nuk parashikohet: DataCast llogarit totalet, mesataret dhe renditjen drejtpërdrejt nga të dhënat. Ndajini sipas periudhës ose krahasojini sipas një kolone; pa asnjërën përshkruhet e gjithë kolona.</value>
+  </data>
+  <data name="Analysis_ByPeriod" xml:space="preserve">
+    <value>Sipas periudhës (kolona e datës)</value>
+  </data>
+  <data name="Analysis_GroupBy" xml:space="preserve">
+    <value>Krahaso sipas kolonës</value>
+  </data>
+  <data name="Analysis_StartDescription" xml:space="preserve">
+    <value>Përshkruaj të dhënat</value>
+  </data>
+  <data name="Error_Analysis_GroupByInvalid" xml:space="preserve">
+    <value>Zgjidhni një kolonë me pak kategori për krahasim.</value>
+  </data>
+  <data name="Describe_Total" xml:space="preserve">
+    <value>Gjithsej</value>
+  </data>
+  <data name="Describe_Average" xml:space="preserve">
+    <value>Mesatarja</value>
+  </data>
+  <data name="Describe_Lowest" xml:space="preserve">
+    <value>Më e ulëta</value>
+  </data>
+  <data name="Describe_Highest" xml:space="preserve">
+    <value>Më e larta</value>
+  </data>
+  <data name="Describe_Rows" xml:space="preserve">
+    <value>Rreshta</value>
+  </data>
+  <data name="Describe_Values" xml:space="preserve">
+    <value>Vlera të ndryshme</value>
+  </data>
+  <data name="Describe_Note" xml:space="preserve">
+    <value>Këto shifra llogariten drejtpërdrejt nga të dhënat tuaja; asgjë nuk parashikohet.</value>
+  </data>
+  <data name="Describe_More" xml:space="preserve">
+    <value>Dhe {0} të tjera.</value>
+  </data>
+  <data name="Describe_Top" xml:space="preserve">
+    <value>Më të lartat</value>
+  </data>
+  <data name="Describe_Bottom" xml:space="preserve">
+    <value>Më të ulëtat</value>
+  </data>
+  <data name="Describe_Years" xml:space="preserve">
+    <value>Sipas viteve</value>
+  </data>
+  <data name="Describe_Periods" xml:space="preserve">
+    <value>{0} periudha</value>
+  </data>
+  <data name="Describe_Measure_Sum" xml:space="preserve">
+    <value>Totali</value>
+  </data>
+  <data name="Describe_Measure_Mean" xml:space="preserve">
+    <value>Mesatarja</value>
+  </data>
+  <data name="Describe_ByPeriod" xml:space="preserve">
+    <value>{0}: &quot;{1}&quot; sipas periudhës</value>
+  </data>
+  <data name="Describe_ByGroup" xml:space="preserve">
+    <value>{0}: &quot;{1}&quot; sipas &quot;{2}&quot;</value>
+  </data>
+  <data name="Describe_ValuesOf" xml:space="preserve">
+    <value>Sa herë shfaqet çdo vlerë e &quot;{0}&quot;</value>
+  </data>
+  <data name="Describe_ShareBy" xml:space="preserve">
+    <value>Pjesa ku &quot;{0}&quot; është &quot;{1}&quot;, sipas &quot;{2}&quot;</value>
+  </data>
+  <data name="Describe_Overall" xml:space="preserve">
+    <value>Përmbledhja e &quot;{0}&quot;</value>
+  </data>
 </root>

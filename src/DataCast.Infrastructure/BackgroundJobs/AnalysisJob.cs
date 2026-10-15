@@ -18,6 +18,7 @@ public sealed class AnalysisJob(
     ITabularFileReader reader,
     IMlEngine engine,
     IForecastEngine forecastEngine,
+    IDescriptionEngine descriptionEngine,
     IAnalysisAgent agent,
     IFileStorage storage,
     IAnalysisProgressNotifier notifier,
@@ -62,12 +63,15 @@ public sealed class AnalysisJob(
             await SetStatusAsync(analysis, AnalysisStatus.Training, cancellationToken);
 
             // Both engines are synchronous and CPU-bound; AutoML progress goes straight to the notifier.
-            var trained = await Task.Run(() => plan.TaskType == MlTaskType.Forecasting
-                ? forecastEngine.Forecast(data.Value, format, profile, plan, cancellationToken)
-                : engine.Train(
+            var trained = await Task.Run(() => plan.TaskType switch
+            {
+                MlTaskType.Forecasting => forecastEngine.Forecast(data.Value, format, profile, plan, cancellationToken),
+                MlTaskType.Description => descriptionEngine.Describe(data.Value, format, profile, plan),
+                _ => engine.Train(
                     data.Value, format, profile, plan,
                     modelsTried => _ = notifier.NotifyAsync(new AnalysisProgress(analysisId, AnalysisStatus.Training, modelsTried)),
-                    cancellationToken), cancellationToken);
+                    cancellationToken)
+            }, cancellationToken);
 
             if (trained.IsFailure)
             {

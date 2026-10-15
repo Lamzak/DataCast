@@ -1056,4 +1056,82 @@
   <data name="Error_Analysis_StillRunning" xml:space="preserve">
     <value>The analysis is still running. Delete it once it has finished.</value>
   </data>
+  <data name="TaskType_Description" xml:space="preserve">
+    <value>Data description</value>
+  </data>
+  <data name="Analysis_DescriptionSettings" xml:space="preserve">
+    <value>How to describe the data</value>
+  </data>
+  <data name="Analysis_DescriptionHint" xml:space="preserve">
+    <value>Nothing is predicted: DataCast computes totals, averages and rankings straight from the data. Break it down by period or compare across a column; with neither, the whole column is described.</value>
+  </data>
+  <data name="Analysis_ByPeriod" xml:space="preserve">
+    <value>By period (date column)</value>
+  </data>
+  <data name="Analysis_GroupBy" xml:space="preserve">
+    <value>Compare across a column</value>
+  </data>
+  <data name="Analysis_StartDescription" xml:space="preserve">
+    <value>Describe the data</value>
+  </data>
+  <data name="Error_Analysis_GroupByInvalid" xml:space="preserve">
+    <value>Choose a column with a few categories to compare by.</value>
+  </data>
+  <data name="Describe_Total" xml:space="preserve">
+    <value>Total</value>
+  </data>
+  <data name="Describe_Average" xml:space="preserve">
+    <value>Average</value>
+  </data>
+  <data name="Describe_Lowest" xml:space="preserve">
+    <value>Lowest</value>
+  </data>
+  <data name="Describe_Highest" xml:space="preserve">
+    <value>Highest</value>
+  </data>
+  <data name="Describe_Rows" xml:space="preserve">
+    <value>Rows</value>
+  </data>
+  <data name="Describe_Values" xml:space="preserve">
+    <value>Distinct values</value>
+  </data>
+  <data name="Describe_Note" xml:space="preserve">
+    <value>These figures are computed straight from your data; nothing is predicted.</value>
+  </data>
+  <data name="Describe_More" xml:space="preserve">
+    <value>And {0} more.</value>
+  </data>
+  <data name="Describe_Top" xml:space="preserve">
+    <value>Highest</value>
+  </data>
+  <data name="Describe_Bottom" xml:space="preserve">
+    <value>Lowest</value>
+  </data>
+  <data name="Describe_Years" xml:space="preserve">
+    <value>By year</value>
+  </data>
+  <data name="Describe_Periods" xml:space="preserve">
+    <value>{0} periods</value>
+  </data>
+  <data name="Describe_Measure_Sum" xml:space="preserve">
+    <value>Total</value>
+  </data>
+  <data name="Describe_Measure_Mean" xml:space="preserve">
+    <value>Average</value>
+  </data>
+  <data name="Describe_ByPeriod" xml:space="preserve">
+    <value>{0}: &quot;{1}&quot; by period</value>
+  </data>
+  <data name="Describe_ByGroup" xml:space="preserve">
+    <value>{0}: &quot;{1}&quot; by &quot;{2}&quot;</value>
+  </data>
+  <data name="Describe_ValuesOf" xml:space="preserve">
+    <value>How often each value of &quot;{0}&quot; occurs</value>
+  </data>
+  <data name="Describe_ShareBy" xml:space="preserve">
+    <value>Share where &quot;{0}&quot; is &quot;{1}&quot;, by &quot;{2}&quot;</value>
+  </data>
+  <data name="Describe_Overall" xml:space="preserve">
+    <value>Summary of &quot;{0}&quot;</value>
+  </data>
 </root>

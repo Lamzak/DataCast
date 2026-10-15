@@ -29,6 +29,19 @@ to present them.
   target and date column; same tool and prompts for every model; 3 runs per model because LLM output varies;
   blind native-speaker review (models shown as A/B in random order, key kept separately).
 
+## Analysis types (Chapter 3/4)
+
+DataCast answers three kinds of business question, which also fills the "Analizën" half of the thesis title:
+- **Description (what happened):** totals, averages, extremes and rankings computed in C# from the data, per period,
+  per group or for the whole column; the LLM only explains. Added after a real user asked "which month had the lowest
+  sales?" and the app, having only prediction types, trained a meaningless regression on the date.
+- **Forecast (what will happen over time):** SSA or seasonal naive.
+- **Prediction model (what a new case will be):** AutoML classification or regression, then applied to new rows.
+- Rule that came out of it: a date is never a model input (a model on the raw date only memorizes past periods).
+- Planner evaluation with description questions: gemma4:31b 23/23, after making the prompt name the difference
+  (past or present tense, totals, rankings: description; "will" / one specific case: prediction). One question,
+  "Sa afër oqeanit ndodhet një zonë?", is genuinely ambiguous in present tense and accepts both readings.
+
 ## Chapter 5: evaluation (main results)
 
 - Prediction: AutoML beats the naive baseline in 10/10 cases (`evaluation/prediction.md`). Algorithm comparison in

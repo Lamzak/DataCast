@@ -56,6 +56,9 @@ public static class AnalysisErrors
     public static readonly Error TrainingTimedOut =
         Error.Failure("Analysis.TrainingTimedOut", "The training time ran out before the first model finished. Try again with fewer columns.");
 
+    public static readonly Error GroupByInvalid =
+        Error.Validation("Analysis.GroupByInvalid", "Choose a column with a few categories to compare by.");
+
     public static readonly Error StillRunning =
         Error.Validation("Analysis.StillRunning", "The analysis is still running. Delete it once it has finished.");
 

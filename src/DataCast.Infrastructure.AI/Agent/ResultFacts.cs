@@ -22,7 +22,9 @@ internal static class ResultFacts
         if (result.Unit is not null)
             facts.AppendLine($"Values of \"{plan.TargetColumn}\" are in {result.Unit}.");
 
-        if (result.Forecast is { } forecast)
+        if (result.Description is { } description)
+            AppendDescription(facts, plan, description);
+        else if (result.Forecast is { } forecast)
             AppendForecast(facts, plan, result, forecast);
         else
             AppendPrediction(facts, plan, result);
@@ -85,6 +87,59 @@ internal static class ResultFacts
                          string.Join(", ", ranked.Select((p, i) => $"{i + 1}. {p.Period:yyyy-MM-dd} ({Number(p.Value)})")) + ".");
         facts.AppendLine($"Highest forecast: {ranked[0].Period:yyyy-MM-dd} with {Number(ranked[0].Value)}. " +
                          $"Lowest forecast: {forecast.Forecast.MinBy(p => p.Value)!.Period:yyyy-MM-dd} with {Number(forecast.Forecast.Min(p => p.Value))}.");
+    }
+
+    // Everything a "what happened" question needs, ranked here so the writer never sorts or compares numbers itself.
+    private static void AppendDescription(StringBuilder facts, AnalysisPlan plan, DescriptionOutput description)
+    {
+        var column = $"\"{plan.TargetColumn}\"";
+        var per = description.DateColumn is not null
+            ? $"per {description.Frequency?.ToString().ToLowerInvariant()} period"
+            : description.GroupBy is { } group ? $"per value of \"{group}\"" : "overall";
+        facts.AppendLine(description.Measure switch
+        {
+            DescriptionMeasure.Sum => $"Measure: total of {column} {per}.",
+            DescriptionMeasure.Mean => $"Measure: average of {column} {per}.",
+            DescriptionMeasure.Count => $"Measure: how many rows have each value of {column}.",
+            _ => $"Measure: share of rows where {column} is \"{description.FocusValue}\", {per}."
+        });
+        facts.AppendLine($"Rows used: {description.RowsUsed}.");
+
+        if (description.Statistics is { } s)
+        {
+            facts.AppendLine($"Whole column: {s.Count} values, total {Number(s.Sum)}, average {Number(s.Mean)}, median {Number(s.Median)}, " +
+                             $"lowest {Number(s.Min)}, highest {Number(s.Max)}.");
+        }
+
+        string Value(DescribedValue v) => description.Measure switch
+        {
+            DescriptionMeasure.Share => Percent(v.Value),
+            DescriptionMeasure.Count => $"{Number(v.Value)} rows ({Percent(v.Value / description.RowsUsed)})",
+            _ => Number(v.Value)
+        };
+
+        var ranked = description.Values.OrderByDescending(v => v.Value).ToList();
+        if (ranked.Count > 0)
+        {
+            facts.AppendLine($"From highest to lowest ({ranked.Count} in total): " +
+                             string.Join(", ", ranked.Take(MaxPeriodsListed).Select((v, i) => $"{i + 1}. {v.Label} ({Value(v)})")) + ".");
+            if (ranked.Count > MaxPeriodsListed)
+            {
+                facts.AppendLine("The lowest ones, from lowest up: " +
+                                 string.Join(", ", ranked.AsEnumerable().Reverse().Take(ForecastPeriodsShown + 2).Select(v => $"{v.Label} ({Value(v)})")) + ".");
+            }
+        }
+
+        if (description.Years.Count > 1)
+        {
+            facts.AppendLine("Per year: " + string.Join(", ", description.Years.Select(y => $"{y.Label} {Number(y.Value)} ({y.Rows} periods)")) + ".");
+            var full = description.Years.Where(y => y.Rows == description.Years.Max(x => x.Rows)).ToList();
+            if (full.Count > 1)
+            {
+                var change = (full[^1].Value - full[0].Value) / Math.Abs(full[0].Value);
+                facts.AppendLine($"Change from {full[0].Label} to {full[^1].Label} (complete years only): {Percent(change)}.");
+            }
+        }
     }
 
     private static string Label(string metric) => metric switch

@@ -35,7 +35,47 @@ public sealed record TrainingResult
 
     // Forecasting only.
     public ForecastOutput? Forecast { get; init; }
+
+    // Description only.
+    public DescriptionOutput? Description { get; init; }
 }
+
+// Figures computed straight from the data for a Description analysis; nothing here is predicted.
+public sealed record DescriptionOutput
+{
+    // How the rows of a period or group become one value: Sum, Mean, Count (rows of a value) or Share (of FocusValue).
+    public DescriptionMeasure Measure { get; init; }
+    public string? DateColumn { get; init; }
+    public TimeFrequency? Frequency { get; init; }
+    public string? GroupBy { get; init; }
+
+    // Categorical targets compared across groups: the share of this value per group (e.g. Churn = "Yes").
+    public string? FocusValue { get; init; }
+
+    // Numeric targets: the column as a whole, over all rows.
+    public ColumnStatistics? Statistics { get; init; }
+
+    // Per period (in time order), per group or per value; the UI and the facts rank them.
+    public IReadOnlyList<DescribedValue> Values { get; init; } = [];
+
+    // Period breakdowns finer than a year: the same measure per calendar year.
+    public IReadOnlyList<DescribedValue> Years { get; init; } = [];
+
+    public int RowsUsed { get; init; }
+}
+
+public enum DescriptionMeasure
+{
+    Sum,
+    Mean,
+    Count,
+    Share
+}
+
+// Label is the period ("2024-03"), group or value; Rows is how many data rows it covers.
+public sealed record DescribedValue(string Label, double Value, int Rows, DateTime? Period = null);
+
+public sealed record ColumnStatistics(int Count, double Sum, double Mean, double Median, double Min, double Max);
 
 public sealed record ForecastOutput
 {

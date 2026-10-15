@@ -23,10 +23,22 @@
                     <tr><td class="mud-text-secondary">@L["Analysis_Frequency"]</td><td>@L[$"Period_{Plan.Frequency}"]</td></tr>
                     <tr><td class="mud-text-secondary">@L["Analysis_Horizon"]</td><td>@Plan.Horizon</td></tr>
                 }
+                @if (Plan.TaskType == MlTaskType.Description)
+                {
+                    @if (Plan.DateColumn is not null)
+                    {
+                        <tr><td class="mud-text-secondary">@L["Analysis_ByPeriod"]</td><td>@Plan.DateColumn (@L[$"Period_{Plan.Frequency}"])</td></tr>
+                    }
+                    @if (Plan.GroupBy is not null)
+                    {
+                        <tr><td class="mud-text-secondary">@L["Analysis_GroupBy"]</td><td>@Plan.GroupBy</td></tr>
+                    }
+                    <tr><td class="mud-text-secondary">@L["Analysis_Aggregation"]</td><td>@L[$"Aggregation_{Plan.Aggregation}"]</td></tr>
+                }
             </tbody>
         </MudSimpleTable>
 
-        @if (Plan.TaskType != MlTaskType.Forecasting)
+        @if (Plan.TaskType is not (MlTaskType.Forecasting or MlTaskType.Description))
         {
             <MudText Typo="Typo.subtitle2">@L["Plan_Features", Plan.FeatureColumns.Count]</MudText>
             <div class="d-flex flex-wrap gap-1 mt-1 mb-3">

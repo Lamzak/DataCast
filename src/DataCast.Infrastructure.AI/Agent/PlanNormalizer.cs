@@ -21,6 +21,8 @@ internal static class PlanNormalizer
         string? DateColumn,
         string? Frequency,
         JsonElement? Horizon,
+        string? GroupBy,
+        string? Aggregation,
         string? Reasoning);
 
     // Plan: null with Problems when the answer cannot be read, or with Unanswerable (the model's reason) when the data
@@ -60,6 +62,9 @@ internal static class PlanNormalizer
         if (task == MlTaskType.Forecasting)
             return new(ForecastPlan(response, profile, target), []);
 
+        if (task == MlTaskType.Description)
+            return new(DescriptionPlan(response, profile, target), [], correction);
+
         var features = (response.FeatureColumns ?? [])
             .Select(f => MatchColumn(profile, f) ?? f.Trim())
             .Where(f => f != target)
@@ -84,6 +89,40 @@ internal static class PlanNormalizer
         }, [], correction);
     }
 
+    // A breakdown by period wins over one by group; with neither, the whole column is described.
+    private static AnalysisPlan DescriptionPlan(PlanResponse response, DatasetProfile profile, string target)
+    {
+        var dateColumn = MatchColumn(profile, response.DateColumn);
+        var date = profile.Columns.FirstOrDefault(c => c.Name == dateColumn)?.Date;
+        var frequency = Enum.TryParse<TimeFrequency>(response.Frequency?.Trim(), ignoreCase: true, out var f) && f != TimeFrequency.Irregular
+            ? f
+            : date is not null ? TimeSeriesRules.SuggestFrequency(date) : (TimeFrequency?)null;
+
+        return new AnalysisPlan
+        {
+            TaskType = MlTaskType.Description,
+            TargetColumn = target,
+            DateColumn = dateColumn,
+            Frequency = dateColumn is null ? null : frequency,
+            GroupBy = dateColumn is null ? GroupColumn(profile, response.GroupBy, target) : null,
+            Aggregation = ReadAggregation(response.Aggregation),
+            Reasoning = response.Reasoning?.Trim()
+        };
+    }
+
+    // Grouping the target by itself means no grouping (models sometimes repeat the target there).
+    private static string? GroupColumn(DatasetProfile profile, string? groupBy, string target)
+    {
+        var column = MatchColumn(profile, groupBy) ?? NullIfEmpty(groupBy);
+        return column == target ? null : column;
+    }
+
+    private static SeriesAggregation ReadAggregation(string? value) =>
+        Enum.TryParse<SeriesAggregation>(value?.Trim(), ignoreCase: true, out var aggregation) ? aggregation : SeriesAggregation.Sum;
+
+    private static string? NullIfEmpty(string? value) =>
+        string.IsNullOrWhiteSpace(value) || value.Trim().Equals("null", StringComparison.OrdinalIgnoreCase) ? null : value.Trim();
+
     private static AnalysisPlan ForecastPlan(PlanResponse response, DatasetProfile profile, string target)
     {
         var dateColumn = MatchColumn(profile, response.DateColumn) ?? AnalysisPlanRules.SuggestDateColumn(profile)?.Name;
@@ -99,7 +138,7 @@ internal static class PlanNormalizer
             TargetColumn = target,
             DateColumn = dateColumn,
             Frequency = frequency,
-            Aggregation = SeriesAggregation.Sum,
+            Aggregation = ReadAggregation(response.Aggregation),
             Horizon = ReadHorizon(response.Horizon) ?? TimeSeriesRules.SuggestHorizon(frequency),
             Reasoning = response.Reasoning?.Trim()
         };

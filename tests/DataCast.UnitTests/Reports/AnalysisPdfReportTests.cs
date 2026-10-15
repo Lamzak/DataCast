@@ -1,4 +1,4 @@
-using System.Globalization;
+﻿using System.Globalization;
 using System.Text;
 using DataCast.Application.Common.Models;
 using DataCast.Application.Features.Analyses.Dtos;
@@ -73,6 +73,29 @@ public class AnalysisPdfReportTests
         };
 
         var pdf = _report.Generate(Analysis(MlTaskType.Forecasting, result, report: null));
+
+        Assert.StartsWith("%PDF", Encoding.ASCII.GetString(pdf, 0, 4));
+    }
+
+    [Fact]
+    public void Writes_a_description_report()
+    {
+        var periods = Enumerable.Range(0, 24).Select(i => new DescribedValue($"{2023 + i / 12}-{i % 12 + 1:00}-01", 100 + i * 3 % 17, 2, new DateTime(2023, 1, 1).AddMonths(i))).ToList();
+        var result = new TrainingResult
+        {
+            TaskType = MlTaskType.Description,
+            Unit = "EUR",
+            Source = "Shitjet mujore",
+            Description = new DescriptionOutput
+            {
+                Measure = DescriptionMeasure.Sum, DateColumn = "Data", Frequency = TimeFrequency.Monthly, RowsUsed = 48,
+                Statistics = new ColumnStatistics(48, 5000, 104, 103, 100, 116),
+                Values = periods,
+                Years = [new("2023", 1300, 12, new DateTime(2023, 1, 1)), new("2024", 1350, 12, new DateTime(2024, 1, 1))]
+            }
+        };
+
+        var pdf = _report.Generate(Analysis(MlTaskType.Description, result, report: null));
 
         Assert.StartsWith("%PDF", Encoding.ASCII.GetString(pdf, 0, 4));
     }

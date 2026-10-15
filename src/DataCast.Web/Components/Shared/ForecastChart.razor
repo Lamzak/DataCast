@@ -5,12 +5,16 @@
 <div class="forecast-chart">
     <div role="img" aria-label="@L["Forecast_Title"]">@((MarkupString)_svg)</div>
 
-    <div class="forecast-legend">
-        <span><i class="history"></i>@L["Forecast_History"]</span>
-        <span><i class="backtest"></i>@L["Forecast_Backtest"]</span>
-        <span><i class="forecast"></i>@L["Forecast_Forecast"]</span>
-        <span><i class="band"></i>@L["Forecast_Range", Output.ConfidenceLevel.ToString("P0")]</span>
-    </div>
+    @* History only (a Description over time) needs no legend. *@
+    @if (Output.Forecast.Count > 0)
+    {
+        <div class="forecast-legend">
+            <span><i class="history"></i>@L["Forecast_History"]</span>
+            <span><i class="backtest"></i>@L["Forecast_Backtest"]</span>
+            <span><i class="forecast"></i>@L["Forecast_Forecast"]</span>
+            <span><i class="band"></i>@L["Forecast_Range", Output.ConfidenceLevel.ToString("P0")]</span>
+        </div>
+    }
 </div>
 
 @code {

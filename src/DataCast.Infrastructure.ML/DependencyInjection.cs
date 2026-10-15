@@ -1,4 +1,5 @@
 using DataCast.Application.Common.Interfaces;
+using DataCast.Infrastructure.ML.Description;
 using DataCast.Infrastructure.ML.Export;
 using DataCast.Infrastructure.ML.Forecasting;
 using DataCast.Infrastructure.ML.Profiling;
@@ -18,6 +19,7 @@ public static class DependencyInjection
         services.AddSingleton<IPredictionEngine, PredictionEngine>();
         services.AddSingleton<IForecastEngine, SsaForecastEngine>();
         services.AddSingleton<IPredictionWorkbook, PredictionWorkbook>();
+        services.AddSingleton<IDescriptionEngine, DescriptionEngine>();
 
         return services;
     }

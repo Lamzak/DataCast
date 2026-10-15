@@ -28,12 +28,17 @@ public static class AnalysisPlanRules
 
     public static bool CanBeTarget(ColumnProfile column) => SuggestTaskType(column) is not null;
 
+    // A column to compare by in a Description: a handful of categories, not an identifier or free text.
+    public static bool CanGroupBy(ColumnProfile column) =>
+        !column.IsIdentifier && column.DataType != ColumnDataType.DateTime && column.DistinctCount is >= 2 and <= MaxClasses;
+
     // Whether the column's values allow the task; AnalysisPlanValidator rejects the same cases with specific errors.
     public static bool TaskFits(MlTaskType task, ColumnProfile target) => task switch
     {
         MlTaskType.Regression or MlTaskType.Forecasting => target.DataType == ColumnDataType.Numeric,
         MlTaskType.BinaryClassification => target.DistinctCount == 2,
         MlTaskType.MulticlassClassification => target.DistinctCount is >= 3 and <= MaxClasses,
+        MlTaskType.Description => true,
         _ => false
     };
 

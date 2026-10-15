@@ -208,6 +208,60 @@ public class AnalysisAgentTests
         Assert.Equal("Month", result.Value.Plan.DateColumn);
     }
 
+    // "Which month had the lowest sales?" is about the data as it is: a Description by period, nothing predicted.
+    [Fact]
+    public async Task Plans_a_description_by_period()
+    {
+        var planner = new FakeChatClient(
+            """{"taskType": "Description", "targetColumn": "sales", "dateColumn": "month", "groupBy": "Contract", "aggregation": "sum"}""");
+
+        var result = await Agent(planner).PlanAsync("sales", SalesProfile, "Cili muaj kishte shitjet më të ulëta?", "sq", Ct);
+
+        var plan = result.Value.Plan;
+        Assert.Equal((MlTaskType.Description, "Sales", "Month", TimeFrequency.Monthly), (plan.TaskType, plan.TargetColumn, plan.DateColumn, plan.Frequency));
+        Assert.Null(plan.GroupBy);
+        Assert.Empty(plan.FeatureColumns);
+    }
+
+    [Fact]
+    public async Task Rejects_a_description_grouped_by_an_identifier()
+    {
+        const string byId = """{"taskType": "Description", "targetColumn": "tenure", "groupBy": "customerID", "aggregation": "Mean"}""";
+
+        var result = await Agent(new FakeChatClient(byId, byId)).PlanAsync("telco", ChurnProfile, "?", "sq", Ct);
+
+        Assert.Equal(AgentErrors.PlanRejected.Code, result.FirstError!.Code);
+    }
+
+    // The writer gets the periods already ranked and the change between complete years, both computed in C#.
+    [Fact]
+    public void States_description_rankings_and_yearly_change()
+    {
+        var result = new TrainingResult
+        {
+            TaskType = MlTaskType.Description,
+            Description = new DescriptionOutput
+            {
+                Measure = DescriptionMeasure.Sum,
+                DateColumn = "Data",
+                Frequency = TimeFrequency.Monthly,
+                RowsUsed = 4,
+                Values =
+                [
+                    new("1964-01-01", 300, 1, new DateTime(1964, 1, 1)), new("1964-02-01", 100, 1, new DateTime(1964, 2, 1)),
+                    new("1965-01-01", 500, 1, new DateTime(1965, 1, 1)), new("1965-02-01", 200, 1, new DateTime(1965, 2, 1))
+                ],
+                Years = [new("1964", 400, 2, new DateTime(1964, 1, 1)), new("1965", 700, 2, new DateTime(1965, 1, 1))]
+            }
+        };
+        var plan = new AnalysisPlan { TaskType = MlTaskType.Description, TargetColumn = "Shitjet" };
+
+        var facts = ResultFacts.Format("Cili muaj kishte shitjet më të ulëta?", plan, result);
+
+        Assert.Contains("From highest to lowest (4 in total): 1. 1965-01-01 (500), 2. 1964-01-01 (300), 3. 1965-02-01 (200), 4. 1964-02-01 (100).", facts);
+        Assert.Contains("Change from 1964 to 1965 (complete years only): 75%.", facts);
+    }
+
     // A question about electricity asked of the trade data: the model refuses instead of picking another column.
     [Fact]
     public async Task Stops_when_the_data_cannot_answer_the_question()

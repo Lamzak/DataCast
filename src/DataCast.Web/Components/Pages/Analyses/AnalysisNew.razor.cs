@@ -27,7 +27,8 @@ public partial class AnalysisNew
 
     private static readonly MlTaskType[] TaskTypes =
     [
-        MlTaskType.Forecasting, MlTaskType.BinaryClassification, MlTaskType.MulticlassClassification, MlTaskType.Regression
+        MlTaskType.Description, MlTaskType.Forecasting, MlTaskType.BinaryClassification, MlTaskType.MulticlassClassification,
+        MlTaskType.Regression
     ];
 
     [SupplyParameterFromQuery] public Guid? DatasetId { get; set; }
@@ -60,10 +61,19 @@ public partial class AnalysisNew
     private TimeFrequency _frequency = TimeFrequency.Monthly;
     private SeriesAggregation _aggregation = SeriesAggregation.Sum;
     private int _horizon = 12;
+    private string? _groupBy;
 
     private static string Language => CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "en" ? "en" : "sq";
 
     private bool IsForecast => _taskType == MlTaskType.Forecasting;
+
+    private bool IsDescription => _taskType == MlTaskType.Description;
+
+    private bool TargetIsNumeric => _profile?.Profile.Columns.Any(c => c.Name == _target && c.DataType == ColumnDataType.Numeric) == true;
+
+    // Columns a description can compare across: a handful of categories, not the target itself.
+    private IEnumerable<ColumnProfile> GroupColumns =>
+        _profile?.Profile.Columns.Where(c => c.Name != _target && AnalysisPlanRules.CanGroupBy(c)) ?? [];
 
     // Forecasting needs a numeric target and a date column.
     private bool CanForecast =>
@@ -175,6 +185,7 @@ public partial class AnalysisNew
         _frequency = plan.Frequency ?? _frequency;
         _aggregation = plan.Aggregation;
         _horizon = plan.Horizon ?? _horizon;
+        _groupBy = plan.GroupBy;
     }
 
     private void SelectTarget(string target)
@@ -193,11 +204,21 @@ public partial class AnalysisNew
             SetDateColumn(date.Name);
     }
 
-    private void SetDateColumn(string column)
+    private void SetDateColumn(string? column)
     {
         _dateColumn = column;
-        if (_profile!.Profile.Columns.Single(c => c.Name == column).Date is { } date)
+        if (column is not null)
+            _groupBy = null;
+        if (column is not null && _profile!.Profile.Columns.Single(c => c.Name == column).Date is { } date)
             SetFrequency(TimeSeriesRules.SuggestFrequency(date));
+    }
+
+    // A description is broken down by period or by group, not both.
+    private void SetGroupBy(string? column)
+    {
+        _groupBy = column;
+        if (column is not null)
+            _dateColumn = null;
     }
 
     private void SetFrequency(TimeFrequency frequency)
@@ -216,7 +237,17 @@ public partial class AnalysisNew
 
     private Task StartAsync()
     {
-        var plan = IsForecast
+        var plan = IsDescription
+            ? new AnalysisPlan
+            {
+                TaskType = MlTaskType.Description,
+                TargetColumn = _target!,
+                DateColumn = _dateColumn,
+                Frequency = _dateColumn is null ? null : _frequency,
+                GroupBy = _dateColumn is null ? _groupBy : null,
+                Aggregation = _aggregation
+            }
+            : IsForecast
             ? new AnalysisPlan
             {
                 TaskType = MlTaskType.Forecasting,

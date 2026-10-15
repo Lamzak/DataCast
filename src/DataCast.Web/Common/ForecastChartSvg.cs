@@ -54,14 +54,20 @@ public static class ForecastChartSvg
         foreach (var i in TickIndexes(periods, output.Frequency))
             Label(svg, X(i), Height - 8, "middle", Formatters.Period(periods[i], output.Frequency, shortMonth: true), colors);
 
-        svg.Append($"<polygon points=\"{bandPoints}\" class=\"band\"")
-           .Append(colors is null ? "" : $" fill=\"{colors.Forecast}\" fill-opacity=\".15\"").Append(" />");
+        // Without a forecast (a Description over time) only the history line is drawn.
+        if (forecast.Count > 0)
+        {
+            svg.Append($"<polygon points=\"{bandPoints}\" class=\"band\"")
+               .Append(colors is null ? "" : $" fill=\"{colors.Forecast}\" fill-opacity=\".15\"").Append(" />");
+        }
         Line(svg, historyPoints, "history", colors?.History, null, 2);
-        Line(svg, backtestPoints, "backtest", colors?.Backtest, "2 3", 2);
-        Line(svg, forecastPoints, "forecast", colors?.Forecast, "6 4", 2.5);
-
-        svg.Append($"<line x1=\"{F(X(lastHistory))}\" x2=\"{F(X(lastHistory))}\" y1=\"{F(Top)}\" y2=\"{F(Height - Bottom)}\" class=\"divider\"")
-           .Append(colors is null ? "" : $" stroke=\"{colors.Divider}\" stroke-dasharray=\"2 4\"").Append(" />");
+        if (forecast.Count > 0)
+        {
+            Line(svg, backtestPoints, "backtest", colors?.Backtest, "2 3", 2);
+            Line(svg, forecastPoints, "forecast", colors?.Forecast, "6 4", 2.5);
+            svg.Append($"<line x1=\"{F(X(lastHistory))}\" x2=\"{F(X(lastHistory))}\" y1=\"{F(Top)}\" y2=\"{F(Height - Bottom)}\" class=\"divider\"")
+               .Append(colors is null ? "" : $" stroke=\"{colors.Divider}\" stroke-dasharray=\"2 4\"").Append(" />");
+        }
 
         if (!string.IsNullOrWhiteSpace(axisLabel))
         {

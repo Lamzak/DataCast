@@ -42,7 +42,9 @@ public sealed class AnalysisPlanValidator : AbstractValidator<PlanValidationInpu
             .When(x => x.Plan.TaskType == MlTaskType.MulticlassClassification)
             .WithError(AnalysisErrors.TargetNotMulticlass);
 
-        When(x => x.Plan.TaskType == MlTaskType.Forecasting, ForecastRules).Otherwise(FeatureRules);
+        When(x => x.Plan.TaskType == MlTaskType.Forecasting, ForecastRules);
+        When(x => x.Plan.TaskType == MlTaskType.Description, DescriptionRules);
+        When(x => x.Plan.TaskType is not (MlTaskType.Forecasting or MlTaskType.Description), FeatureRules);
     }
 
     private void ForecastRules()
@@ -67,6 +69,27 @@ public sealed class AnalysisPlanValidator : AbstractValidator<PlanValidationInpu
                 return TimeSeriesRules.PeriodCount(date.Min, date.Max, frequency) >= TimeSeriesRules.MinPeriods(frequency);
             })
             .WithError(AnalysisErrors.NotEnoughHistory);
+    }
+
+    // A description needs no history length or features: only valid columns to break it down by.
+    private void DescriptionRules()
+    {
+        RuleFor(x => x)
+            .Must(x => DateColumn(x) is { DataType: ColumnDataType.DateTime, Date: not null })
+            .When(x => x.Plan.DateColumn is not null)
+            .WithError(AnalysisErrors.DateColumnInvalid);
+
+        RuleFor(x => x.Plan.Frequency)
+            .Must(f => f is { } frequency && TimeSeriesRules.Frequencies.Contains(frequency))
+            .When(x => x.Plan.DateColumn is not null)
+            .WithError(AnalysisErrors.FrequencyInvalid);
+
+        RuleFor(x => x)
+            .Must(x => x.Plan.GroupBy != x.Plan.TargetColumn
+                       && x.Profile.Columns.FirstOrDefault(c => c.Name == x.Plan.GroupBy) is { } column
+                       && AnalysisPlanRules.CanGroupBy(column))
+            .When(x => x.Plan.GroupBy is not null)
+            .WithError(AnalysisErrors.GroupByInvalid);
     }
 
     private void FeatureRules()
