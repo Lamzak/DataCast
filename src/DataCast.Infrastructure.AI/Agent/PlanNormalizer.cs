@@ -13,6 +13,8 @@ internal static class PlanNormalizer
     private static readonly JsonSerializerOptions Options = new(JsonSerializerDefaults.Web);
 
     private sealed record PlanResponse(
+        bool? Answerable,
+        string? Reason,
         string? TaskType,
         string? TargetColumn,
         List<string>? FeatureColumns,
@@ -21,9 +23,11 @@ internal static class PlanNormalizer
         JsonElement? Horizon,
         string? Reasoning);
 
-    // Returns the plan, or null with the reasons when the answer cannot be read at all. Correction says when the
-    // task type was replaced because the target column's values only allow another one.
-    public static (AnalysisPlan? Plan, List<string> Problems, string? Correction) Normalize(string json, DatasetProfile profile)
+    // Plan: null with Problems when the answer cannot be read, or with Unanswerable (the model's reason) when the data
+    // cannot answer the question. Correction: the task type was replaced because the target column only allows another.
+    internal sealed record Normalized(AnalysisPlan? Plan, List<string> Problems, string? Correction = null, string? Unanswerable = null);
+
+    public static Normalized Normalize(string json, DatasetProfile profile)
     {
         PlanResponse? response;
         try
@@ -32,11 +36,14 @@ internal static class PlanNormalizer
         }
         catch (JsonException)
         {
-            return (null, ["The answer was not valid JSON. Reply with the JSON object only."], null);
+            return new(null, ["The answer was not valid JSON. Reply with the JSON object only."]);
         }
 
+        if (response is { Answerable: false })
+            return new(null, [], Unanswerable: string.IsNullOrWhiteSpace(response.Reason) ? "-" : response.Reason.Trim());
+
         if (response is null || !Enum.TryParse<MlTaskType>(response.TaskType?.Trim(), ignoreCase: true, out var task))
-            return (null, [$"taskType must be one of: {string.Join(", ", Enum.GetNames<MlTaskType>())}."], null);
+            return new(null, [$"taskType must be one of: {string.Join(", ", Enum.GetNames<MlTaskType>())}."]);
 
         var target = MatchColumn(profile, response.TargetColumn) ?? response.TargetColumn?.Trim() ?? string.Empty;
 
@@ -51,7 +58,7 @@ internal static class PlanNormalizer
         }
 
         if (task == MlTaskType.Forecasting)
-            return (ForecastPlan(response, profile, target), [], null);
+            return new(ForecastPlan(response, profile, target), []);
 
         var features = (response.FeatureColumns ?? [])
             .Select(f => MatchColumn(profile, f) ?? f.Trim())
@@ -64,7 +71,7 @@ internal static class PlanNormalizer
         if (features.Count == 0)
             features = AnalysisPlanRules.SuggestFeatures(profile, target);
 
-        return (new AnalysisPlan
+        return new(new AnalysisPlan
         {
             TaskType = task,
             TargetColumn = target,

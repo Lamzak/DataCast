@@ -40,8 +40,13 @@ public static class AgentPrompts
         $$"""
         {{profile}}
         The user asks: "{{question}}"
-        Turn this into a machine learning plan. Reply with JSON only, in exactly this shape:
-        {"taskType": "BinaryClassification | MulticlassClassification | Regression | Forecasting",
+        Turn this into a machine learning plan. First check that the data can answer it: the thing the question asks
+        about must exist as a column above. If it does not, never substitute a different column: set "answerable" to
+        false, explain in "reason" which data is missing, and leave the other fields null.
+        Reply with JSON only, in exactly this shape:
+        {"answerable": true,
+         "reason": "only when answerable is false: one sentence on what the data is missing, written in {{LanguageName(language)}}",
+         "taskType": "BinaryClassification | MulticlassClassification | Regression | Forecasting",
          "targetColumn": "column to predict",
          "featureColumns": ["columns to learn from; never identifiers or the target"],
          "dateColumn": "date column, forecasting only, otherwise null",

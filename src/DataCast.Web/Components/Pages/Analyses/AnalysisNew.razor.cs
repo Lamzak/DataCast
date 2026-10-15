@@ -1,3 +1,4 @@
+using DataCast.Application.Features.Agent;
 using System.Globalization;
 using DataCast.Application.Common.Models;
 using DataCast.Application.Features.Agent.Queries.PlanQuestion;
@@ -45,6 +46,7 @@ public partial class AnalysisNew
     // Ask the AI.
     private string _askQuestion = string.Empty;
     private bool _planning;
+    private string? _refusal;
     private bool _suggesting;
     private IReadOnlyList<SuggestedQuestion> _suggestions = [];
 
@@ -120,9 +122,17 @@ public partial class AnalysisNew
     {
         AgentPlan agentPlan;
         _planning = true;
+        _refusal = null;
         try
         {
             var result = await Sender.Send(new PlanQuestionQuery(_profile!.Id, _askQuestion, Language));
+
+            // Shown next to the question rather than as a snackbar: it explains what the data is missing.
+            if (result.FirstError is { Code: AgentErrors.NotAnswerableCode } refusal)
+            {
+                _refusal = refusal.Message;
+                return;
+            }
             if (!ResultHandler.Handle(result))
                 return;
             agentPlan = result.Value;

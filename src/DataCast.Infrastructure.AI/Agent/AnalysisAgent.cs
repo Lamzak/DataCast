@@ -67,9 +67,16 @@ internal sealed class AnalysisAgent(
             if (reply.IsFailure)
                 return Result<AgentPlan>.Failure(reply.Errors);
 
-            var (plan, problems, correction) = PlanNormalizer.Normalize(reply.Value.Text, profile);
+            var (plan, problems, correction, unanswerable) = PlanNormalizer.Normalize(reply.Value.Text, profile);
             if (correction is not null)
                 logger.LogInformation("Plan attempt {Attempt} corrected: {Correction}", attempt, correction);
+
+            // Nothing to retry: the data does not contain what the question asks about.
+            if (unanswerable is not null)
+            {
+                logger.LogInformation("Plan attempt {Attempt} refused: {Reason}", attempt, unanswerable);
+                return AgentErrors.NotAnswerable(unanswerable);
+            }
 
             if (plan is not null)
             {

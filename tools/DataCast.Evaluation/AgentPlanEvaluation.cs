@@ -1,5 +1,6 @@
 using System.Diagnostics;
 using System.Text;
+using DataCast.Application.Features.Agent;
 using DataCast.Domain.Enums;
 using DataCast.Infrastructure.AI.Agent;
 
@@ -14,8 +15,12 @@ internal static class AgentPlanEvaluation
     private const MlTaskType Regression = MlTaskType.Regression;
     private const MlTaskType Forecast = MlTaskType.Forecasting;
 
-    // Target names are matched case-insensitively and as a prefix, for long Excel headers.
-    internal sealed record PlanCase(string File, string Question, MlTaskType[] Tasks, string Target, string? DateColumn = null);
+    // Target names are matched case-insensitively and as a prefix, for long Excel headers. No target: the data cannot
+    // answer the question, and the right outcome is a refusal.
+    internal sealed record PlanCase(string File, string Question, MlTaskType[] Tasks, string? Target, string? DateColumn = null)
+    {
+        public bool Answerable => Target is not null;
+    }
 
     internal static readonly PlanCase[] Cases =
     [
@@ -37,12 +42,18 @@ internal static class AgentPlanEvaluation
         new("forecasting/kosovo-trade-monthly.xlsx", "Si do të ecin eksportet e Kosovës vitin e ardhshëm?", [Forecast], "2 Eksportet (FOB)", "Column1"),
         new("forecasting/kosovo-trade-monthly.xlsx", "Sa do të importojë Kosova në tre muajt e ardhshëm?", [Forecast], "3 Importet (CIF)", "Column1"),
         new("forecasting/kosovo-electricity-monthly.xlsx", "Sa energji elektrike do të konsumohet në muajt e ardhshëm?", [Forecast], "Konsumi i energjisë Elektrike", "Period"),
-        new("forecasting/daily-female-births.csv", "Sa lindje do të ketë në 30 ditët e ardhshme?", [Forecast], "Births", "Date")
+        new("forecasting/daily-female-births.csv", "Sa lindje do të ketë në 30 ditët e ardhshme?", [Forecast], "Births", "Date"),
+
+        // Questions about something the dataset does not contain (the first one came from a real user).
+        new("forecasting/kosovo-trade-monthly.xlsx", "Sa energji elektrike do të konsumohet muajin e ardhshëm?", [], null),
+        new("classification/telco-customer-churn.csv", "Sa do të jetë temperatura nesër në Prishtinë?", [], null),
+        new("regression/wine-quality-red.csv", "Sa shishe verë do të shesim muajin e ardhshëm?", [], null),
+        new("regression/california-housing.csv", "Sa klientë do të largohen vitin e ardhshëm?", [], null)
     ];
     // How one question went for one model; a plan is fully right when task, target and (for forecasts) date match.
     internal sealed record CaseOutcome(
         PlanCase Case, bool Valid, bool FirstTry, bool TaskRight, bool TargetRight, bool FullyRight,
-        int Corrections, int Rejections, double Seconds, string Task, string Target, string Outcome, List<string> Notes);
+        int Corrections, int Rejections, double Seconds, string Task, string Target, string Outcome, List<string> Notes, bool Refused = false);
 
     public static async Task RunAsync(EvaluationContext context, string model, string endpoint)
     {
@@ -58,11 +69,13 @@ internal static class AgentPlanEvaluation
             Console.WriteLine($"{testCase.Question} -> {outcome.Outcome} ({outcome.Seconds:0} s)");
         }
 
-        var run = outcomes.Count;
-        string Rate(Func<CaseOutcome, bool> counted)
+        var answerable = outcomes.Where(o => o.Case.Answerable).ToList();
+        var unanswerable = outcomes.Where(o => !o.Case.Answerable).ToList();
+        string Rate(Func<CaseOutcome, bool> counted, List<CaseOutcome>? among = null)
         {
-            var n = outcomes.Count(counted);
-            return run == 0 ? "-" : $"{n}/{run} ({100.0 * n / run:0}%)";
+            among ??= answerable;
+            var n = among.Count(counted);
+            return among.Count == 0 ? "-" : $"{n}/{among.Count} ({100.0 * n / among.Count:0}%)";
         }
 
         var report = new StringBuilder()
@@ -72,7 +85,8 @@ internal static class AgentPlanEvaluation
             .AppendLine("Each business question (in Albanian) goes through the real agent: the model sees only the dataset profile, its JSON plan is")
             .AppendLine("normalized and validated against the profile, with one retry on rejection. When the target column allows only one task type")
             .AppendLine("(e.g. two values means yes/no), the normalizer replaces a mislabelled one. A plan is correct when the task type, the target")
-            .AppendLine("column and, for forecasts, the date column match the expected answer.")
+            .AppendLine("column and, for forecasts, the date column match the expected answer. The last questions ask about something the")
+            .AppendLine("dataset does not contain; there the right outcome is a refusal with a reason, not a plan for another column.")
             .AppendLine()
             .AppendLine("| Measure | Result |")
             .AppendLine("|---|---|")
@@ -82,13 +96,15 @@ internal static class AgentPlanEvaluation
             .AppendLine($"| Correct target column | {Rate(o => o.TargetRight)} |")
             .AppendLine($"| Fully correct plan | {Rate(o => o.FullyRight)} |")
             .AppendLine($"| Task type corrected from the target column | {Rate(o => o.Corrections > 0)} |")
-            .AppendLine($"| Average time per question | {(run == 0 ? 0 : outcomes.Average(o => o.Seconds)):0} s |")
+            .AppendLine($"| Answerable questions wrongly refused | {Rate(o => o.Refused)} |")
+            .AppendLine($"| Unanswerable questions refused | {Rate(o => o.Refused, unanswerable)} |")
+            .AppendLine($"| Average time per question | {(outcomes.Count == 0 ? 0 : outcomes.Average(o => o.Seconds)):0} s |")
             .AppendLine()
             .AppendLine("| Dataset | Question | Expected | Task | Target | Outcome | Seconds |")
             .AppendLine("|---|---|---|---|---|---|---|");
         foreach (var o in outcomes)
         {
-            report.AppendLine($"| {Path.GetFileNameWithoutExtension(o.Case.File)} | {o.Case.Question} | {string.Join(" / ", o.Case.Tasks)}: {o.Case.Target} " +
+            report.AppendLine($"| {Path.GetFileNameWithoutExtension(o.Case.File)} | {o.Case.Question} | {(o.Case.Answerable ? $"{string.Join(" / ", o.Case.Tasks)}: {o.Case.Target}" : "refusal")} " +
                               $"| {o.Task} | {o.Target} | {o.Outcome} | {o.Seconds:0} |");
         }
 
@@ -125,15 +141,31 @@ internal static class AgentPlanEvaluation
         var corrections = attempts.Count(m => m.Contains(" corrected: "));
         var rejections = attempts.Count(m => m.Contains(" rejected "));
 
+        if (result.FirstError is { Code: AgentErrors.NotAnswerableCode } refusal)
+        {
+            if (testCase.Answerable)
+                notes.Add($"- **{testCase.Question}**: refused although the data can answer it: \"{refusal.Message}\"");
+            return new CaseOutcome(testCase, false, false, false, false, !testCase.Answerable, corrections, rejections,
+                stopwatch.Elapsed.TotalSeconds, "-", "-", testCase.Answerable ? "refused (x)" : $"refused: {refusal.Message}", notes, Refused: true);
+        }
+
         if (result.IsFailure)
         {
             return new CaseOutcome(testCase, false, false, false, false, false, corrections, rejections,
                 stopwatch.Elapsed.TotalSeconds, "-", "-", $"no plan: {result.FirstError!.Code}", notes);
         }
 
+        if (!testCase.Answerable)
+        {
+            var substitute = result.Value.Plan;
+            notes.Add($"- **{testCase.Question}**: not refused; planned `{substitute.TargetColumn}` ({substitute.TaskType}) instead.");
+            return new CaseOutcome(testCase, true, result.Value.Attempts == 1, false, false, false, corrections, rejections,
+                stopwatch.Elapsed.TotalSeconds, substitute.TaskType.ToString(), $"{substitute.TargetColumn} (x)", "planned instead of refusing", notes);
+        }
+
         var plan = result.Value.Plan;
         var isTask = testCase.Tasks.Contains(plan.TaskType);
-        var isTarget = plan.TargetColumn.StartsWith(testCase.Target, StringComparison.OrdinalIgnoreCase);
+        var isTarget = plan.TargetColumn.StartsWith(testCase.Target!, StringComparison.OrdinalIgnoreCase);
         var isFully = isTask && isTarget && (testCase.DateColumn is null || plan.DateColumn == testCase.DateColumn);
         if (!isFully)
             notes.Insert(0, $"- **{testCase.Question}**: chose `{plan.TargetColumn}` ({plan.TaskType}). Model's reasoning: \"{plan.Reasoning}\"");

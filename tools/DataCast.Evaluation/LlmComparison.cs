@@ -126,7 +126,7 @@ internal static partial class LlmComparison
         int runs, IReadOnlyList<(string Model, string Endpoint)> models, List<ModelRun> results, Dictionary<(string Model, string Field), string> scores)
     {
         var byModel = models.Select(m => (m.Model, m.Endpoint, Runs: results.Where(r => r.Model == m.Model).ToList())).ToList();
-        var questions = byModel[0].Runs[0].Plans.Count;
+        var questions = byModel[0].Runs[0].Plans.Count(p => p.Case.Answerable);
         var report = new StringBuilder();
 
         report.AppendLine("# Local vs cloud LLM in the DataCast agent")
@@ -157,6 +157,8 @@ internal static partial class LlmComparison
         Row("Valid plan (at most one retry)", r => Share(r, p => p.Valid));
         Row("Valid on the first try", r => Share(r, p => p.FirstTry));
         Row("Questions right in every run", r => $"{Consistent(r)}/{questions}");
+        Row("Answerable questions wrongly refused", r => Share(r, p => p.Refused));
+        Row("Unanswerable questions refused", r => Share(r, p => p.Refused, answerable: false));
         Row("Time per question", r => Seconds(r.SelectMany(x => x.Plans).Select(p => p.Seconds)));
         report.AppendLine();
 
@@ -177,7 +179,7 @@ internal static partial class LlmComparison
         report.AppendLine();
 
         report.AppendLine("## Per question").AppendLine()
-            .AppendLine("Runs in which the plan was fully correct.").AppendLine()
+            .AppendLine("Runs in which the outcome was right: a fully correct plan, or a refusal for a question the data cannot answer.").AppendLine()
             .AppendLine("| Dataset | Question | " + string.Join(" | ", byModel.Select(m => $"`{m.Model}`")) + " |")
             .AppendLine("|---|---|" + string.Join("", byModel.Select(_ => "---|")));
         foreach (var testCase in byModel[0].Runs[0].Plans.Select(p => p.Case))
@@ -218,10 +220,12 @@ internal static partial class LlmComparison
     private static readonly string[] ReviewFields = ["Grammar and spelling", "Natural for a business owner", "Correct ML terms"];
 
     // "17.3/19 (16-18)": mean count of plans per run that pass, and the range over the runs.
-    private static string Share(List<ModelRun> runs, Func<AgentPlanEvaluation.CaseOutcome, bool> passes)
+    private static string Share(List<ModelRun> runs, Func<AgentPlanEvaluation.CaseOutcome, bool> passes, bool answerable = true)
     {
-        var counts = runs.Select(r => r.Plans.Count(passes)).ToList();
-        var total = runs[0].Plans.Count;
+        var counts = runs.Select(r => r.Plans.Where(p => p.Case.Answerable == answerable).Count(passes)).ToList();
+        var total = runs[0].Plans.Count(p => p.Case.Answerable == answerable);
+        if (total == 0)
+            return "-";
         var mean = counts.Average();
         var range = counts.Min() == counts.Max() ? "" : $" ({counts.Min()}-{counts.Max()})";
         return $"{F(mean)}/{total}{range}, {100 * mean / total:0}%";
@@ -234,7 +238,7 @@ internal static partial class LlmComparison
     }
 
     private static int Consistent(List<ModelRun> runs) =>
-        runs[0].Plans.Count(p => runs.All(r => r.Plans.Any(q => q.Case.Question == p.Case.Question && q.FullyRight)));
+        runs[0].Plans.Count(p => p.Case.Answerable && runs.All(r => r.Plans.Any(q => q.Case.Question == p.Case.Question && q.FullyRight)));
 
     private static string Seconds(IEnumerable<double> values)
     {

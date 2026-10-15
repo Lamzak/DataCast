@@ -1005,4 +1005,10 @@
   <data name="Algorithms_Selected" xml:space="preserve">
     <value>I zgjedhur</value>
   </data>
+  <data name="Ask_NotAnswerable" xml:space="preserve">
+    <value>Këto të dhëna nuk mund t&apos;i përgjigjen kësaj pyetjeje.</value>
+  </data>
+  <data name="Error_Agent_NotAnswerable" xml:space="preserve">
+    <value>Këto të dhëna nuk mund t&apos;i përgjigjen kësaj pyetjeje: {0}</value>
+  </data>
 </root>

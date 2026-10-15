@@ -52,6 +52,13 @@ else
                         </MudButton>
                     </div>
 
+                    @if (_refusal is not null)
+                    {
+                        <MudAlert Severity="Severity.Info" Class="mt-4" ShowCloseIcon="true" CloseIconClicked="@(() => _refusal = null)">
+                            <b>@L["Ask_NotAnswerable"]</b> @_refusal
+                        </MudAlert>
+                    }
+
                     @if (_planning || _suggesting)
                     {
                         <div class="d-flex align-center gap-3 mt-4">
