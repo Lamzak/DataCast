@@ -18,7 +18,8 @@ to present them.
 - **Privacy by design:** only the dataset profile (column names, types, summary statistics) reaches the LLM, never
   rows. This is what makes a cloud model acceptable at all.
 - **Hybrid LLM architecture:** the planner and the writer are separate roles, each configurable as local Ollama or
-  Ollama Cloud. Same code path for both; the cloud only adds an API key.
+  Ollama Cloud. Same code path for both; the cloud only adds an API key. Final configuration: both roles on Ollama
+  Cloud (gemma4:31b), after the local planner failed real user questions (see Chapter 6).
 - **Algorithm comparison is shown, not chosen by the user:** every analysis lists all algorithms AutoML tried (best
   validation score, runs, time; forecasts: SSA against seasonal naive), best first, the chosen one marked. Target users
   are non-technical, so measured automatic selection stays; the table gives transparency and per-dataset evidence for
@@ -79,6 +80,28 @@ to 2-4 pages and two models.
   reviewer support claims about this platform, not about LLMs in general. Cloud timings depend on network and load.
 
 ## Chapter 6: discussion and limitations
+
+- **A real user question exposed two gaps (2026-10-15).** "Which period will have the highest electricity
+  consumption next year?" was asked of the Kosovo trade dataset, which has no electricity column:
+  - The planner silently substituted the closest numeric column (exports) and the app forecast that. Fix: the plan
+    JSON has an `answerable` field; when the data lacks what the question asks about, the model explains what is
+    missing (in the user's language) and nothing runs. Evaluated with 4 such questions (`agent-plans`, last rows):
+    gemma4:31b refused 4/4 with clear reasons and wrongly refused 0/19 answerable questions.
+  - The summary named the wrong peak month (the last forecast month instead of the real maximum), because the writer
+    only received the first forecast periods and the last one. The number guard could not catch it: the number was
+    real, just not the maximum. Fix: the facts list every period up to a year ahead and state the highest and lowest
+    explicitly. Lesson for the thesis: verifying numbers is not enough; the facts given to the LLM must be complete
+    for the question asked.
+  - The forecast chart did not name the forecast column or its unit; it now shows the column, the unit when the file
+    states one (the ASK electricity file's title says MWH) and the file title as the data source.
+  - With the local planner (gemma3:4b) the same day, "which 3 months of 2027 have the highest consumption" became a
+    regression predicting total consumption from its own parts (households, commerce, industry): target leakage, 95%
+    "importance" for households and nothing about 2027. In the comparison runs gemma3:4b refused almost none of the
+    unanswerable questions. Decision: both roles moved to Ollama Cloud (gemma4:31b), which planned a forecast.
+  - **Even with complete facts the LLM mis-ranked:** asked for the top 3 months, gemma4:31b named January, December
+    and November, but March and February were higher than November. The number guard cannot catch this (all numbers
+    were real). Fix: the facts carry the periods already ranked by value, after which the answer was correct. Strong
+    evidence for the core rule that the LLM never computes, and ranking is computation.
 
 - AutoML on a CPU laptop: one multiclass trial took 6-28 s, so short time budgets can end before any model
   finishes; the app reports this as a clear "training time ran out" error.
