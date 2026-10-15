@@ -10,12 +10,19 @@ namespace DataCast.Evaluation;
 
 // Side finding for Chapter 5: the same agent, prompts and safeguards with a local and a cloud model. Each model
 // answers the 19 agent-plan questions, suggests questions and explains the churn results, several times because
-// LLM output varies between runs. Writes docs/evaluation/llm-comparison.md and the raw results as .json.
+// LLM output varies between runs. Writes docs/evaluation/llm-comparison.md, the raw results as .json, and a blind
+// review sheet of the texts from the same runs. "llm-comparison report" rebuilds the report from the saved files.
 internal static partial class LlmComparison
 {
+    private const string JsonFile = "llm-comparison.json";
+    private const string SheetFile = "llm-review/review-sheet.md";
+    private const string KeyFile = "llm-review/key.json";
+
+    private static readonly JsonSerializerOptions JsonOptions = new(JsonSerializerDefaults.Web) { WriteIndented = true };
+
     internal sealed record ModelRun(
         string Model, string Endpoint, int Run, List<AgentPlanEvaluation.CaseOutcome> Plans,
-        bool QuestionsOk, double QuestionsSeconds, bool SummaryOk, int InventedNumbers, double SummarySeconds);
+        List<string> Questions, double QuestionsSeconds, string? Summary, List<string> InventedNumbers, double SummarySeconds);
 
     public static async Task RunAsync(EvaluationContext context, int runs, IReadOnlyList<(string Model, string Endpoint)> models)
     {
@@ -48,18 +55,75 @@ internal static partial class LlmComparison
                 var summary = await agent.ExplainAsync(AlbanianLlmEvaluation.Question, AlbanianLlmEvaluation.ChurnPlan, AlbanianLlmEvaluation.ChurnResult);
                 var summarySeconds = stopwatch.Elapsed.TotalSeconds;
 
-                results.Add(new ModelRun(model, endpoint, run, plans, questions.IsSuccess, questionsSeconds,
-                    summary.IsSuccess, summary.IsSuccess ? summary.Value.UnverifiedNumbers.Count : 0, summarySeconds));
+                results.Add(new ModelRun(model, endpoint, run, plans,
+                    questions.IsSuccess ? questions.Value.Select(q => $"{q.Question} ({q.Reason})").ToList() : [], questionsSeconds,
+                    summary.IsSuccess ? summary.Value.Text : null, summary.IsSuccess ? [.. summary.Value.UnverifiedNumbers] : [], summarySeconds));
                 Console.WriteLine($"  {plans.Count(p => p.FullyRight)}/{plans.Count} plans fully correct");
             }
         }
 
-        var json = JsonSerializer.Serialize(results, new JsonSerializerOptions(JsonSerializerDefaults.Web) { WriteIndented = true });
-        context.WriteReport("llm-comparison.json", json);
-        Console.WriteLine($"Wrote {context.WriteReport("llm-comparison.md", Report(context, runs, models, results))}");
+        context.WriteReport(JsonFile, JsonSerializer.Serialize(results, JsonOptions));
+        WriteReviewSheet(context, models.Select(m => m.Model).ToList(), results);
+        await RebuildReportAsync(context);
     }
 
-    private static string Report(EvaluationContext context, int runs, IReadOnlyList<(string Model, string Endpoint)> models, List<ModelRun> results)
+    // Report from the saved results and the reviewer's scores; no model is called.
+    public static async Task RebuildReportAsync(EvaluationContext context)
+    {
+        var results = JsonSerializer.Deserialize<List<ModelRun>>(await File.ReadAllTextAsync(EvaluationPath(context, JsonFile)), JsonOptions)!;
+        var models = results.Select(r => (r.Model, r.Endpoint)).Distinct().ToList();
+        var scores = ReviewScores(context);
+        Console.WriteLine($"Wrote {context.WriteReport("llm-comparison.md", Report(results.Max(r => r.Run), models, results, scores))}");
+    }
+
+    // The texts from every run under neutral labels in a random order, so knowing which model is local or cloud
+    // cannot sway the scores. The label-to-model key is kept in a separate file.
+    private static void WriteReviewSheet(EvaluationContext context, List<string> models, List<ModelRun> results)
+    {
+        var labels = models.OrderBy(_ => Random.Shared.Next()).Select((model, i) => (Model: model, Label: ((char)('A' + i)).ToString())).ToList();
+        context.WriteReport(KeyFile, JsonSerializer.Serialize(labels.ToDictionary(l => l.Label, l => l.Model), JsonOptions));
+
+        var sheet = new StringBuilder()
+            .AppendLine("# Blind review: Albanian output")
+            .AppendLine()
+            .AppendLine("Texts written by two AI models for DataCast, under neutral labels. Do not open `key.json` before scoring.")
+            .AppendLine("Score each model 1-5 over all its texts (5 = as a careful native speaker would write it) by writing the number")
+            .AppendLine("after each colon at the bottom. Then run `dotnet run --project tools/DataCast.Evaluation -- llm-comparison report`.")
+            .AppendLine()
+            .AppendLine("## The results the summaries had to explain")
+            .AppendLine()
+            .AppendLine("```text")
+            .AppendLine(ResultFacts.Format(AlbanianLlmEvaluation.Question, AlbanianLlmEvaluation.ChurnPlan, AlbanianLlmEvaluation.ChurnResult).Trim())
+            .AppendLine("```")
+            .AppendLine();
+
+        foreach (var run in results.Select(r => r.Run).Distinct())
+        {
+            foreach (var (model, label) in labels.OrderBy(l => l.Label))
+            {
+                var result = results.Single(r => r.Model == model && r.Run == run);
+                sheet.AppendLine($"## Run {run}, model {label}").AppendLine()
+                    .AppendLine("Suggested business questions (question, then the reason):").AppendLine();
+                result.Questions.Select((q, i) => $"{i + 1}. {q}").ToList().ForEach(q => sheet.AppendLine(q));
+                if (result.Questions.Count == 0)
+                    sheet.AppendLine("(no readable answer)");
+                sheet.AppendLine().AppendLine("Summary of the results:").AppendLine()
+                    .AppendLine($"> {result.Summary ?? "(no summary)"}").AppendLine();
+            }
+        }
+
+        sheet.AppendLine("## Scores").AppendLine();
+        foreach (var (_, label) in labels.OrderBy(l => l.Label))
+        {
+            foreach (var field in ReviewFields)
+                sheet.AppendLine($"Model {label} - {field} (1-5): ").AppendLine();
+        }
+        sheet.AppendLine("Notes: ");
+
+        Console.WriteLine($"Wrote {context.WriteReport(SheetFile, sheet.ToString())}");
+    }
+    private static string Report(
+        int runs, IReadOnlyList<(string Model, string Endpoint)> models, List<ModelRun> results, Dictionary<(string Model, string Field), string> scores)
     {
         var byModel = models.Select(m => (m.Model, m.Endpoint, Runs: results.Where(r => r.Model == m.Model).ToList())).ToList();
         var questions = byModel[0].Runs[0].Plans.Count;
@@ -71,7 +135,8 @@ internal static partial class LlmComparison
             .AppendLine("with the same prompts, plan normalizer, validator (one retry) and number guard. It sees only the dataset profile, never rows.")
             .AppendLine($"Each model answered the {questions} Albanian business questions of the agent-plan evaluation, suggested questions for the")
             .AppendLine($"Telco dataset and explained the Telco churn results, {(runs == 1 ? "once" : $"{runs} times")}, because LLM output varies between runs. Values are the")
-            .AppendLine("mean over the runs, with the range in brackets. The raw results are in `llm-comparison.json`.")
+            .AppendLine("mean over the runs, with the range in brackets. The raw results are in `llm-comparison.json`. Language scores come from a")
+            .AppendLine("blind review of the texts from these same runs (`llm-review/review-sheet.md`).")
             .AppendLine();
 
         report.AppendLine("| Model | Where it runs |").AppendLine("|---|---|");
@@ -96,19 +161,19 @@ internal static partial class LlmComparison
         report.AppendLine();
 
         report.AppendLine("## Writing: suggestions and summaries").AppendLine().AppendLine(header).AppendLine(divider);
-        Row("Suggested questions readable", r => $"{r.Count(x => x.QuestionsOk)}/{r.Count}");
+        Row("Suggested questions readable", r => $"{r.Count(x => x.Questions.Count > 0)}/{r.Count}");
         Row("Time for suggestions", r => Seconds(r.Select(x => x.QuestionsSeconds)));
-        Row("Summary written", r => $"{r.Count(x => x.SummaryOk)}/{r.Count}");
-        Row("Summaries with an invented number", r => $"{r.Count(x => x.SummaryOk && x.InventedNumbers > 0)}/{r.Count(x => x.SummaryOk)}");
+        Row("Summary written", r => $"{r.Count(x => x.Summary is not null)}/{r.Count}");
+        Row("Summaries with an invented number", r => $"{r.Count(x => x.Summary is not null && x.InventedNumbers.Count > 0)}/{r.Count(x => x.Summary is not null)}");
         Row("Time for a summary", r => Seconds(r.Select(x => x.SummarySeconds)));
-        foreach (var (label, key) in ReviewFields)
-            Row($"{label} (native speaker, 1-5)", r => Review(context, r[0].Model, key));
+        foreach (var field in ReviewFields)
+            Row($"{field} (blind native speaker review, 1-5)", r => scores.GetValueOrDefault((r[0].Model, field), "pending"));
         report.AppendLine();
 
         report.AppendLine("## Safeguards: how often the deterministic layer stepped in").AppendLine().AppendLine(header).AppendLine(divider);
         Row("Plans rejected by the validator", r => PerRun(r, x => x.Plans.Sum(p => p.Rejections)));
         Row("Task types corrected from the target column", r => PerRun(r, x => x.Plans.Sum(p => p.Corrections)));
-        Row("Invented numbers flagged in summaries", r => PerRun(r, x => x.InventedNumbers));
+        Row("Invented numbers flagged in summaries", r => PerRun(r, x => x.InventedNumbers.Count));
         report.AppendLine();
 
         report.AppendLine("## Per question").AppendLine()
@@ -119,7 +184,7 @@ internal static partial class LlmComparison
         {
             var cells = byModel.Select(m =>
             {
-                var right = m.Runs.Count(r => r.Plans.Any(p => p.Case == testCase && p.FullyRight));
+                var right = m.Runs.Count(r => r.Plans.Any(p => p.Case.Question == testCase.Question && p.FullyRight));
                 return $"{right}/{m.Runs.Count}";
             });
             report.AppendLine($"| {Path.GetFileNameWithoutExtension(testCase.File)} | {testCase.Question} | {string.Join(" | ", cells)} |");
@@ -150,12 +215,7 @@ internal static partial class LlmComparison
         return report.ToString();
     }
 
-    private static readonly (string Label, string Key)[] ReviewFields =
-    [
-        ("Grammar and spelling", "Grammar and spelling"),
-        ("Natural for a business owner", "Natural for a business owner"),
-        ("Correct ML terms", "Correct ML terms")
-    ];
+    private static readonly string[] ReviewFields = ["Grammar and spelling", "Natural for a business owner", "Correct ML terms"];
 
     // "17.3/19 (16-18)": mean count of plans per run that pass, and the range over the runs.
     private static string Share(List<ModelRun> runs, Func<AgentPlanEvaluation.CaseOutcome, bool> passes)
@@ -174,7 +234,7 @@ internal static partial class LlmComparison
     }
 
     private static int Consistent(List<ModelRun> runs) =>
-        runs[0].Plans.Count(p => runs.All(r => r.Plans.Any(q => q.Case == p.Case && q.FullyRight)));
+        runs[0].Plans.Count(p => runs.All(r => r.Plans.Any(q => q.Case.Question == p.Case.Question && q.FullyRight)));
 
     private static string Seconds(IEnumerable<double> values)
     {
@@ -189,17 +249,23 @@ internal static partial class LlmComparison
             ? $"Local Ollama in Docker, {Environment.ProcessorCount} logical CPUs, no GPU"
             : $"Ollama Cloud ({endpoint})";
 
-    // Scores the reviewer filled in at the end of docs/evaluation/albanian-llm/<model>.md.
-    private static string Review(EvaluationContext context, string model, string field)
+    // "Model A - Grammar and spelling (1-5): 4" lines from the review sheet, mapped back to models with the key.
+    private static Dictionary<(string Model, string Field), string> ReviewScores(EvaluationContext context)
     {
-        var path = Path.Combine(context.RepositoryRoot, "docs", "evaluation", "albanian-llm", EvaluationContext.FileName(model) + ".md");
-        if (!File.Exists(path))
-            return "not reviewed";
+        var sheet = EvaluationPath(context, SheetFile);
+        var key = EvaluationPath(context, KeyFile);
+        if (!File.Exists(sheet) || !File.Exists(key))
+            return [];
 
-        var match = ScoreRegex().Matches(File.ReadAllText(path)).FirstOrDefault(m => m.Groups[1].Value.Trim() == field);
-        return match is { } m && m.Groups[2].Value.Length > 0 ? m.Groups[2].Value : "pending";
+        var models = JsonSerializer.Deserialize<Dictionary<string, string>>(File.ReadAllText(key))!;
+        return ScoreRegex().Matches(File.ReadAllText(sheet))
+            .Where(m => m.Groups[3].Value.Length > 0 && models.ContainsKey(m.Groups[1].Value))
+            .ToDictionary(m => (models[m.Groups[1].Value], m.Groups[2].Value.Trim()), m => m.Groups[3].Value);
     }
 
-    [GeneratedRegex(@"^(.+?) \(1-5\):[ \t]*([1-5](?:[.,]\d)?)?", RegexOptions.Multiline)]
+    private static string EvaluationPath(EvaluationContext context, string relativePath) =>
+        Path.Combine(context.RepositoryRoot, "docs", "evaluation", relativePath);
+
+    [GeneratedRegex(@"^Model ([A-Z]) - (.+?) \(1-5\):[ \t]*([1-5](?:[.,]\d)?)?", RegexOptions.Multiline)]
     private static partial Regex ScoreRegex();
 }

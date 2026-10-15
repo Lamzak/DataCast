@@ -6,6 +6,7 @@ using DataCast.Evaluation;
 //   dotnet run --project tools/DataCast.Evaluation -- albanian-llm [model] [endpoint]
 //   dotnet run --project tools/DataCast.Evaluation -- agent-plans [model] [endpoint]
 //   dotnet run --project tools/DataCast.Evaluation -- llm-comparison [runs] [model@endpoint ...]
+//   dotnet run --project tools/DataCast.Evaluation -- llm-comparison report   (rebuild from saved results and review scores)
 var context = new EvaluationContext();
 
 switch (args.FirstOrDefault() ?? "forecasting")
@@ -27,6 +28,9 @@ switch (args.FirstOrDefault() ?? "forecasting")
             context,
             model: args.ElementAtOrDefault(1) ?? "gemma3:4b",
             endpoint: args.ElementAtOrDefault(2) ?? "http://localhost:11434");
+        break;
+    case "llm-comparison" when args.ElementAtOrDefault(1) == "report":
+        await LlmComparison.RebuildReportAsync(context);
         break;
     case "llm-comparison":
         // Defaults: the local planner model against the cloud writer model.
