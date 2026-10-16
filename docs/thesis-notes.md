@@ -121,6 +121,10 @@ to 2-4 pages and two models.
     were real). Fix: the facts carry the periods already ranked by value, after which the answer was correct. Strong
     evidence for the core rule that the LLM never computes, and ranking is computation.
 
+- **Scoring the training file (2026-10-16).** Users wanted churn probabilities for their own customers without a
+  second upload, so the prediction page can now score the analysis' own file. These rows were seen in training, so
+  their results look better than on new data; the page says so and recommends a fresh file for a fair list. Point
+  for the thesis: in-sample vs out-of-sample results, and why the reported metrics come only from the held-out split.
 - AutoML on a CPU laptop: one multiclass trial took 6-28 s, so short time budgets can end before any model
   finishes; the app reports this as a clear "training time ran out" error.
 - LLM output varies between runs; single-run results are not reliable (16 vs 17/19 on identical questions).
