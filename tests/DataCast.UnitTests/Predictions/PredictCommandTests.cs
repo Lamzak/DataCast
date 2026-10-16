@@ -1,5 +1,5 @@
-﻿using DataCast.Application.Common.Models;
-using DataCast.Application.Features.Predictions.Commands.Predict;
+using DataCast.Application.Common.Models;
+using DataCast.Application.Features.Predictions;
 
 namespace DataCast.UnitTests.Predictions;
 
@@ -12,7 +12,7 @@ public class PredictCommandTests
         var data = new TabularData(["tenure", "Contract", "Parashikimi", "Gjasat që Churn = Yes"],
             [["1", "Month-to-month", "Yes", "0.797"], ["34", "One year", "No", "0.043"]]) { Title = "Klientët" };
 
-        var cleaned = PredictCommandHandler.WithoutColumns(data, ["Parashikimi", "Gjasat që Churn = Yes"], ["tenure", "Contract"]);
+        var cleaned = PredictionScorer.WithoutColumns(data, ["Parashikimi", "Gjasat që Churn = Yes"], ["tenure", "Contract"]);
 
         Assert.Equal(["tenure", "Contract"], cleaned.Headers);
         Assert.Equal(["34", "One year"], cleaned.Rows[1]);
@@ -24,6 +24,6 @@ public class PredictCommandTests
     {
         var data = new TabularData(["Parashikimi", "x"], [["a", "1"]]);
 
-        Assert.Same(data, PredictCommandHandler.WithoutColumns(data, ["Parashikimi"], ["Parashikimi", "x"]));
+        Assert.Same(data, PredictionScorer.WithoutColumns(data, ["Parashikimi"], ["Parashikimi", "x"]));
     }
 }

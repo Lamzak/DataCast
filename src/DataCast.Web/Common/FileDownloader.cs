@@ -3,7 +3,7 @@ using Microsoft.JSInterop;
 
 namespace DataCast.Web.Common;
 
-// Sends a file from the server to the browser's downloads (see wwwroot/js/files.js).
+// Sends a file from the server to the browser's downloads (see wwwroot/js/files.js).ow 
 public sealed class FileDownloader(IJSRuntime js)
 {
     public Task DownloadAsync(FileDto file) => DownloadAsync(file.FileName, file.Content);

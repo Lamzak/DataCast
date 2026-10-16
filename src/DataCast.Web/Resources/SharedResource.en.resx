@@ -1137,4 +1137,19 @@
   <data name="Predict_ColumnProbabilityOf" xml:space="preserve">
     <value>Chance that {0} = {1}</value>
   </data>
+  <data name="Predict_OwnDataTitle" xml:space="preserve">
+    <value>Without uploading anything</value>
+  </data>
+  <data name="Predict_OwnDataText" xml:space="preserve">
+    <value>Use the rows of this analysis&apos; own file (&quot;{0}&quot;). Note: the model saw these rows during training, so their results lean towards what really happened. For a fair list, upload a new file.</value>
+  </data>
+  <data name="Predict_OwnDataButton" xml:space="preserve">
+    <value>Predict for this file</value>
+  </data>
+  <data name="Predict_OrUpload" xml:space="preserve">
+    <value>Or upload a new file, e.g. this month&apos;s list:</value>
+  </data>
+  <data name="Predict_OwnDataResult" xml:space="preserve">
+    <value>These are the rows the model was trained on, so the results look better than they will on new data.</value>
+  </data>
 </root>

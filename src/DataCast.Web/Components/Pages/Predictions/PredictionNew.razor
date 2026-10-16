@@ -1,4 +1,4 @@
-@page "/analyses/{Id:guid}/predict"
+﻿@page "/analyses/{Id:guid}/predict"
 @using DataCast.Domain.Enums
 @using DataCast.Application.Features.Datasets
 
@@ -55,6 +55,16 @@ else
         }
         else
         {
+            @* No upload needed: the analysis' own file, with an honest note that the model has seen these rows. *@
+            <MudPaper Elevation="0" Outlined="true" Class="pa-4 mb-4">
+                <MudText Typo="Typo.h6">@L["Predict_OwnDataTitle"]</MudText>
+                <MudText Typo="Typo.body2" Class="mud-text-secondary mb-3">@L["Predict_OwnDataText", _analysis.DatasetName]</MudText>
+                <MudButton Variant="Variant.Filled" Color="Color.Primary" StartIcon="@Icons.Material.Outlined.PlayArrow" OnClick="ScoreOwnDataAsync">
+                    @L["Predict_OwnDataButton"]
+                </MudButton>
+            </MudPaper>
+
+            <MudText Typo="Typo.subtitle1" Class="mb-2">@L["Predict_OrUpload"]</MudText>
             <FileDropZone Title="@L["Upload_DropTitle"]" Hint="@L["Predict_DropHint"]" Accept="@Accept" OnFileSelected="PredictAsync" />
         }
     }
@@ -98,6 +108,11 @@ else
                 @L["Predict_Another"]
             </MudButton>
         </div>
+
+        @if (_scoredOwnData)
+        {
+            <MudAlert Severity="Severity.Info" Dense="true" Class="mb-4">@L["Predict_OwnDataResult"]</MudAlert>
+        }
 
         <MudPaper Elevation="0" Outlined="true" Class="pa-4">
             <div class="d-flex align-baseline gap-2 mb-3">

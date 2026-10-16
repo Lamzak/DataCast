@@ -1137,4 +1137,19 @@
   <data name="Predict_ColumnProbabilityOf" xml:space="preserve">
     <value>Gjasat që {0} = {1}</value>
   </data>
+  <data name="Predict_OwnDataTitle" xml:space="preserve">
+    <value>Pa ngarkuar asgjë</value>
+  </data>
+  <data name="Predict_OwnDataText" xml:space="preserve">
+    <value>Përdorni rreshtat e skedarit të kësaj analize (&quot;{0}&quot;). Kujdes: modeli i ka parë këta rreshta gjatë trajnimit, prandaj rezultatet e tyre anojnë drejt asaj që ndodhi në të vërtetë. Për një listë të drejtë, ngarkoni një skedar të ri.</value>
+  </data>
+  <data name="Predict_OwnDataButton" xml:space="preserve">
+    <value>Parashiko për këtë skedar</value>
+  </data>
+  <data name="Predict_OrUpload" xml:space="preserve">
+    <value>Ose ngarkoni një skedar të ri, p.sh. listën e këtij muaji:</value>
+  </data>
+  <data name="Predict_OwnDataResult" xml:space="preserve">
+    <value>Këta janë rreshtat me të cilët u trajnua modeli, prandaj rezultatet duken më të mira se sa do të jenë në të dhëna të reja.</value>
+  </data>
 </root>

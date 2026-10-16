@@ -1,6 +1,7 @@
 ﻿using DataCast.Application.Features.Analyses.Dtos;
 using DataCast.Application.Features.Analyses.Queries.GetAnalysis;
 using DataCast.Application.Features.Predictions.Commands.Predict;
+using DataCast.Application.Features.Predictions.Commands.ScoreDataset;
 using DataCast.Application.Features.Predictions.Dtos;
 using DataCast.Application.Features.Predictions.Queries.GetPredictionFile;
 using DataCast.Web.Common;
@@ -25,6 +26,7 @@ public partial class PredictionNew
     private PredictionResultDto? _result;
     private bool _loaded;
     private bool _busy;
+    private bool _scoredOwnData;
 
     // The prediction and, for yes/no models, the probability come first in the preview.
     private int AddedColumns => HasProbability ? 2 : 1;
@@ -53,7 +55,22 @@ public partial class PredictionNew
             var result = await Sender.Send(new PredictCommand(
                 Id, file.Name, file.Size, stream, L["Predict_ColumnPrediction"], ProbabilityColumn));
             if (ResultHandler.Handle(result))
-                _result = result.Value;
+                (_result, _scoredOwnData) = (result.Value, false);
+        }
+        finally
+        {
+            _busy = false;
+        }
+    }
+
+    private async Task ScoreOwnDataAsync()
+    {
+        _busy = true;
+        try
+        {
+            var result = await Sender.Send(new ScoreDatasetCommand(Id, L["Predict_ColumnPrediction"], ProbabilityColumn));
+            if (ResultHandler.Handle(result))
+                (_result, _scoredOwnData) = (result.Value, true);
         }
         finally
         {
@@ -65,6 +82,6 @@ public partial class PredictionNew
     {
         var file = await Sender.Send(new GetPredictionFileQuery(_result!.Id));
         if (ResultHandler.Handle(file))
-            await Downloader.DownloadAsync(file.Value.FileName, file.Value.Content);
+            await Downloader.DownloadAsync(file.Value);
     }
 }

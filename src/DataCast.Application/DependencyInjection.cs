@@ -1,6 +1,7 @@
 using DataCast.Application.Common.Behaviors;
 using DataCast.Application.Features.Analyses;
 using DataCast.Application.Features.Datasets;
+using DataCast.Application.Features.Predictions;
 using FluentValidation;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -21,6 +22,7 @@ public static class DependencyInjection
         services.AddValidatorsFromAssembly(typeof(DependencyInjection).Assembly, includeInternalTypes: true);
         services.AddScoped<DatasetProfileReader>();
         services.AddScoped<AnalysisFiles>();
+        services.AddScoped<PredictionScorer>();
 
         return services;
     }
