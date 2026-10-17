@@ -153,7 +153,7 @@ public class AnalysisAgentTests
         var writer = new FakeChatClient(
             """{"questions": [{"question": "Cilët klientë largohen?", "reason": "Për t'i mbajtur."}, {"question": " ", "reason": ""}]}""");
 
-        var result = await Agent(new FakeChatClient(), writer).SuggestQuestionsAsync("telco", ChurnProfile, "sq", Ct);
+        var result = await Agent(new FakeChatClient(), writer).SuggestQuestionsAsync("telco", ChurnProfile, AnalysisSection.Predict, "sq", Ct);
 
         Assert.Equal("Cilët klientë largohen?", Assert.Single(result.Value).Question);
     }
@@ -169,7 +169,7 @@ public class AnalysisAgentTests
             ```
             """);
 
-        var result = await Agent(new FakeChatClient(), writer).SuggestQuestionsAsync("telco", ChurnProfile, "sq", Ct);
+        var result = await Agent(new FakeChatClient(), writer).SuggestQuestionsAsync("telco", ChurnProfile, AnalysisSection.Predict, "sq", Ct);
 
         Assert.Equal("Cilët klientë largohen?", Assert.Single(result.Value).Question);
     }

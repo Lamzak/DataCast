@@ -3,6 +3,7 @@ using System.Globalization;
 using System.Text;
 using System.Text.Json;
 using System.Text.RegularExpressions;
+using DataCast.Application.Common.Models;
 using DataCast.Infrastructure.AI.Agent;
 using Microsoft.Extensions.AI;
 
@@ -48,7 +49,7 @@ internal static partial class LlmComparison
                 }
 
                 var stopwatch = Stopwatch.StartNew();
-                var questions = await agent.SuggestQuestionsAsync("telco-customer-churn", churnProfile, "sq");
+                var questions = await agent.SuggestQuestionsAsync("telco-customer-churn", churnProfile, AnalysisSection.Predict, "sq");
                 var questionsSeconds = stopwatch.Elapsed.TotalSeconds;
 
                 stopwatch.Restart();

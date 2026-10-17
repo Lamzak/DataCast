@@ -62,7 +62,7 @@ internal static class AlbanianLlmEvaluation
 
         // 1. Business questions from the profile.
         var stopwatch = Stopwatch.StartNew();
-        var questions = await agent.SuggestQuestionsAsync("telco-customer-churn", profile, "sq");
+        var questions = await agent.SuggestQuestionsAsync("telco-customer-churn", profile, AnalysisSection.Predict, "sq");
         var body = questions.IsSuccess
             ? string.Join(Environment.NewLine, questions.Value.Select((q, i) => $"{i + 1}. {q.Question}{Environment.NewLine}   {q.Reason}"))
             : $"Failed: {questions.FirstError!.Code}";

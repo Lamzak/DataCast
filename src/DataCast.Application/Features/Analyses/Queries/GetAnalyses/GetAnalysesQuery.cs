@@ -1,4 +1,5 @@
 using DataCast.Application.Common.Interfaces;
+using DataCast.Application.Common.Models;
 using DataCast.Application.Common.Paging;
 using DataCast.Application.Common.Results;
 using DataCast.Application.Features.Analyses.Dtos;
@@ -7,7 +8,7 @@ using Mediator;
 
 namespace DataCast.Application.Features.Analyses.Queries.GetAnalyses;
 
-public sealed record GetAnalysesQuery(PageRequest Page) : IQuery<Result<PagedResult<AnalysisListItemDto>>>;
+public sealed record GetAnalysesQuery(PageRequest Page, AnalysisSection Section) : IQuery<Result<PagedResult<AnalysisListItemDto>>>;
 
 // Sort and filter keys the analyses grid uses.
 public static class AnalysisColumns
@@ -40,5 +41,6 @@ public sealed class GetAnalysesQueryHandler(IBaseRepository<Analysis> repository
             query.Page,
             AnalysisColumns.List,
             a => new AnalysisListItemDto(a.Id, a.DatasetId, a.Dataset.Name, a.Question, a.TaskType, a.TargetColumn, a.Status, a.CreatedAt),
-            cancellationToken: cancellationToken);
+            AnalysisSections.In(query.Section),
+            cancellationToken);
 }

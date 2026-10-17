@@ -1,18 +1,19 @@
 using DataCast.Application.Common.Interfaces;
+using DataCast.Application.Common.Models;
 using DataCast.Application.Common.Results;
 using DataCast.Application.Features.Analyses.Dtos;
 using DataCast.Application.Features.Datasets.Dtos;
 using DataCast.Domain.Entities;
-using DataCast.Domain.Enums;
 using Mediator;
 
 namespace DataCast.Application.Features.Dashboard.Queries.GetDashboard;
 
+// Counts per section: descriptions (Analizo), models and forecasts (Parashiko), and the files scored with a model.
 public sealed record DashboardDto(
     int DatasetCount,
-    int AnalysisCount,
-    int CompletedAnalysisCount,
-    int PredictionCount,
+    int DescriptionCount,
+    int ModelCount,
+    int ScoredFileCount,
     IReadOnlyList<AnalysisListItemDto> RecentAnalyses,
     IReadOnlyList<DatasetListItemDto> RecentDatasets);
 
@@ -42,8 +43,8 @@ public sealed class GetDashboardQueryHandler(
 
         return new DashboardDto(
             await datasets.CountAsync(cancellationToken: cancellationToken),
-            await analyses.CountAsync(cancellationToken: cancellationToken),
-            await analyses.CountAsync(a => a.Status == AnalysisStatus.Completed, cancellationToken),
+            await analyses.CountAsync(AnalysisSections.In(AnalysisSection.Describe), cancellationToken),
+            await analyses.CountAsync(AnalysisSections.In(AnalysisSection.Predict), cancellationToken),
             await predictions.CountAsync(cancellationToken: cancellationToken),
             recentAnalyses,
             recentDatasets);

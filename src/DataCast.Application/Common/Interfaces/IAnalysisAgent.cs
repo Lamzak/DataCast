@@ -8,7 +8,7 @@ namespace DataCast.Application.Common.Interfaces;
 public interface IAnalysisAgent
 {
     Task<Result<IReadOnlyList<SuggestedQuestion>>> SuggestQuestionsAsync(
-        string datasetName, DatasetProfile profile, string language, CancellationToken cancellationToken = default);
+        string datasetName, DatasetProfile profile, AnalysisSection section, string language, CancellationToken cancellationToken = default);
 
     // Validates the plan against the profile and gives the model one retry with the reasons.
     Task<Result<AgentPlan>> PlanAsync(

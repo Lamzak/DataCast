@@ -30,9 +30,9 @@ internal sealed class AnalysisAgent(
     private static readonly JsonSerializerOptions ReadOptions = new(JsonSerializerDefaults.Web);
 
     public async Task<Result<IReadOnlyList<SuggestedQuestion>>> SuggestQuestionsAsync(
-        string datasetName, DatasetProfile profile, string language, CancellationToken cancellationToken = default)
+        string datasetName, DatasetProfile profile, AnalysisSection section, string language, CancellationToken cancellationToken = default)
     {
-        var prompt = AgentPrompts.SuggestQuestions(ProfilePromptFormatter.Format(datasetName, profile));
+        var prompt = AgentPrompts.SuggestQuestions(ProfilePromptFormatter.Format(datasetName, profile), section);
         var reply = await AskAsync(writer, Conversation(language, prompt), JsonOptions, cancellationToken);
         if (reply.IsFailure)
             return Result<IReadOnlyList<SuggestedQuestion>>.Failure(reply.Errors);

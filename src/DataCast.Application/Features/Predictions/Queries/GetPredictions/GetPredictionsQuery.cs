@@ -7,7 +7,8 @@ using Mediator;
 
 namespace DataCast.Application.Features.Predictions.Queries.GetPredictions;
 
-public sealed record GetPredictionsQuery(PageRequest Page) : IQuery<Result<PagedResult<PredictionListItemDto>>>;
+// The scored files of one model.
+public sealed record GetPredictionsQuery(PageRequest Page, Guid AnalysisId) : IQuery<Result<PagedResult<PredictionListItemDto>>>;
 
 public static class PredictionColumns
 {
@@ -34,5 +35,6 @@ public sealed class GetPredictionsQueryHandler(IBaseRepository<Prediction> repos
             query.Page,
             PredictionColumns.List,
             p => new PredictionListItemDto(p.Id, p.AnalysisId, p.Analysis.Question, p.FileName, p.RowCount, p.CreatedAt),
-            cancellationToken: cancellationToken);
+            p => p.AnalysisId == query.AnalysisId,
+            cancellationToken);
 }

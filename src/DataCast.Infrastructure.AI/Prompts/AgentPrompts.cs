@@ -1,3 +1,5 @@
+using DataCast.Application.Common.Models;
+
 namespace DataCast.Infrastructure.AI.Prompts;
 
 // Instructions in English (small models follow them more reliably); answers in the user's language.
@@ -20,10 +22,13 @@ public static class AgentPrompts
         {(language == "sq" ? AlbanianGlossary : string.Empty)}
         """;
 
-    public static string SuggestQuestions(string profile) =>
+    // Describe asks about what the data already shows; Predict keeps the wording the evaluations used.
+    public static string SuggestQuestions(string profile, AnalysisSection section) =>
         $$"""
         {{profile}}
-        Suggest 4 business questions this data can answer with prediction or forecasting.
+        {{(section == AnalysisSection.Describe
+            ? "Suggest 4 business questions about what this data already shows: totals, averages, the highest or lowest period or group, comparisons between groups. Nothing is predicted."
+            : "Suggest 4 business questions this data can answer with prediction or forecasting.")}}
         Ask about columns that exist above; never about identifier columns.
         Reply with JSON only, in exactly this shape, with question and reason in the answer language:
         {"questions": [{"question": "the business question", "reason": "one sentence on why it helps the business"}]}
