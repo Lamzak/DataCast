@@ -5,6 +5,43 @@ planning context (scope, research question, chapter list) is in [SESSION-CONTEXT
 results are in [evaluation/](evaluation/). This file records what those do not: why things were decided and how
 to present them.
 
+## Contribution (Chapter 1 introduction, revisited in the conclusion)
+
+Standard for a master's thesis: list the contributions in the introduction ("Kontributi i punimit"), then show in
+the conclusion how each was met. Keep the thesis claims (proven by the evaluation) apart from the social value
+(potential, not yet measured).
+
+Thesis contributions:
+1. **A pattern for using an LLM safely in data analysis:** the LLM plans and explains but never computes. Evidence:
+   validated JSON plans confirmed by the user, refusal of unanswerable questions (4/4, 0/19 false refusals), the
+   number guard catching an invented figure ("81.8% correct"), and the LLM mis-ranking months even with complete
+   facts, which moved ranking into C#. Key finding: checking numbers is not enough; the LLM must not sort them either.
+2. **Albanian, a low-resource language:** measured quality of Albanian LLM output in an analytics agent, local vs
+   cloud model compared with a blind review. Little published work exists on LLM analytics in Albanian.
+3. **Honest ML for non-experts:** every model is compared with a naive baseline (AutoML above it in 10/10 prediction
+   cases; forecasting 10.6% average MAPE vs 13.0% for SSA alone), warnings on in-sample scoring, and meaningless
+   setups refused (dates as inputs, target leakage).
+4. **A case study on Kosovo data** (ASK electricity, trade and other public datasets).
+
+Social value (potential; the usability sessions are what would back it):
+- Data analysis for those without a data scientist: small businesses, municipalities, schools, NGOs in Kosovo and
+  Albania, asking in Albanian.
+- Better decisions in public areas: electricity planning (import costs, winter peaks), municipal budgets, enrolment.
+- Privacy by design: only summaries reach the LLM, never raw rows; a local model is an option for health, banking
+  and public institutions.
+- Low cost: free libraries only, no expensive licences.
+- Protection from wrong conclusions: the app says when data cannot answer a question or a result looks better than
+  it will be on new data.
+
+Honest limits for the defense: it covers everyday questions, not complex work that needs an analyst, and the social
+impact is a potential until the usability sessions measure it (e.g. "people without training answered X of Y
+questions correctly").
+
+Related work (Chapter 2) must name Power BI fairly: it shows data through reports someone has to build (data
+model, DAX), with a simple forecast line, a Key Influencers visual and Copilot on a higher paid tier. DataCast
+starts from a question, needs no report building, evaluates its models against baselines and explains them in
+Albanian with checked numbers. They are layers, not rivals: DataCast computes, a BI tool can display (future work 3).
+
 ## Chapter 3: methodology and architecture
 
 - **Core design claim:** the LLM only plans and explains; C# and ML.NET compute every number. The deterministic
