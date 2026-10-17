@@ -13,7 +13,7 @@ using Microsoft.Extensions.Localization;
 
 namespace DataCast.Web.Components.Pages.Predictions;
 
-public partial class PredictionNew
+public partial class PredictionApply
 {
     [Parameter] public Guid Id { get; set; }
 

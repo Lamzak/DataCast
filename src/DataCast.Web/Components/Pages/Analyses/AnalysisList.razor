@@ -1,0 +1,13 @@
+@page "/analyses"
+@using DataCast.Application.Common.Models
+
+<PageTitle>@L["Analyses_Title"] - @L["AppName"]</PageTitle>
+
+<PageHeader Title="@L["Analyses_Title"]" Subtitle="@L["Analyses_Subtitle"]">
+    <Actions>
+        <MudButton Href="analyses/new" Variant="Variant.Filled" Color="Color.Primary"
+                   StartIcon="@Icons.Material.Outlined.Add">@L["Analysis_NewTitle"]</MudButton>
+    </Actions>
+</PageHeader>
+
+<AnalysisGrid Section="AnalysisSection.Describe" />

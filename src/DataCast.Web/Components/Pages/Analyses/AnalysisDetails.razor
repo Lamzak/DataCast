@@ -1,4 +1,6 @@
 @page "/analyses/{Id:guid}"
+@page "/predictions/{Id:guid}"
+@using DataCast.Web.Components.Pages.Predictions
 @using DataCast.Domain.Enums
 
 @if (_analysis is null)
@@ -30,9 +32,9 @@ else
                 <MudButton OnClick="DownloadPdfAsync" Disabled="_exporting" Variant="Variant.Outlined"
                            StartIcon="@Icons.Material.Outlined.PictureAsPdf">@L["Report_Download"]</MudButton>
             }
-            @if (_analysis is { Status: AnalysisStatus.Completed } && _analysis.TaskType is not (MlTaskType.Forecasting or MlTaskType.Description))
+            @if (CanApply)
             {
-                <MudButton Href="@($"analyses/{Id}/predict")" Variant="Variant.Filled" Color="Color.Primary"
+                <MudButton Href="@SectionRoutes.Apply(Id)" Variant="Variant.Filled" Color="Color.Primary"
                            StartIcon="@Icons.Material.Outlined.AutoGraph">@L["Predict_Title"]</MudButton>
             }
         </Actions>
@@ -192,5 +194,21 @@ else
         {
             <AlgorithmTable Result="result" />
         }
+    }
+
+    @* A row model is used here: on its own file or a new one; each scored file is listed below. *@
+    @if (CanApply)
+    {
+        <MudPaper Elevation="0" Outlined="true" Class="pa-4 mt-4">
+            <div class="d-flex justify-space-between align-center flex-wrap gap-2 mb-2">
+                <div>
+                    <MudText Typo="Typo.h6">@L["ScoredFiles_Title"]</MudText>
+                    <MudText Typo="Typo.body2" Class="mud-text-secondary">@L["ScoredFiles_Hint", _analysis.TargetColumn ?? string.Empty]</MudText>
+                </div>
+                <MudButton Href="@SectionRoutes.Apply(Id)" Variant="Variant.Outlined" Color="Color.Primary"
+                           StartIcon="@Icons.Material.Outlined.AutoGraph">@L["Predict_Title"]</MudButton>
+            </div>
+            <ScoredFiles @key="Id" AnalysisId="Id" />
+        </MudPaper>
     }
 }

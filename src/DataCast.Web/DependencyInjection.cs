@@ -28,6 +28,7 @@ public static class DependencyInjection
 
         services.AddScoped<ResultHandler>();
         services.AddScoped<FileDownloader>();
+        services.AddScoped<PlanHandoff>();
 
         // Free for individuals and companies under 1M USD revenue; see CLAUDE.md before going commercial.
         QuestPDF.Settings.License = LicenseType.Community;

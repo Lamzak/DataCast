@@ -1,21 +1,16 @@
-@page "/analyses"
+@using DataCast.Application.Common.Models
 @using DataCast.Application.Features.Analyses.Dtos
 @using DataCast.Application.Features.Analyses.Queries.GetAnalyses
 
-<PageTitle>@L["Analyses_Title"] - @L["AppName"]</PageTitle>
-
-<PageHeader Title="@L["Analyses_Title"]">
-    <Actions>
-        <MudButton Href="analyses/new" Variant="Variant.Filled" Color="Color.Primary"
-                   StartIcon="@Icons.Material.Outlined.Add">@L["Analysis_NewTitle"]</MudButton>
-    </Actions>
-</PageHeader>
-
+@* The analyses of one section; the type column and filter only mean something in Predict. *@
 <ServerGrid @ref="_grid" TItem="AnalysisListItemDto" Load="LoadAsync" Filters="_filters" OnRowClick="Open">
     <HeaderContent>
         <MudTh><GridSortLabel TItem="AnalysisListItemDto" SortLabel="@AnalysisColumns.Question">@L["Analysis_Question"]</GridSortLabel></MudTh>
         <MudTh><GridSortLabel TItem="AnalysisListItemDto" SortLabel="@AnalysisColumns.Dataset">@L["Analysis_Dataset"]</GridSortLabel></MudTh>
-        <MudTh><GridSortLabel TItem="AnalysisListItemDto" SortLabel="@AnalysisColumns.TaskType">@L["Analysis_TaskType"]</GridSortLabel></MudTh>
+        @if (IsPredict)
+        {
+            <MudTh><GridSortLabel TItem="AnalysisListItemDto" SortLabel="@AnalysisColumns.TaskType">@L["Analysis_TaskType"]</GridSortLabel></MudTh>
+        }
         <MudTh><GridSortLabel TItem="AnalysisListItemDto" SortLabel="@AnalysisColumns.Status">@L["Analysis_Status"]</GridSortLabel></MudTh>
         <MudTh><GridSortLabel TItem="AnalysisListItemDto" SortLabel="@AnalysisColumns.Created" InitialDirection="SortDirection.Descending">@L["Analysis_Created"]</GridSortLabel></MudTh>
         <MudTh></MudTh>
@@ -23,7 +18,10 @@
     <RowTemplate>
         <MudTd DataLabel="@L["Analysis_Question"]"><b>@context.Question</b></MudTd>
         <MudTd DataLabel="@L["Analysis_Dataset"]">@context.DatasetName</MudTd>
-        <MudTd DataLabel="@L["Analysis_TaskType"]">@L[$"TaskType_{context.TaskType}"]</MudTd>
+        @if (IsPredict)
+        {
+            <MudTd DataLabel="@L["Analysis_TaskType"]">@L[$"TaskType_{context.TaskType}"]</MudTd>
+        }
         <MudTd DataLabel="@L["Analysis_Status"]"><StatusChip Status="context.Status" /></MudTd>
         <MudTd DataLabel="@L["Analysis_Created"]">@Formatters.DateTime(context.CreatedAt)</MudTd>
         <MudTd Style="text-align: right">
@@ -31,10 +29,12 @@
         </MudTd>
     </RowTemplate>
     <EmptyContent>
-        <EmptyState Icon="@Icons.Material.Outlined.Insights"
-                    Title="@L["Analyses_EmptyTitle"]"
-                    Description="@L["Analyses_EmptyDescription"]">
-            <MudButton Href="analyses/new" Variant="Variant.Filled" Color="Color.Primary">@L["Analysis_NewTitle"]</MudButton>
+        <EmptyState Icon="@EmptyIcon"
+                    Title="@L[IsPredict ? "Predictions_EmptyTitle" : "Analyses_EmptyTitle"]"
+                    Description="@L[IsPredict ? "Predictions_EmptyDescription" : "Analyses_EmptyDescription"]">
+            <MudButton Href="@SectionRoutes.New(Section)" Variant="Variant.Filled" Color="Color.Primary">
+                @L[IsPredict ? "Prediction_NewTitle" : "Analysis_NewTitle"]
+            </MudButton>
         </EmptyState>
     </EmptyContent>
 </ServerGrid>

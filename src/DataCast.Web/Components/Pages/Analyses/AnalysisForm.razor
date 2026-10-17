@@ -1,11 +1,11 @@
-@page "/analyses/new"
 @using DataCast.Application.Common.Models
 @using DataCast.Application.Features.Analyses
 @using DataCast.Domain.Enums
 
-<PageTitle>@L["Analysis_NewTitle"] - @L["AppName"]</PageTitle>
+@* The new-question form of both sections; Section limits the task types, suggestions and wording. *@
+<PageTitle>@L[TitleKey] - @L["AppName"]</PageTitle>
 
-<PageHeader Title="@L["Analysis_NewTitle"]" Subtitle="@L["Analysis_NewSubtitle"]" />
+<PageHeader Title="@L[TitleKey]" Subtitle="@L[SubtitleKey]" />
 
 @if (_datasets is null)
 {
@@ -20,7 +20,7 @@ else if (_datasets.Count == 0)
 else
 {
     <MudPaper Elevation="0" Outlined="true" Class="pa-4 mb-4">
-        <MudSelect T="Guid?" Value="DatasetId" ValueChanged="SelectDatasetAsync" Label="@L["Analysis_Dataset"]"
+        <MudSelect T="Guid?" Value="_datasetId" ValueChanged="SelectDatasetAsync" Label="@L["Analysis_Dataset"]"
                    Variant="Variant.Outlined" ToStringFunc="@(id => _datasets.FirstOrDefault(d => d.Id == id)?.Name ?? string.Empty)">
             @foreach (var dataset in _datasets)
             {
@@ -37,7 +37,7 @@ else
                     <MudText Typo="Typo.h6">@L["Ask_Title"]</MudText>
                     <MudText Typo="Typo.body2" Class="mud-text-secondary mb-3">@L["Ask_Hint"]</MudText>
 
-                    <MudTextField T="string" @bind-Value="_askQuestion" Label="@L["Analysis_Question"]" Placeholder="@L["Ask_Placeholder"]"
+                    <MudTextField T="string" @bind-Value="_askQuestion" Label="@L["Analysis_Question"]" Placeholder="@L[PlaceholderKey]"
                                   Variant="Variant.Outlined" MaxLength="1000" Lines="2" Sizing="InputSizing.Auto"
                                   Immediate="true" Disabled="_planning" />
 
@@ -98,13 +98,17 @@ else
 
                                 @if (_target is not null)
                                 {
-                                    <MudSelect T="MlTaskType" Value="_taskType" ValueChanged="SetTaskType" Label="@L["Analysis_TaskType"]"
-                                               Variant="Variant.Outlined" ToStringFunc="@(t => L[$"TaskType_{t}"])">
-                                        @foreach (var task in TaskTypes)
-                                        {
-                                            <MudSelectItem Value="task" Disabled="@(task == MlTaskType.Forecasting && !CanForecast)">@L[$"TaskType_{task}"]</MudSelectItem>
-                                        }
-                                    </MudSelect>
+                                    @* A description has one task type, so only Predict offers the choice. *@
+                                    @if (Section == AnalysisSection.Predict)
+                                    {
+                                        <MudSelect T="MlTaskType" Value="_taskType" ValueChanged="SetTaskType" Label="@L["Analysis_TaskType"]"
+                                                   Variant="Variant.Outlined" ToStringFunc="@(t => L[$"TaskType_{t}"])">
+                                            @foreach (var task in TaskTypes)
+                                            {
+                                                <MudSelectItem Value="task" Disabled="@(task == MlTaskType.Forecasting && !CanForecast)">@L[$"TaskType_{task}"]</MudSelectItem>
+                                            }
+                                        </MudSelect>
+                                    }
 
                                     <MudTextField T="string" @bind-Value="_question" Label="@L["Analysis_Question"]" Variant="Variant.Outlined"
                                                   MaxLength="1000" Lines="2" Sizing="InputSizing.Auto" />

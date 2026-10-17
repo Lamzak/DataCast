@@ -26,8 +26,10 @@ else
                        OnClick="DownloadAsync">@L["Datasets_Download"]</MudButton>
             <MudButton Variant="Variant.Outlined" Color="Color.Error" StartIcon="@Icons.Material.Outlined.Delete"
                        OnClick="DeleteAsync">@L["Common_Delete"]</MudButton>
-            <MudButton Href="@($"analyses/new?datasetId={_dataset.Id}")" Variant="Variant.Filled" Color="Color.Primary"
+            <MudButton Href="@($"analyses/new?datasetId={_dataset.Id}")" Variant="Variant.Outlined" Color="Color.Primary"
                        StartIcon="@Icons.Material.Outlined.Insights">@L["Analysis_Analyze"]</MudButton>
+            <MudButton Href="@($"predictions/new?datasetId={_dataset.Id}")" Variant="Variant.Filled" Color="Color.Primary"
+                       StartIcon="@Icons.Material.Outlined.AutoGraph">@L["Prediction_Predict"]</MudButton>
         </Actions>
     </PageHeader>
 

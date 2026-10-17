@@ -32,6 +32,10 @@ public partial class AnalysisDetails : IDisposable
     private int _modelsTried;
     private bool _exporting;
 
+    // Row models score files; forecasts and descriptions are complete on this page.
+    private bool CanApply => _analysis is { Status: AnalysisStatus.Completed }
+        && AnalysisSections.Of(_analysis.TaskType) == AnalysisSection.Predict && _analysis.TaskType != MlTaskType.Forecasting;
+
     private bool IsRunning => _analysis?.Status is AnalysisStatus.Queued or AnalysisStatus.Profiling or AnalysisStatus.Training or AnalysisStatus.Explaining;
 
     private string Subtitle => _analysis is null
@@ -97,7 +101,7 @@ public partial class AnalysisDetails : IDisposable
             return;
 
         if (ResultHandler.Handle(await Sender.Send(new DeleteAnalysisCommand(Id))))
-            Navigation.NavigateTo("analyses");
+            Navigation.NavigateTo(SectionRoutes.List(AnalysisSections.Of(_analysis!.TaskType)));
     }
 
     public void Dispose() => Notifier.ProgressChanged -= OnProgressAsync;

@@ -54,6 +54,11 @@
             <MudAlert Severity="Severity.Info" Dense="true" Class="mb-3">@L["Plan_Reasoning"]: @Plan.Reasoning</MudAlert>
         }
 
+        @if (MovesTo is { } section)
+        {
+            <MudAlert Severity="Severity.Info" Dense="true" Class="mb-3">@L[$"Plan_MovesTo{section}"]</MudAlert>
+        }
+
         <MudText Typo="Typo.caption" Class="mud-text-secondary">@L["Plan_ConfirmNote"]</MudText>
     </DialogContent>
     <DialogActions>
@@ -73,6 +78,9 @@
 
     [Parameter, EditorRequired] public AnalysisPlan Plan { get; set; } = null!;
     [Parameter, EditorRequired] public string Question { get; set; } = string.Empty;
+
+    // Set when the question was asked in the other section: the result is saved where it belongs.
+    [Parameter] public AnalysisSection? MovesTo { get; set; }
 
     public enum PlanDecision
     {

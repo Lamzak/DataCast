@@ -88,7 +88,7 @@
     <value>Ende nuk ka analiza</value>
   </data>
   <data name="Analyses_EmptyDescription" xml:space="preserve">
-    <value>Zgjidhni të dhënat tuaja dhe bëni një pyetje biznesi.</value>
+    <value>Bëni një pyetje për të dhënat tuaja, p.sh. cili muaj kishte shitjet më të larta.</value>
   </data>
   <data name="Predictions_Title" xml:space="preserve">
     <value>Parashikimet</value>
@@ -97,7 +97,7 @@
     <value>Ende nuk ka parashikime</value>
   </data>
   <data name="Predictions_EmptyDescription" xml:space="preserve">
-    <value>Përdorni një model të trajnuar për të parashikuar mbi të dhëna të reja.</value>
+    <value>Bëni një pyetje për të ardhmen, p.sh. kush do të largohet ose sa do të jetë konsumi muajin tjetër.</value>
   </data>
   <data name="NotFound_Title" xml:space="preserve">
     <value>Faqja nuk u gjet</value>
@@ -388,7 +388,7 @@
     <value>Analizë e re</value>
   </data>
   <data name="Analysis_NewSubtitle" xml:space="preserve">
-    <value>Zgjidhni çfarë doni të parashikoni. DataCast trajnon disa modele dhe zgjedh më të mirin.</value>
+    <value>Pyetni çfarë ndodhi në të dhënat tuaja. Gjithçka llogaritet drejtpërdrejt nga të dhënat, pa trajnuar model.</value>
   </data>
   <data name="Analysis_Dataset" xml:space="preserve">
     <value>Të dhënat</value>
@@ -796,7 +796,7 @@
     <value>Shkruani një pyetje për të dhënat tuaja.</value>
   </data>
   <data name="Predict_Title" xml:space="preserve">
-    <value>Parashiko për të dhëna të reja</value>
+    <value>Parashiko për çdo rresht</value>
   </data>
   <data name="Predict_BackToAnalysis" xml:space="preserve">
     <value>Kthehu te analiza</value>
@@ -837,9 +837,6 @@
   <data name="Predictions_File" xml:space="preserve">
     <value>Skedari</value>
   </data>
-  <data name="Predictions_Analysis" xml:space="preserve">
-    <value>Analiza</value>
-  </data>
   <data name="Predictions_Download" xml:space="preserve">
     <value>Shkarko</value>
   </data>
@@ -868,16 +865,13 @@
     <value>Bëni një pyetje</value>
   </data>
   <data name="Dashboard_Step2Hint" xml:space="preserve">
-    <value>Asistenti AI e kthen pyetjen në plan analize; ju e konfirmoni dhe modelet trajnohen.</value>
+    <value>Pyetni çfarë ndodhi (Analizat) ose çfarë do të ndodhë (Parashikimet). Asistenti AI përgatit planin dhe ju e konfirmoni.</value>
   </data>
   <data name="Dashboard_Step3" xml:space="preserve">
     <value>Parashikoni</value>
   </data>
   <data name="Dashboard_Step3Hint" xml:space="preserve">
     <value>Lexoni rezultatet në gjuhë të thjeshtë dhe përdorni modelin për të dhëna të reja.</value>
-  </data>
-  <data name="Dashboard_Completed" xml:space="preserve">
-    <value>{0} të përfunduara</value>
   </data>
   <data name="Dashboard_RecentAnalyses" xml:space="preserve">
     <value>Analizat e fundit</value>
@@ -1036,7 +1030,7 @@
     <value>Burimi i të dhënave: {0}</value>
   </data>
   <data name="Predictions_Subtitle" xml:space="preserve">
-    <value>Skedarë të rinj që i keni kaluar nëpër një model të trajnuar, p.sh. lista e klientëve të këtij muaji pas analizës &quot;Kush largohet?&quot;. Çdo rresht merr parashikimin e vet. Parashikimet në kohë nuk janë këtu: ato shfaqen në faqen e analizës.</value>
+    <value>Çfarë do të ndodhë: modele që parashikojnë për çdo rresht (p.sh. kush do të largohet) dhe parashikime në kohë (p.sh. konsumi vitin e ardhshëm).</value>
   </data>
   <data name="Predict_Intro" xml:space="preserve">
     <value>Ngarkoni rreshta të rinj me të njëjtat kolona, për të cilët ende nuk e dini &quot;{0}&quot; (p.sh. klientët e këtij muaji). Modeli i plotëson me parashikimin; rezultati është skedari juaj me kolonën &quot;Parashikimi&quot; në fund.</value>
@@ -1151,5 +1145,38 @@
   </data>
   <data name="Predict_OwnDataResult" xml:space="preserve">
     <value>Këta janë rreshtat me të cilët u trajnua modeli, prandaj rezultatet duken më të mira se sa do të jenë në të dhëna të reja.</value>
+  </data>
+  <data name="Prediction_NewTitle" xml:space="preserve">
+    <value>Parashikim i ri</value>
+  </data>
+  <data name="Prediction_NewSubtitle" xml:space="preserve">
+    <value>Pyetni për të ardhmen: kush do të largohet, sa do të jetë një vlerë, ose si do të ecë një kolonë në muajt që vijnë. DataCast trajnon disa modele dhe zgjedh më të mirin.</value>
+  </data>
+  <data name="Prediction_Predict" xml:space="preserve">
+    <value>Bëj një parashikim</value>
+  </data>
+  <data name="Ask_PlaceholderDescribe" xml:space="preserve">
+    <value>p.sh. Cili muaj kishte shitjet më të larta?</value>
+  </data>
+  <data name="Analyses_Subtitle" xml:space="preserve">
+    <value>Çfarë ndodhi në të dhënat tuaja: totale, mesatare, më i larti dhe më i ulëti, krahasime mes grupeve. Llogaritet drejtpërdrejt nga të dhënat, pa model.</value>
+  </data>
+  <data name="Plan_MovesToPredict" xml:space="preserve">
+    <value>Kjo pyetje kërkon një parashikim, prandaj rezultati do të ruhet te Parashikimet.</value>
+  </data>
+  <data name="Plan_MovesToDescribe" xml:space="preserve">
+    <value>Kjo pyetje ka të bëjë me atë që ndodhi, prandaj rezultati do të ruhet te Analizat.</value>
+  </data>
+  <data name="ScoredFiles_Title" xml:space="preserve">
+    <value>Skedarët e parashikuar</value>
+  </data>
+  <data name="ScoredFiles_Hint" xml:space="preserve">
+    <value>Çdo rresht merr parashikimin e vet për &quot;{0}&quot;. Përdorni skedarin e kësaj analize ose ngarkoni një të ri, p.sh. listën e këtij muaji.</value>
+  </data>
+  <data name="ScoredFiles_Empty" xml:space="preserve">
+    <value>Ende nuk keni parashikuar asnjë skedar me këtë model.</value>
+  </data>
+  <data name="Dashboard_ScoredFiles" xml:space="preserve">
+    <value>{0} skedarë të parashikuar</value>
   </data>
 </root>

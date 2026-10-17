@@ -1,4 +1,5 @@
-﻿using DataCast.Application.Common.Paging;
+using DataCast.Application.Common.Models;
+using DataCast.Application.Common.Paging;
 using DataCast.Application.Features.Analyses.Commands.DeleteAnalysis;
 using DataCast.Application.Features.Analyses.Dtos;
 using DataCast.Application.Features.Analyses.Queries.GetAnalyses;
@@ -12,8 +13,10 @@ using MudBlazor;
 
 namespace DataCast.Web.Components.Pages.Analyses;
 
-public partial class AnalysisList
+public partial class AnalysisGrid
 {
+    [Parameter, EditorRequired] public AnalysisSection Section { get; set; }
+
     [Inject] private ISender Sender { get; set; } = null!;
     [Inject] private ResultHandler ResultHandler { get; set; } = null!;
     [Inject] private NavigationManager Navigation { get; set; } = null!;
@@ -23,17 +26,21 @@ public partial class AnalysisList
     private ServerGrid<AnalysisListItemDto> _grid = null!;
     private IReadOnlyList<GridFilter> _filters = [];
 
+    private bool IsPredict => Section == AnalysisSection.Predict;
+
+    private string EmptyIcon => IsPredict ? Icons.Material.Outlined.AutoGraph : Icons.Material.Outlined.Insights;
+
     protected override void OnInitialized() =>
         _filters =
         [
             new(AnalysisColumns.Status, L["Analysis_Status"], value => L[$"Status_{value}"]),
-            new(AnalysisColumns.TaskType, L["Analysis_TaskType"], value => L[$"TaskType_{value}"]),
+            .. IsPredict ? [new GridFilter(AnalysisColumns.TaskType, L["Analysis_TaskType"], value => L[$"TaskType_{value}"])] : Array.Empty<GridFilter>(),
             new(AnalysisColumns.Dataset, L["Analysis_Dataset"])
         ];
 
     private async Task<PagedResult<AnalysisListItemDto>?> LoadAsync(PageRequest request, CancellationToken cancellationToken)
     {
-        var result = await Sender.Send(new GetAnalysesQuery(request), cancellationToken);
+        var result = await Sender.Send(new GetAnalysesQuery(request, Section), cancellationToken);
         return ResultHandler.Handle(result) ? result.Value : null;
     }
 
@@ -46,5 +53,5 @@ public partial class AnalysisList
             await _grid.RefreshAsync();
     }
 
-    private void Open(AnalysisListItemDto analysis) => Navigation.NavigateTo($"analyses/{analysis.Id}");
+    private void Open(AnalysisListItemDto analysis) => Navigation.NavigateTo(SectionRoutes.Details(analysis.Id, analysis.TaskType));
 }

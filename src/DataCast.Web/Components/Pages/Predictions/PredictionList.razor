@@ -1,0 +1,14 @@
+@page "/predictions"
+@using DataCast.Application.Common.Models
+@using DataCast.Web.Components.Pages.Analyses
+
+<PageTitle>@L["Predictions_Title"] - @L["AppName"]</PageTitle>
+
+<PageHeader Title="@L["Predictions_Title"]" Subtitle="@L["Predictions_Subtitle"]">
+    <Actions>
+        <MudButton Href="predictions/new" Variant="Variant.Filled" Color="Color.Primary"
+                   StartIcon="@Icons.Material.Outlined.Add">@L["Prediction_NewTitle"]</MudButton>
+    </Actions>
+</PageHeader>
+
+<AnalysisGrid Section="AnalysisSection.Predict" />

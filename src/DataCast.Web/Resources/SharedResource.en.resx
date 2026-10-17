@@ -88,7 +88,7 @@
     <value>No analyses yet</value>
   </data>
   <data name="Analyses_EmptyDescription" xml:space="preserve">
-    <value>Choose your data and ask a business question.</value>
+    <value>Ask a question about your data, e.g. which month had the highest sales.</value>
   </data>
   <data name="Predictions_Title" xml:space="preserve">
     <value>Predictions</value>
@@ -97,7 +97,7 @@
     <value>No predictions yet</value>
   </data>
   <data name="Predictions_EmptyDescription" xml:space="preserve">
-    <value>Use a trained model to predict on new data.</value>
+    <value>Ask a question about the future, e.g. who will leave or what consumption will be next month.</value>
   </data>
   <data name="NotFound_Title" xml:space="preserve">
     <value>Page not found</value>
@@ -388,7 +388,7 @@
     <value>New analysis</value>
   </data>
   <data name="Analysis_NewSubtitle" xml:space="preserve">
-    <value>Choose what you want to predict. DataCast trains several models and picks the best one.</value>
+    <value>Ask what happened in your data. Everything is computed straight from the data, without training a model.</value>
   </data>
   <data name="Analysis_Dataset" xml:space="preserve">
     <value>Dataset</value>
@@ -796,7 +796,7 @@
     <value>Write a question about your data.</value>
   </data>
   <data name="Predict_Title" xml:space="preserve">
-    <value>Predict on new data</value>
+    <value>Predict for each row</value>
   </data>
   <data name="Predict_BackToAnalysis" xml:space="preserve">
     <value>Back to the analysis</value>
@@ -837,9 +837,6 @@
   <data name="Predictions_File" xml:space="preserve">
     <value>File</value>
   </data>
-  <data name="Predictions_Analysis" xml:space="preserve">
-    <value>Analysis</value>
-  </data>
   <data name="Predictions_Download" xml:space="preserve">
     <value>Download</value>
   </data>
@@ -868,16 +865,13 @@
     <value>Ask a question</value>
   </data>
   <data name="Dashboard_Step2Hint" xml:space="preserve">
-    <value>The AI assistant turns your question into an analysis plan; you confirm it and the models are trained.</value>
+    <value>Ask what happened (Analyses) or what will happen (Predictions). The AI assistant prepares the plan and you confirm it.</value>
   </data>
   <data name="Dashboard_Step3" xml:space="preserve">
     <value>Predict</value>
   </data>
   <data name="Dashboard_Step3Hint" xml:space="preserve">
     <value>Read the results in plain language and use the model on new data.</value>
-  </data>
-  <data name="Dashboard_Completed" xml:space="preserve">
-    <value>{0} completed</value>
   </data>
   <data name="Dashboard_RecentAnalyses" xml:space="preserve">
     <value>Recent analyses</value>
@@ -1036,7 +1030,7 @@
     <value>Data source: {0}</value>
   </data>
   <data name="Predictions_Subtitle" xml:space="preserve">
-    <value>New files you ran through a trained model, e.g. this month&apos;s customer list after a &quot;Who will leave?&quot; analysis. Every row gets its own prediction. Forecasts over time are not here: they are on the analysis page.</value>
+    <value>What will happen: models that predict each row (e.g. who will leave) and forecasts over time (e.g. consumption next year).</value>
   </data>
   <data name="Predict_Intro" xml:space="preserve">
     <value>Upload new rows with the same columns, for which you do not know &quot;{0}&quot; yet (e.g. this month&apos;s customers). The model fills it in; the result is your file with a &quot;Prediction&quot; column at the end.</value>
@@ -1151,5 +1145,38 @@
   </data>
   <data name="Predict_OwnDataResult" xml:space="preserve">
     <value>These are the rows the model was trained on, so the results look better than they will on new data.</value>
+  </data>
+  <data name="Prediction_NewTitle" xml:space="preserve">
+    <value>New prediction</value>
+  </data>
+  <data name="Prediction_NewSubtitle" xml:space="preserve">
+    <value>Ask about the future: who will leave, what a value will be, or how a column will move in the coming months. DataCast trains several models and picks the best one.</value>
+  </data>
+  <data name="Prediction_Predict" xml:space="preserve">
+    <value>Make a prediction</value>
+  </data>
+  <data name="Ask_PlaceholderDescribe" xml:space="preserve">
+    <value>e.g. Which month had the highest sales?</value>
+  </data>
+  <data name="Analyses_Subtitle" xml:space="preserve">
+    <value>What happened in your data: totals, averages, the highest and lowest, comparisons between groups. Computed straight from the data, without a model.</value>
+  </data>
+  <data name="Plan_MovesToPredict" xml:space="preserve">
+    <value>This question needs a prediction, so the result will be saved under Predictions.</value>
+  </data>
+  <data name="Plan_MovesToDescribe" xml:space="preserve">
+    <value>This question is about what happened, so the result will be saved under Analyses.</value>
+  </data>
+  <data name="ScoredFiles_Title" xml:space="preserve">
+    <value>Scored files</value>
+  </data>
+  <data name="ScoredFiles_Hint" xml:space="preserve">
+    <value>Every row gets its own prediction for &quot;{0}&quot;. Use this analysis&apos; own file or upload a new one, e.g. this month&apos;s list.</value>
+  </data>
+  <data name="ScoredFiles_Empty" xml:space="preserve">
+    <value>No file has been scored with this model yet.</value>
+  </data>
+  <data name="Dashboard_ScoredFiles" xml:space="preserve">
+    <value>{0} scored files</value>
   </data>
 </root>

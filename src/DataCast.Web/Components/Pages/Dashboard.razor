@@ -5,7 +5,8 @@
 <PageHeader Title="@L["Dashboard_Title"]" Subtitle="@L["Dashboard_Subtitle"]">
     <Actions>
         <MudButton Href="datasets/upload" Variant="Variant.Outlined" StartIcon="@Icons.Material.Outlined.UploadFile">@L["Datasets_Upload"]</MudButton>
-        <MudButton Href="analyses/new" Variant="Variant.Filled" Color="Color.Primary" StartIcon="@Icons.Material.Outlined.AutoAwesome">@L["Ask_Tab"]</MudButton>
+        <MudButton Href="analyses/new" Variant="Variant.Outlined" StartIcon="@Icons.Material.Outlined.Insights">@L["Analysis_NewTitle"]</MudButton>
+        <MudButton Href="predictions/new" Variant="Variant.Filled" Color="Color.Primary" StartIcon="@Icons.Material.Outlined.AutoGraph">@L["Prediction_NewTitle"]</MudButton>
     </Actions>
 </PageHeader>
 
@@ -42,11 +43,11 @@ else
             <KpiCard Label="@L["Nav_Datasets"]" Value="@_dashboard.DatasetCount.ToString("N0")" Icon="@Icons.Material.Outlined.TableChart" />
         </MudItem>
         <MudItem xs="12" sm="4">
-            <KpiCard Label="@L["Nav_Analyses"]" Value="@_dashboard.AnalysisCount.ToString("N0")" Icon="@Icons.Material.Outlined.Insights"
-                     Hint="@L["Dashboard_Completed", _dashboard.CompletedAnalysisCount]" />
+            <KpiCard Label="@L["Nav_Analyses"]" Value="@_dashboard.DescriptionCount.ToString("N0")" Icon="@Icons.Material.Outlined.Insights" />
         </MudItem>
         <MudItem xs="12" sm="4">
-            <KpiCard Label="@L["Nav_Predictions"]" Value="@_dashboard.PredictionCount.ToString("N0")" Icon="@Icons.Material.Outlined.AutoGraph" />
+            <KpiCard Label="@L["Nav_Predictions"]" Value="@_dashboard.ModelCount.ToString("N0")" Icon="@Icons.Material.Outlined.AutoGraph"
+                     Hint="@L["Dashboard_ScoredFiles", _dashboard.ScoredFileCount]" />
         </MudItem>
     </MudGrid>
 
@@ -63,7 +64,7 @@ else
                 }
                 @foreach (var analysis in _dashboard.RecentAnalyses)
                 {
-                    <a href="@($"analyses/{analysis.Id}")" class="recent-row">
+                    <a href="@SectionRoutes.Details(analysis.Id, analysis.TaskType)" class="recent-row">
                         <div class="text-truncate">
                             <MudText Typo="Typo.body1" Class="text-truncate"><b>@analysis.Question</b></MudText>
                             <MudText Typo="Typo.caption" Class="mud-text-secondary">

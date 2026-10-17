@@ -20,26 +20,24 @@ using MudBlazor;
 namespace DataCast.Web.Components.Pages.Analyses;
 
 // Two ways to build a plan: ask the AI (it plans, the user confirms), or Advanced (the user picks everything).
-public partial class AnalysisNew
+// Used by both sections: Describe (analyses/new) and Predict (predictions/new).
+public partial class AnalysisForm
 {
     private const int AskTab = 0;
     private const int AdvancedTab = 1;
 
-    private static readonly MlTaskType[] TaskTypes =
-    [
-        MlTaskType.Description, MlTaskType.Forecasting, MlTaskType.BinaryClassification, MlTaskType.MulticlassClassification,
-        MlTaskType.Regression
-    ];
-
-    [SupplyParameterFromQuery] public Guid? DatasetId { get; set; }
-    [SupplyParameterFromQuery] public string? Question { get; set; }
+    [Parameter, EditorRequired] public AnalysisSection Section { get; set; }
+    [Parameter] public Guid? DatasetId { get; set; }
+    [Parameter] public string? Question { get; set; }
 
     [Inject] private ISender Sender { get; set; } = null!;
     [Inject] private ResultHandler ResultHandler { get; set; } = null!;
     [Inject] private IDialogService DialogService { get; set; } = null!;
     [Inject] private NavigationManager Navigation { get; set; } = null!;
+    [Inject] private PlanHandoff Handoff { get; set; } = null!;
     [Inject] private IStringLocalizer<SharedResource> L { get; set; } = null!;
 
+    private Guid? _datasetId;
     private List<DatasetListItemDto>? _datasets;
     private DatasetProfileDto? _profile;
     private int _tab = AskTab;
@@ -65,6 +63,16 @@ public partial class AnalysisNew
 
     private static string Language => CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "en" ? "en" : "sq";
 
+    private bool IsDescribe => Section == AnalysisSection.Describe;
+
+    private string TitleKey => IsDescribe ? "Analysis_NewTitle" : "Prediction_NewTitle";
+
+    private string SubtitleKey => IsDescribe ? "Analysis_NewSubtitle" : "Prediction_NewSubtitle";
+
+    private string PlaceholderKey => IsDescribe ? "Ask_PlaceholderDescribe" : "Ask_Placeholder";
+
+    private IReadOnlyList<MlTaskType> TaskTypes => AnalysisSections.TaskTypes(Section);
+
     private bool IsForecast => _taskType == MlTaskType.Forecasting;
 
     private bool IsDescription => _taskType == MlTaskType.Description;
@@ -89,17 +97,32 @@ public partial class AnalysisNew
     protected override async Task OnInitializedAsync()
     {
         _askQuestion = Question ?? string.Empty;
+        _datasetId = DatasetId;
 
         var datasets = await Sender.Send(new GetDatasetsQuery());
         _datasets = ResultHandler.Handle(datasets) ? datasets.Value : [];
 
-        if (DatasetId is { } id)
+        // A plan edited from the other section arrives with its dataset and opens in Advanced.
+        if (Handoff.Take() is { } handoff)
+        {
+            _datasetId = handoff.DatasetId;
+            await LoadProfileAsync(handoff.DatasetId);
+            if (_profile is not null)
+            {
+                _askQuestion = handoff.Question;
+                ApplyPlan(handoff.Plan, handoff.Question);
+                _tab = AdvancedTab;
+            }
+            return;
+        }
+
+        if (_datasetId is { } id)
             await LoadProfileAsync(id);
     }
 
     private async Task SelectDatasetAsync(Guid? id)
     {
-        DatasetId = id;
+        _datasetId = id;
         _target = null;
         _profile = null;
         _suggestions = [];
@@ -118,7 +141,7 @@ public partial class AnalysisNew
         _suggesting = true;
         try
         {
-            var result = await Sender.Send(new SuggestQuestionsQuery(_profile!.Id, Language));
+            var result = await Sender.Send(new SuggestQuestionsQuery(_profile!.Id, Section, Language));
             if (ResultHandler.Handle(result))
                 _suggestions = result.Value;
         }
@@ -152,12 +175,16 @@ public partial class AnalysisNew
             _planning = false;
         }
 
+        // A question that belongs to the other section is still planned; the dialog says where it will be saved.
+        var planSection = AnalysisSections.Of(agentPlan.Plan.TaskType);
+
         // Hide the spinner before the dialog opens; the handler only re-renders when it finishes.
         StateHasChanged();
         var parameters = new DialogParameters<ConfirmPlanDialog>
         {
             { d => d.Plan, agentPlan.Plan },
-            { d => d.Question, _askQuestion }
+            { d => d.Question, _askQuestion },
+            { d => d.MovesTo, planSection == Section ? null : planSection }
         };
         var dialog = await DialogService.ShowAsync<ConfirmPlanDialog>(null, parameters, new DialogOptions { MaxWidth = MaxWidth.Small, FullWidth = true });
         var outcome = await dialog.Result;
@@ -166,6 +193,13 @@ public partial class AnalysisNew
 
         if (outcome.Data is ConfirmPlanDialog.PlanDecision.Edit)
         {
+            if (planSection != Section)
+            {
+                Handoff.Set(_profile!.Id, _askQuestion, agentPlan.Plan);
+                Navigation.NavigateTo(SectionRoutes.New(planSection));
+                return;
+            }
+
             ApplyPlan(agentPlan.Plan, _askQuestion);
             _tab = AdvancedTab;
             return;
@@ -194,7 +228,9 @@ public partial class AnalysisNew
         var column = _profile!.Profile.Columns.Single(c => c.Name == target);
         _features = AnalysisPlanRules.SuggestFeatures(_profile.Profile, target).ToHashSet();
         _question = L["Analysis_DefaultQuestion", target];
-        SetTaskType(AnalysisPlanRules.SuggestTaskType(column, _profile.Profile) ?? MlTaskType.BinaryClassification);
+        SetTaskType(IsDescribe
+            ? MlTaskType.Description
+            : AnalysisPlanRules.SuggestTaskType(column, _profile.Profile) ?? MlTaskType.BinaryClassification);
     }
 
     private void SetTaskType(MlTaskType taskType)
@@ -275,7 +311,7 @@ public partial class AnalysisNew
         {
             var result = await Sender.Send(new CreateAnalysisCommand(_profile!.Id, question, plan with { Language = Language }));
             if (ResultHandler.Handle(result))
-                Navigation.NavigateTo($"analyses/{result.Value}");
+                Navigation.NavigateTo(SectionRoutes.Details(result.Value, plan.TaskType));
         }
         finally
         {

@@ -1,4 +1,4 @@
-﻿@page "/analyses/{Id:guid}/predict"
+﻿@page "/predictions/{Id:guid}/apply"
 @using DataCast.Domain.Enums
 @using DataCast.Application.Features.Datasets
 
@@ -19,7 +19,7 @@ else
 
     <PageHeader Title="@L["Predict_Title"]" Subtitle="@_analysis.Question">
         <Actions>
-            <MudButton Href="@($"analyses/{Id}")" Variant="Variant.Outlined" StartIcon="@Icons.Material.Outlined.ArrowBack">
+            <MudButton Href="@($"predictions/{Id}")" Variant="Variant.Outlined" StartIcon="@Icons.Material.Outlined.ArrowBack">
                 @L["Predict_BackToAnalysis"]
             </MudButton>
         </Actions>
