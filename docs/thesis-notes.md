@@ -75,6 +75,12 @@ DataCast answers three kinds of business question, which also fills the "Analiz�
 - **Forecast (what will happen over time):** SSA or seasonal naive.
 - **Prediction model (what a new case will be):** AutoML classification or regression, then applied to new rows.
 - Rule that came out of it: a date is never a model input (a model on the raw date only memorizes past periods).
+- **Two sections in the app (2026-10-17):** "Analizat" holds only descriptions, "Parashikimet" holds forecasts and
+  prediction models together with the files each model scored. The user found one mixed list confusing ("what does
+  my app actually do?"). The split follows the standard analytics levels (descriptive vs predictive; diagnostic and
+  prescriptive are future work, e.g. what-if scenarios), so it can frame Chapter 3. A question asked in the wrong
+  section is still planned and saved where it belongs, with a note; the planner itself is unchanged, so the
+  agent-plans results stay comparable.
 - Planner evaluation with description questions: gemma4:31b 23/23, after making the prompt name the difference
   (past or present tense, totals, rankings: description; "will" / one specific case: prediction). One question,
   "Sa afër oqeanit ndodhet një zonë?", is genuinely ambiguous in present tense and accepts both readings.
