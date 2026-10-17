@@ -81,6 +81,12 @@ DataCast answers three kinds of business question, which also fills the "Analiz�
   prescriptive are future work, e.g. what-if scenarios), so it can frame Chapter 3. A question asked in the wrong
   section is still planned and saved where it belongs, with a note; the planner itself is unchanged, so the
   agent-plans results stay comparable.
+- **Marking the answer on the chart (2026-10-17):** for "which month had the highest consumption?" the summary named
+  the month, but the user had to find it on the chart themselves. The planner now only says what the question
+  singles out (highest or lowest, one to three); C# picks those periods, the facts state them as the answer and the
+  chart marks them with red dots. Another instance of the core split: the LLM reads the question, the code finds the
+  answer. Side fix from the same screenshot: the writer copied a raw date ("2026-01-01"), so facts now give periods
+  in words ("janar 2026"). Changing the plan prompt means `agent-plans` should be rerun before quoting final numbers.
 - Planner evaluation with description questions: gemma4:31b 23/23, after making the prompt name the difference
   (past or present tense, totals, rankings: description; "will" / one specific case: prediction). One question,
   "Sa afër oqeanit ndodhet një zonë?", is genuinely ambiguous in present tense and accepts both readings.
