@@ -59,6 +59,9 @@ public static class AnalysisErrors
     public static readonly Error GroupByInvalid =
         Error.Validation("Analysis.GroupByInvalid", "Choose a column with a few categories to compare by.");
 
+    public static readonly Error HighlightInvalid =
+        Error.Validation("Analysis.HighlightInvalid", "Only one to three periods or groups can be marked, in a breakdown or a forecast.");
+
     public static readonly Error StillRunning =
         Error.Validation("Analysis.StillRunning", "The analysis is still running. Delete it once it has finished.");
 

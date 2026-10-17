@@ -258,8 +258,39 @@ public class AnalysisAgentTests
 
         var facts = ResultFacts.Format("Cili muaj kishte shitjet më të ulëta?", plan, result);
 
-        Assert.Contains("From highest to lowest (4 in total): 1. 1965-01-01 (500), 2. 1964-01-01 (300), 3. 1965-02-01 (200), 4. 1964-02-01 (100).", facts);
+        Assert.Contains("From highest to lowest (4 in total): 1. janar 1965 (500), 2. janar 1964 (300), 3. shkurt 1965 (200), 4. shkurt 1964 (100).", facts);
         Assert.Contains("Change from 1964 to 1965 (complete years only): 75%.", facts);
+        Assert.DoesNotContain("Answer to the question", facts);
+
+        var asked = plan with { DateColumn = "Data", Frequency = TimeFrequency.Monthly, Highlight = Extreme.Lowest, HighlightCount = 1, Language = "en" };
+        Assert.Contains("Answer to the question (the lowest 1): February 1964 (100). These are marked on the chart.",
+            ResultFacts.Format("Which month had the lowest sales?", asked, result));
+    }
+
+    // "Which month was highest" marks one period; a count above three is a range and marks nothing.
+    [Theory]
+    [InlineData("\"Highest\"", "1", Extreme.Highest, 1)]
+    [InlineData("\"lowest\"", "\"3 months\"", Extreme.Lowest, 3)]
+    [InlineData("\"Highest\"", "5", null, null)]
+    [InlineData("null", "null", null, null)]
+    public async Task Reads_what_the_question_singles_out(string highlight, string count, Extreme? extreme, int? expectedCount)
+    {
+        var planner = new FakeChatClient(
+            $$"""{"taskType": "Description", "targetColumn": "Sales", "dateColumn": "Month", "highlight": {{highlight}}, "highlightCount": {{count}}}""");
+
+        var plan = (await Agent(planner).PlanAsync("sales", SalesProfile, "?", "sq", Ct)).Value.Plan;
+
+        Assert.Equal((extreme, expectedCount), (plan.Highlight, plan.HighlightCount));
+    }
+
+    [Fact]
+    public async Task Marks_nothing_without_a_breakdown()
+    {
+        var planner = new FakeChatClient("""{"taskType": "Description", "targetColumn": "Sales", "highlight": "Highest", "highlightCount": 1}""");
+
+        var plan = (await Agent(planner).PlanAsync("sales", SalesProfile, "?", "sq", Ct)).Value.Plan;
+
+        Assert.Null(plan.Highlight);
     }
 
     // A question about electricity asked of the trade data: the model refuses instead of picking another column.
@@ -293,10 +324,14 @@ public class AnalysisAgentTests
 
         var facts = ResultFacts.Format("Cili muaj ka vlerën më të lartë?", plan, result);
 
-        Assert.Contains("Highest forecast: 2027-07-01 with 104784.", facts);
-        Assert.Contains("Lowest forecast: 2027-03-01 with 88352.", facts);
-        Assert.Contains("from highest to lowest: 1. 2027-07-01 (104784), 2. 2027-06-01 (101972), 3. 2027-08-01 (100530),", facts);
+        Assert.Contains("Highest forecast: korrik 2027 with 104784.", facts);
+        Assert.Contains("Lowest forecast: mars 2027 with 88352.", facts);
+        Assert.Contains("from highest to lowest: 1. korrik 2027 (104784), 2. qershor 2027 (101972), 3. gusht 2027 (100530),", facts);
         Assert.Equal(6, facts.Split("Forecast for ").Length - 1);
+
+        var asked = plan with { Highlight = Extreme.Highest, HighlightCount = 2 };
+        Assert.Contains("Answer to the question (the highest 2): korrik 2027 (104784), qershor 2027 (101972).",
+            ResultFacts.Format("Cilët dy muaj do të kenë vlerën më të lartë?", asked, result));
     }
 
     private static CancellationToken Ct => TestContext.Current.CancellationToken;

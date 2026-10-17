@@ -67,6 +67,8 @@ public static class AgentPrompts
          "horizon": "Forecasting only: number of periods ahead, otherwise null",
          "groupBy": "Description only: the category column to compare across, otherwise null",
          "aggregation": "Description and Forecasting: Sum for totals (sales, quantities), Mean for averages (prices, rates)",
+         "highlight": "Description by period or group, and Forecasting: Highest or Lowest when the question asks for the top or bottom one to three (which month was highest, the 3 lowest years), otherwise null",
+         "highlightCount": "with highlight: how many the question asks for, 1 to 3, otherwise null",
          "reasoning": "one sentence explaining the choice, written in {{LanguageName(language)}}"}
         """;
     public static string Explain(string facts) =>

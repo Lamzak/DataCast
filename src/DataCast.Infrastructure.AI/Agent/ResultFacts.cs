@@ -23,7 +23,7 @@ internal static class ResultFacts
             facts.AppendLine($"Values of \"{plan.TargetColumn}\" are in {result.Unit}.");
 
         if (result.Description is { } description)
-            AppendDescription(facts, plan, description);
+            AppendDescription(facts, plan, result, description);
         else if (result.Forecast is { } forecast)
             AppendForecast(facts, plan, result, forecast);
         else
@@ -77,20 +77,44 @@ internal static class ResultFacts
             : forecast.Forecast.Take(ForecastPeriodsShown).Append(forecast.Forecast[^1]).Distinct();
         foreach (var point in shown)
         {
-            facts.AppendLine($"Forecast for {point.Period:yyyy-MM-dd}: {Number(point.Value)} " +
+            facts.AppendLine($"Forecast for {Period(point.Period, forecast.Frequency, plan.Language)}: {Number(point.Value)} " +
                              $"(likely range {Number(point.Lower)} to {Number(point.Upper)}).");
         }
 
         // Ranked here, not by the model: given only the dates in order, gemma4:31b named the wrong third-highest month.
         var ranked = forecast.Forecast.OrderByDescending(p => p.Value).Take(MaxPeriodsListed).ToList();
         facts.AppendLine("Forecast periods from highest to lowest: " +
-                         string.Join(", ", ranked.Select((p, i) => $"{i + 1}. {p.Period:yyyy-MM-dd} ({Number(p.Value)})")) + ".");
-        facts.AppendLine($"Highest forecast: {ranked[0].Period:yyyy-MM-dd} with {Number(ranked[0].Value)}. " +
-                         $"Lowest forecast: {forecast.Forecast.MinBy(p => p.Value)!.Period:yyyy-MM-dd} with {Number(forecast.Forecast.Min(p => p.Value))}.");
+                         string.Join(", ", ranked.Select((p, i) => $"{i + 1}. {Period(p.Period, forecast.Frequency, plan.Language)} ({Number(p.Value)})")) + ".");
+        facts.AppendLine($"Highest forecast: {Period(ranked[0].Period, forecast.Frequency, plan.Language)} with {Number(ranked[0].Value)}. " +
+                         $"Lowest forecast: {Period(forecast.Forecast.MinBy(p => p.Value)!.Period, forecast.Frequency, plan.Language)} with {Number(forecast.Forecast.Min(p => p.Value))}.");
+
+        AppendHighlights(facts, plan, result, h => Period(h.Period!.Value, forecast.Frequency, plan.Language), h => Number(h.Value));
     }
 
+    // The periods or groups the question singles out, picked in C#; the chart marks the same ones.
+    private static void AppendHighlights(StringBuilder facts, AnalysisPlan plan, TrainingResult result,
+        Func<HighlightedValue, string> name, Func<HighlightedValue, string> value)
+    {
+        var highlighted = AnalysisHighlights.Of(plan, result);
+        if (highlighted.Count == 0)
+            return;
+
+        var which = plan.Highlight == Extreme.Highest ? "highest" : "lowest";
+        facts.AppendLine($"Answer to the question (the {which} {highlighted.Count}): " +
+                         string.Join(", ", highlighted.Select(h => $"{name(h)} ({value(h)})")) + ". These are marked on the chart.");
+    }
+
+    // Periods in words ("janar 2026", "January 2026") so the writer copies a readable name instead of a date.
+    private static string Period(DateTime period, TimeFrequency? frequency, string language) => frequency switch
+    {
+        TimeFrequency.Yearly => period.Year.ToString(CultureInfo.InvariantCulture),
+        TimeFrequency.Quarterly => $"Q{(period.Month - 1) / 3 + 1} {period.Year}",
+        TimeFrequency.Monthly => period.ToString("MMMM yyyy", CultureInfo.GetCultureInfo(language == "sq" ? "sq-AL" : "en-US")),
+        _ => period.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)
+    };
+
     // Everything a "what happened" question needs, ranked here so the writer never sorts or compares numbers itself.
-    private static void AppendDescription(StringBuilder facts, AnalysisPlan plan, DescriptionOutput description)
+    private static void AppendDescription(StringBuilder facts, AnalysisPlan plan, TrainingResult result, DescriptionOutput description)
     {
         var column = $"\"{plan.TargetColumn}\"";
         var per = description.DateColumn is not null
@@ -118,15 +142,20 @@ internal static class ResultFacts
             _ => Number(v.Value)
         };
 
+        string Name(string label, DateTime? period) =>
+            period is { } p && description.DateColumn is not null ? Period(p, description.Frequency, plan.Language) : label;
+
+        AppendHighlights(facts, plan, result, h => Name(h.Label, h.Period), h => Value(new DescribedValue(h.Label, h.Value, 0, h.Period)));
+
         var ranked = description.Values.OrderByDescending(v => v.Value).ToList();
         if (ranked.Count > 0)
         {
             facts.AppendLine($"From highest to lowest ({ranked.Count} in total): " +
-                             string.Join(", ", ranked.Take(MaxPeriodsListed).Select((v, i) => $"{i + 1}. {v.Label} ({Value(v)})")) + ".");
+                             string.Join(", ", ranked.Take(MaxPeriodsListed).Select((v, i) => $"{i + 1}. {Name(v.Label, v.Period)} ({Value(v)})")) + ".");
             if (ranked.Count > MaxPeriodsListed)
             {
                 facts.AppendLine("The lowest ones, from lowest up: " +
-                                 string.Join(", ", ranked.AsEnumerable().Reverse().Take(ForecastPeriodsShown + 2).Select(v => $"{v.Label} ({Value(v)})")) + ".");
+                                 string.Join(", ", ranked.AsEnumerable().Reverse().Take(ForecastPeriodsShown + 2).Select(v => $"{Name(v.Label, v.Period)} ({Value(v)})")) + ".");
             }
         }
 

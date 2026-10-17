@@ -23,6 +23,8 @@ internal static class PlanNormalizer
         JsonElement? Horizon,
         string? GroupBy,
         string? Aggregation,
+        string? Highlight,
+        JsonElement? HighlightCount,
         string? Reasoning);
 
     // Plan: null with Problems when the answer cannot be read, or with Unanswerable (the model's reason) when the data
@@ -98,7 +100,7 @@ internal static class PlanNormalizer
             ? f
             : date is not null ? TimeSeriesRules.SuggestFrequency(date) : (TimeFrequency?)null;
 
-        return new AnalysisPlan
+        var plan = new AnalysisPlan
         {
             TaskType = MlTaskType.Description,
             TargetColumn = target,
@@ -108,6 +110,7 @@ internal static class PlanNormalizer
             Aggregation = ReadAggregation(response.Aggregation),
             Reasoning = response.Reasoning?.Trim()
         };
+        return WithHighlight(plan, response);
     }
 
     // Grouping the target by itself means no grouping (models sometimes repeat the target there).
@@ -132,7 +135,7 @@ internal static class PlanNormalizer
             ? f
             : date is not null ? TimeSeriesRules.SuggestFrequency(date) : TimeFrequency.Monthly;
 
-        return new AnalysisPlan
+        return WithHighlight(new AnalysisPlan
         {
             TaskType = MlTaskType.Forecasting,
             TargetColumn = target,
@@ -141,10 +144,20 @@ internal static class PlanNormalizer
             Aggregation = ReadAggregation(response.Aggregation),
             Horizon = ReadHorizon(response.Horizon) ?? TimeSeriesRules.SuggestHorizon(frequency),
             Reasoning = response.Reasoning?.Trim()
-        };
+        }, response);
     }
 
-    // Small models write horizons as 12, "12" or "12 months".
+    // Marks only what the question singles out: one to three periods or groups. Larger counts are ranges, not marked.
+    private static AnalysisPlan WithHighlight(AnalysisPlan plan, PlanResponse response)
+    {
+        if (!Enum.TryParse<Extreme>(response.Highlight?.Trim(), ignoreCase: true, out var extreme) || !AnalysisHighlights.Supports(plan))
+            return plan;
+
+        var count = ReadHorizon(response.HighlightCount) ?? 1;
+        return count is >= 1 and <= AnalysisHighlights.MaxCount ? plan with { Highlight = extreme, HighlightCount = count } : plan;
+    }
+
+    // Small models write counts as 12, "12" or "12 months".
     private static int? ReadHorizon(JsonElement? horizon) => horizon switch
     {
         { ValueKind: JsonValueKind.Number } h when h.TryGetInt32(out var n) => n,

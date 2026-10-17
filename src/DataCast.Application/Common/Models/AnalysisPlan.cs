@@ -20,6 +20,11 @@ public sealed record AnalysisPlan
     // DateColumn breaks it down by period instead; with neither, the whole column is described.
     public string? GroupBy { get; init; }
 
+    // Description by period or group, and Forecasting: the question asks for the highest or lowest one to three
+    // ("which month was highest"); C# picks them, the facts name them and the chart marks them.
+    public Extreme? Highlight { get; init; }
+    public int? HighlightCount { get; init; }
+
     // The agent's explanation of why it chose this plan.
     public string? Reasoning { get; init; }
 
@@ -28,6 +33,12 @@ public sealed record AnalysisPlan
 
     // UI language when the plan was confirmed ("sq" or "en"); the report is written in it.
     public string Language { get; init; } = "sq";
+}
+
+public enum Extreme
+{
+    Highest,
+    Lowest
 }
 
 // How rows in the same period become one value: totals for transactions, averages for prices or rates.
