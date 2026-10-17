@@ -1,5 +1,6 @@
 using DataCast.Application.Common;
 using DataCast.Application.Common.Models;
+using DataCast.Application.Features.Analyses;
 using DataCast.Application.Features.Analyses.Dtos;
 using DataCast.Web.Common;
 using DataCast.Web.Resources;
@@ -17,6 +18,7 @@ public sealed class AnalysisPdfReport(IStringLocalizer<SharedResource> l)
     private const string Primary = "#4F46E5";
     private const string Muted = "#6B7280";
     private const string Border = "#E5E7EB";
+    private const string Ink = "#111827";
 
     private static readonly ChartColors PrintColors = new(
         Grid: "#E5E7EB", Axis: Muted, Divider: "#9CA3AF", History: Primary, Backtest: "#F59E0B", Forecast: "#10B981");
@@ -37,7 +39,7 @@ public sealed class AnalysisPdfReport(IStringLocalizer<SharedResource> l)
             {
                 column.Spacing(18);
                 if (analysis.Report is { } report)
-                    column.Item().Element(c => Summary(c, report));
+                    column.Item().Element(c => Summary(c, report, analysis.TaskType == Domain.Enums.MlTaskType.Description));
                 if (analysis.Result is { Description: { } description } described)
                 {
                     column.Item().Element(c => Description(c, analysis, described, description));
@@ -83,7 +85,7 @@ public sealed class AnalysisPdfReport(IStringLocalizer<SharedResource> l)
                 .FontColor(Muted);
         });
 
-    private void Summary(IContainer container, AnalysisReport report) =>
+    private void Summary(IContainer container, AnalysisReport report, bool fromData) =>
         container.BorderLeft(3).BorderColor(Primary).PaddingLeft(12).Column(column =>
         {
             column.Spacing(6);
@@ -91,7 +93,7 @@ public sealed class AnalysisPdfReport(IStringLocalizer<SharedResource> l)
             column.Item().Text(report.Text).LineHeight(1.4f);
             if (report.UnverifiedNumbers.Count > 0)
                 column.Item().Text(l["Summary_Unverified", string.Join(", ", report.UnverifiedNumbers)].Value).FontColor("#B45309");
-            column.Item().Text(l["Summary_Note", report.Model].Value).FontSize(8).FontColor(Muted);
+            column.Item().Text(l[fromData ? "Summary_NoteData" : "Summary_Note", report.Model].Value).FontSize(8).FontColor(Muted);
         });
 
     private void Metrics(IContainer container, TrainingResult result) =>
@@ -133,7 +135,8 @@ public sealed class AnalysisPdfReport(IStringLocalizer<SharedResource> l)
             column.Spacing(6);
             column.Item().Element(Heading).Text(l["Forecast_TitleFor", analysis.TargetColumn ?? string.Empty].Value);
             column.Item().Text(l["Forecast_ChartHint", result.TestRows].Value).FontSize(8).FontColor(Muted);
-            column.Item().Svg(SvgImage.FromText(ForecastChartSvg.Build(forecast, ForecastText.AxisLabel(analysis.TargetColumn, result.Unit), PrintColors)));
+            column.Item().Svg(SvgImage.FromText(ForecastChartSvg.Build(forecast, ForecastText.AxisLabel(analysis.TargetColumn, result.Unit), PrintColors,
+                ForecastChartSvg.Markers(AnalysisHighlights.Of(analysis.Plan, result), analysis.Plan?.Highlight))));
             if (result.Source is not null)
                 column.Item().Text(l["Forecast_Source", result.Source].Value).FontSize(8).FontColor(Muted);
             column.Item().Text(text =>
@@ -220,6 +223,7 @@ public sealed class AnalysisPdfReport(IStringLocalizer<SharedResource> l)
         {
             column.Spacing(8);
             var target = analysis.TargetColumn ?? string.Empty;
+            var marked = AnalysisHighlights.Of(analysis.Plan, result);
             column.Item().Element(Heading).Text(DescriptionText.Title(l, output, target));
             column.Item().Text(l["Describe_Note"].Value).FontSize(8).FontColor(Muted);
 
@@ -245,7 +249,8 @@ public sealed class AnalysisPdfReport(IStringLocalizer<SharedResource> l)
 
             if (DescriptionText.IsOverTime(output))
             {
-                column.Item().Svg(SvgImage.FromText(ForecastChartSvg.Build(DescriptionText.History(output), ForecastText.AxisLabel(target, result.Unit), PrintColors)));
+                column.Item().Svg(SvgImage.FromText(ForecastChartSvg.Build(DescriptionText.History(output), ForecastText.AxisLabel(target, result.Unit), PrintColors,
+                    ForecastChartSvg.Markers(marked, analysis.Plan?.Highlight))));
                 column.Item().Element(c => ValueTable(c, l["Describe_Top"], output, output.Values.OrderByDescending(v => v.Value).Take(DescriptionText.TopCount), result.Unit));
                 column.Item().Element(c => ValueTable(c, l["Describe_Bottom"], output, output.Values.OrderBy(v => v.Value).Take(DescriptionText.TopCount), result.Unit));
                 if (output.Years.Count > 1)
@@ -253,14 +258,17 @@ public sealed class AnalysisPdfReport(IStringLocalizer<SharedResource> l)
             }
             else
             {
-                column.Item().Element(c => ValueTable(c, null, output, output.Values.Take(DescriptionText.MaxBars), result.Unit));
+                var shown = output.Values.Take(DescriptionText.MaxBars).Union(output.Values.Where(v => marked.Any(m => m.Label == v.Label)));
+                column.Item().Element(c => ValueTable(c, null, output, shown, result.Unit, marked));
             }
 
             if (result.Source is not null)
                 column.Item().Text(l["Forecast_Source", result.Source].Value).FontSize(8).FontColor(Muted);
         });
 
-    private void ValueTable(IContainer container, string? title, DescriptionOutput output, IEnumerable<DescribedValue> values, string? unit) =>
+    // Rows the question asked about are printed in the marker colour.
+    private void ValueTable(IContainer container, string? title, DescriptionOutput output, IEnumerable<DescribedValue> values, string? unit,
+        IReadOnlyList<HighlightedValue>? marked = null) =>
         container.Column(column =>
         {
             if (title is not null)
@@ -269,8 +277,9 @@ public sealed class AnalysisPdfReport(IStringLocalizer<SharedResource> l)
             {
                 column.Item().BorderBottom(1).BorderColor(Border).PaddingVertical(3).Row(row =>
                 {
-                    row.RelativeItem().Text(DescriptionText.Label(output, value));
-                    row.ConstantItem(150).AlignRight().Text(DescriptionText.Value(output, value, unit)).Bold();
+                    var color = marked?.Any(m => m.Label == value.Label) == true ? PrintColors.Marker : Ink;
+                    row.RelativeItem().Text(DescriptionText.Label(output, value)).FontColor(color);
+                    row.ConstantItem(150).AlignRight().Text(DescriptionText.Value(output, value, unit)).Bold().FontColor(color);
                 });
             }
         });

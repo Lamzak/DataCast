@@ -25,11 +25,14 @@
             </MudAlert>
         }
 
-        <MudText Typo="Typo.caption" Class="mud-text-secondary d-block mt-3">@L["Summary_Note", Report.Model]</MudText>
+        <MudText Typo="Typo.caption" Class="mud-text-secondary d-block mt-3">@L[FromData ? "Summary_NoteData" : "Summary_Note", Report.Model]</MudText>
     }
 </MudPaper>
 
 @code {
     // Null while the writer is still working.
     [Parameter] public AnalysisReport? Report { get; set; }
+
+    // Descriptions: the numbers are computed from the data, not by a model.
+    [Parameter] public bool FromData { get; set; }
 }

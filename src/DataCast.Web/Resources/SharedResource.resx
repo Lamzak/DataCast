@@ -1179,4 +1179,28 @@
   <data name="Dashboard_ScoredFiles" xml:space="preserve">
     <value>{0} skedarë të parashikuar</value>
   </data>
+  <data name="Analysis_Highlight" xml:space="preserve">
+    <value>Shëno në grafik</value>
+  </data>
+  <data name="Analysis_HighlightHint" xml:space="preserve">
+    <value>Për pyetje si &quot;cili muaj ishte më i larti&quot;: shënon me të kuqe 1 deri në 3 vlera.</value>
+  </data>
+  <data name="Analysis_HighlightCount" xml:space="preserve">
+    <value>Sa vlera</value>
+  </data>
+  <data name="Highlight_Highest" xml:space="preserve">
+    <value>Më të lartat</value>
+  </data>
+  <data name="Highlight_Lowest" xml:space="preserve">
+    <value>Më të ulëtat</value>
+  </data>
+  <data name="Highlight_Legend" xml:space="preserve">
+    <value>Me të kuqe: përgjigjja e pyetjes suaj.</value>
+  </data>
+  <data name="Summary_NoteData" xml:space="preserve">
+    <value>Shkruar nga {0}. Të gjithë numrat janë llogaritur nga të dhënat tuaja; asistenti vetëm i shpjegon.</value>
+  </data>
+  <data name="Error_Analysis_HighlightInvalid" xml:space="preserve">
+    <value>Mund të shënohen vetëm 1 deri në 3 periudha ose grupe, në një ndarje sipas periudhës ose grupit, ose në një parashikim në kohë.</value>
+  </data>
 </root>

@@ -1179,4 +1179,28 @@
   <data name="Dashboard_ScoredFiles" xml:space="preserve">
     <value>{0} scored files</value>
   </data>
+  <data name="Analysis_Highlight" xml:space="preserve">
+    <value>Mark on the chart</value>
+  </data>
+  <data name="Analysis_HighlightHint" xml:space="preserve">
+    <value>For questions like &quot;which month was highest&quot;: marks 1 to 3 values in red.</value>
+  </data>
+  <data name="Analysis_HighlightCount" xml:space="preserve">
+    <value>How many</value>
+  </data>
+  <data name="Highlight_Highest" xml:space="preserve">
+    <value>Highest</value>
+  </data>
+  <data name="Highlight_Lowest" xml:space="preserve">
+    <value>Lowest</value>
+  </data>
+  <data name="Highlight_Legend" xml:space="preserve">
+    <value>In red: the answer to your question.</value>
+  </data>
+  <data name="Summary_NoteData" xml:space="preserve">
+    <value>Written by {0}. All numbers are computed from your data; the assistant only explains them.</value>
+  </data>
+  <data name="Error_Analysis_HighlightInvalid" xml:space="preserve">
+    <value>Only one to three periods or groups can be marked, in a breakdown by period or group, or in a forecast.</value>
+  </data>
 </root>

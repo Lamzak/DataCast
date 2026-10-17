@@ -15,6 +15,13 @@
             <span><i class="band"></i>@L["Forecast_Range", Output.ConfidenceLevel.ToString("P0")]</span>
         </div>
     }
+
+    @if (Markers is { Count: > 0 })
+    {
+        <div class="forecast-legend">
+            <span><i class="marker"></i>@L["Highlight_Legend"]</span>
+        </div>
+    }
 </div>
 
 @code {
@@ -25,5 +32,8 @@
     // What the values are, shown along the y-axis.
     [Parameter] public string? AxisLabel { get; set; }
 
-    protected override void OnParametersSet() => _svg = ForecastChartSvg.Build(Output, AxisLabel);
+    // The periods the question asked about, drawn as red dots.
+    [Parameter] public IReadOnlyList<ChartMarker>? Markers { get; set; }
+
+    protected override void OnParametersSet() => _svg = ForecastChartSvg.Build(Output, AxisLabel, markers: Markers);
 }

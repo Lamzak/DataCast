@@ -2,11 +2,15 @@ using System.Globalization;
 using System.Net;
 using System.Text;
 using DataCast.Application.Common.Models;
+using DataCast.Application.Features.Analyses;
 
 namespace DataCast.Web.Common;
 
 // Fixed colours for places without the app's CSS, such as the PDF report.
-public sealed record ChartColors(string Grid, string Axis, string Divider, string History, string Backtest, string Forecast);
+public sealed record ChartColors(string Grid, string Axis, string Divider, string History, string Backtest, string Forecast, string Marker = "#D32F2F");
+
+// A period the question asked about, drawn as a red dot with its value; lowest values get the label below the dot.
+public sealed record ChartMarker(DateTime Period, bool Below);
 
 // The forecast chart as plain SVG, so there is no chart library licence. Elements carry CSS classes for the page
 // (see app.css) and, when colours are given, presentation attributes as well.
@@ -16,7 +20,7 @@ public static class ForecastChartSvg
     private const int MaxAxisLabelLength = 48;
 
     // AxisLabel names what the values are, e.g. "Konsumi i energjisë Elektrike (MWh)"; it runs up the left edge.
-    public static string Build(ForecastOutput output, string? axisLabel = null, ChartColors? colors = null)
+    public static string Build(ForecastOutput output, string? axisLabel = null, ChartColors? colors = null, IReadOnlyList<ChartMarker>? markers = null)
     {
         var history = output.History;
         var forecast = output.Forecast;
@@ -52,7 +56,7 @@ public static class ForecastChartSvg
         }
 
         foreach (var i in TickIndexes(periods, output.Frequency))
-            Label(svg, X(i), Height - 8, "middle", Formatters.Period(periods[i], output.Frequency, shortMonth: true), colors);
+            Label(svg, X(i), Height - 8, X(i) > Width - Right - 30 ? "end" : "middle", Formatters.Period(periods[i], output.Frequency, shortMonth: true), colors);
 
         // Without a forecast (a Description over time) only the history line is drawn.
         if (forecast.Count > 0)
@@ -69,6 +73,26 @@ public static class ForecastChartSvg
                .Append(colors is null ? "" : $" stroke=\"{colors.Divider}\" stroke-dasharray=\"2 4\"").Append(" />");
         }
 
+        var valueAt = history.Select(p => (p.Period, p.Value)).Concat(forecast.Select(p => (p.Period, p.Value)))
+            .GroupBy(p => p.Period).ToDictionary(g => g.Key, g => g.Last().Value);
+        foreach (var marker in markers ?? [])
+        {
+            if (!indexOf.TryGetValue(marker.Period, out var index))
+                continue;
+
+            var (x, y) = (X(index), Y(valueAt[marker.Period]));
+            svg.Append($"<circle cx=\"{F(x)}\" cy=\"{F(y)}\" r=\"6\" class=\"marker\"")
+               .Append(colors is null ? "" : $" fill=\"{colors.Marker}\" stroke=\"#FFFFFF\" stroke-width=\"2\"").Append(" />");
+
+            // Above the dot for highs and below for lows, unless the chart edge is in the way.
+            var below = marker.Below ? y + 22 <= Height - Bottom : y - 18 < Top;
+            var anchor = x < Left + 70 ? "start" : x > Width - Right - 70 ? "end" : "middle";
+            var text = $"{Formatters.Period(marker.Period, output.Frequency, shortMonth: true)}: {Formatters.Number(valueAt[marker.Period])}";
+            svg.Append($"<text x=\"{F(x)}\" y=\"{F(below ? y + 20 : y - 12)}\" text-anchor=\"{anchor}\" class=\"marker-label\"")
+               .Append(colors is null ? "" : $" fill=\"{colors.Marker}\" font-size=\"12\" font-weight=\"bold\" font-family=\"Arial\"")
+               .Append($">{WebUtility.HtmlEncode(text)}</text>");
+        }
+
         if (!string.IsNullOrWhiteSpace(axisLabel))
         {
             var label = axisLabel.Length <= MaxAxisLabelLength ? axisLabel : axisLabel[..(MaxAxisLabelLength - 1)] + "…";
@@ -80,6 +104,9 @@ public static class ForecastChartSvg
 
         return svg.Append("</svg>").ToString();
     }
+
+    public static IReadOnlyList<ChartMarker> Markers(IReadOnlyList<HighlightedValue> highlighted, Extreme? extreme) =>
+        highlighted.Where(h => h.Period is not null).Select(h => new ChartMarker(h.Period!.Value, extreme == Extreme.Lowest)).ToList();
 
     // Labels on calendar boundaries (every January, or January and July, quarter starts...) with at most about 8 on
     // the axis, so the labelled months follow a pattern instead of every n-th period.

@@ -60,6 +60,8 @@ public partial class AnalysisForm
     private SeriesAggregation _aggregation = SeriesAggregation.Sum;
     private int _horizon = 12;
     private string? _groupBy;
+    private Extreme? _highlight;
+    private int _highlightCount = 1;
 
     private static string Language => CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "en" ? "en" : "sq";
 
@@ -220,6 +222,8 @@ public partial class AnalysisForm
         _aggregation = plan.Aggregation;
         _horizon = plan.Horizon ?? _horizon;
         _groupBy = plan.GroupBy;
+        _highlight = plan.Highlight;
+        _highlightCount = plan.HighlightCount ?? 1;
     }
 
     private void SelectTarget(string target)
@@ -300,6 +304,10 @@ public partial class AnalysisForm
                 // Keep the dataset's column order so plans are stable.
                 FeatureColumns = _profile!.Profile.Columns.Select(c => c.Name).Where(_features.Contains).ToList()
             };
+
+        // Marks only apply to breakdowns and forecasts.
+        if (_highlight is { } extreme && AnalysisHighlights.Supports(plan))
+            plan = plan with { Highlight = extreme, HighlightCount = _highlightCount };
 
         return CreateAsync(_question, plan);
     }

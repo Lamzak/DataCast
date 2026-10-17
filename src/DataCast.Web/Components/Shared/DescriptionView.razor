@@ -1,4 +1,5 @@
 @using DataCast.Application.Common.Models
+@using DataCast.Application.Features.Analyses
 @inject IStringLocalizer<SharedResource> L
 
 @* What a Description analysis found: figures computed straight from the data, ranked. *@
@@ -23,22 +24,28 @@
 
     @if (DescriptionText.IsOverTime(Output))
     {
-        <ForecastChart Output="@DescriptionText.History(Output)" AxisLabel="@ForecastText.AxisLabel(Target, Result.Unit)" />
+        <ForecastChart Output="@DescriptionText.History(Output)" AxisLabel="@ForecastText.AxisLabel(Target, Result.Unit)"
+                       Markers="@ForecastChartSvg.Markers(_highlighted, Plan?.Highlight)" />
     }
     else
     {
         <MudStack Spacing="2">
-            @foreach (var value in Output.Values.Take(DescriptionText.MaxBars))
+            @foreach (var value in Bars)
             {
+                var marked = IsMarked(value);
                 <div>
                     <div class="d-flex justify-space-between gap-2">
-                        <MudText Typo="Typo.body2" Class="text-truncate">@DescriptionText.Label(Output, value)</MudText>
-                        <MudText Typo="Typo.body2"><b>@DescriptionText.Value(Output, value, Result.Unit)</b></MudText>
+                        <MudText Typo="Typo.body2" Class="text-truncate" Color="@(marked ? Color.Error : Color.Default)">@DescriptionText.Label(Output, value)</MudText>
+                        <MudText Typo="Typo.body2" Color="@(marked ? Color.Error : Color.Default)"><b>@DescriptionText.Value(Output, value, Result.Unit)</b></MudText>
                     </div>
-                    <MudProgressLinear Value="@Bar(value)" Rounded="true" Size="Size.Medium" Color="Color.Primary" />
+                    <MudProgressLinear Value="@Bar(value)" Rounded="true" Size="Size.Medium" Color="@(marked ? Color.Error : Color.Primary)" />
                 </div>
             }
         </MudStack>
+        @if (_highlighted.Count > 0)
+        {
+            <div class="forecast-legend"><span><i class="marker"></i>@L["Highlight_Legend"]</span></div>
+        }
         @if (Output.Values.Count > DescriptionText.MaxBars)
         {
             <MudText Typo="Typo.caption" Class="mud-text-secondary d-block mt-2">@L["Describe_More", Output.Values.Count - DescriptionText.MaxBars]</MudText>
@@ -100,7 +107,19 @@
     [Parameter, EditorRequired] public TrainingResult Result { get; set; } = null!;
     [Parameter, EditorRequired] public string Target { get; set; } = string.Empty;
 
+    // Says which periods or groups the question asked about; they are marked in red.
+    [Parameter] public AnalysisPlan? Plan { get; set; }
+
+    private IReadOnlyList<HighlightedValue> _highlighted = [];
+
     private DescriptionOutput Output => Result.Description!;
+
+    // The largest groups, plus any marked ones further down (e.g. the lowest).
+    private IEnumerable<DescribedValue> Bars => Output.Values.Take(DescriptionText.MaxBars).Union(Output.Values.Where(IsMarked));
+
+    protected override void OnParametersSet() => _highlighted = AnalysisHighlights.Of(Plan, Result);
+
+    private bool IsMarked(DescribedValue value) => _highlighted.Any(h => h.Label == value.Label);
 
     private IEnumerable<(string Title, IEnumerable<DescribedValue> Values)> Extremes =>
     [

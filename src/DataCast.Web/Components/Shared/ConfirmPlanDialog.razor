@@ -35,6 +35,10 @@
                     }
                     <tr><td class="mud-text-secondary">@L["Analysis_Aggregation"]</td><td>@L[$"Aggregation_{Plan.Aggregation}"]</td></tr>
                 }
+                @if (Plan.Highlight is { } highlight)
+                {
+                    <tr><td class="mud-text-secondary">@L["Analysis_Highlight"]</td><td>@L[$"Highlight_{highlight}"] (@(Plan.HighlightCount ?? 1))</td></tr>
+                }
             </tbody>
         </MudSimpleTable>
 

@@ -64,6 +64,30 @@ public class ForecastChartSvgTests
         Assert.Equal("Konsumi (MWh)", label.Value);
     }
 
+    // "Which month was highest?" puts a red dot and its period and value on that month, nothing elsewhere.
+    [Fact]
+    public void Marks_the_periods_the_question_asked_about()
+    {
+        System.Globalization.CultureInfo.CurrentCulture = System.Globalization.CultureInfo.InvariantCulture;
+        var output = Output(values: [10, 12, 30, 13, 15, 17]);
+        var plan = new AnalysisPlan { TaskType = Domain.Enums.MlTaskType.Description, DateColumn = "Month", Highlight = Extreme.Highest };
+        var result = new TrainingResult
+        {
+            Description = new DescriptionOutput
+            {
+                DateColumn = "Month",
+                Values = output.History.Select(p => new DescribedValue(p.Period.ToString("yyyy-MM-dd"), p.Value, 1, p.Period)).ToList()
+            }
+        };
+
+        var markers = ForecastChartSvg.Markers(Application.Features.Analyses.AnalysisHighlights.Of(plan, result), plan.Highlight);
+        var svg = XDocument.Parse(ForecastChartSvg.Build(output with { Forecast = [], Backtest = [] }, colors: Colors, markers: markers));
+
+        var dot = Assert.Single(svg.Descendants(Svg + "circle"));
+        Assert.Equal("#D32F2F", (string?)dot.Attribute("fill"));
+        Assert.Equal("Mar 2024: 30", svg.Descendants(Svg + "text").Single(t => (string?)t.Attribute("class") == "marker-label").Value);
+    }
+
     private static ForecastOutput Output(double[] values, double forecast = 20, double spread = 1)
     {
         var start = new DateTime(2024, 1, 1);

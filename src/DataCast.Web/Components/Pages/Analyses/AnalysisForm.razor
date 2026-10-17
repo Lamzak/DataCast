@@ -153,7 +153,17 @@ else
                                         <MudNumericField T="int" @bind-Value="_horizon" Label="@L["Analysis_Horizon"]" HelperText="@L["Analysis_HorizonHint"]"
                                                          Variant="Variant.Outlined" Min="1" Max="TimeSeriesRules.MaxHorizon" />
                                     </MudItem>
-                                </MudGrid>
+                                    <MudItem xs="12" sm="6">
+                                        <MudSelect T="Extreme?" @bind-Value="_highlight" Label="@L["Analysis_Highlight"]" HelperText="@L["Analysis_HighlightHint"]"
+                                                   Clearable="true" Disabled="false" Variant="Variant.Outlined" ToStringFunc="@(e => e is null ? string.Empty : L[$"Highlight_{e}"])">
+                                            <MudSelectItem T="Extreme?" Value="Extreme.Highest">@L["Highlight_Highest"]</MudSelectItem>
+                                            <MudSelectItem T="Extreme?" Value="Extreme.Lowest">@L["Highlight_Lowest"]</MudSelectItem>
+                                        </MudSelect>
+                                    </MudItem>
+                                    <MudItem xs="12" sm="6">
+                                        <MudNumericField T="int" @bind-Value="_highlightCount" Label="@L["Analysis_HighlightCount"]" Variant="Variant.Outlined"
+                                                         Min="1" Max="AnalysisHighlights.MaxCount" Disabled="@(_highlight is null)" />
+                                    </MudItem>                                </MudGrid>
 
                                 @if (HistoryPeriods is { } periods)
                                 {
@@ -216,7 +226,17 @@ else
                                             </MudSelect>
                                         </MudItem>
                                     }
-                                </MudGrid>
+                                    <MudItem xs="12" sm="6">
+                                        <MudSelect T="Extreme?" @bind-Value="_highlight" Label="@L["Analysis_Highlight"]" HelperText="@L["Analysis_HighlightHint"]"
+                                                   Clearable="true" Disabled="@(_dateColumn is null && _groupBy is null)" Variant="Variant.Outlined" ToStringFunc="@(e => e is null ? string.Empty : L[$"Highlight_{e}"])">
+                                            <MudSelectItem T="Extreme?" Value="Extreme.Highest">@L["Highlight_Highest"]</MudSelectItem>
+                                            <MudSelectItem T="Extreme?" Value="Extreme.Lowest">@L["Highlight_Lowest"]</MudSelectItem>
+                                        </MudSelect>
+                                    </MudItem>
+                                    <MudItem xs="12" sm="6">
+                                        <MudNumericField T="int" @bind-Value="_highlightCount" Label="@L["Analysis_HighlightCount"]" Variant="Variant.Outlined"
+                                                         Min="1" Max="AnalysisHighlights.MaxCount" Disabled="@(_highlight is null)" />
+                                    </MudItem>                                </MudGrid>
 
                                 <div class="d-flex justify-end mt-4">
                                     <MudButton Variant="Variant.Filled" Color="Color.Primary" StartIcon="@Icons.Material.Outlined.QueryStats"
