@@ -2,7 +2,7 @@
 
 Master's thesis (Advanced Data Science), written in Albanian: an intelligent platform for data analysis and prediction using Machine Learning and .NET. A non-technical user uploads CSV/Excel, an AI agent proposes business questions, ML.NET trains models (classification, regression, SSA forecasting) and the LLM explains results. Later to become a sellable product.
 
-Full planning context: [docs/SESSION-CONTEXT.md](docs/SESSION-CONTEXT.md). Read it before making architectural decisions. Thesis framing, findings and future work agreed while building: [docs/thesis-notes.md](docs/thesis-notes.md); read it before working on the thesis document, and add to it when new thesis-relevant decisions come up.
+Full planning context: [docs/SESSION-CONTEXT.md](docs/SESSION-CONTEXT.md). Read it before making architectural decisions. Thesis framing, findings and future work agreed while building: [docs/thesis-notes.md](docs/thesis-notes.md); read it before working on the thesis document, and add to it when new thesis-relevant decisions come up. For writing the document, start with [docs/THESIS-WRITING-CONTEXT.md](docs/THESIS-WRITING-CONTEXT.md) (done / noted / to do, template structure) and [docs/thesis-sources.md](docs/thesis-sources.md) (Harvard sources).
 
 ## Non-negotiables
 - The LLM never computes numbers; C# / ML.NET does. The LLM only plans (JSON plan, validated) and explains.
