@@ -16,12 +16,16 @@ Thesis contributions:
    validated JSON plans confirmed by the user, refusal of unanswerable questions (4/4, 0/19 false refusals), the
    number guard catching an invented figure ("81.8% correct"), and the LLM mis-ranking months even with complete
    facts, which moved ranking into C#. Key finding: checking numbers is not enough; the LLM must not sort them either.
-2. **Albanian, a low-resource language:** measured quality of Albanian LLM output in an analytics agent, local vs
-   cloud model compared with a blind review. Little published work exists on LLM analytics in Albanian.
+2. **Albanian, a low-resource language:** an analytics agent that plans from Albanian questions and explains in
+   Albanian, with an ML glossary in the prompt for consistent terms. Little published work exists on LLM analytics
+   in Albanian. (The measured local vs cloud blind review is deferred, see "Side finding" below; without it, do not
+   claim measured language quality.)
 3. **Honest ML for non-experts:** every model is compared with a naive baseline (AutoML above it in 10/10 prediction
    cases; forecasting 10.6% average MAPE vs 13.0% for SSA alone), warnings on in-sample scoring, and meaningless
    setups refused (dates as inputs, target leakage).
-4. **A case study on Kosovo data** (ASK electricity, trade and other public datasets).
+4. **A case study on Kosovo data** (ASK electricity, trade and other public datasets). Deferred on 2026-10-20
+   unless the mentor requires it (see "Planned before the defense"); until then drop it from the list or keep it as
+   examples only (the ASK electricity and Kosovo trade forecasts already exist in the evaluation).
 
 Social value (potential; the usability sessions are what would back it):
 - Data analysis for those without a data scientist: small businesses, municipalities, schools, NGOs in Kosovo and
@@ -106,11 +110,24 @@ DataCast answers three kinds of business question, which also fills the "Analiz√
   training part, never the test periods, otherwise the reported errors would be optimistic. Honest caveat: the
   validation choice matched the better method on the test periods in 6/9 series; for Quebec car sales it picked
   seasonal naive (10.8%) when SSA would have done better (6.9%), because a short validation window is noisy.
-- Agent: plan accuracy per model (`evaluation/agent-plans/`, `evaluation/llm-comparison.md`).
+- Agent: plan accuracy per model (`evaluation/agent-plans/`, `evaluation/llm-comparison.md`). Rerun on 2026-10-20
+  with the current plan prompt (after the 2026-10-17 change): gemma4:31b still 23/23 fully correct, 4/4 refusals,
+  0/23 false refusals. These are the final planner numbers to quote.
 
 ## Side finding: local vs cloud LLM (a subsection of Chapter 5, not the main topic)
 
-Agreed framing: a design decision taken during development and backed by measurement, not an LLM benchmark. Keep it
+**Status 2026-10-20: deferred, not in the thesis for now.** The user's view: the cloud model winning is expected
+(a typical business has no hardware for a large model), so the section adds little. Revisit only if the document
+needs more content once drafted. Consequences:
+- The blind review (`evaluation/llm-review/review-sheet.md`) is not needed and stays unfilled.
+- Chapter 3 still needs one paragraph justifying the model choice: gemma3:4b was tried locally, was slow on a CPU
+  and failed real questions (forecast exports for an electricity question, target leakage); only the profile is
+  sent, so the cloud costs no privacy; a local model stays a configurable option. Running large models locally
+  depends on a GPU, not the CPU.
+- If revisited, the non-obvious part is not "cloud wins" but that the small model with the safeguards planned almost
+  as well (18/19 vs 19/19) and lost accuracy (15/19) once the refusal rule was added.
+
+Agreed framing (if revisited): a design decision taken during development and backed by measurement, not an LLM benchmark. Keep it
 to 2-4 pages and two models.
 
 - Models: `gemma3:4b` locally (Ollama in Docker, CPU only, 12 logical CPUs) vs `gemma4:31b` on Ollama Cloud. Same
@@ -229,6 +246,9 @@ Draft paragraph for the tenancy item, to edit:
 
 ## Planned before the defense
 
+**Status 2026-10-20:** the Kosovo case study and the usability study are skipped unless the mentor asks for them as
+mandatory. Without the usability study, keep the social value framed as potential (as above).
+
 - **Kosovo case study** (Chapter 5 subsection, not UI): how DataCast handles real ASK statistics files (title rows,
   wide period tables, footnotes) and the Kosovo trade and electricity forecasts, in `evaluation/kosovo-case-study.md`.
 - **Alpha testing / usability study** (real users, Chapter 5): 5-8 non-technical participants, three tasks (upload a
@@ -251,5 +271,6 @@ Draft paragraph for the tenancy item, to edit:
 
 - Agreed approach (SESSION-CONTEXT section 12): Claude drafts from real results and notes; the user reviews, edits
   and learns it for the defense. Disclose AI use in the methodology or preface; no detector-evasion.
-- Pending from the user: blind review scores in `evaluation/llm-review/review-sheet.md`, then
-  `dotnet run --project tools/DataCast.Evaluation -- llm-comparison report`.
+- Nothing blocks drafting (2026-10-20): agent-plans is rerun, the blind review is not needed while the local vs
+  cloud section is deferred, and the Kosovo case study and usability study are skipped unless the mentor requires
+  them.
