@@ -69,6 +69,8 @@ public static class AgentPrompts
          "aggregation": "Description and Forecasting: Sum for totals (sales, quantities), Mean for averages (prices, rates)",
          "highlight": "Description by period or group, and Forecasting: Highest or Lowest when the question asks for the top or bottom one to three (which month was highest, the 3 lowest years), otherwise null",
          "highlightCount": "with highlight: how many the question asks for, 1 to 3, otherwise null",
+         "highlightFrom": "with highlight: first day (YYYY-MM-DD) of the year or period the question limits the answer to (the 3 highest months of 2027: 2027-01-01), otherwise null",
+         "highlightTo": "with highlight: last day (YYYY-MM-DD) of that period (2027-12-31), otherwise null",
          "reasoning": "one sentence explaining the choice, written in {{LanguageName(language)}}"}
         """;
     public static string Explain(string facts) =>

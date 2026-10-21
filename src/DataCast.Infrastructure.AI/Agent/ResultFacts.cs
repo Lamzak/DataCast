@@ -88,19 +88,27 @@ internal static class ResultFacts
         facts.AppendLine($"Highest forecast: {Period(ranked[0].Period, forecast.Frequency, plan.Language)} with {Number(ranked[0].Value)}. " +
                          $"Lowest forecast: {Period(forecast.Forecast.MinBy(p => p.Value)!.Period, forecast.Frequency, plan.Language)} with {Number(forecast.Forecast.Min(p => p.Value))}.");
 
-        AppendHighlights(facts, plan, result, h => Period(h.Period!.Value, forecast.Frequency, plan.Language), h => Number(h.Value));
+        AppendHighlights(facts, plan, result, h => Period(h.Period!.Value, forecast.Frequency, plan.Language), h => Number(h.Value),
+            d => Period(d, forecast.Frequency, plan.Language));
     }
 
     // The periods or groups the question singles out, picked in C#; the chart marks the same ones.
     private static void AppendHighlights(StringBuilder facts, AnalysisPlan plan, TrainingResult result,
-        Func<HighlightedValue, string> name, Func<HighlightedValue, string> value)
+        Func<HighlightedValue, string> name, Func<HighlightedValue, string> value, Func<DateTime, string> period)
     {
         var highlighted = AnalysisHighlights.Of(plan, result);
         if (highlighted.Count == 0)
             return;
 
         var which = plan.Highlight == Extreme.Highest ? "highest" : "lowest";
-        facts.AppendLine($"Answer to the question (the {which} {highlighted.Count}): " +
+        var window = (plan.HighlightFrom, plan.HighlightTo) switch
+        {
+            ({ } from, { } to) => $" from {period(from)} to {period(to)}",
+            ({ } from, null) => $" from {period(from)}",
+            (null, { } to) => $" up to {period(to)}",
+            _ => string.Empty
+        };
+        facts.AppendLine($"Answer to the question (the {which} {highlighted.Count}{window}): " +
                          string.Join(", ", highlighted.Select(h => $"{name(h)} ({value(h)})")) + ". These are marked on the chart.");
     }
 
@@ -145,7 +153,8 @@ internal static class ResultFacts
         string Name(string label, DateTime? period) =>
             period is { } p && description.DateColumn is not null ? Period(p, description.Frequency, plan.Language) : label;
 
-        AppendHighlights(facts, plan, result, h => Name(h.Label, h.Period), h => Value(new DescribedValue(h.Label, h.Value, 0, h.Period)));
+        AppendHighlights(facts, plan, result, h => Name(h.Label, h.Period), h => Value(new DescribedValue(h.Label, h.Value, 0, h.Period)),
+            d => Period(d, description.Frequency, plan.Language));
 
         var ranked = description.Values.OrderByDescending(v => v.Value).ToList();
         if (ranked.Count > 0)

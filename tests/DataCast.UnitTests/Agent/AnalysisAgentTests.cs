@@ -293,6 +293,62 @@ public class AnalysisAgentTests
         Assert.Null(plan.Highlight);
     }
 
+    // "The 3 highest months of 2026" limits the marks to 2026, and the forecast is extended to reach the end of it.
+    [Fact]
+    public async Task Limits_the_marks_to_the_period_the_question_asks_about()
+    {
+        var planner = new FakeChatClient(
+            """{"taskType": "Forecasting", "targetColumn": "Sales", "dateColumn": "Month", "horizon": 6, "highlight": "Highest", "highlightCount": 3, "highlightFrom": "2026-01-01", "highlightTo": "2026-12-31"}""");
+
+        var plan = (await Agent(planner).PlanAsync("sales", SalesProfile, "?", "sq", Ct)).Value.Plan;
+
+        Assert.Equal((new DateTime(2026, 1, 1), new DateTime(2026, 12, 31)), (plan.HighlightFrom!.Value, plan.HighlightTo!.Value));
+        Assert.Equal(24, plan.Horizon);
+    }
+
+    // Small models write a year or a month instead of full dates; a reversed window is ignored.
+    [Theory]
+    [InlineData("\"2026\"", "\"2026\"", "2026-01-01", "2026-12-31")]
+    [InlineData("\"2026-03\"", "\"2026-03\"", "2026-03-01", "2026-03-31")]
+    [InlineData("\"2026-12-31\"", "\"2026-01-01\"", null, null)]
+    [InlineData("null", "null", null, null)]
+    public async Task Reads_the_period_in_several_forms(string from, string to, string? expectedFrom, string? expectedTo)
+    {
+        var planner = new FakeChatClient(
+            $$"""{"taskType": "Description", "targetColumn": "Sales", "dateColumn": "Month", "highlight": "Lowest", "highlightCount": 1, "highlightFrom": {{from}}, "highlightTo": {{to}}}""");
+
+        var plan = (await Agent(planner).PlanAsync("sales", SalesProfile, "?", "sq", Ct)).Value.Plan;
+
+        Assert.Equal((Date(expectedFrom), Date(expectedTo)), (plan.HighlightFrom, plan.HighlightTo));
+    }
+
+    // Asked for the top months of 2027, the answer must not reach into December 2026 or January 2028.
+    [Fact]
+    public void Answers_only_from_the_period_asked_about()
+    {
+        double[] values = [500, 900, 700, 300, 650, 200, 200, 200, 200, 200, 200, 200, 200, 600, 950];
+        var result = new TrainingResult
+        {
+            TaskType = MlTaskType.Forecasting,
+            Forecast = new ForecastOutput
+            {
+                Frequency = TimeFrequency.Monthly,
+                Forecast = values.Select((v, i) => new ForecastPoint(new DateTime(2026, 11, 1).AddMonths(i), v, v - 10, v + 10)).ToList()
+            }
+        };
+        var plan = new AnalysisPlan
+        {
+            TaskType = MlTaskType.Forecasting, TargetColumn = "Konsumi", Highlight = Extreme.Highest, HighlightCount = 3,
+            HighlightFrom = new DateTime(2027, 1, 1), HighlightTo = new DateTime(2027, 12, 31)
+        };
+
+        var facts = ResultFacts.Format("Cilët tre muaj të vitit 2027 do të kenë konsumin më të lartë?", plan, result);
+
+        Assert.Contains("Answer to the question (the highest 3 from janar 2027 to dhjetor 2027): janar 2027 (700), mars 2027 (650), dhjetor 2027 (600).", facts);
+    }
+
+    private static DateTime? Date(string? value) => value is null ? null : DateTime.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+
     // A question about electricity asked of the trade data: the model refuses instead of picking another column.
     [Fact]
     public async Task Stops_when_the_data_cannot_answer_the_question()

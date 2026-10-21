@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.Text.Json;
 using DataCast.Application.Common.Models;
 using DataCast.Application.Features.Analyses;
@@ -25,6 +26,8 @@ internal static class PlanNormalizer
         string? Aggregation,
         string? Highlight,
         JsonElement? HighlightCount,
+        string? HighlightFrom,
+        string? HighlightTo,
         string? Reasoning);
 
     // Plan: null with Problems when the answer cannot be read, or with Unanswerable (the model's reason) when the data
@@ -135,7 +138,7 @@ internal static class PlanNormalizer
             ? f
             : date is not null ? TimeSeriesRules.SuggestFrequency(date) : TimeFrequency.Monthly;
 
-        return WithHighlight(new AnalysisPlan
+        var plan = WithHighlight(new AnalysisPlan
         {
             TaskType = MlTaskType.Forecasting,
             TargetColumn = target,
@@ -145,6 +148,14 @@ internal static class PlanNormalizer
             Horizon = ReadHorizon(response.Horizon) ?? TimeSeriesRules.SuggestHorizon(frequency),
             Reasoning = response.Reasoning?.Trim()
         }, response);
+
+        // The forecast has to reach the period the question asks about, or there is nothing in it to mark.
+        if (plan.HighlightTo is { } to && date is not null && to > date.Max)
+        {
+            var needed = TimeSeriesRules.PeriodCount(date.Max, to, frequency) - 1;
+            plan = plan with { Horizon = Math.Min(Math.Max(plan.Horizon ?? 0, needed), TimeSeriesRules.MaxHorizon) };
+        }
+        return plan;
     }
 
     // Marks only what the question singles out: one to three periods or groups. Larger counts are ranges, not marked.
@@ -154,7 +165,29 @@ internal static class PlanNormalizer
             return plan;
 
         var count = ReadHorizon(response.HighlightCount) ?? 1;
-        return count is >= 1 and <= AnalysisHighlights.MaxCount ? plan with { Highlight = extreme, HighlightCount = count } : plan;
+        if (count is < 1 or > AnalysisHighlights.MaxCount)
+            return plan;
+
+        var (from, to) = (ReadDate(response.HighlightFrom, end: false), ReadDate(response.HighlightTo, end: true));
+        if (from > to)
+            (from, to) = (null, null);
+        return plan with { Highlight = extreme, HighlightCount = count, HighlightFrom = from, HighlightTo = to };
+    }
+
+    // "2027" is the whole year and "2027-03" the whole month; end picks their last day instead of the first.
+    private static DateTime? ReadDate(string? value, bool end)
+    {
+        var text = NullIfEmpty(value);
+        if (text is null)
+            return null;
+
+        if (text.Length == 4 && int.TryParse(text, out var year) && year is > 1900 and < 2200)
+            return end ? new DateTime(year, 12, 31) : new DateTime(year, 1, 1);
+
+        if (DateTime.TryParseExact(text, "yyyy-MM", CultureInfo.InvariantCulture, DateTimeStyles.None, out var month))
+            return end ? month.AddMonths(1).AddDays(-1) : month;
+
+        return DateTime.TryParseExact(text, "yyyy-MM-dd", CultureInfo.InvariantCulture, DateTimeStyles.None, out var day) ? day : null;
     }
 
     // Small models write counts as 12, "12" or "12 months".

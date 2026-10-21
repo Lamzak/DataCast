@@ -62,6 +62,8 @@ public partial class AnalysisForm
     private string? _groupBy;
     private Extreme? _highlight;
     private int _highlightCount = 1;
+    // Carried over from the agent's plan; the Advanced form has no fields for the window.
+    private DateTime? _highlightFrom, _highlightTo;
 
     private static string Language => CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "en" ? "en" : "sq";
 
@@ -224,6 +226,7 @@ public partial class AnalysisForm
         _groupBy = plan.GroupBy;
         _highlight = plan.Highlight;
         _highlightCount = plan.HighlightCount ?? 1;
+        (_highlightFrom, _highlightTo) = (plan.HighlightFrom, plan.HighlightTo);
     }
 
     private void SelectTarget(string target)
@@ -307,7 +310,7 @@ public partial class AnalysisForm
 
         // Marks only apply to breakdowns and forecasts.
         if (_highlight is { } extreme && AnalysisHighlights.Supports(plan))
-            plan = plan with { Highlight = extreme, HighlightCount = _highlightCount };
+            plan = plan with { Highlight = extreme, HighlightCount = _highlightCount, HighlightFrom = _highlightFrom, HighlightTo = _highlightTo };
 
         return CreateAsync(_question, plan);
     }

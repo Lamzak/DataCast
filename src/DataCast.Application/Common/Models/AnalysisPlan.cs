@@ -25,6 +25,11 @@ public sealed record AnalysisPlan
     public Extreme? Highlight { get; init; }
     public int? HighlightCount { get; init; }
 
+    // With Highlight: the period the question limits the answer to ("the 3 highest months of 2027"), first and last
+    // day inclusive; null means every period.
+    public DateTime? HighlightFrom { get; init; }
+    public DateTime? HighlightTo { get; init; }
+
     // The agent's explanation of why it chose this plan.
     public string? Reasoning { get; init; }
 

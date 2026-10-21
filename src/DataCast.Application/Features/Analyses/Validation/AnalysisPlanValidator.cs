@@ -47,8 +47,14 @@ public sealed class AnalysisPlanValidator : AbstractValidator<PlanValidationInpu
         When(x => x.Plan.TaskType is not (MlTaskType.Forecasting or MlTaskType.Description), FeatureRules);
 
         RuleFor(x => x.Plan)
-            .Must(p => AnalysisHighlights.Supports(p) && p.HighlightCount is null or (>= 1 and <= AnalysisHighlights.MaxCount))
+            .Must(p => AnalysisHighlights.Supports(p) && p.HighlightCount is null or (>= 1 and <= AnalysisHighlights.MaxCount)
+                       && !(p.HighlightFrom > p.HighlightTo))
             .When(x => x.Plan.Highlight is not null)
+            .WithError(AnalysisErrors.HighlightInvalid);
+
+        RuleFor(x => x.Plan)
+            .Must(p => p.Highlight is not null)
+            .When(x => x.Plan.HighlightFrom is not null || x.Plan.HighlightTo is not null)
             .WithError(AnalysisErrors.HighlightInvalid);
     }
 

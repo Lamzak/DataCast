@@ -88,6 +88,40 @@ public class ForecastChartSvgTests
         Assert.Equal("Mar 2024: 30", svg.Descendants(Svg + "text").Single(t => (string?)t.Attribute("class") == "marker-label").Value);
     }
 
+    // Three marks on neighbouring months used to print their labels on top of each other.
+    [Fact]
+    public void Keeps_the_labels_of_neighbouring_marks_apart()
+    {
+        var output = Output(values: [10, 12, 11, 13, 15, 17]);
+        var markers = output.Forecast.Select(p => new ChartMarker(p.Period, Below: false)).ToList();
+
+        var labels = XDocument.Parse(ForecastChartSvg.Build(output, colors: Colors, markers: markers))
+            .Descendants(Svg + "text").Where(t => (string?)t.Attribute("class") == "marker-label")
+            .Select(t => (Box: Box(t), Y: Number(t, "y")))
+            .ToList();
+
+        Assert.Equal(3, labels.Count);
+        Assert.All(labels, l => Assert.InRange(l.Y, 12, 300 - 32));
+        foreach (var a in labels)
+            foreach (var b in labels.Where(b => b != a))
+                Assert.False(a.Box.X1 < b.Box.X2 && b.Box.X1 < a.Box.X2 && Math.Abs(a.Y - b.Y) < 15, $"labels at y {a.Y} and {b.Y} overlap");
+    }
+
+    // The horizontal extent of a label, estimated like the chart does (about 7 units per character).
+    private static (double X1, double X2) Box(XElement text)
+    {
+        var (x, width) = (Number(text, "x"), text.Value.Length * 7.0);
+        return (string?)text.Attribute("text-anchor") switch
+        {
+            "start" => (x, x + width),
+            "end" => (x - width, x),
+            _ => (x - width / 2, x + width / 2)
+        };
+    }
+
+    private static double Number(XElement element, string attribute) =>
+        double.Parse((string)element.Attribute(attribute)!, System.Globalization.CultureInfo.InvariantCulture);
+
     private static ForecastOutput Output(double[] values, double forecast = 20, double spread = 1)
     {
         var start = new DateTime(2024, 1, 1);

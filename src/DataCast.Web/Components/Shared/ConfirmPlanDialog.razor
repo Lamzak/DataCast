@@ -37,7 +37,7 @@
                 }
                 @if (Plan.Highlight is { } highlight)
                 {
-                    <tr><td class="mud-text-secondary">@L["Analysis_Highlight"]</td><td>@L[$"Highlight_{highlight}"] (@(Plan.HighlightCount ?? 1))</td></tr>
+                    <tr><td class="mud-text-secondary">@L["Analysis_Highlight"]</td><td>@L[$"Highlight_{highlight}"] (@(Plan.HighlightCount ?? 1))@HighlightWindow</td></tr>
                 }
             </tbody>
         </MudSimpleTable>
@@ -85,6 +85,13 @@
 
     // Set when the question was asked in the other section: the result is saved where it belongs.
     [Parameter] public AnalysisSection? MovesTo { get; set; }
+
+    // The period the marks are limited to, e.g. " · jan 2027 – dhj 2027".
+    private string HighlightWindow => (Plan.HighlightFrom, Plan.HighlightTo) switch
+    {
+        ({ } from, { } to) => $" · {Formatters.Period(from, Plan.Frequency ?? TimeFrequency.Monthly, shortMonth: true)} – {Formatters.Period(to, Plan.Frequency ?? TimeFrequency.Monthly, shortMonth: true)}",
+        _ => string.Empty
+    };
 
     public enum PlanDecision
     {

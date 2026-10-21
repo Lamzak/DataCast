@@ -23,10 +23,15 @@ public static class AnalysisHighlights
         var candidates = result.Forecast is { } forecast
             ? forecast.Forecast.Select(p => new HighlightedValue(p.Period.ToString("yyyy-MM-dd"), p.Value, p.Period))
             : result.Description?.Values.Select(v => new HighlightedValue(v.Label, v.Value, v.Period)) ?? [];
+        candidates = candidates.Where(v => InWindow(plan, v.Period));
 
         var ordered = extreme == Extreme.Highest
             ? candidates.OrderByDescending(v => v.Value)
             : candidates.OrderBy(v => v.Value);
         return ordered.Take(Math.Clamp(plan.HighlightCount ?? 1, 1, MaxCount)).ToList();
     }
+
+    // Groups have no period, so a window only narrows periods.
+    public static bool InWindow(AnalysisPlan plan, DateTime? period) =>
+        period is not { } p || (plan.HighlightFrom is not { } from || p >= from) && (plan.HighlightTo is not { } to || p <= to);
 }

@@ -18,6 +18,8 @@ public static class ForecastChartSvg
 {
     private const double Width = 800, Height = 300, Left = 76, Right = 16, Top = 12, Bottom = 32;
     private const int MaxAxisLabelLength = 48;
+    // Marker labels: about 7 units per character of 12 px bold text, and one line of height.
+    private const double LabelCharWidth = 7, LabelHeight = 15;
 
     // AxisLabel names what the values are, e.g. "Konsumi i energjisë Elektrike (MWh)"; it runs up the left edge.
     public static string Build(ForecastOutput output, string? axisLabel = null, ChartColors? colors = null, IReadOnlyList<ChartMarker>? markers = null)
@@ -75,20 +77,21 @@ public static class ForecastChartSvg
 
         var valueAt = history.Select(p => (p.Period, p.Value)).Concat(forecast.Select(p => (p.Period, p.Value)))
             .GroupBy(p => p.Period).ToDictionary(g => g.Key, g => g.Last().Value);
-        foreach (var marker in markers ?? [])
+        var placed = new List<(double X1, double X2, double Y)>();
+        foreach (var marker in (markers ?? []).Where(m => indexOf.ContainsKey(m.Period)).OrderBy(m => indexOf[m.Period]))
         {
-            if (!indexOf.TryGetValue(marker.Period, out var index))
-                continue;
-
-            var (x, y) = (X(index), Y(valueAt[marker.Period]));
+            var (x, y) = (X(indexOf[marker.Period]), Y(valueAt[marker.Period]));
             svg.Append($"<circle cx=\"{F(x)}\" cy=\"{F(y)}\" r=\"6\" class=\"marker\"")
                .Append(colors is null ? "" : $" fill=\"{colors.Marker}\" stroke=\"#FFFFFF\" stroke-width=\"2\"").Append(" />");
 
-            // Above the dot for highs and below for lows, unless the chart edge is in the way.
-            var below = marker.Below ? y + 22 <= Height - Bottom : y - 18 < Top;
             var anchor = x < Left + 70 ? "start" : x > Width - Right - 70 ? "end" : "middle";
             var text = $"{Formatters.Period(marker.Period, output.Frequency, shortMonth: true)}: {Formatters.Number(valueAt[marker.Period])}";
-            svg.Append($"<text x=\"{F(x)}\" y=\"{F(below ? y + 20 : y - 12)}\" text-anchor=\"{anchor}\" class=\"marker-label\"")
+            var width = text.Length * LabelCharWidth;
+            var (x1, x2) = anchor switch { "start" => (x, x + width), "end" => (x - width, x), _ => (x - width / 2, x + width / 2) };
+            var labelY = LabelY(x1, x2, y, marker.Below, placed);
+            placed.Add((x1, x2, labelY));
+
+            svg.Append($"<text x=\"{F(x)}\" y=\"{F(labelY)}\" text-anchor=\"{anchor}\" class=\"marker-label\"")
                .Append(colors is null ? "" : $" fill=\"{colors.Marker}\" font-size=\"12\" font-weight=\"bold\" font-family=\"Arial\"")
                .Append($">{WebUtility.HtmlEncode(text)}</text>");
         }
@@ -103,6 +106,25 @@ public static class ForecastChartSvg
         }
 
         return svg.Append("</svg>").ToString();
+    }
+
+    // Above the dot for highs and below for lows; a label that would cover an earlier one moves a line further out,
+    // and to the other side of the dot when the chart edge is in the way.
+    private static double LabelY(double x1, double x2, double dotY, bool below, List<(double X1, double X2, double Y)> placed)
+    {
+        bool Free(double y) => y >= Top + 10 && y <= Height - Bottom
+                               && !placed.Any(p => x1 < p.X2 + 4 && p.X1 < x2 + 4 && Math.Abs(p.Y - y) < LabelHeight);
+
+        foreach (var side in below ? new[] { 1, -1 } : [-1, 1])
+        {
+            for (var step = 0; step < 4; step++)
+            {
+                var y = side < 0 ? dotY - 12 - step * LabelHeight : dotY + 20 + step * LabelHeight;
+                if (Free(y))
+                    return y;
+            }
+        }
+        return below ? dotY + 20 : dotY - 12;
     }
 
     public static IReadOnlyList<ChartMarker> Markers(IReadOnlyList<HighlightedValue> highlighted, Extreme? extreme) =>
