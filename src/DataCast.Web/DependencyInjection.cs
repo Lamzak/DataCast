@@ -1,5 +1,7 @@
+using DataCast.Application.Common.Interfaces;
 using DataCast.Web.Common;
 using DataCast.Web.Components.Account;
+using DataCast.Web.Emails;
 using DataCast.Web.Reports;
 using Microsoft.AspNetCore.Components.Authorization;
 using Microsoft.AspNetCore.Components.Server.Circuits;
@@ -63,5 +65,6 @@ public static class DependencyInjection
         services.AddScoped<AuthenticationStateProvider, RevalidatingIdentityStateProvider>();
         services.AddScoped<CircuitHandler, UserCircuitHandler>();
         services.AddScoped<AccountSignIn>();
+        services.AddScoped<IAccountEmails, AccountEmails>();
     }
 }

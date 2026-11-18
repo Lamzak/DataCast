@@ -9,6 +9,10 @@ public static class AccountRules
     public const int MaxCompanyNameLength = 200;
     public const int MaxEmailLength = 256;
     public static readonly TimeSpan InvitationLifetime = TimeSpan.FromDays(7);
+    public static readonly TimeSpan ResetLinkLifetime = TimeSpan.FromHours(2);
+
+    // One reset email per account in this window, so the form cannot be used to flood someone's inbox.
+    public static readonly TimeSpan ResetEmailInterval = TimeSpan.FromMinutes(2);
 
     public static IRuleBuilderOptions<T, string> ValidEmail<T>(this IRuleBuilder<T, string> rule) =>
         rule.Must(IsEmail).WithError(AccountErrors.EmailInvalid);

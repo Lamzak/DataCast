@@ -4,9 +4,12 @@ using DataCast.Application.Features.Accounts;
 using DataCast.Application.Features.Members;
 using DataCast.Domain.Entities;
 using DataCast.Domain.Enums;
+using System.Text;
 using DataCast.Infrastructure.Persistence;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.WebUtilities;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Caching.Memory;
 
 namespace DataCast.Infrastructure.Identity;
 
@@ -15,7 +18,8 @@ namespace DataCast.Infrastructure.Identity;
 internal sealed class AccountService(
     UserManager<AppUser> users,
     AppDbContext context,
-    IDbContextFactory<AppDbContext> contexts)
+    IDbContextFactory<AppDbContext> contexts,
+    IMemoryCache cache)
     : IAccountService
 {
     public async Task<Result<string>> RegisterAsync(string companyName, string email, string password, CancellationToken cancellationToken)
@@ -58,6 +62,45 @@ internal sealed class AccountService(
         await OpenInvitations(token)
             .Join(context.Companies, i => i.CompanyId, c => c.Id, (i, c) => new InvitationInfo(c.Name, i.Email, i.ExpiresAt))
             .FirstOrDefaultAsync(cancellationToken);
+
+    public async Task<PasswordReset?> CreatePasswordResetAsync(string email, CancellationToken cancellationToken)
+    {
+        var user = await users.FindByEmailAsync(email);
+        if (user is null || cache.TryGetValue(ResetKey(user.Id), out _))
+            return null;
+
+        cache.Set(ResetKey(user.Id), true, AccountRules.ResetEmailInterval);
+        var token = await users.GeneratePasswordResetTokenAsync(user);
+        return new PasswordReset(user.Id, user.Email!, WebEncoders.Base64UrlEncode(Encoding.UTF8.GetBytes(token)));
+    }
+
+    // Identity changes the security stamp, so the account's other sessions are signed out.
+    public async Task<Result<string>> ResetPasswordAsync(string userId, string token, string password, CancellationToken cancellationToken)
+    {
+        var user = await users.FindByIdAsync(userId);
+        var decoded = Decode(token);
+        if (user is null || decoded is null)
+            return AccountErrors.ResetLinkInvalid;
+
+        var reset = await users.ResetPasswordAsync(user, decoded, password);
+        if (!reset.Succeeded)
+            return ToError(reset);
+
+        await users.SetLockoutEndDateAsync(user, null);
+        await users.ResetAccessFailedCountAsync(user);
+        return user.Email!;
+    }
+
+    public async Task<Result<string>> ChangePasswordAsync(
+        string userId, string currentPassword, string newPassword, CancellationToken cancellationToken)
+    {
+        var user = await users.FindByIdAsync(userId);
+        if (user is null)
+            return AccountErrors.CurrentPasswordWrong;
+
+        var changed = await users.ChangePasswordAsync(user, currentPassword, newPassword);
+        return changed.Succeeded ? user.Email! : ToError(changed);
+    }
 
     public async Task<bool> EmailExistsAsync(string email, CancellationToken cancellationToken)
     {
@@ -106,18 +149,38 @@ internal sealed class AccountService(
     private async Task<Result<string>> CreateAsync(AppUser user, string password)
     {
         var created = await users.CreateAsync(user, password);
-        if (created.Succeeded)
-            return user.Id;
+        return created.Succeeded ? user.Id : ToError(created);
+    }
 
-        var codes = created.Errors.Select(e => e.Code).ToList();
+    private static string ResetKey(string userId) => $"password-reset:{userId}";
+
+    private static string? Decode(string token)
+    {
+        try
+        {
+            return Encoding.UTF8.GetString(WebEncoders.Base64UrlDecode(token));
+        }
+        catch (FormatException)
+        {
+            return null;
+        }
+    }
+
+    private static Error ToError(IdentityResult result)
+    {
+        var codes = result.Errors.Select(e => e.Code).ToList();
         if (codes.Any(c => c is "DuplicateUserName" or "DuplicateEmail"))
             return AccountErrors.EmailTaken;
         if (codes.Any(c => c is "InvalidUserName" or "InvalidEmail"))
             return AccountErrors.EmailInvalid;
+        if (codes.Contains("PasswordMismatch"))
+            return AccountErrors.CurrentPasswordWrong;
+        if (codes.Contains("InvalidToken"))
+            return AccountErrors.ResetLinkInvalid;
         if (codes.Contains("PasswordTooShort"))
             return AccountErrors.PasswordTooShort;
         if (codes.Any(c => c.StartsWith("Password", StringComparison.Ordinal)))
             return AccountErrors.PasswordRejected;
-        return Error.Unexpected("Account.CreateFailed", string.Join(", ", codes));
+        return Error.Unexpected("Account.IdentityFailed", string.Join(", ", codes));
     }
 }

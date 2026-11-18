@@ -1273,13 +1273,10 @@
     <value>Fto një koleg</value>
   </data>
   <data name="Members_InviteHint" xml:space="preserve">
-    <value>Krijoni një lidhje ftese dhe dërgojeni vetë te kolegu. Lidhja vlen 7 ditë dhe përdoret vetëm një herë.</value>
+    <value>Kolegu merr me email një lidhje ftese. Lidhja vlen 7 ditë dhe përdoret vetëm një herë.</value>
   </data>
   <data name="Members_CreateInvite" xml:space="preserve">
     <value>Krijo ftesën</value>
-  </data>
-  <data name="Members_LinkReady" xml:space="preserve">
-    <value>Lidhja për {0} është gati. Dërgojeni kolegut me email ose në chat.</value>
   </data>
   <data name="Members_CopyLink" xml:space="preserve">
     <value>Kopjo lidhjen</value>
@@ -1376,5 +1373,122 @@
   </data>
   <data name="Error_Member_InvitationNotFound" xml:space="preserve">
     <value>Kjo ftesë nuk u gjet.</value>
+  </data>
+  <data name="Account_ForgotPassword" xml:space="preserve">
+    <value>Keni harruar fjalëkalimin?</value>
+  </data>
+  <data name="Account_ForgotTitle" xml:space="preserve">
+    <value>Rivendosni fjalëkalimin</value>
+  </data>
+  <data name="Account_ForgotSubtitle" xml:space="preserve">
+    <value>Shkruani email-in e llogarisë. Do t'ju dërgojmë një lidhje për të zgjedhur një fjalëkalim të ri.</value>
+  </data>
+  <data name="Account_SendResetLink" xml:space="preserve">
+    <value>Dërgo lidhjen</value>
+  </data>
+  <data name="Account_ResetSent" xml:space="preserve">
+    <value>Nëse ekziston një llogari me këtë email, ju dërguam një lidhje për të zgjedhur një fjalëkalim të ri. Lidhja vlen 2 orë.</value>
+  </data>
+  <data name="Account_BackToLogin" xml:space="preserve">
+    <value>Kthehu te hyrja</value>
+  </data>
+  <data name="Account_ResetTitle" xml:space="preserve">
+    <value>Zgjidhni një fjalëkalim të ri</value>
+  </data>
+  <data name="Account_NewPassword" xml:space="preserve">
+    <value>Fjalëkalimi i ri</value>
+  </data>
+  <data name="Account_ResetButton" xml:space="preserve">
+    <value>Ruaj fjalëkalimin</value>
+  </data>
+  <data name="Account_ResetDone" xml:space="preserve">
+    <value>Fjalëkalimi u ndryshua. Tani mund të hyni me fjalëkalimin e ri.</value>
+  </data>
+  <data name="Account_NewResetLink" xml:space="preserve">
+    <value>Kërko një lidhje të re</value>
+  </data>
+  <data name="Account_ChangePassword" xml:space="preserve">
+    <value>Ndrysho fjalëkalimin</value>
+  </data>
+  <data name="Account_ChangeSubtitle" xml:space="preserve">
+    <value>Pas ndryshimit, llogaria juaj mbyllet në pajisjet e tjera.</value>
+  </data>
+  <data name="Account_CurrentPassword" xml:space="preserve">
+    <value>Fjalëkalimi aktual</value>
+  </data>
+  <data name="Account_ChangeDone" xml:space="preserve">
+    <value>Fjalëkalimi u ndryshua. Ju dërguam edhe një email për këtë.</value>
+  </data>
+  <data name="Account_BackToApp" xml:space="preserve">
+    <value>Kthehu te DataCast</value>
+  </data>
+  <data name="Members_EmailSent" xml:space="preserve">
+    <value>Ftesa u dërgua me email te {0}. Lidhja është edhe këtu, nëse doni ta dërgoni ndryshe:</value>
+  </data>
+  <data name="Members_EmailFailed" xml:space="preserve">
+    <value>Email-i për {0} nuk u dërgua. Dërgojeni vetë këtë lidhje:</value>
+  </data>
+  <data name="Settings_Email" xml:space="preserve">
+    <value>Email-i</value>
+  </data>
+  <data name="Settings_EmailHint" xml:space="preserve">
+    <value>Si dërgohen ftesat dhe lidhjet për fjalëkalimin.</value>
+  </data>
+  <data name="Settings_EmailDelivery" xml:space="preserve">
+    <value>Dërgimi</value>
+  </data>
+  <data name="Settings_EmailSmtp" xml:space="preserve">
+    <value>Përmes serverit SMTP {0}</value>
+  </data>
+  <data name="Settings_EmailFiles" xml:space="preserve">
+    <value>Ruhen si skedarë .eml në {0}; asgjë nuk dërgohet (vetëm për zhvillim)</value>
+  </data>
+  <data name="Settings_EmailFrom" xml:space="preserve">
+    <value>Dërguesi</value>
+  </data>
+  <data name="Email_Invite_Subject" xml:space="preserve">
+    <value>{0} ju fton në DataCast</value>
+  </data>
+  <data name="Email_Invite_Body" xml:space="preserve">
+    <value>Jeni ftuar të bashkoheni me {0} në DataCast, ku kompania juaj analizon të dhënat e veta dhe bën parashikime. Zgjidhni një fjalëkalim për të krijuar llogarinë.</value>
+  </data>
+  <data name="Email_Invite_Button" xml:space="preserve">
+    <value>Pranoje ftesën</value>
+  </data>
+  <data name="Email_Invite_Expiry" xml:space="preserve">
+    <value>Lidhja vlen 7 ditë dhe përdoret vetëm një herë.</value>
+  </data>
+  <data name="Email_Reset_Subject" xml:space="preserve">
+    <value>Rivendosni fjalëkalimin në DataCast</value>
+  </data>
+  <data name="Email_Reset_Body" xml:space="preserve">
+    <value>U kërkua rivendosja e fjalëkalimit për llogarinë tuaj në DataCast. Nëse e kërkuat ju, zgjidhni një fjalëkalim të ri.</value>
+  </data>
+  <data name="Email_Reset_Button" xml:space="preserve">
+    <value>Zgjidh një fjalëkalim të ri</value>
+  </data>
+  <data name="Email_Reset_Expiry" xml:space="preserve">
+    <value>Lidhja vlen 2 orë. Nëse nuk e kërkuat ju, mos bëni asgjë: fjalëkalimi juaj mbetet i njëjtë.</value>
+  </data>
+  <data name="Email_Changed_Subject" xml:space="preserve">
+    <value>Fjalëkalimi juaj në DataCast u ndryshua</value>
+  </data>
+  <data name="Email_Changed_Body" xml:space="preserve">
+    <value>Fjalëkalimi i llogarisë suaj në DataCast sapo u ndryshua.</value>
+  </data>
+  <data name="Email_Changed_Warning" xml:space="preserve">
+    <value>Nëse nuk e ndryshuat ju, rivendoseni menjëherë fjalëkalimin nga faqja e hyrjes dhe njoftoni pronarin e kompanisë.</value>
+  </data>
+  <data name="Email_LinkFallback" xml:space="preserve">
+    <value>Nëse butoni nuk funksionon, kopjoni këtë lidhje në shfletues:</value>
+  </data>
+  <data name="Email_Footer" xml:space="preserve">
+    <value>Ky email u dërgua automatikisht nga DataCast. Mos iu përgjigjni.</value>
+  </data>
+  <data name="Error_Account_ResetLinkInvalid" xml:space="preserve">
+    <value>Kjo lidhje nuk vlen më. Kërkoni një lidhje të re.</value>
+  </data>
+  <data name="Error_Account_CurrentPasswordWrong" xml:space="preserve">
+    <value>Fjalëkalimi aktual nuk është i saktë.</value>
   </data>
 </root>

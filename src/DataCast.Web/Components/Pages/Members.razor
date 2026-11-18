@@ -27,8 +27,8 @@ else
 
             @if (_link is not null)
             {
-                <MudAlert Severity="Severity.Success" Variant="Variant.Outlined" Class="mt-4">
-                    <MudText Typo="Typo.body2">@L["Members_LinkReady", _invitedEmail ?? string.Empty]</MudText>
+                <MudAlert Severity="@(_emailSent ? Severity.Success : Severity.Warning)" Variant="Variant.Outlined" Class="mt-4">
+                    <MudText Typo="Typo.body2">@L[_emailSent ? "Members_EmailSent" : "Members_EmailFailed", _invitedEmail ?? string.Empty]</MudText>
                     <div class="d-flex align-center flex-wrap gap-2 mt-2">
                         <code class="invite-link">@_link</code>
                         <MudButton OnClick="CopyLinkAsync" Size="Size.Small" Variant="Variant.Outlined"

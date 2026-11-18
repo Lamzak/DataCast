@@ -1273,13 +1273,10 @@
     <value>Invite a colleague</value>
   </data>
   <data name="Members_InviteHint" xml:space="preserve">
-    <value>Create an invitation link and send it to your colleague yourself. The link works for 7 days and only once.</value>
+    <value>Your colleague gets an invitation link by email. The link works for 7 days and only once.</value>
   </data>
   <data name="Members_CreateInvite" xml:space="preserve">
     <value>Create invitation</value>
-  </data>
-  <data name="Members_LinkReady" xml:space="preserve">
-    <value>The link for {0} is ready. Send it to your colleague by email or chat.</value>
   </data>
   <data name="Members_CopyLink" xml:space="preserve">
     <value>Copy link</value>
@@ -1376,5 +1373,122 @@
   </data>
   <data name="Error_Member_InvitationNotFound" xml:space="preserve">
     <value>This invitation was not found.</value>
+  </data>
+  <data name="Account_ForgotPassword" xml:space="preserve">
+    <value>Forgot your password?</value>
+  </data>
+  <data name="Account_ForgotTitle" xml:space="preserve">
+    <value>Reset your password</value>
+  </data>
+  <data name="Account_ForgotSubtitle" xml:space="preserve">
+    <value>Enter your account's email. We will send you a link to choose a new password.</value>
+  </data>
+  <data name="Account_SendResetLink" xml:space="preserve">
+    <value>Send link</value>
+  </data>
+  <data name="Account_ResetSent" xml:space="preserve">
+    <value>If an account with this email exists, we have sent it a link to choose a new password. The link works for 2 hours.</value>
+  </data>
+  <data name="Account_BackToLogin" xml:space="preserve">
+    <value>Back to sign in</value>
+  </data>
+  <data name="Account_ResetTitle" xml:space="preserve">
+    <value>Choose a new password</value>
+  </data>
+  <data name="Account_NewPassword" xml:space="preserve">
+    <value>New password</value>
+  </data>
+  <data name="Account_ResetButton" xml:space="preserve">
+    <value>Save password</value>
+  </data>
+  <data name="Account_ResetDone" xml:space="preserve">
+    <value>Your password was changed. You can now sign in with the new password.</value>
+  </data>
+  <data name="Account_NewResetLink" xml:space="preserve">
+    <value>Ask for a new link</value>
+  </data>
+  <data name="Account_ChangePassword" xml:space="preserve">
+    <value>Change password</value>
+  </data>
+  <data name="Account_ChangeSubtitle" xml:space="preserve">
+    <value>After the change, your account is signed out on other devices.</value>
+  </data>
+  <data name="Account_CurrentPassword" xml:space="preserve">
+    <value>Current password</value>
+  </data>
+  <data name="Account_ChangeDone" xml:space="preserve">
+    <value>Your password was changed. We also sent you an email about it.</value>
+  </data>
+  <data name="Account_BackToApp" xml:space="preserve">
+    <value>Back to DataCast</value>
+  </data>
+  <data name="Members_EmailSent" xml:space="preserve">
+    <value>The invitation was emailed to {0}. The link is also here if you want to send it another way:</value>
+  </data>
+  <data name="Members_EmailFailed" xml:space="preserve">
+    <value>The email to {0} could not be sent. Send them this link yourself:</value>
+  </data>
+  <data name="Settings_Email" xml:space="preserve">
+    <value>Email</value>
+  </data>
+  <data name="Settings_EmailHint" xml:space="preserve">
+    <value>How invitations and password links are sent.</value>
+  </data>
+  <data name="Settings_EmailDelivery" xml:space="preserve">
+    <value>Delivery</value>
+  </data>
+  <data name="Settings_EmailSmtp" xml:space="preserve">
+    <value>Through the SMTP server {0}</value>
+  </data>
+  <data name="Settings_EmailFiles" xml:space="preserve">
+    <value>Saved as .eml files in {0}; nothing is sent (development only)</value>
+  </data>
+  <data name="Settings_EmailFrom" xml:space="preserve">
+    <value>Sender</value>
+  </data>
+  <data name="Email_Invite_Subject" xml:space="preserve">
+    <value>{0} invites you to DataCast</value>
+  </data>
+  <data name="Email_Invite_Body" xml:space="preserve">
+    <value>You have been invited to join {0} on DataCast, where your company analyses its data and makes forecasts. Choose a password to create your account.</value>
+  </data>
+  <data name="Email_Invite_Button" xml:space="preserve">
+    <value>Accept the invitation</value>
+  </data>
+  <data name="Email_Invite_Expiry" xml:space="preserve">
+    <value>The link works for 7 days and only once.</value>
+  </data>
+  <data name="Email_Reset_Subject" xml:space="preserve">
+    <value>Reset your DataCast password</value>
+  </data>
+  <data name="Email_Reset_Body" xml:space="preserve">
+    <value>A password reset was requested for your DataCast account. If it was you, choose a new password.</value>
+  </data>
+  <data name="Email_Reset_Button" xml:space="preserve">
+    <value>Choose a new password</value>
+  </data>
+  <data name="Email_Reset_Expiry" xml:space="preserve">
+    <value>The link works for 2 hours. If you did not ask for it, do nothing: your password stays the same.</value>
+  </data>
+  <data name="Email_Changed_Subject" xml:space="preserve">
+    <value>Your DataCast password was changed</value>
+  </data>
+  <data name="Email_Changed_Body" xml:space="preserve">
+    <value>The password of your DataCast account was just changed.</value>
+  </data>
+  <data name="Email_Changed_Warning" xml:space="preserve">
+    <value>If you did not change it, reset your password from the sign-in page right away and tell your company's owner.</value>
+  </data>
+  <data name="Email_LinkFallback" xml:space="preserve">
+    <value>If the button does not work, copy this link into your browser:</value>
+  </data>
+  <data name="Email_Footer" xml:space="preserve">
+    <value>This email was sent automatically by DataCast. Please do not reply.</value>
+  </data>
+  <data name="Error_Account_ResetLinkInvalid" xml:space="preserve">
+    <value>This link is not valid any more. Ask for a new one.</value>
+  </data>
+  <data name="Error_Account_CurrentPasswordWrong" xml:space="preserve">
+    <value>The current password is not correct.</value>
   </data>
 </root>

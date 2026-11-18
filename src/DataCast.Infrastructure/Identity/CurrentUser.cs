@@ -22,6 +22,8 @@ public sealed class CurrentUser(IHttpContextAccessor httpContext) : ICurrentUser
     public Guid? CompanyId => _jobCompanyId
         ?? (Guid.TryParse(Principal?.FindFirstValue(CompanyClaims.CompanyId), out var id) ? id : null);
 
+    public string? CompanyName => _jobCompanyId is null ? Principal?.FindFirstValue(CompanyClaims.CompanyName) : null;
+
     public bool IsOwner => _jobCompanyId is null && Principal?.FindFirstValue(CompanyClaims.Role) == nameof(CompanyRole.Owner);
 
     private ClaimsPrincipal? Principal

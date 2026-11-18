@@ -2,6 +2,7 @@ using System.Text;
 using DataCast.Application.Common.Interfaces;
 using DataCast.Application.Features.Accounts;
 using DataCast.Infrastructure.BackgroundJobs;
+using DataCast.Infrastructure.Email;
 using DataCast.Infrastructure.Files;
 using DataCast.Infrastructure.Identity;
 using DataCast.Infrastructure.Persistence;
@@ -45,6 +46,9 @@ public static class DependencyInjection
         services.AddScoped<IFileStorage, CompanyFileStorage>();
         services.AddScoped<ITabularFileReader, TabularFileReader>();
 
+        services.Configure<EmailOptions>(configuration.GetSection(EmailOptions.SectionName));
+        services.AddSingleton<IEmailSender, SmtpEmailSender>();
+
         services.AddHangfire(config => config
             .SetDataCompatibilityLevel(CompatibilityLevel.Version_180)
             .UseSimpleAssemblyNameTypeSerializer()
@@ -81,6 +85,8 @@ public static class DependencyInjection
             .AddSignInManager()
             .AddDefaultTokenProviders()
             .AddClaimsPrincipalFactory<CompanyClaimsFactory>();
+        services.Configure<DataProtectionTokenProviderOptions>(options => options.TokenLifespan = AccountRules.ResetLinkLifetime);
+        services.AddMemoryCache();
         services.AddScoped<IAccountService, AccountService>();
     }
 

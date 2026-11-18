@@ -16,10 +16,13 @@
         <span>@L["Account_Password"]</span>
         <InputText @bind-Value="Input.Password" type="password" autocomplete="current-password" required />
     </label>
-    <label class="auth-check">
-        <InputCheckbox @bind-Value="Input.RememberMe" />
-        <span>@L["Account_RememberMe"]</span>
-    </label>
+    <div class="auth-row">
+        <label class="auth-check">
+            <InputCheckbox @bind-Value="Input.RememberMe" />
+            <span>@L["Account_RememberMe"]</span>
+        </label>
+        <a href="@AccountRoutes.ForgotPassword.TrimStart('/')">@L["Account_ForgotPassword"]</a>
+    </div>
     <button type="submit" class="auth-button">@L["Account_Login"]</button>
 </EditForm>
 

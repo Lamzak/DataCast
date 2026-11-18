@@ -1,6 +1,7 @@
 using System.Globalization;
 using DataCast.Application.Common.Interfaces;
 using DataCast.Application.Features.Settings.Queries.GetAiStatus;
+using DataCast.Application.Features.Settings.Queries.GetEmailStatus;
 using DataCast.Web.Common;
 using DataCast.Web.Resources;
 using Mediator;
@@ -18,9 +19,17 @@ public partial class Settings
 
     private readonly string _culture = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName;
     private IReadOnlyList<AiRoleStatus>? _statuses;
+    private EmailStatus? _email;
     private bool _checking;
 
-    protected override Task OnInitializedAsync() => CheckAsync();
+    protected override async Task OnInitializedAsync()
+    {
+        var email = await Sender.Send(new GetEmailStatusQuery());
+        if (ResultHandler.Handle(email))
+            _email = email.Value;
+
+        await CheckAsync();
+    }
 
     private async Task CheckAsync()
     {

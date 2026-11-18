@@ -531,6 +531,17 @@ h1:focus-visible {
 .auth-alt { color: var(--auth-muted); font-size: .9rem; margin: 20px 0 0; text-align: center; }
 .auth-page a { color: var(--auth-primary); font-weight: 500; }
 
+.auth-row { align-items: center; display: flex; flex-wrap: wrap; font-size: .875rem; gap: 8px; justify-content: space-between; }
+
+.auth-success {
+    background: color-mix(in srgb, #22C55E 14%, transparent);
+    border-radius: 8px;
+    font-size: .9rem;
+    line-height: 1.5;
+    margin-bottom: 8px;
+    padding: 10px 12px;
+}
+
 .auth-error {
     background: var(--auth-error-bg);
     border-radius: 8px;

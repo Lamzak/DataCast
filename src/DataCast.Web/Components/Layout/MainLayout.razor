@@ -47,6 +47,7 @@
                         </div>
                         <MudDivider />
                         <MudMenuItem Href="members" Icon="@Icons.Material.Outlined.Group">@L["Nav_Members"]</MudMenuItem>
+                        <MudMenuItem Href="@AccountRoutes.ChangePassword.TrimStart('/')" Icon="@Icons.Material.Outlined.Password">@L["Account_ChangePassword"]</MudMenuItem>
                         @* A form post, so signing out carries the antiforgery token. *@
                         <form action="@AccountRoutes.Logout.TrimStart('/')" method="post">
                             <AntiforgeryToken />

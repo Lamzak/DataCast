@@ -16,6 +16,15 @@ public interface IAccountService
     // An open invitation (not used, not expired) for the join page, or null.
     Task<InvitationInfo?> FindInvitationAsync(string token, CancellationToken cancellationToken);
 
+    // A reset token for the account with this email; null when there is none or one was sent minutes ago.
+    Task<PasswordReset?> CreatePasswordResetAsync(string email, CancellationToken cancellationToken);
+
+    // Sets a new password from a reset link and unlocks the account; returns the account's email.
+    Task<Result<string>> ResetPasswordAsync(string userId, string token, string password, CancellationToken cancellationToken);
+
+    // Returns the account's email.
+    Task<Result<string>> ChangePasswordAsync(string userId, string currentPassword, string newPassword, CancellationToken cancellationToken);
+
     Task<bool> EmailExistsAsync(string email, CancellationToken cancellationToken);
 
     Task<IReadOnlyList<MemberDto>> ListMembersAsync(Guid companyId, CancellationToken cancellationToken);

@@ -14,7 +14,7 @@ using MudBlazor;
 
 namespace DataCast.Web.Components.Pages;
 
-// The company's accounts. Owners invite colleagues with a link (there is no email sending yet) and remove members.
+// The company's accounts. Owners invite colleagues (the link is emailed and also shown once) and remove members.
 public partial class Members
 {
     [Inject] private ISender Sender { get; set; } = null!;
@@ -29,6 +29,7 @@ public partial class Members
     private string? _email;
     private string? _invitedEmail;
     private string? _link;
+    private bool _emailSent;
     private bool _busy;
 
     protected override Task OnInitializedAsync() => LoadAsync();
@@ -51,7 +52,8 @@ public partial class Members
                 return;
 
             // The token is only in this link; the database keeps its hash.
-            _link = Navigation.ToAbsoluteUri($"{AccountRoutes.Join.TrimStart('/')}/{result.Value}").ToString();
+            _link = Navigation.ToAbsoluteUri($"{AccountRoutes.Join.TrimStart('/')}/{result.Value.Token}").ToString();
+            _emailSent = result.Value.EmailSent;
             _invitedEmail = email;
             _email = null;
             await LoadAsync();

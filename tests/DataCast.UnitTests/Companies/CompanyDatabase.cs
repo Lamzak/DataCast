@@ -90,6 +90,7 @@ public sealed class CompanyDatabase : IAsyncLifetime
     {
         public string? UserId => userId;
         public Guid? CompanyId => companyId;
+        public string? CompanyName => null;
         public bool IsOwner => false;
     }
 }

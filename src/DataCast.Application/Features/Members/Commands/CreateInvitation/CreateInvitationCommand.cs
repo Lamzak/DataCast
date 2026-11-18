@@ -6,13 +6,17 @@ using Mediator;
 
 namespace DataCast.Application.Features.Members.Commands.CreateInvitation;
 
-// The owner invites a colleague by email. Returns the token for the link; it is shown once and never stored.
-public sealed record CreateInvitationCommand(string Email) : ICommand<Result<string>>;
+// The owner invites a colleague by email. The link goes out by email and is also returned once, so the owner can
+// send it another way when the email fails; only the token's hash is stored.
+public sealed record CreateInvitationCommand(string Email) : ICommand<Result<InvitationCreated>>;
 
-public sealed class CreateInvitationCommandHandler(ICurrentUser user, IAccountService accounts, IBaseRepository<Invitation> invitations)
-    : ICommandHandler<CreateInvitationCommand, Result<string>>
+public sealed record InvitationCreated(string Token, bool EmailSent);
+
+public sealed class CreateInvitationCommandHandler(
+    ICurrentUser user, IAccountService accounts, IAccountEmails emails, IBaseRepository<Invitation> invitations)
+    : ICommandHandler<CreateInvitationCommand, Result<InvitationCreated>>
 {
-    public async ValueTask<Result<string>> Handle(CreateInvitationCommand command, CancellationToken cancellationToken)
+    public async ValueTask<Result<InvitationCreated>> Handle(CreateInvitationCommand command, CancellationToken cancellationToken)
     {
         if (!user.IsOwner)
             return MemberErrors.NotOwner;
@@ -35,6 +39,7 @@ public sealed class CreateInvitationCommandHandler(ICurrentUser user, IAccountSe
             ExpiresAt = DateTime.UtcNow + AccountRules.InvitationLifetime
         }, cancellationToken);
 
-        return token;
+        var sent = await emails.SendInvitationAsync(email, user.CompanyName ?? string.Empty, token, cancellationToken);
+        return new InvitationCreated(token, sent);
     }
 }

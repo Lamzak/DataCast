@@ -7,5 +7,7 @@ public interface ICurrentUser
 
     Guid? CompanyId { get; }
 
+    string? CompanyName { get; }
+
     bool IsOwner { get; }
 }

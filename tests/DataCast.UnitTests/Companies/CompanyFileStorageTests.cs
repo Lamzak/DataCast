@@ -71,6 +71,7 @@ public sealed class CompanyFileStorageTests : IDisposable
     {
         public string? UserId => null;
         public Guid? CompanyId => companyId;
+        public string? CompanyName => null;
         public bool IsOwner => false;
     }
 }

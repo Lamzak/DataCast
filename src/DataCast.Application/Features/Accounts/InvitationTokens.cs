@@ -5,6 +5,9 @@ namespace DataCast.Application.Features.Accounts;
 
 public sealed record InvitationInfo(string CompanyName, string Email, DateTime ExpiresAt);
 
+// The token is already safe to put in a link.
+public sealed record PasswordReset(string UserId, string Email, string Token);
+
 // The link carries a random token; the database keeps only its SHA-256 hash.
 public static class InvitationTokens
 {

@@ -26,6 +26,12 @@ public static class AccountErrors
     public static readonly Error InvitationInvalid =
         Error.NotFound("Account.InvitationInvalid", "This invitation link is not valid any more. Ask for a new one.");
 
+    public static readonly Error ResetLinkInvalid =
+        Error.Validation("Account.ResetLinkInvalid", "This link is not valid any more. Ask for a new one.");
+
+    public static readonly Error CurrentPasswordWrong =
+        Error.Validation("Account.CurrentPasswordWrong", "The current password is not correct.");
+
     public static readonly Error LoginFailed =
         Error.Validation("Account.LoginFailed", "The email or password is not correct.");
 
