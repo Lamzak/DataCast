@@ -1,4 +1,5 @@
 @inherits LayoutComponentBase
+@using DataCast.Infrastructure.Identity
 
 <MudThemeProvider @ref="_themeProvider" Theme="AppTheme.Theme" @bind-IsDarkMode="_isDarkMode" />
 <MudPopoverProvider />
@@ -35,6 +36,28 @@
     <div class="main">
         <header class="topbar">
             <div class="topbar-spacer"></div>
+            <AuthorizeView>
+                <Authorized>
+                    <span class="topbar-company">@context.User.FindFirst(CompanyClaims.CompanyName)?.Value</span>
+                    <MudMenu Icon="@Icons.Material.Outlined.AccountCircle" AriaLabel="@L["Account_Menu"]"
+                             AnchorOrigin="Origin.BottomRight" TransformOrigin="Origin.TopRight">
+                        <div class="user-menu-head">
+                            <MudText Typo="Typo.subtitle2">@context.User.Identity?.Name</MudText>
+                            <MudText Typo="Typo.caption" Class="mud-text-secondary">@context.User.FindFirst(CompanyClaims.CompanyName)?.Value</MudText>
+                        </div>
+                        <MudDivider />
+                        <MudMenuItem Href="members" Icon="@Icons.Material.Outlined.Group">@L["Nav_Members"]</MudMenuItem>
+                        @* A form post, so signing out carries the antiforgery token. *@
+                        <form action="@AccountRoutes.Logout.TrimStart('/')" method="post">
+                            <AntiforgeryToken />
+                            <button type="submit" class="user-menu-logout">
+                                <MudIcon Icon="@Icons.Material.Outlined.Logout" Size="Size.Small" />
+                                <span>@L["Account_Logout"]</span>
+                            </button>
+                        </form>
+                    </MudMenu>
+                </Authorized>
+            </AuthorizeView>
             <MudMenu Icon="@Icons.Material.Filled.Translate" AriaLabel="@L["Language"]">
                 <MudMenuItem OnClick="@(() => SetCulture("sq"))">Shqip</MudMenuItem>
                 <MudMenuItem OnClick="@(() => SetCulture("en"))">English</MudMenuItem>

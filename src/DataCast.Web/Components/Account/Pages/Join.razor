@@ -1,0 +1,30 @@
+@page "/account/join/{Token}"
+
+<PageTitle>@L["Account_JoinTitle"] - @L["AppName"]</PageTitle>
+
+@if (_invitation is null)
+{
+    <h1>@L["Account_JoinTitle"]</h1>
+    <FormErrors Messages="_errors" />
+    <p class="auth-alt"><a href="@AccountRoutes.Login.TrimStart('/')">@L["Account_Login"]</a></p>
+}
+else
+{
+    <h1>@L["Account_JoinCompany", _invitation.CompanyName]</h1>
+    <p class="auth-sub">@L["Account_JoinSubtitle"]</p>
+
+    <FormErrors Messages="_errors" />
+
+    <EditForm Model="Input" method="post" OnSubmit="JoinAsync" FormName="join" class="auth-form">
+        <label>
+            <span>@L["Account_Email"]</span>
+            <input type="email" value="@_invitation.Email" autocomplete="username" readonly />
+        </label>
+        <label>
+            <span>@L["Account_Password"]</span>
+            <InputText @bind-Value="Input.Password" type="password" autocomplete="new-password" minlength="8" required />
+            <small>@L["Account_PasswordHint"]</small>
+        </label>
+        <button type="submit" class="auth-button">@L["Account_JoinButton"]</button>
+    </EditForm>
+}

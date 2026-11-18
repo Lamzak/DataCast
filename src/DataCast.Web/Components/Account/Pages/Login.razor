@@ -1,0 +1,26 @@
+@page "/account/login"
+
+<PageTitle>@L["Account_Login"] - @L["AppName"]</PageTitle>
+
+<h1>@L["Account_LoginTitle"]</h1>
+<p class="auth-sub">@L["Account_LoginSubtitle"]</p>
+
+<FormErrors Messages="_errors" />
+
+<EditForm Model="Input" method="post" OnSubmit="LoginAsync" FormName="login" class="auth-form">
+    <label>
+        <span>@L["Account_Email"]</span>
+        <InputText @bind-Value="Input.Email" type="email" autocomplete="username" required />
+    </label>
+    <label>
+        <span>@L["Account_Password"]</span>
+        <InputText @bind-Value="Input.Password" type="password" autocomplete="current-password" required />
+    </label>
+    <label class="auth-check">
+        <InputCheckbox @bind-Value="Input.RememberMe" />
+        <span>@L["Account_RememberMe"]</span>
+    </label>
+    <button type="submit" class="auth-button">@L["Account_Login"]</button>
+</EditForm>
+
+<p class="auth-alt">@L["Account_NoAccount"] <a href="@AccountRoutes.Register.TrimStart('/')">@L["Account_CreateCompany"]</a></p>

@@ -22,12 +22,9 @@ public static class CultureEndpoints
                     SameSite = SameSiteMode.Lax
                 });
 
-            return Results.LocalRedirect(IsLocalPath(redirectUri) ? redirectUri! : "/");
+            return Results.LocalRedirect(LocalUrls.IsLocalPath(redirectUri) ? redirectUri! : "/");
         });
 
         return app;
     }
-
-    private static bool IsLocalPath(string? path) =>
-        !string.IsNullOrEmpty(path) && path[0] == '/' && !path.StartsWith("//") && !path.StartsWith("/\\");
 }

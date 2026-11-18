@@ -1,5 +1,9 @@
 using DataCast.Web.Common;
+using DataCast.Web.Components.Account;
 using DataCast.Web.Reports;
+using Microsoft.AspNetCore.Components.Authorization;
+using Microsoft.AspNetCore.Components.Server.Circuits;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Localization;
 using MudBlazor.Services;
 using QuestPDF.Infrastructure;
@@ -14,6 +18,8 @@ public static class DependencyInjection
             .AddInteractiveServerComponents();
 
         services.AddMudServices();
+
+        AddAuthentication(services);
 
         services.AddLocalization();
         services.Configure<RequestLocalizationOptions>(options =>
@@ -35,5 +41,27 @@ public static class DependencyInjection
         services.AddScoped<AnalysisPdfReport>();
 
         return services;
+    }
+
+    // Cookie sign-in; the cookie carries the company claims, which the circuit hands to CurrentUser.
+    private static void AddAuthentication(IServiceCollection services)
+    {
+        services.AddAuthentication(IdentityConstants.ApplicationScheme).AddIdentityCookies();
+        services.ConfigureApplicationCookie(options =>
+        {
+            options.LoginPath = AccountRoutes.Login;
+            options.AccessDeniedPath = AccountRoutes.Login;
+            options.ExpireTimeSpan = TimeSpan.FromDays(14);
+            options.SlidingExpiration = true;
+        });
+
+        // A removed member loses access at the next check instead of when the cookie expires.
+        services.Configure<SecurityStampValidatorOptions>(options => options.ValidationInterval = AccountRoutes.RevalidationInterval);
+
+        services.AddAuthorization();
+        services.AddCascadingAuthenticationState();
+        services.AddScoped<AuthenticationStateProvider, RevalidatingIdentityStateProvider>();
+        services.AddScoped<CircuitHandler, UserCircuitHandler>();
+        services.AddScoped<AccountSignIn>();
     }
 }

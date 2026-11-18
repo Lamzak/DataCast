@@ -1203,4 +1203,178 @@
   <data name="Error_Analysis_HighlightInvalid" xml:space="preserve">
     <value>Only one to three periods or groups can be marked, in a breakdown by period or group, or in a forecast.</value>
   </data>
+  <data name="Account_Login" xml:space="preserve">
+    <value>Sign in</value>
+  </data>
+  <data name="Account_LoginTitle" xml:space="preserve">
+    <value>Welcome back</value>
+  </data>
+  <data name="Account_LoginSubtitle" xml:space="preserve">
+    <value>Sign in to see your company's data and analyses.</value>
+  </data>
+  <data name="Account_Email" xml:space="preserve">
+    <value>Email</value>
+  </data>
+  <data name="Account_Password" xml:space="preserve">
+    <value>Password</value>
+  </data>
+  <data name="Account_RememberMe" xml:space="preserve">
+    <value>Keep me signed in</value>
+  </data>
+  <data name="Account_NoAccount" xml:space="preserve">
+    <value>No account yet?</value>
+  </data>
+  <data name="Account_CreateCompany" xml:space="preserve">
+    <value>Create a company account</value>
+  </data>
+  <data name="Account_RegisterTitle" xml:space="preserve">
+    <value>Register your company</value>
+  </data>
+  <data name="Account_RegisterSubtitle" xml:space="preserve">
+    <value>You become the account owner and can invite colleagues afterwards.</value>
+  </data>
+  <data name="Account_CompanyName" xml:space="preserve">
+    <value>Company name</value>
+  </data>
+  <data name="Account_PasswordHint" xml:space="preserve">
+    <value>At least 8 characters.</value>
+  </data>
+  <data name="Account_HaveAccount" xml:space="preserve">
+    <value>Already have an account?</value>
+  </data>
+  <data name="Account_JoinTitle" xml:space="preserve">
+    <value>Invitation to join</value>
+  </data>
+  <data name="Account_JoinCompany" xml:space="preserve">
+    <value>Join {0}</value>
+  </data>
+  <data name="Account_JoinSubtitle" xml:space="preserve">
+    <value>Choose a password for your account. You will see the data and analyses your company shares.</value>
+  </data>
+  <data name="Account_JoinButton" xml:space="preserve">
+    <value>Join</value>
+  </data>
+  <data name="Account_Menu" xml:space="preserve">
+    <value>Account</value>
+  </data>
+  <data name="Account_Logout" xml:space="preserve">
+    <value>Sign out</value>
+  </data>
+  <data name="Nav_Members" xml:space="preserve">
+    <value>Members</value>
+  </data>
+  <data name="Members_Title" xml:space="preserve">
+    <value>Members</value>
+  </data>
+  <data name="Members_Subtitle" xml:space="preserve">
+    <value>Your company's accounts. All members see the same data, analyses and predictions.</value>
+  </data>
+  <data name="Members_Invite" xml:space="preserve">
+    <value>Invite a colleague</value>
+  </data>
+  <data name="Members_InviteHint" xml:space="preserve">
+    <value>Create an invitation link and send it to your colleague yourself. The link works for 7 days and only once.</value>
+  </data>
+  <data name="Members_CreateInvite" xml:space="preserve">
+    <value>Create invitation</value>
+  </data>
+  <data name="Members_LinkReady" xml:space="preserve">
+    <value>The link for {0} is ready. Send it to your colleague by email or chat.</value>
+  </data>
+  <data name="Members_CopyLink" xml:space="preserve">
+    <value>Copy link</value>
+  </data>
+  <data name="Members_LinkOnce" xml:space="preserve">
+    <value>The link is only shown now. If you lose it, create a new invitation.</value>
+  </data>
+  <data name="Members_Accounts" xml:space="preserve">
+    <value>Accounts</value>
+  </data>
+  <data name="Members_Role" xml:space="preserve">
+    <value>Role</value>
+  </data>
+  <data name="Members_Joined" xml:space="preserve">
+    <value>Joined</value>
+  </data>
+  <data name="Members_You" xml:space="preserve">
+    <value>You</value>
+  </data>
+  <data name="Members_Role_Owner" xml:space="preserve">
+    <value>Owner</value>
+  </data>
+  <data name="Members_Role_Member" xml:space="preserve">
+    <value>Member</value>
+  </data>
+  <data name="Members_Remove" xml:space="preserve">
+    <value>Remove member</value>
+  </data>
+  <data name="Members_OpenInvites" xml:space="preserve">
+    <value>Open invitations</value>
+  </data>
+  <data name="Members_Invited" xml:space="preserve">
+    <value>Invited</value>
+  </data>
+  <data name="Members_Expires" xml:space="preserve">
+    <value>Expires</value>
+  </data>
+  <data name="Members_Revoke" xml:space="preserve">
+    <value>Cancel invitation</value>
+  </data>
+  <data name="Members_LinkCopied" xml:space="preserve">
+    <value>Link copied.</value>
+  </data>
+  <data name="Members_CopyFailed" xml:space="preserve">
+    <value>The link could not be copied. Select it and copy it yourself.</value>
+  </data>
+  <data name="Members_RemoveTitle" xml:space="preserve">
+    <value>Remove this member?</value>
+  </data>
+  <data name="Members_RemoveMessage" xml:space="preserve">
+    <value>The account is deleted and the person can no longer sign in. The data and analyses they created stay with the company.</value>
+  </data>
+  <data name="Members_RevokeTitle" xml:space="preserve">
+    <value>Cancel this invitation?</value>
+  </data>
+  <data name="Members_RevokeMessage" xml:space="preserve">
+    <value>The invitation link will stop working.</value>
+  </data>
+  <data name="Error_Account_CompanyNameRequired" xml:space="preserve">
+    <value>Enter the company name.</value>
+  </data>
+  <data name="Error_Account_CompanyNameTooLong" xml:space="preserve">
+    <value>The company name can be at most 200 characters.</value>
+  </data>
+  <data name="Error_Account_EmailInvalid" xml:space="preserve">
+    <value>Enter a valid email address.</value>
+  </data>
+  <data name="Error_Account_EmailTaken" xml:space="preserve">
+    <value>An account with this email already exists.</value>
+  </data>
+  <data name="Error_Account_PasswordTooShort" xml:space="preserve">
+    <value>The password must have at least 8 characters.</value>
+  </data>
+  <data name="Error_Account_PasswordRejected" xml:space="preserve">
+    <value>This password cannot be used. Choose another one.</value>
+  </data>
+  <data name="Error_Account_InvitationInvalid" xml:space="preserve">
+    <value>This invitation link is not valid any more. Ask for a new one.</value>
+  </data>
+  <data name="Error_Account_LoginFailed" xml:space="preserve">
+    <value>The email or password is not correct.</value>
+  </data>
+  <data name="Error_Account_LockedOut" xml:space="preserve">
+    <value>Too many failed attempts. Try again in a few minutes.</value>
+  </data>
+  <data name="Error_Member_NotOwner" xml:space="preserve">
+    <value>Only the company owner can manage members.</value>
+  </data>
+  <data name="Error_Member_NotFound" xml:space="preserve">
+    <value>This member was not found.</value>
+  </data>
+  <data name="Error_Member_CannotRemoveSelf" xml:space="preserve">
+    <value>You cannot remove your own account.</value>
+  </data>
+  <data name="Error_Member_InvitationNotFound" xml:space="preserve">
+    <value>This invitation was not found.</value>
+  </data>
 </root>

@@ -1,0 +1,7 @@
+@* Shown by the router when a page needs a signed-in user; a full load so the login page renders without a circuit. *@
+@inject NavigationManager Navigation
+
+@code {
+    protected override void OnInitialized() =>
+        Navigation.NavigateTo(AccountRoutes.LoginFor("/" + Navigation.ToBaseRelativePath(Navigation.Uri)), forceLoad: true);
+}

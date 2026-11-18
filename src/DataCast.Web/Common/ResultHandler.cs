@@ -14,10 +14,12 @@ public sealed class ResultHandler(ISnackbar snackbar, IStringLocalizer<SharedRes
             return true;
 
         var severity = result.FirstError?.Type == ErrorType.Validation ? Severity.Warning : Severity.Error;
-        var messages = result.Errors.Select(Translate).Distinct();
-        snackbar.Add(string.Join(Environment.NewLine, messages), severity);
+        snackbar.Add(string.Join(Environment.NewLine, Messages(result)), severity);
         return false;
     }
+
+    // The translated errors of a failed result, for pages that show them inline (account forms have no snackbar).
+    public IReadOnlyList<string> Messages(Result result) => result.Errors.Select(Translate).Distinct().ToList();
 
     // Error codes map to "Error_" resource keys, e.g. Dataset.FileEmpty -> Error_Dataset_FileEmpty. A "{0}" in the
     // translation receives the error's message (e.g. missing column names). Unmapped codes get a generic message.

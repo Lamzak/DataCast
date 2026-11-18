@@ -5,6 +5,7 @@ using DataCast.Infrastructure.ML;
 using DataCast.Web;
 using DataCast.Web.Common;
 using DataCast.Web.Components;
+using DataCast.Web.Components.Account;
 using Hangfire;
 using Serilog;
 
@@ -40,12 +41,15 @@ app.UseSerilogRequestLogging();
 app.UseStatusCodePagesWithReExecute("/not-found", createScopeForStatusCodePages: true);
 app.UseHttpsRedirection();
 app.UseRequestLocalization();
+app.UseAuthentication();
+app.UseAuthorization();
 app.UseAntiforgery();
 
 app.MapStaticAssets();
 app.MapCultureEndpoints();
+app.MapAccountEndpoints();
 
-// Local requests only until authentication is added.
+// Local requests only: it lists the jobs of every company, so it is an operator tool, not a customer page.
 app.MapHangfireDashboard("/hangfire");
 
 app.MapRazorComponents<App>()

@@ -1,0 +1,115 @@
+@page "/members"
+@using DataCast.Domain.Enums
+
+<PageTitle>@L["Members_Title"] - @L["AppName"]</PageTitle>
+
+<PageHeader Title="@L["Members_Title"]" Subtitle="@L["Members_Subtitle"]" />
+
+@if (_members is null)
+{
+    <MudProgressLinear Color="Color.Primary" Indeterminate="true" />
+}
+else
+{
+    @if (_members.IsOwner)
+    {
+        <MudPaper Elevation="0" Outlined="true" Class="pa-4 mb-4">
+            <MudText Typo="Typo.h6">@L["Members_Invite"]</MudText>
+            <MudText Typo="Typo.body2" Class="mud-text-secondary mb-3">@L["Members_InviteHint"]</MudText>
+            <div class="d-flex align-center flex-wrap gap-3">
+                <MudTextField T="string" @bind-Value="_email" Label="@L["Account_Email"]" InputType="InputType.Email"
+                              Variant="Variant.Outlined" Margin="Margin.Dense" Style="max-width: 360px" />
+                <MudButton OnClick="InviteAsync" Disabled="_busy" Variant="Variant.Filled" Color="Color.Primary"
+                           StartIcon="@Icons.Material.Outlined.PersonAdd">
+                    @L["Members_CreateInvite"]
+                </MudButton>
+            </div>
+
+            @if (_link is not null)
+            {
+                <MudAlert Severity="Severity.Success" Variant="Variant.Outlined" Class="mt-4">
+                    <MudText Typo="Typo.body2">@L["Members_LinkReady", _invitedEmail ?? string.Empty]</MudText>
+                    <div class="d-flex align-center flex-wrap gap-2 mt-2">
+                        <code class="invite-link">@_link</code>
+                        <MudButton OnClick="CopyLinkAsync" Size="Size.Small" Variant="Variant.Outlined"
+                                   StartIcon="@Icons.Material.Outlined.ContentCopy">
+                            @L["Members_CopyLink"]
+                        </MudButton>
+                    </div>
+                    <MudText Typo="Typo.caption" Class="mud-text-secondary">@L["Members_LinkOnce"]</MudText>
+                </MudAlert>
+            }
+        </MudPaper>
+    }
+
+    <MudPaper Elevation="0" Outlined="true" Class="pa-4 mb-4">
+        <MudText Typo="Typo.h6" Class="mb-2">@L["Members_Accounts"]</MudText>
+        <MudSimpleTable Dense="true" Elevation="0">
+            <thead>
+                <tr>
+                    <th>@L["Account_Email"]</th>
+                    <th>@L["Members_Role"]</th>
+                    <th>@L["Members_Joined"]</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var member in _members.Members)
+                {
+                    <tr>
+                        <td>
+                            @member.Email
+                            @if (member.UserId == _members.CurrentUserId)
+                            {
+                                <MudChip T="string" Size="Size.Small" Variant="Variant.Text">@L["Members_You"]</MudChip>
+                            }
+                        </td>
+                        <td>@L[$"Members_Role_{member.Role}"]</td>
+                        <td>@Formatters.DateTime(member.JoinedAt)</td>
+                        <td class="text-right">
+                            @if (_members.IsOwner && member.Role == CompanyRole.Member)
+                            {
+                                <GridAction Icon="@Icons.Material.Outlined.PersonRemove" Label="@L["Members_Remove"]"
+                                            Color="Color.Error" OnClick="() => RemoveAsync(member)" />
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </MudSimpleTable>
+    </MudPaper>
+
+    @if (_members.Invitations.Count > 0)
+    {
+        <MudPaper Elevation="0" Outlined="true" Class="pa-4">
+            <MudText Typo="Typo.h6" Class="mb-2">@L["Members_OpenInvites"]</MudText>
+            <MudSimpleTable Dense="true" Elevation="0">
+                <thead>
+                    <tr>
+                        <th>@L["Account_Email"]</th>
+                        <th>@L["Members_Invited"]</th>
+                        <th>@L["Members_Expires"]</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var invitation in _members.Invitations)
+                    {
+                        <tr>
+                            <td>@invitation.Email</td>
+                            <td>@Formatters.DateTime(invitation.CreatedAt)</td>
+                            <td>@Formatters.DateTime(invitation.ExpiresAt)</td>
+                            <td class="text-right">
+                                @if (_members.IsOwner)
+                                {
+                                    <GridAction Icon="@Icons.Material.Outlined.LinkOff" Label="@L["Members_Revoke"]"
+                                                Color="Color.Error" OnClick="() => RevokeAsync(invitation)" />
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </MudSimpleTable>
+        </MudPaper>
+    }
+}

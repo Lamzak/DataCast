@@ -1,0 +1,6 @@
+@* Account pages render on the server without a circuit, so sign-in can write the cookie. Kept in Pages, so the
+   layout does not apply to AccountLayout itself. *@
+@using Microsoft.AspNetCore.Identity
+@using DataCast.Infrastructure.Identity
+@layout AccountLayout
+@attribute [ExcludeFromInteractiveRouting]

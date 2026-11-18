@@ -1203,4 +1203,178 @@
   <data name="Error_Analysis_HighlightInvalid" xml:space="preserve">
     <value>Mund të shënohen vetëm 1 deri në 3 periudha ose grupe, në një ndarje sipas periudhës ose grupit, ose në një parashikim në kohë.</value>
   </data>
+  <data name="Account_Login" xml:space="preserve">
+    <value>Hyr</value>
+  </data>
+  <data name="Account_LoginTitle" xml:space="preserve">
+    <value>Mirë se vini përsëri</value>
+  </data>
+  <data name="Account_LoginSubtitle" xml:space="preserve">
+    <value>Hyni për të parë të dhënat dhe analizat e kompanisë suaj.</value>
+  </data>
+  <data name="Account_Email" xml:space="preserve">
+    <value>Email-i</value>
+  </data>
+  <data name="Account_Password" xml:space="preserve">
+    <value>Fjalëkalimi</value>
+  </data>
+  <data name="Account_RememberMe" xml:space="preserve">
+    <value>Më mbaj të kyçur</value>
+  </data>
+  <data name="Account_NoAccount" xml:space="preserve">
+    <value>Nuk keni llogari?</value>
+  </data>
+  <data name="Account_CreateCompany" xml:space="preserve">
+    <value>Krijo llogarinë e kompanisë</value>
+  </data>
+  <data name="Account_RegisterTitle" xml:space="preserve">
+    <value>Regjistroni kompaninë tuaj</value>
+  </data>
+  <data name="Account_RegisterSubtitle" xml:space="preserve">
+    <value>Ju bëheni pronari i llogarisë dhe mund t'i ftoni kolegët më pas.</value>
+  </data>
+  <data name="Account_CompanyName" xml:space="preserve">
+    <value>Emri i kompanisë</value>
+  </data>
+  <data name="Account_PasswordHint" xml:space="preserve">
+    <value>Të paktën 8 karaktere.</value>
+  </data>
+  <data name="Account_HaveAccount" xml:space="preserve">
+    <value>Keni tashmë llogari?</value>
+  </data>
+  <data name="Account_JoinTitle" xml:space="preserve">
+    <value>Ftesë për t'u bashkuar</value>
+  </data>
+  <data name="Account_JoinCompany" xml:space="preserve">
+    <value>Bashkohuni me {0}</value>
+  </data>
+  <data name="Account_JoinSubtitle" xml:space="preserve">
+    <value>Zgjidhni një fjalëkalim për llogarinë tuaj. Do të shihni të dhënat dhe analizat që ndan kompania.</value>
+  </data>
+  <data name="Account_JoinButton" xml:space="preserve">
+    <value>Bashkohu</value>
+  </data>
+  <data name="Account_Menu" xml:space="preserve">
+    <value>Llogaria</value>
+  </data>
+  <data name="Account_Logout" xml:space="preserve">
+    <value>Dil</value>
+  </data>
+  <data name="Nav_Members" xml:space="preserve">
+    <value>Anëtarët</value>
+  </data>
+  <data name="Members_Title" xml:space="preserve">
+    <value>Anëtarët</value>
+  </data>
+  <data name="Members_Subtitle" xml:space="preserve">
+    <value>Llogaritë e kompanisë suaj. Të gjithë anëtarët shohin të njëjtat të dhëna, analiza dhe parashikime.</value>
+  </data>
+  <data name="Members_Invite" xml:space="preserve">
+    <value>Fto një koleg</value>
+  </data>
+  <data name="Members_InviteHint" xml:space="preserve">
+    <value>Krijoni një lidhje ftese dhe dërgojeni vetë te kolegu. Lidhja vlen 7 ditë dhe përdoret vetëm një herë.</value>
+  </data>
+  <data name="Members_CreateInvite" xml:space="preserve">
+    <value>Krijo ftesën</value>
+  </data>
+  <data name="Members_LinkReady" xml:space="preserve">
+    <value>Lidhja për {0} është gati. Dërgojeni kolegut me email ose në chat.</value>
+  </data>
+  <data name="Members_CopyLink" xml:space="preserve">
+    <value>Kopjo lidhjen</value>
+  </data>
+  <data name="Members_LinkOnce" xml:space="preserve">
+    <value>Lidhja shfaqet vetëm tani. Nëse e humbni, krijoni një ftesë të re.</value>
+  </data>
+  <data name="Members_Accounts" xml:space="preserve">
+    <value>Llogaritë</value>
+  </data>
+  <data name="Members_Role" xml:space="preserve">
+    <value>Roli</value>
+  </data>
+  <data name="Members_Joined" xml:space="preserve">
+    <value>U bashkua</value>
+  </data>
+  <data name="Members_You" xml:space="preserve">
+    <value>Ju</value>
+  </data>
+  <data name="Members_Role_Owner" xml:space="preserve">
+    <value>Pronar</value>
+  </data>
+  <data name="Members_Role_Member" xml:space="preserve">
+    <value>Anëtar</value>
+  </data>
+  <data name="Members_Remove" xml:space="preserve">
+    <value>Hiqe anëtarin</value>
+  </data>
+  <data name="Members_OpenInvites" xml:space="preserve">
+    <value>Ftesat e hapura</value>
+  </data>
+  <data name="Members_Invited" xml:space="preserve">
+    <value>Ftuar më</value>
+  </data>
+  <data name="Members_Expires" xml:space="preserve">
+    <value>Skadon më</value>
+  </data>
+  <data name="Members_Revoke" xml:space="preserve">
+    <value>Anulo ftesën</value>
+  </data>
+  <data name="Members_LinkCopied" xml:space="preserve">
+    <value>Lidhja u kopjua.</value>
+  </data>
+  <data name="Members_CopyFailed" xml:space="preserve">
+    <value>Lidhja nuk u kopjua. Zgjidheni dhe kopjojeni vetë.</value>
+  </data>
+  <data name="Members_RemoveTitle" xml:space="preserve">
+    <value>Ta heqim anëtarin?</value>
+  </data>
+  <data name="Members_RemoveMessage" xml:space="preserve">
+    <value>Llogaria fshihet dhe personi nuk mund të hyjë më. Të dhënat dhe analizat që ka krijuar mbeten në kompani.</value>
+  </data>
+  <data name="Members_RevokeTitle" xml:space="preserve">
+    <value>Ta anulojmë ftesën?</value>
+  </data>
+  <data name="Members_RevokeMessage" xml:space="preserve">
+    <value>Lidhja e ftesës nuk do të funksionojë më.</value>
+  </data>
+  <data name="Error_Account_CompanyNameRequired" xml:space="preserve">
+    <value>Shkruani emrin e kompanisë.</value>
+  </data>
+  <data name="Error_Account_CompanyNameTooLong" xml:space="preserve">
+    <value>Emri i kompanisë mund të ketë deri në 200 karaktere.</value>
+  </data>
+  <data name="Error_Account_EmailInvalid" xml:space="preserve">
+    <value>Shkruani një adresë email-i të vlefshme.</value>
+  </data>
+  <data name="Error_Account_EmailTaken" xml:space="preserve">
+    <value>Ekziston tashmë një llogari me këtë email.</value>
+  </data>
+  <data name="Error_Account_PasswordTooShort" xml:space="preserve">
+    <value>Fjalëkalimi duhet të ketë të paktën 8 karaktere.</value>
+  </data>
+  <data name="Error_Account_PasswordRejected" xml:space="preserve">
+    <value>Ky fjalëkalim nuk mund të përdoret. Zgjidhni një tjetër.</value>
+  </data>
+  <data name="Error_Account_InvitationInvalid" xml:space="preserve">
+    <value>Kjo lidhje ftese nuk vlen më. Kërkoni një të re.</value>
+  </data>
+  <data name="Error_Account_LoginFailed" xml:space="preserve">
+    <value>Email-i ose fjalëkalimi nuk është i saktë.</value>
+  </data>
+  <data name="Error_Account_LockedOut" xml:space="preserve">
+    <value>Shumë përpjekje të gabuara. Provoni sërish pas disa minutash.</value>
+  </data>
+  <data name="Error_Member_NotOwner" xml:space="preserve">
+    <value>Vetëm pronari i kompanisë mund të menaxhojë anëtarët.</value>
+  </data>
+  <data name="Error_Member_NotFound" xml:space="preserve">
+    <value>Ky anëtar nuk u gjet.</value>
+  </data>
+  <data name="Error_Member_CannotRemoveSelf" xml:space="preserve">
+    <value>Nuk mund ta hiqni llogarinë tuaj.</value>
+  </data>
+  <data name="Error_Member_InvitationNotFound" xml:space="preserve">
+    <value>Kjo ftesë nuk u gjet.</value>
+  </data>
 </root>

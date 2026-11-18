@@ -1,0 +1,14 @@
+@* The translated errors of a failed sign-in or sign-up; account pages have no snackbar. *@
+@if (Messages.Count > 0)
+{
+    <div class="auth-error" role="alert">
+        @foreach (var message in Messages)
+        {
+            <div>@message</div>
+        }
+    </div>
+}
+
+@code {
+    [Parameter] public IReadOnlyList<string> Messages { get; set; } = [];
+}
