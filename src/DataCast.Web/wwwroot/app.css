@@ -567,6 +567,7 @@ h1:focus-visible {
 
 .user-menu-head { padding: 10px 16px; }
 
+/* Laid out like a MudMenuItem (12px padding, 24px icon, text at 48px), which MudBlazor would otherwise centre. */
 .user-menu-logout {
     align-items: center;
     background: none;
@@ -575,8 +576,11 @@ h1:focus-visible {
     cursor: pointer;
     display: flex;
     font: inherit;
+    font-size: 14px;
     gap: 12px;
-    padding: 10px 16px;
+    justify-content: flex-start;
+    min-height: 48px;
+    padding: 8px 12px;
     text-align: left;
     width: 100%;
 }
@@ -591,8 +595,14 @@ h1:focus-visible {
     padding: 6px 8px;
 }
 
+/* Phones: the company name and less important table columns give way; compact tables wrap long emails and paths. */
 @media (max-width: 600px) {
     .topbar-company { display: none; }
+    .wide-only,
+    .mud-simple-table .wide-only { display: none; }
+    .mud-simple-table.compact-table th,
+    .mud-simple-table.compact-table td { padding: 6px 4px; }
+    .mud-simple-table.compact-table .wrap-anywhere { overflow-wrap: anywhere; }
 }
 
 @media (max-width: 900px) {

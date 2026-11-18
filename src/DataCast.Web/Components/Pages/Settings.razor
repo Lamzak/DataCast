@@ -19,13 +19,13 @@
     <MudText Typo="Typo.body2" Class="mud-text-secondary mb-3">@L["Settings_EmailHint"]</MudText>
     @if (_email is not null)
     {
-        <MudSimpleTable Dense="true" Elevation="0">
+        <MudSimpleTable Dense="true" Elevation="0" Class="compact-table">
             <tbody>
                 <tr>
                     <td class="mud-text-secondary">@L["Settings_EmailDelivery"]</td>
-                    <td>@L[_email.UsesSmtp ? "Settings_EmailSmtp" : "Settings_EmailFiles", _email.Target]</td>
+                    <td class="wrap-anywhere">@L[_email.UsesSmtp ? "Settings_EmailSmtp" : "Settings_EmailFiles", _email.Target]</td>
                 </tr>
-                <tr><td class="mud-text-secondary">@L["Settings_EmailFrom"]</td><td>@_email.From</td></tr>
+                <tr><td class="mud-text-secondary">@L["Settings_EmailFrom"]</td><td class="wrap-anywhere">@_email.From</td></tr>
             </tbody>
         </MudSimpleTable>
     }
@@ -61,13 +61,13 @@
                                 @(status.Problem is null ? L["AiStatus_Ready"] : L["AiStatus_" + status.Problem, status.Model])
                             </MudChip>
                         </div>
-                        <MudSimpleTable Dense="true" Elevation="0">
+                        <MudSimpleTable Dense="true" Elevation="0" Class="compact-table">
                             <tbody>
                                 <tr>
                                     <td class="mud-text-secondary">@L["Settings_Endpoint"]</td>
-                                    <td>@status.Endpoint <MudChip T="string" Size="Size.Small">@L[isLocal ? "Settings_Local" : "Settings_Cloud"]</MudChip></td>
+                                    <td class="wrap-anywhere">@status.Endpoint <MudChip T="string" Size="Size.Small">@L[isLocal ? "Settings_Local" : "Settings_Cloud"]</MudChip></td>
                                 </tr>
-                                <tr><td class="mud-text-secondary">@L["Settings_Model"]</td><td>@status.Model</td></tr>
+                                <tr><td class="mud-text-secondary">@L["Settings_Model"]</td><td class="wrap-anywhere">@status.Model</td></tr>
                                 @if (!isLocal)
                                 {
                                     <tr>

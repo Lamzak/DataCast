@@ -44,12 +44,12 @@ else
 
     <MudPaper Elevation="0" Outlined="true" Class="pa-4 mb-4">
         <MudText Typo="Typo.h6" Class="mb-2">@L["Members_Accounts"]</MudText>
-        <MudSimpleTable Dense="true" Elevation="0">
+        <MudSimpleTable Dense="true" Elevation="0" Class="compact-table">
             <thead>
                 <tr>
                     <th>@L["Account_Email"]</th>
                     <th>@L["Members_Role"]</th>
-                    <th>@L["Members_Joined"]</th>
+                    <th class="wide-only">@L["Members_Joined"]</th>
                     <th></th>
                 </tr>
             </thead>
@@ -57,7 +57,7 @@ else
                 @foreach (var member in _members.Members)
                 {
                     <tr>
-                        <td>
+                        <td class="wrap-anywhere">
                             @member.Email
                             @if (member.UserId == _members.CurrentUserId)
                             {
@@ -65,7 +65,7 @@ else
                             }
                         </td>
                         <td>@L[$"Members_Role_{member.Role}"]</td>
-                        <td>@Formatters.DateTime(member.JoinedAt)</td>
+                        <td class="wide-only">@Formatters.DateTime(member.JoinedAt)</td>
                         <td class="text-right">
                             @if (_members.IsOwner && member.Role == CompanyRole.Member)
                             {
@@ -83,12 +83,12 @@ else
     {
         <MudPaper Elevation="0" Outlined="true" Class="pa-4">
             <MudText Typo="Typo.h6" Class="mb-2">@L["Members_OpenInvites"]</MudText>
-            <MudSimpleTable Dense="true" Elevation="0">
+            <MudSimpleTable Dense="true" Elevation="0" Class="compact-table">
                 <thead>
                     <tr>
                         <th>@L["Account_Email"]</th>
-                        <th>@L["Members_Invited"]</th>
-                        <th>@L["Members_Expires"]</th>
+                        <th class="wide-only">@L["Members_Invited"]</th>
+                        <th class="wide-only">@L["Members_Expires"]</th>
                         <th></th>
                     </tr>
                 </thead>
@@ -96,9 +96,9 @@ else
                     @foreach (var invitation in _members.Invitations)
                     {
                         <tr>
-                            <td>@invitation.Email</td>
-                            <td>@Formatters.DateTime(invitation.CreatedAt)</td>
-                            <td>@Formatters.DateTime(invitation.ExpiresAt)</td>
+                            <td class="wrap-anywhere">@invitation.Email</td>
+                            <td class="wide-only">@Formatters.DateTime(invitation.CreatedAt)</td>
+                            <td class="wide-only">@Formatters.DateTime(invitation.ExpiresAt)</td>
                             <td class="text-right">
                                 @if (_members.IsOwner)
                                 {
