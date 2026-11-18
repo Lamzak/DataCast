@@ -21,7 +21,7 @@ docker compose up -d
 ```bash
 dotnet run --project src/DataCast.Web --launch-profile http
 ```
-- App: http://localhost:5185, Hangfire dashboard: /hangfire (local requests only).
+- App: http://localhost:5185 (sign up at /account/register), Hangfire dashboard: /hangfire (local requests only; it shows the jobs of every company).
 - Postgres runs on port 5433 (5432 is taken by a local install). Dev connection string is in `appsettings.Development.json`.
 - Migrations apply automatically on startup in Development. Add one with:
 ```bash
@@ -40,6 +40,7 @@ dotnet user-secrets set "Llm:Writer:ApiKey" "<key>" --project src/DataCast.Web
 dotnet test --project tests/DataCast.UnitTests
 ```
 - `SampleDatasetTests` run the real files in `data/samples` (download with `data/samples/download.ps1`) and skip when they are missing.
+- `Companies` tests (isolation, the `AddCompanies` migration) create a throwaway database on the local Postgres (port 5433, or `DATACAST_TEST_DATABASE`), drop it afterwards, and skip when Postgres is down.
 - Uploaded files and models live in `src/DataCast.Web/storage/` (git-ignored), addressed by keys through `IFileStorage`. `StagingCleanupJob` (Hangfire recurring, hourly) deletes staging files older than 24 hours.
 
 ## Stack
@@ -54,7 +55,8 @@ dotnet test --project tests/DataCast.UnitTests
 - Result pattern for all responses; `ValidationBehavior` returns a Result failure, no exceptions. Pipeline: Logging -> Validation, registered in `AddMediator` options.
 - One `DependencyInjection.cs` per layer (Web included).
 - Training runs as a Hangfire job; status updates go through `IAnalysisProgressNotifier` (singleton) so Blazor re-renders.
-- `UserId` column on Dataset/Analysis from the start (Identity comes later).
+- Companies (tenants): a `Company` owns datasets, columns, analyses, predictions and invitations (`ICompanyOwned`); users belong to one company as `Owner` or `Member` (`AppUser`, ASP.NET Core Identity on `IdentityUserContext`, tables `users`, `user_*`). Isolation lives in `AppDbContext`: a global query filter on `CompanyId` for every `ICompanyOwned` entity, inserts stamped with the company and user (`IUserOwned`), rows of another company refused on save, `company_id` never updated. Repositories get contexts from `CompanyContextFactory` (scoped), which sets the company from `ICurrentUser`; a context without a company sees nothing. Handlers never filter by company themselves. Files live under `companies/{id}/` through `CompanyFileStorage` (keys of another company are refused); `StagingCleanupJob` uses the plain `LocalFileStorage` for all companies. Jobs carry the company (`AnalysisJob.RunAsync(analysisId, companyId)` -> `CurrentUser.UseCompany`).
+- Login: cookie auth with `company_id`, `company_name` and `company_role` claims (`CompanyClaimsFactory`). Account pages (`Components/Account/Pages`: login, register, join) are static server-rendered forms (`ExcludeFromInteractiveRouting`, `AccountLayout`); every page under `Components/Pages` needs a signed-in user (`[Authorize]` in its `_Imports.razor`). In circuits `UserCircuitHandler` hands the user to `CurrentUser`; `RevalidatingIdentityStateProvider` and the security stamp check sign out removed members within 5 minutes. Sign-up creates a company with its owner (the very first sign-up takes over the company that holds rows from before accounts); owners invite colleagues on `/members` with a single-use link valid 7 days (only the token's hash is stored, no email sending yet). The members page uses plain tables, not `ServerGrid`: users are not `BaseEntity` and a company has few of them.
 - Web pages are thin: `.razor` + `.razor.cs`, send via `ISender`, pass Result to `ResultHandler`.
 - Shared UI components live in `Components/Shared` (`PageHeader`, `EmptyState`, `KpiCard`, `QualityBadge`, `FileDropZone`, `StatusChip`, `AiSummaryCard`). Display helpers in `Web/Common`: `Formatters` (numbers, dates, periods), `MetricFormatter` (metric display and headline metrics per task).
 - Error codes (e.g. `Dataset.FileEmpty`) map to `Error_Dataset_FileEmpty` resource keys; `ResultHandler` translates them, falling back to `Error_InvalidInput` / `Error_Unexpected`. Define errors in `*Errors` classes and use `.WithError(...)` in validators; `ResourceTests` fails if a code or UI key is missing in either language.
