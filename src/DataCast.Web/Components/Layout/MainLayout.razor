@@ -12,12 +12,7 @@
            title="@(_sidebarCollapsed ? L["Nav_ClickToExpand"].Value : null)">
         <div class="rail">
             <div class="brand">
-                <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-                    <rect x="3" y="17" width="5" height="11" rx="1.5" fill="#4F46E5" />
-                    <rect x="11" y="12" width="5" height="16" rx="1.5" fill="#6366F1" />
-                    <rect x="19" y="8" width="5" height="20" rx="1.5" fill="#818CF8" />
-                    <path d="M5 13L13 8L21 5L29 2" stroke="#22C55E" stroke-width="2" stroke-linecap="round" stroke-dasharray="3 3" />
-                </svg>
+                <BrandMark />
                 <span class="brand-word">@L["AppName"]</span>
             </div>
 
@@ -33,8 +28,21 @@
         </div>
     </aside>
 
+    @* Phones: the rail is hidden and the same menu slides in over the page; a tap outside or a new page closes it. *@
+    <div class="drawer-backdrop @(_drawerOpen ? "open" : null)" @onclick="CloseDrawer"></div>
+    <aside class="drawer @(_drawerOpen ? "open" : null)" aria-hidden="@(!_drawerOpen)">
+        <div class="brand">
+            <BrandMark />
+            <span class="brand-word">@L["AppName"]</span>
+        </div>
+        <div class="drawer-nav" @onclick="CloseDrawer">
+            <NavMenu />
+        </div>
+    </aside>
+
     <div class="main">
         <header class="topbar">
+            <MudIconButton Class="menu-btn" Icon="@Icons.Material.Filled.Menu" OnClick="OpenDrawer" aria-label="@L["Nav_OpenMenu"]" />
             <div class="topbar-spacer"></div>
             <AuthorizeView>
                 <Authorized>

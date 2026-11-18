@@ -1491,4 +1491,7 @@
   <data name="Error_Account_CurrentPasswordWrong" xml:space="preserve">
     <value>The current password is not correct.</value>
   </data>
+  <data name="Nav_OpenMenu" xml:space="preserve">
+    <value>Open menu</value>
+  </data>
 </root>
