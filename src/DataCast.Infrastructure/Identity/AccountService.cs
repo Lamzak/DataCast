@@ -22,7 +22,7 @@ internal sealed class AccountService(
     IMemoryCache cache)
     : IAccountService
 {
-    public async Task<Result<string>> RegisterAsync(string companyName, string email, string password, CancellationToken cancellationToken)
+    public async Task<Result<string>> RegisterAsync(string companyName, string email, string password, string language, CancellationToken cancellationToken)
     {
         if (await users.FindByEmailAsync(email) is not null)
             return AccountErrors.EmailTaken;
@@ -34,11 +34,11 @@ internal sealed class AccountService(
             company.Name = companyName;
 
         // The company is saved in the same SaveChanges that creates the user, so a rejected password saves nothing.
-        var user = new AppUser { UserName = email, Email = email, CompanyId = company.Id, Role = CompanyRole.Owner };
+        var user = new AppUser { UserName = email, Email = email, CompanyId = company.Id, Role = CompanyRole.Owner, Language = language };
         return await CreateAsync(user, password);
     }
 
-    public async Task<Result<string>> AcceptInvitationAsync(string token, string password, CancellationToken cancellationToken)
+    public async Task<Result<string>> AcceptInvitationAsync(string token, string password, string language, CancellationToken cancellationToken)
     {
         var invitation = await OpenInvitations(token).AsTracking().FirstOrDefaultAsync(cancellationToken);
         if (invitation is null)
@@ -53,7 +53,8 @@ internal sealed class AccountService(
             Email = invitation.Email,
             EmailConfirmed = true,
             CompanyId = invitation.CompanyId,
-            Role = CompanyRole.Member
+            Role = CompanyRole.Member,
+            Language = language
         };
         return await CreateAsync(user, password);
     }
@@ -71,11 +72,11 @@ internal sealed class AccountService(
 
         cache.Set(ResetKey(user.Id), true, AccountRules.ResetEmailInterval);
         var token = await users.GeneratePasswordResetTokenAsync(user);
-        return new PasswordReset(user.Id, user.Email!, WebEncoders.Base64UrlEncode(Encoding.UTF8.GetBytes(token)));
+        return new PasswordReset(user.Id, user.Email!, user.Language, WebEncoders.Base64UrlEncode(Encoding.UTF8.GetBytes(token)));
     }
 
     // Identity changes the security stamp, so the account's other sessions are signed out.
-    public async Task<Result<string>> ResetPasswordAsync(string userId, string token, string password, CancellationToken cancellationToken)
+    public async Task<Result<AccountContact>> ResetPasswordAsync(string userId, string token, string password, CancellationToken cancellationToken)
     {
         var user = await users.FindByIdAsync(userId);
         var decoded = Decode(token);
@@ -88,10 +89,10 @@ internal sealed class AccountService(
 
         await users.SetLockoutEndDateAsync(user, null);
         await users.ResetAccessFailedCountAsync(user);
-        return user.Email!;
+        return Contact(user);
     }
 
-    public async Task<Result<string>> ChangePasswordAsync(
+    public async Task<Result<AccountContact>> ChangePasswordAsync(
         string userId, string currentPassword, string newPassword, CancellationToken cancellationToken)
     {
         var user = await users.FindByIdAsync(userId);
@@ -99,7 +100,18 @@ internal sealed class AccountService(
             return AccountErrors.CurrentPasswordWrong;
 
         var changed = await users.ChangePasswordAsync(user, currentPassword, newPassword);
-        return changed.Succeeded ? user.Email! : ToError(changed);
+        return changed.Succeeded ? Contact(user) : ToError(changed);
+    }
+
+    // Through Identity like the password changes, so a user it already loaded in this request is not saved back stale.
+    public async Task SetLanguageAsync(string userId, string language, CancellationToken cancellationToken)
+    {
+        var user = await users.FindByIdAsync(userId);
+        if (user is null || user.Language == language)
+            return;
+
+        user.Language = language;
+        await users.UpdateAsync(user);
     }
 
     public async Task<bool> EmailExistsAsync(string email, CancellationToken cancellationToken)
@@ -151,6 +163,8 @@ internal sealed class AccountService(
         var created = await users.CreateAsync(user, password);
         return created.Succeeded ? user.Id : ToError(created);
     }
+
+    private static AccountContact Contact(AppUser user) => new(user.Email!, user.Language);
 
     private static string ResetKey(string userId) => $"password-reset:{userId}";
 

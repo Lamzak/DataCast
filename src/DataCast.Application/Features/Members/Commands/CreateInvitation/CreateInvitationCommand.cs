@@ -8,7 +8,8 @@ namespace DataCast.Application.Features.Members.Commands.CreateInvitation;
 
 // The owner invites a colleague by email. The link goes out by email and is also returned once, so the owner can
 // send it another way when the email fails; only the token's hash is stored.
-public sealed record CreateInvitationCommand(string Email) : ICommand<Result<InvitationCreated>>;
+// Language is the owner's: the colleague has no account, and so no language, yet.
+public sealed record CreateInvitationCommand(string Email, string Language) : ICommand<Result<InvitationCreated>>;
 
 public sealed record InvitationCreated(string Token, bool EmailSent);
 
@@ -39,7 +40,7 @@ public sealed class CreateInvitationCommandHandler(
             ExpiresAt = DateTime.UtcNow + AccountRules.InvitationLifetime
         }, cancellationToken);
 
-        var sent = await emails.SendInvitationAsync(email, user.CompanyName ?? string.Empty, token, cancellationToken);
+        var sent = await emails.SendInvitationAsync(email, user.CompanyName ?? string.Empty, token, command.Language, cancellationToken);
         return new InvitationCreated(token, sent);
     }
 }

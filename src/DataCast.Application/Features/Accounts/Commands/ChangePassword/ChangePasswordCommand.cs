@@ -19,7 +19,7 @@ public sealed class ChangePasswordCommandHandler(ICurrentUser user, IAccountServ
         if (changed.IsFailure)
             return Result.Failure(changed.Errors);
 
-        await emails.SendPasswordChangedAsync(changed.Value, cancellationToken);
+        await emails.SendPasswordChangedAsync(changed.Value.Email, changed.Value.Language, cancellationToken);
         return Result.Success();
     }
 }

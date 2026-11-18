@@ -47,7 +47,7 @@ public partial class Members
         try
         {
             var email = _email?.Trim() ?? string.Empty;
-            var result = await Sender.Send(new CreateInvitationCommand(email));
+            var result = await Sender.Send(new CreateInvitationCommand(email, SupportedCultures.Current));
             if (!ResultHandler.Handle(result))
                 return;
 

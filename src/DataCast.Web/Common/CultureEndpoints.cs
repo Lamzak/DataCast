@@ -1,26 +1,21 @@
-using Microsoft.AspNetCore.Localization;
+using DataCast.Application.Features.Accounts.Commands.SetLanguage;
+using Mediator;
 
 namespace DataCast.Web.Common;
 
 public static class CultureEndpoints
 {
     // Blazor Server reads the culture once per circuit, so switching sets a cookie and reloads.
+    // A signed-in user's account keeps the choice too, for its emails and for other devices.
     public static IEndpointRouteBuilder MapCultureEndpoints(this IEndpointRouteBuilder app)
     {
-        app.MapGet("/culture/{culture}", (string culture, string? redirectUri, HttpContext context) =>
+        app.MapGet("/culture/{culture}", async (string culture, string? redirectUri, HttpContext context, ISender sender) =>
         {
             if (!SupportedCultures.All.Contains(culture))
                 return Results.BadRequest();
 
-            context.Response.Cookies.Append(
-                CookieRequestCultureProvider.DefaultCookieName,
-                CookieRequestCultureProvider.MakeCookieValue(new RequestCulture(culture)),
-                new CookieOptions
-                {
-                    Expires = DateTimeOffset.UtcNow.AddYears(1),
-                    IsEssential = true,
-                    SameSite = SameSiteMode.Lax
-                });
+            SupportedCultures.SetCookie(context, culture);
+            await sender.Send(new SetLanguageCommand(culture), context.RequestAborted);
 
             return Results.LocalRedirect(LocalUrls.IsLocalPath(redirectUri) ? redirectUri! : "/");
         });

@@ -16,7 +16,7 @@ public sealed class ResetPasswordCommandHandler(IAccountService accounts, IAccou
         if (reset.IsFailure)
             return Result.Failure(reset.Errors);
 
-        await emails.SendPasswordChangedAsync(reset.Value, cancellationToken);
+        await emails.SendPasswordChangedAsync(reset.Value.Email, reset.Value.Language, cancellationToken);
         return Result.Success();
     }
 }

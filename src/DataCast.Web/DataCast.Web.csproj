@@ -23,4 +23,8 @@
     <PackageReference Include="Serilog.AspNetCore" />
   </ItemGroup>
 
+  <ItemGroup>
+    <InternalsVisibleTo Include="DataCast.UnitTests" />
+  </ItemGroup>
+
 </Project>

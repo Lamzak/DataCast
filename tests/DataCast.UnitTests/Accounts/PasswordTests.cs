@@ -35,7 +35,7 @@ public sealed class PasswordTests(CompanyDatabase database) : IClassFixture<Comp
         var result = await accounts.ResetPasswordAsync(reset!.UserId, reset.Token, "second-password", Token);
 
         Assert.True(result.IsSuccess);
-        Assert.Equal(email, result.Value);
+        Assert.Equal(email, result.Value.Email);
         user = (await users.FindByIdAsync(user.Id))!;
         Assert.True(await users.CheckPasswordAsync(user, "second-password"));
         Assert.False(await users.CheckPasswordAsync(user, Password));
@@ -85,11 +85,26 @@ public sealed class PasswordTests(CompanyDatabase database) : IClassFixture<Comp
         Assert.True(right.IsSuccess);
     }
 
-    private async Task<string> RegisterAsync()
+    [Fact]
+    public async Task The_account_keeps_its_language_for_emails()
+    {
+        Assert.SkipUnless(database.Available, Skip);
+        var email = await RegisterAsync("en");
+        var accounts = Services.CreateScope().ServiceProvider.GetRequiredService<IAccountService>();
+        var reset = (await accounts.CreatePasswordResetAsync(email, Token))!;
+        Assert.Equal("en", reset.Language);
+
+        await accounts.SetLanguageAsync(reset.UserId, "sq", Token);
+        var changed = await accounts.ChangePasswordAsync(reset.UserId, Password, "second-password", Token);
+
+        Assert.Equal("sq", changed.Value.Language);
+    }
+
+    private async Task<string> RegisterAsync(string language = "sq")
     {
         var email = $"{Guid.NewGuid():N}@example.test";
         using var scope = Services.CreateScope();
-        var result = await scope.ServiceProvider.GetRequiredService<IAccountService>().RegisterAsync("Test", email, Password, Token);
+        var result = await scope.ServiceProvider.GetRequiredService<IAccountService>().RegisterAsync("Test", email, Password, language, Token);
         Assert.True(result.IsSuccess);
         return email;
     }

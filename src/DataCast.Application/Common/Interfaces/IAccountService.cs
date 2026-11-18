@@ -8,10 +8,10 @@ namespace DataCast.Application.Common.Interfaces;
 public interface IAccountService
 {
     // Creates the company and its owner; returns the new user's id.
-    Task<Result<string>> RegisterAsync(string companyName, string email, string password, CancellationToken cancellationToken);
+    Task<Result<string>> RegisterAsync(string companyName, string email, string password, string language, CancellationToken cancellationToken);
 
     // Creates a member for the invitation's email and uses up the invitation; returns the new user's id.
-    Task<Result<string>> AcceptInvitationAsync(string token, string password, CancellationToken cancellationToken);
+    Task<Result<string>> AcceptInvitationAsync(string token, string password, string language, CancellationToken cancellationToken);
 
     // An open invitation (not used, not expired) for the join page, or null.
     Task<InvitationInfo?> FindInvitationAsync(string token, CancellationToken cancellationToken);
@@ -19,11 +19,13 @@ public interface IAccountService
     // A reset token for the account with this email; null when there is none or one was sent minutes ago.
     Task<PasswordReset?> CreatePasswordResetAsync(string email, CancellationToken cancellationToken);
 
-    // Sets a new password from a reset link and unlocks the account; returns the account's email.
-    Task<Result<string>> ResetPasswordAsync(string userId, string token, string password, CancellationToken cancellationToken);
+    // Sets a new password from a reset link and unlocks the account.
+    Task<Result<AccountContact>> ResetPasswordAsync(string userId, string token, string password, CancellationToken cancellationToken);
 
-    // Returns the account's email.
-    Task<Result<string>> ChangePasswordAsync(string userId, string currentPassword, string newPassword, CancellationToken cancellationToken);
+    Task<Result<AccountContact>> ChangePasswordAsync(string userId, string currentPassword, string newPassword, CancellationToken cancellationToken);
+
+    // The language the account's emails are written in; also applied when the user signs in.
+    Task SetLanguageAsync(string userId, string language, CancellationToken cancellationToken);
 
     Task<bool> EmailExistsAsync(string email, CancellationToken cancellationToken);
 

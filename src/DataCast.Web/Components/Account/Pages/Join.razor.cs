@@ -38,7 +38,7 @@ public partial class Join
         if (_invitation is null)
             return;
 
-        var result = await Sender.Send(new AcceptInvitationCommand(Token, Input.Password));
+        var result = await Sender.Send(new AcceptInvitationCommand(Token, Input.Password, SupportedCultures.Current));
         _errors = ResultHandler.Messages(result);
         if (result.IsFailure)
         {

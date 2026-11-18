@@ -23,7 +23,7 @@ public partial class Register
 
     private async Task RegisterAsync()
     {
-        var result = await Sender.Send(new RegisterCompanyCommand(Input.CompanyName, Input.Email, Input.Password));
+        var result = await Sender.Send(new RegisterCompanyCommand(Input.CompanyName, Input.Email, Input.Password, SupportedCultures.Current));
         _errors = ResultHandler.Messages(result);
         if (result.IsFailure)
         {

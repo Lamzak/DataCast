@@ -14,7 +14,7 @@ public sealed class ForgotPasswordCommandHandler(IAccountService accounts, IAcco
     {
         var reset = await accounts.CreatePasswordResetAsync(command.Email.Trim(), cancellationToken);
         if (reset is not null)
-            await emails.SendPasswordResetAsync(reset.Email, reset.UserId, reset.Token, cancellationToken);
+            await emails.SendPasswordResetAsync(reset.Email, reset.UserId, reset.Token, reset.Language, cancellationToken);
 
         return Result.Success();
     }

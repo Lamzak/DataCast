@@ -17,6 +17,7 @@ internal sealed class AppUserConfiguration :
     {
         builder.ToTable("users");
         builder.Property(u => u.Role).HasConversion<string>().HasMaxLength(20);
+        builder.Property(u => u.Language).HasMaxLength(10);
 
         builder.HasOne<Company>().WithMany().HasForeignKey(u => u.CompanyId).OnDelete(DeleteBehavior.Restrict);
         builder.HasIndex(u => u.CompanyId);
