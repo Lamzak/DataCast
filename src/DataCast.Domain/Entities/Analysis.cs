@@ -3,9 +3,11 @@ using DataCast.Domain.Enums;
 
 namespace DataCast.Domain.Entities;
 
-public class Analysis : BaseEntity
+public class Analysis : BaseEntity, ICompanyOwned, IUserOwned
 {
-    // Nullable until ASP.NET Core Identity is added.
+    public Guid CompanyId { get; set; }
+
+    // Who asked the question; the company owns it.
     public string? UserId { get; set; }
 
     public Guid DatasetId { get; set; }

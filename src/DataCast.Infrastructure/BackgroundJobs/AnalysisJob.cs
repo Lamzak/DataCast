@@ -4,6 +4,7 @@ using DataCast.Application.Common.Serialization;
 using DataCast.Application.Features.Analyses;
 using DataCast.Domain.Entities;
 using DataCast.Domain.Enums;
+using DataCast.Infrastructure.Identity;
 using Hangfire;
 using Microsoft.Extensions.Logging;
 
@@ -22,14 +23,18 @@ public sealed class AnalysisJob(
     IAnalysisAgent agent,
     IFileStorage storage,
     IAnalysisProgressNotifier notifier,
+    CurrentUser currentUser,
     ILogger<AnalysisJob> logger)
 {
     private const string ModelsFolder = "models";
 
     // A failed run is shown to the user instead of being retried silently.
     [AutomaticRetry(Attempts = 0)]
-    public async Task RunAsync(Guid analysisId, CancellationToken cancellationToken)
+    public async Task RunAsync(Guid analysisId, Guid companyId, CancellationToken cancellationToken)
     {
+        // Reads and writes below are limited to this company, like on its pages.
+        currentUser.UseCompany(companyId);
+
         var analysis = await analyses.GetByIdAsync(analysisId, cancellationToken);
         if (analysis is null)
         {

@@ -6,15 +6,15 @@ using Microsoft.EntityFrameworkCore;
 
 namespace DataCast.Infrastructure.Persistence.Repositories;
 
-// A fresh DbContext per call, since Blazor Server scopes live for the whole circuit.
-internal class BaseRepository<T>(IDbContextFactory<AppDbContext> contextFactory) : IBaseRepository<T>
+// A fresh DbContext per call, since Blazor Server scopes live for the whole circuit. Each context carries the
+// current company, so company tables are filtered and new rows are stamped without the caller doing anything.
+internal class BaseRepository<T>(CompanyContextFactory contexts) : IBaseRepository<T>
     where T : BaseEntity
 {
-    protected IDbContextFactory<AppDbContext> ContextFactory { get; } = contextFactory;
 
     public async Task<T?> GetByIdAsync(Guid id, CancellationToken cancellationToken = default)
     {
-        await using var context = await ContextFactory.CreateDbContextAsync(cancellationToken);
+        await using var context = await contexts.CreateAsync(cancellationToken);
         return await context.Set<T>().AsNoTracking().FirstOrDefaultAsync(e => e.Id == id, cancellationToken);
     }
 
@@ -23,7 +23,7 @@ internal class BaseRepository<T>(IDbContextFactory<AppDbContext> contextFactory)
         Expression<Func<T, TResult>> selector,
         CancellationToken cancellationToken = default)
     {
-        await using var context = await ContextFactory.CreateDbContextAsync(cancellationToken);
+        await using var context = await contexts.CreateAsync(cancellationToken);
         return await context.Set<T>().AsNoTracking().Where(predicate).Select(selector).FirstOrDefaultAsync(cancellationToken);
     }
 
@@ -34,7 +34,7 @@ internal class BaseRepository<T>(IDbContextFactory<AppDbContext> contextFactory)
         CancellationToken cancellationToken = default,
         int? take = null)
     {
-        await using var context = await ContextFactory.CreateDbContextAsync(cancellationToken);
+        await using var context = await contexts.CreateAsync(cancellationToken);
 
         IQueryable<T> query = context.Set<T>().AsNoTracking();
         if (predicate is not null)
@@ -54,7 +54,7 @@ internal class BaseRepository<T>(IDbContextFactory<AppDbContext> contextFactory)
         Expression<Func<T, bool>>? predicate = null,
         CancellationToken cancellationToken = default)
     {
-        await using var context = await ContextFactory.CreateDbContextAsync(cancellationToken);
+        await using var context = await contexts.CreateAsync(cancellationToken);
 
         IQueryable<T> query = context.Set<T>().AsNoTracking();
         if (predicate is not null)
@@ -82,13 +82,13 @@ internal class BaseRepository<T>(IDbContextFactory<AppDbContext> contextFactory)
 
     public async Task<bool> AnyAsync(Expression<Func<T, bool>> predicate, CancellationToken cancellationToken = default)
     {
-        await using var context = await ContextFactory.CreateDbContextAsync(cancellationToken);
+        await using var context = await contexts.CreateAsync(cancellationToken);
         return await context.Set<T>().AsNoTracking().AnyAsync(predicate, cancellationToken);
     }
 
     public async Task<int> CountAsync(Expression<Func<T, bool>>? predicate = null, CancellationToken cancellationToken = default)
     {
-        await using var context = await ContextFactory.CreateDbContextAsync(cancellationToken);
+        await using var context = await contexts.CreateAsync(cancellationToken);
         var query = context.Set<T>().AsNoTracking();
         return predicate is null
             ? await query.CountAsync(cancellationToken)
@@ -97,7 +97,7 @@ internal class BaseRepository<T>(IDbContextFactory<AppDbContext> contextFactory)
 
     public async Task<T> AddAsync(T entity, CancellationToken cancellationToken = default)
     {
-        await using var context = await ContextFactory.CreateDbContextAsync(cancellationToken);
+        await using var context = await contexts.CreateAsync(cancellationToken);
         context.Set<T>().Add(entity);
         await context.SaveChangesAsync(cancellationToken);
         return entity;
@@ -105,21 +105,21 @@ internal class BaseRepository<T>(IDbContextFactory<AppDbContext> contextFactory)
 
     public async Task AddRangeAsync(IEnumerable<T> entities, CancellationToken cancellationToken = default)
     {
-        await using var context = await ContextFactory.CreateDbContextAsync(cancellationToken);
+        await using var context = await contexts.CreateAsync(cancellationToken);
         context.Set<T>().AddRange(entities);
         await context.SaveChangesAsync(cancellationToken);
     }
 
     public async Task UpdateAsync(T entity, CancellationToken cancellationToken = default)
     {
-        await using var context = await ContextFactory.CreateDbContextAsync(cancellationToken);
+        await using var context = await contexts.CreateAsync(cancellationToken);
         context.Set<T>().Update(entity);
         await context.SaveChangesAsync(cancellationToken);
     }
 
     public async Task<bool> DeleteAsync(Guid id, CancellationToken cancellationToken = default)
     {
-        await using var context = await ContextFactory.CreateDbContextAsync(cancellationToken);
+        await using var context = await contexts.CreateAsync(cancellationToken);
         var deleted = await context.Set<T>().Where(e => e.Id == id).ExecuteDeleteAsync(cancellationToken);
         return deleted > 0;
     }

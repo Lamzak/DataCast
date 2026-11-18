@@ -1,12 +1,15 @@
 using System.Text;
 using DataCast.Application.Common.Interfaces;
+using DataCast.Application.Features.Accounts;
 using DataCast.Infrastructure.BackgroundJobs;
 using DataCast.Infrastructure.Files;
+using DataCast.Infrastructure.Identity;
 using DataCast.Infrastructure.Persistence;
 using DataCast.Infrastructure.Persistence.Repositories;
 using DataCast.Infrastructure.Storage;
 using Hangfire;
 using Hangfire.PostgreSql;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -24,15 +27,23 @@ public static class DependencyInjection
             .UseNpgsql(connectionString)
             .UseSnakeCaseNamingConvention());
 
-        services.AddSingleton(typeof(IBaseRepository<>), typeof(BaseRepository<>));
+        // Identity uses a scoped context; everything else gets short-lived ones that carry the current company.
+        services.AddScoped(sp => sp.GetRequiredService<IDbContextFactory<AppDbContext>>().CreateDbContext());
+        services.AddHttpContextAccessor();
+        services.AddScoped<CurrentUser>();
+        services.AddScoped<ICurrentUser>(sp => sp.GetRequiredService<CurrentUser>());
+        services.AddScoped<CompanyContextFactory>();
+        services.AddScoped(typeof(IBaseRepository<>), typeof(BaseRepository<>));
+        AddIdentity(services);
         services.AddSingleton<IAnalysisProgressNotifier, AnalysisProgressNotifier>();
 
         // Windows-1252 and other legacy code pages used by older Excel/CSV exports.
         Encoding.RegisterProvider(CodePagesEncodingProvider.Instance);
 
         services.Configure<StorageOptions>(configuration.GetSection(StorageOptions.SectionName));
-        services.AddSingleton<IFileStorage, LocalFileStorage>();
-        services.AddSingleton<ITabularFileReader, TabularFileReader>();
+        services.AddSingleton<LocalFileStorage>();
+        services.AddScoped<IFileStorage, CompanyFileStorage>();
+        services.AddScoped<ITabularFileReader, TabularFileReader>();
 
         services.AddHangfire(config => config
             .SetDataCompatibilityLevel(CompatibilityLevel.Version_180)
@@ -45,9 +56,32 @@ public static class DependencyInjection
         services.AddTransient<AnalysisJob>();
         services.AddTransient<StagingCleanupJob>();
         services.AddSingleton(TimeProvider.System);
-        services.AddSingleton<IBackgroundJobScheduler, HangfireJobScheduler>();
+        services.AddScoped<IBackgroundJobScheduler, HangfireJobScheduler>();
 
         return services;
+    }
+
+    // Accounts only, no Identity roles: the role lives on the user as Owner or Member of its company.
+    private static void AddIdentity(IServiceCollection services)
+    {
+        services.AddIdentityCore<AppUser>(options =>
+            {
+                options.User.RequireUniqueEmail = true;
+                options.User.AllowedUserNameCharacters = string.Empty;
+                options.Password.RequiredLength = AccountRules.MinPasswordLength;
+                options.Password.RequireDigit = false;
+                options.Password.RequireLowercase = false;
+                options.Password.RequireUppercase = false;
+                options.Password.RequireNonAlphanumeric = false;
+                options.Password.RequiredUniqueChars = 1;
+                options.Lockout.MaxFailedAccessAttempts = 5;
+                options.Lockout.DefaultLockoutTimeSpan = TimeSpan.FromMinutes(5);
+            })
+            .AddEntityFrameworkStores<AppDbContext>()
+            .AddSignInManager()
+            .AddDefaultTokenProviders()
+            .AddClaimsPrincipalFactory<CompanyClaimsFactory>();
+        services.AddScoped<IAccountService, AccountService>();
     }
 
     public static void ScheduleRecurringJobs(this IServiceProvider services) =>

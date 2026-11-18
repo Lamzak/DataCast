@@ -58,6 +58,15 @@ internal sealed class LocalFileStorage : IFileStorage
 
     public long GetSize(string key) => new FileInfo(Resolve(key)).Length;
 
+    // Keys of the folders directly inside a folder, e.g. one per company.
+    public IReadOnlyList<string> ListFolders(string folder)
+    {
+        var directory = new DirectoryInfo(Resolve(folder));
+        return directory.Exists
+            ? directory.EnumerateDirectories().Select(d => $"{folder}/{d.Name}").ToList()
+            : [];
+    }
+
     public IReadOnlyList<string> ListOlderThan(string folder, DateTime cutoffUtc)
     {
         var directory = new DirectoryInfo(Resolve(folder));

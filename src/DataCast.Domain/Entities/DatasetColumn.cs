@@ -3,8 +3,10 @@ using DataCast.Domain.Enums;
 
 namespace DataCast.Domain.Entities;
 
-public class DatasetColumn : BaseEntity
+public class DatasetColumn : BaseEntity, ICompanyOwned
 {
+    public Guid CompanyId { get; set; }
+
     public Guid DatasetId { get; set; }
     public Dataset Dataset { get; set; } = null!;
 

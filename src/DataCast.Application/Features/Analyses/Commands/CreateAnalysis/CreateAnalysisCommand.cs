@@ -35,7 +35,6 @@ public sealed class CreateAnalysisCommandHandler(
 
         var analysis = new Analysis
         {
-            UserId = dataset.UserId,
             DatasetId = command.DatasetId,
             Question = command.Question.Trim(),
             TaskType = command.Plan.TaskType,

@@ -13,7 +13,7 @@ namespace DataCast.Application.Features.Predictions;
 
 // What scoring needs from a finished analysis: its plan, results, model file and the training data's profile.
 public sealed record ScoringModel(
-    Guid AnalysisId, Guid DatasetId, string? UserId, AnalysisPlan Plan, TrainingResult Result, string ModelPath, DatasetProfile TrainingProfile);
+    Guid AnalysisId, Guid DatasetId, AnalysisPlan Plan, TrainingResult Result, string ModelPath, DatasetProfile TrainingProfile);
 
 // Applies a finished analysis' model to rows (an uploaded file or the analysis' own dataset) and saves the scored
 // Excel as a Prediction. Shared by PredictCommand and ScoreDatasetCommand.
@@ -33,7 +33,7 @@ public sealed class PredictionScorer(
     {
         var analysis = await analyses.FirstOrDefaultAsync(
             a => a.Id == analysisId,
-            a => new { a.DatasetId, a.UserId, a.Status, a.Plan, a.Metrics, a.ModelPath },
+            a => new { a.DatasetId, a.Status, a.Plan, a.Metrics, a.ModelPath },
             cancellationToken);
         if (analysis is null)
             return AnalysisErrors.NotFound;
@@ -49,7 +49,7 @@ public sealed class PredictionScorer(
         if (training.IsFailure)
             return Result<ScoringModel>.Failure(training.Errors);
 
-        return new ScoringModel(analysisId, analysis.DatasetId, analysis.UserId, plan, result, analysis.ModelPath, training.Value.Profile);
+        return new ScoringModel(analysisId, analysis.DatasetId, plan, result, analysis.ModelPath, training.Value.Profile);
     }
 
     // The added columns are named in the UI language; a previous DataCast result gets them replaced, not duplicated.
@@ -107,7 +107,6 @@ public sealed class PredictionScorer(
         var summary = Summarize(scored, model.Plan.TaskType);
         var prediction = new Prediction
         {
-            UserId = model.UserId,
             AnalysisId = model.AnalysisId,
             FileName = fileName,
             ResultPath = resultPath,

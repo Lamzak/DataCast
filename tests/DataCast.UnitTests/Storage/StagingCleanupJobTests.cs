@@ -32,6 +32,21 @@ public sealed class StagingCleanupJobTests : IDisposable
     }
 
     [Fact]
+    public async Task Cleans_the_staging_folder_of_every_company()
+    {
+        var companyA = await SaveAsync($"companies/{Guid.NewGuid():N}/staging", DateTime.UtcNow.AddHours(-30));
+        var companyB = await SaveAsync($"companies/{Guid.NewGuid():N}/staging", DateTime.UtcNow.AddHours(-30));
+        var model = await SaveAsync($"companies/{Guid.NewGuid():N}/models", DateTime.UtcNow.AddDays(-30));
+
+        var job = new StagingCleanupJob(_storage, TimeProvider.System, NullLogger<StagingCleanupJob>.Instance);
+
+        Assert.Equal(2, await job.RunAsync());
+        Assert.False(_storage.Exists(companyA));
+        Assert.False(_storage.Exists(companyB));
+        Assert.True(_storage.Exists(model));
+    }
+
+    [Fact]
     public async Task Does_nothing_when_there_is_no_staging_folder()
     {
         var job = new StagingCleanupJob(_storage, TimeProvider.System, NullLogger<StagingCleanupJob>.Instance);

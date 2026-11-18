@@ -2,9 +2,11 @@ using DataCast.Domain.Common;
 
 namespace DataCast.Domain.Entities;
 
-public class Dataset : BaseEntity
+public class Dataset : BaseEntity, ICompanyOwned, IUserOwned
 {
-    // Nullable until ASP.NET Core Identity is added.
+    public Guid CompanyId { get; set; }
+
+    // Who uploaded it; the company owns it.
     public string? UserId { get; set; }
 
     public required string Name { get; set; }
